@@ -68,3 +68,16 @@ testing.
 - 6.8.1 review: staging script reviewed; findings in the PR description.
 - Next: Phase 7.0 historical air pollution (Ochiq Mahalla PM2.5, 2015–2024)
   after provenance/aggregation/licence verification.
+
+### 2026-12-22 — District selection and locator slice
+- `data/district_names.json`: official SIAT SOATO-classifier names for all
+  206 districts in Uzbek Latin/Cyrillic, Russian and English, with verified
+  region membership (SOATO prefix; 14 regions, counts sum to 206).
+  Karakalpak district names remain null — documented gap, never invented.
+- Profile selection three ways: multi-script type-to-search (+ SOATO),
+  region-then-district picker, national-map click; regional locator map
+  with national inset and clickable sibling districts above the headline
+  variables (population, area, density, PM2.5, temperature; no GRP card).
+- Names are also embedded in `index.html` because the Pages workflow copies
+  only named files; `scripts/check_site.py` verifies the embedded copy
+  against `data/district_names.json`.

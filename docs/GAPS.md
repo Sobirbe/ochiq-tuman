@@ -11,7 +11,7 @@ these show as "not published", never zero.
 | Official ecological indicators | Environment | SIAT (to be inventoried) | District-level series not yet collected/verified | 7.1 |
 | NDVI / land cover / surface water | Environment | Satellite grids (Sentinel, Landsat, MODIS, WorldCover, JRC) | Aggregation method, resolution, licence and uncertainty not yet defined | 7.2 |
 | District budgets | Public finance | Official budget publications | Not yet collected at district level with execution/allocation distinction | 9.0 |
-| District names in Uzbek Cyrillic, Karakalpak (Latin/Cyrillic), Russian, English | Reference | Various official sources | Not yet sourced and verified per SOATO code; unverified names are left blank, never invented | 5.0 / 13.1 |
+| District names in Karakalpak (Latin/Cyrillic) | Reference | Karakalpakstan official sources (to be sourced) | Uzbek Latin/Cyrillic, Russian and English names for all 206 districts are sourced from the SIAT SOATO classifier (`data/district_names.json`); Karakalpak names are not in that source and remain null, never invented | 5.0 / 13.1 |
 | Formal indicator definitions in five languages | Reference | — | Registry records mark `definition_status: pending`; Karakalpak labels await native review | 13.1 |
 | Supplementary mixed-source observations (8,296) | Various | Local research database | Provider-specific reuse terms not verified; see `docs/DATA_POLICY.md` | When terms verified |
 | Emissions inventories, groundwater, biodiversity at district level | Environment | Regional/national or basin level | No honest district split; publish at native geography as regional/national context if at all | 7.1–7.2 assessment |

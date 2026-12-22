@@ -131,9 +131,11 @@ spatial-support label:
   the district profile. It remains only as a gaps-register entry
   (`docs/GAPS.md`).
 
-Status: type-to-search (Uzbek Latin names + SOATO, pending multi-script name
-fields) and removal of the GRP headline card landed in the foundations
-slice. Region-then-district selection, multi-script search and the regional
-locator map with national inset are the next slice after the registry
-(depends on verified region membership per SOATO code and multi-script
-district names; see `docs/GAPS.md`), feeding Phases 11.0 and 13.0.
+Status: implemented. Type-to-search accepts Uzbek Latin, Uzbek Cyrillic,
+Russian and English names plus SOATO code (official SIAT classifier names in
+`data/district_names.json`; Karakalpak names remain a documented gap),
+region-then-district selection uses verified SOATO-prefix region membership
+(14 regions, counts sum to 206), and the profile shows the regional locator
+map with national inset and clickable sibling districts above the headline
+variables. The GRP headline card was removed in the foundations slice.
+Browser/mobile verification remains part of Phase 14.0 QA.
