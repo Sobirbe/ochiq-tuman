@@ -2,7 +2,7 @@ import csv,re,json,hashlib,urllib.request,concurrent.futures
 from pathlib import Path
 from urllib.parse import urlparse
 out=Path("build/siat_raw");out.mkdir(parents=True,exist_ok=True)
-ids=set()
+ids={"238","239"}
 for file in ("SIAT_dictionary.csv","SIAT_long.csv"):
     with open(Path("data")/file,encoding="utf-8-sig",newline="") as f:
         for r in csv.DictReader(f):
