@@ -175,3 +175,23 @@ testing.
 - Verified headlessly (desktop + mobile, all five languages): one-row
   fit with no page overflow, sector click filtering/jumping, URL state,
   no console errors. Comprehensive browser/mobile QA still pending.
+
+### 2026-12-22 — Cleaner layout (approved wireframe)
+
+- Sobir judged the accumulated layout messy; homepage tiles, stacked
+  sector sections and scroll-spy were deleted. One top row (logo,
+  district search, language), district header with locator and five
+  headline variables, then one sector tab row — Overview · Air · Land ·
+  Heat & water · Housing · Region — with only the chosen sector visible.
+  Overview holds the population trend, latest statistics table and
+  map/history links. All 19 environmental indicators remain exactly
+  once (checker-enforced); mini-maps, distinct colours, honest
+  geography and district zoom preserved.
+- Map page carries the identical sector row; Overview there links back
+  to the district profile (the dashboard has no overview content).
+- Tab switches keep scroll position, push `?sector=` URL state, and
+  back/forward restores the sector. Verified headlessly desktop +
+  mobile in English/Uzbek/Russian/Karakalpak (one-row fit, one visible
+  panel, no scroll jump, no console errors). Comprehensive
+  browser/mobile QA still pending; live tiles/current values deserve a
+  glance on a real phone.

@@ -224,24 +224,9 @@ check('id="indicator"' in _map_html and 'id="ranking"' in _map_html
       "environmental dashboard view missing from map.html")
 
 
-# --- Map-improvements slice: tiles, small multiples, profile mini-maps, colour ramps ---
-_tile_ids = re.findall(r'data-env-tile="([^"]+)"', _html)
-check(len(_tile_ids) == 5 and len(set(_tile_ids)) == 5, f"homepage env tiles {_tile_ids}")
-check(set(_tile_ids) <= _env_ids, "homepage tile indicator not in registry environment theme")
-_mt = re.search(r"const ENV_TILES=(\[.*?\]);\n", _html, re.S)
-check(_mt is not None, "ENV_TILES embedded block missing from index.html")
-if _mt:
-    _tiles = _json.loads(_mt.group(1))
-    check([t["id"] for t in _tiles] == _tile_ids, "ENV_TILES order/ids differ from tile anchors")
-    for _t in _tiles:
-        _d = next(i for i in _dash["indicators"] if i["id"] == _t["id"])
-        check(_t["labels"] == _d["labels"] and _t["support"] == _d["spatial_support"]
-              and _t["unit"] == _d["unit"] and _t["period"] == _d["period"],
-              f"{_t['id']}: tile metadata differs from dashboard data")
-        check(_t["year"] == (_d["years"][-1] if _d["years"] else None),
-              f"{_t['id']}: tile latest year stale")
-        check(f'href="map.html?indicator={_t["id"]}"' in _html,
-              f"{_t['id']}: tile deep link missing")
+# --- Cleaner layout: tiles deleted, profile mini-maps, colour ramps ---
+check("drawEnvTiles" not in _html and "envtile" not in _html and "ENV_TILES" not in _html and "data-env-tile" not in _html,
+      "homepage env tiles must stay deleted (cleaner layout)")
 _mm = re.search(r"const ENV_MINI=(\{.*?\});\n", _html, re.S)
 check(_mm is not None, "ENV_MINI embedded block missing from index.html")
 if _mm:
@@ -256,9 +241,9 @@ if _mm:
               and _meta["unit"] == _d["unit"]
               and _meta["year"] == (_d["years"][-1] if _d["years"] else None),
               f"{_iid}: mini-map metadata differs from dashboard data")
-check('id="envtiles"' in _html and 'data-mini="pm25_exposure_population_weighted"' in _html
+check('data-mini="pm25_exposure_population_weighted"' in _html
       and "miniCell(" in _html and "paintMiniMaps" in _html,
-      "homepage tiles / profile mini-maps missing from index.html")
+      "profile mini-maps missing from index.html")
 check('id="smallmultiples"' in _map_html and "renderSmallMultiples" in _map_html,
       "small multiples missing from map.html")
 check('id="resetmap"' in _map_html and "flyToBounds" in _map_html
@@ -295,7 +280,7 @@ if len(_sectors) == 2:
           "sector definitions differ between profile and dashboard")
     _secs = _sectors["map.html"]
     _sec_ids = [x["id"] for x in _secs]
-    check(len(_sec_ids) == len(set(_sec_ids)) == 5, f"sector ids {_sec_ids}")
+    check(_sec_ids == ["overview", "air", "land", "heat-water", "housing", "regional"], f"sector ids {_sec_ids}")
     _assigned = [iid for x in _secs for iid in x["indicators"]]
     check(len(_assigned) == len(set(_assigned)),
           "an environmental indicator is assigned to more than one sector")
@@ -306,8 +291,8 @@ if len(_sectors) == 2:
         for _lang in ("uz-Latn", "uz-Cyrl", "kaa", "ru", "en"):
             check(bool(_sec["labels"].get(_lang)),
                   f"sector {_sec['id']}: missing {_lang} label")
-        check(f'id="sector-{_sec["id"]}"' in _html,
-              f"profile sector section missing: {_sec['id']}")
+        check(f'id="sector-{_sec["id"]}" data-sector-panel="{_sec["id"]}"' in _html,
+              f"profile sector panel missing: {_sec['id']}")
         check(f'data-sector-heading="{_sec["id"]}"' in _html,
               f"profile sector heading missing: {_sec['id']}")
 check("sectorIndicators()" in _map_html and "selectSector" in _map_html
@@ -315,6 +300,15 @@ check("sectorIndicators()" in _map_html and "selectSector" in _map_html
       "dashboard sector filtering / URL state missing")
 check("selectSector" in _html and 'searchParams.set("sector"' in _html,
       "profile sector navigation / URL state missing")
+check("IntersectionObserver" not in _html and "scrollIntoView" not in _html,
+      "stacked-sector scroll-spy must stay deleted (cleaner layout)")
+check("applySector" in _html and "p.hidden=p.dataset.sectorPanel!==id" in _html
+      and _html.count('data-sector-panel=') == 6
+      and _html.count('hidden><h2 data-sector-heading=') == 5,
+      "exactly one sector panel visible logic missing")
+check('id="langslot"' in _html and 'id="langslot"' in _map_html
+      and 'id="search"' in _html.split("</header>")[0],
+      "one-row top bar (logo/search/language) missing")
 check("flex-wrap:nowrap" in _html and "flex-wrap:nowrap" in _map_html
       and "overflow-x:auto" in _html and "overflow-x:auto" in _map_html,
       "sector bar must stay one row (nowrap + horizontal scroll on mobile)")
