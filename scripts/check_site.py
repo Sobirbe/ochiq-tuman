@@ -330,7 +330,7 @@ check(all(not r["population"] or float(r["population"]) > 0 for r in _panel_rows
       "panel population contains placeholder zero")
 check(min(int(r["year"]) for r in _panel_rows) == 2010,
       "panel earliest year changed; update docs/HISTORICAL_INVENTORY.md")
-_m = re.search(r"const HIST=(\{.*?\});\nfunction drawHist", _html, re.S)
+_m = re.search(r"const HIST=(\{.*?\});\nconst ADMIN=", _html, re.S)
 check(_m is not None, "embedded HIST missing from index.html")
 if _m:
     _emb = json.loads(_m.group(1))
@@ -343,6 +343,43 @@ check("const BREAKS=" in _hist_html and 'id="breaknote"' in _hist_html,
       "history explorer break flags missing")
 check((root / "docs/HISTORICAL_INVENTORY.md").exists(),
       "docs/HISTORICAL_INVENTORY.md missing")
+
+
+# --- Phase 8.1 administrative history ---
+_names = {d["soato_code"] for d in json.loads(
+    (root / "data/district_names.json").read_text(encoding="utf-8"))["districts"]}
+_ev_ids = set()
+for _e in _cross["events"]:
+    check(_e["id"] not in _ev_ids, f"duplicate event {_e['id']}"); _ev_ids.add(_e["id"])
+    check(_e["type"] in {"formation", "merger", "rename", "boundary_transfer"},
+          f"bad event type {_e['id']}")
+    check(_e["confidence"] in _cross["confidence_levels"], f"bad confidence {_e['id']}")
+    check(_e["source_url"].startswith("http"), f"event {_e['id']} missing source URL")
+    check(2010 <= int(_e["date"][:4]) <= _e["effect_year"] <= 2026,
+          f"event {_e['id']} date/effect year inconsistent")
+    for _d in _e["districts"]:
+        check(_d["soato_code"] in _names, f"event {_e['id']} unknown SOATO {_d['soato_code']}")
+for _b in _cross["breaks"]:
+    check(_b["soato_code"] in _names and _b["event_id"] in _ev_ids,
+          f"break {_b['soato_code']} unresolved")
+    check(abs(_b["pct_change"]) > 12, f"break {_b['soato_code']} under threshold")
+check(len(_cross["breaks"]) == 14, "expected 14 flagged breaks")
+for _code, _a in _cross["aliases"].items():
+    check(_code in _names and _a["aliases"] and _a["former_name"],
+          f"alias {_code} does not resolve")
+_ma = re.search(r"const ADMIN=(\{.*?\});\nfunction drawAdmin", _html, re.S)
+check(_ma is not None, "embedded ADMIN missing from index.html")
+if _ma:
+    _adm = json.loads(_ma.group(1))
+    check(_adm["events"] == _cross["events"], "embedded ADMIN events != crosswalk")
+    check(_adm["aliases"] == _cross["aliases"], "embedded ADMIN aliases != crosswalk")
+    check(_adm["breaks"] == _cross["breaks"], "embedded ADMIN breaks != crosswalk")
+check('id="admintimeline"' in _html and "drawAdmin" in _html,
+      "admin timeline missing from Overview")
+check((root / "docs/ADMIN_HISTORY.md").exists(), "docs/ADMIN_HISTORY.md missing")
+_lang_js = (root / "language.js").read_text(encoding="utf-8")
+check("],," not in _lang_js and "]\n[" not in _lang_js,
+      "language.js sparse/missing-comma row would break translations at runtime")
 
 # --- Inline script syntax (Phase 7.1 script-break regression guard) ---
 import shutil as _shutil, subprocess as _subprocess, tempfile as _tempfile

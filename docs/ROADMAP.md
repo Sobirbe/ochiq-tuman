@@ -42,7 +42,7 @@ testing; "Verified"/"Completed" is used only after checks have actually run.
 | 7.2 | Satellite environmental indicators | Vegetation, land use, surface temperature and water resources |
 | 7.3 | Environmental dashboard | Historical trends and environmental maps |
 | 8.0 | Historical data expansion | Extend statistical coverage before 2010 wherever official data exists — done 2026-12-22: national context from 1991 published, district pre-2010 catalogued as gap (see `docs/HISTORICAL_INVENTORY.md`) |
-| 8.1 | Administrative history | District formations, mergers, divisions and renaming |
+| 8.1 | Administrative history | District formations, mergers, divisions and renaming — done 2026-12-22: 20 events with labelled confidence, timeline + break markers + former-name search aliases (see `docs/ADMIN_HISTORY.md`) |
 | 8.2 | Additional economic indicators | Industry, agriculture, investment, construction and district-level output where available |
 | 8.3 | Social infrastructure | Education, healthcare, utilities and public services |
 | 9.0 | Public finance | District budgets, expenditure and revenue |

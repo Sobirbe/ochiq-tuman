@@ -1,7 +1,13 @@
 {
  "generated": "2026-12-22",
- "phase": "8.0 seed for 8.1",
- "status": "Formations sourced from SIAT metadata; breaks detected from panel and flagged pending official confirmation. Series are flagged, never spliced.",
+ "phase": "8.1",
+ "status": "Events verified against official acts where freely accessible; confidence labelled per event. Legal date, statistical effect year and break year kept distinct. Series flagged, never spliced.",
+ "confidence_levels": {
+  "official_act": "lex.uz/president.uz act text or citation seen",
+  "siat_note": "SIAT dataset metadata note",
+  "secondary_report": "news/agency report of an act; act text not retrieved",
+  "inferred_break": "detected in panel only"
+ },
  "breaks_by_soato": {
   "1708220": [
    2018
@@ -46,222 +52,676 @@
    2018
   ]
  },
- "events": [
-  {
-   "soato_code": "1710240",
-   "district_name_uz_lat": "Ko‘kdala tumani",
-   "event": "formation",
-   "year": 2023,
-   "note": "First panel year 2023; formation year to confirm against official source (Phase 8.1)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1710405",
-   "district_name_uz_lat": "Shahrisabz shahri",
-   "event": "formation",
-   "year": 2018,
-   "note": "Shahrisabz city established 2018 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1712412",
-   "district_name_uz_lat": "G‘ozg‘on shahri",
-   "event": "formation",
-   "year": 2020,
-   "note": "Gazgan city established 2020 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1722203",
-   "district_name_uz_lat": "Bandixon tumani",
-   "event": "formation",
-   "year": 2020,
-   "note": "Bandikhan district established 2020 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1726292",
-   "district_name_uz_lat": "Yangihayot tumani",
-   "event": "formation",
-   "year": 2021,
-   "note": "Yangihayot district established 2021 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1727265",
-   "district_name_uz_lat": "Toshkent tumani",
-   "event": "formation",
-   "year": 2018,
-   "note": "Tashkent district established 2018 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1727401",
-   "district_name_uz_lat": "Nurafshon shahri",
-   "event": "formation",
-   "year": 2018,
-   "note": "Nurafshan city established 2018 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1727415",
-   "district_name_uz_lat": "Ohangaron shahri",
-   "event": "formation",
-   "year": 2018,
-   "note": "Ahangaron city established 2018 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1727424",
-   "district_name_uz_lat": "Yangiyo‘lshahri",
-   "event": "formation",
-   "year": 2018,
-   "note": "Yangiyul city established 2018 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1733221",
-   "district_name_uz_lat": "Tuproqqal’a tumani",
-   "event": "formation",
-   "year": 2021,
-   "note": "Tuproqqala district established 2021 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1733406",
-   "district_name_uz_lat": "Xiva shahri",
-   "event": "formation",
-   "year": 2018,
-   "note": "Khiva city established 2018 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1735209",
-   "district_name_uz_lat": "Bo‘zatov tumani",
-   "event": "formation",
-   "year": 2020,
-   "note": "Bozatov district established 2020 (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
-  {
-   "soato_code": "1735228",
-   "district_name_uz_lat": "Taxiatosh tumani",
-   "event": "formation",
-   "year": 2018,
-   "note": "Takhiatash city closed 2013, formed 2018 as Takhiatash district (SIAT metadata note)",
-   "source": "SIAT dataset metadata (2429/2431) + panel first year"
-  },
+ "breaks": [
   {
    "soato_code": "1708220",
-   "district_name_uz_lat": "Zarbdor tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 59200 (2017) -> 74200 (2018), +25.3%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 59200,
+   "population_to": 74200,
+   "pct_change": 25.3,
+   "status": "explained",
+   "event_id": "zomin_zarbdor_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1710242",
-   "district_name_uz_lat": "Chiroqchi tumani",
-   "event": "series_break",
    "year": 2023,
-   "note": "Population 436200 (2022) -> 268600 (2023), -38.4%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 436200,
+   "population_to": 268600,
+   "pct_change": -38.4,
+   "status": "explained",
+   "event_id": "kokdala_formation_2022",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1710245",
-   "district_name_uz_lat": "Shahrisabz tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 340800 (2017) -> 224200 (2018), -34.2%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 340800,
+   "population_to": 224200,
+   "pct_change": -34.2,
+   "status": "explained",
+   "event_id": "shahrisabz_city_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1722215",
-   "district_name_uz_lat": "Qiziriq tumani",
-   "event": "series_break",
    "year": 2020,
-   "note": "Population 160700 (2019) -> 106800 (2020), -33.5%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 160700,
+   "population_to": 106800,
+   "pct_change": -33.5,
+   "status": "explained",
+   "event_id": "bandixon_reestablished_2019",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1726283",
-   "district_name_uz_lat": "Sirg‘ali tumani",
-   "event": "series_break",
    "year": 2021,
-   "note": "Population 285300 (2020) -> 190200 (2021), -33.3%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 285300,
+   "population_to": 190200,
+   "pct_change": -33.3,
+   "status": "explained",
+   "event_id": "yangihayot_formation_2020",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1726292",
-   "district_name_uz_lat": "Yangihayot tumani",
-   "event": "series_break",
    "year": 2022,
-   "note": "Population 113200 (2021) -> 131300 (2022), +16.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 113200,
+   "population_to": 131300,
+   "pct_change": 16.0,
+   "status": "partial",
+   "event_id": "yangihayot_formation_2020",
+   "note_en": "Phased formation/settlement after 2020 formation; no 2022 boundary act found — flagged, not fully explained."
   },
   {
    "soato_code": "1727212",
-   "district_name_uz_lat": "Ohangaron tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 137700 (2017) -> 101000 (2018), -26.7%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 137700,
+   "population_to": 101000,
+   "pct_change": -26.7,
+   "status": "explained",
+   "event_id": "ohangaron_city_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1727237",
-   "district_name_uz_lat": "Zangiota tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 631100 (2017) -> 219900 (2018), -65.2%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 631100,
+   "population_to": 219900,
+   "pct_change": -65.2,
+   "status": "explained",
+   "event_id": "toshkent_district_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1727253",
-   "district_name_uz_lat": "O‘rtachirchiq tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 188700 (2017) -> 149000 (2018), -21.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 188700,
+   "population_to": 149000,
+   "pct_change": -21.0,
+   "status": "explained",
+   "event_id": "nurafshon_rename_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1727259",
-   "district_name_uz_lat": "Yangiyo‘l tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 270400 (2017) -> 205400 (2018), -24.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 270400,
+   "population_to": 205400,
+   "pct_change": -24.0,
+   "status": "explained",
+   "event_id": "yangiyol_city_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1733220",
-   "district_name_uz_lat": "Xazorasp tumani",
-   "event": "series_break",
    "year": 2021,
-   "note": "Population 252800 (2020) -> 201400 (2021), -20.3%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 252800,
+   "population_to": 201400,
+   "pct_change": -20.3,
+   "status": "explained",
+   "event_id": "tuproqqala_formation_2020",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1733226",
-   "district_name_uz_lat": "Xiva tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 233200 (2017) -> 152200 (2018), -34.7%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 233200,
+   "population_to": 152200,
+   "pct_change": -34.7,
+   "status": "explained",
+   "event_id": "xiva_city_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1735212",
-   "district_name_uz_lat": "Kegeyli tumani",
-   "event": "series_break",
    "year": 2020,
-   "note": "Population 90000 (2019) -> 72800 (2020), -19.1%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 90000,
+   "population_to": 72800,
+   "pct_change": -19.1,
+   "status": "explained",
+   "event_id": "bozatov_reestablished_2019",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
   },
   {
    "soato_code": "1735236",
-   "district_name_uz_lat": "Xo‘jayli tumani",
-   "event": "series_break",
    "year": 2018,
-   "note": "Population 218600 (2017) -> 146400 (2018), -33.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
-   "source": "Detected in SIAT panel; threshold >12% YoY"
+   "population_from": 218600,
+   "population_to": 146400,
+   "pct_change": -33.0,
+   "status": "explained",
+   "event_id": "taxiatosh_formation_2017",
+   "note_en": "Explained by the linked administrative event; series flagged, never spliced."
+  }
+ ],
+ "aliases": {
+  "1727401": {
+   "former_name": "To‘ytepa",
+   "until_year": 2017,
+   "aliases": [
+    "To‘ytepa",
+    "Toytepa",
+    "Тўйтепа",
+    "Тойтепа"
+   ]
+  },
+  "1703209": {
+   "former_name": "Bo‘z",
+   "until_year": 2019,
+   "aliases": [
+    "Bo‘z",
+    "Boz",
+    "Бўз",
+    "Буз"
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": "bandixon_abolished_2010",
+   "type": "merger",
+   "date": "2010-12-04",
+   "effect_year": 2011,
+   "districts": [
+    {
+     "soato_code": "1722203",
+     "role": "abolished"
+    },
+    {
+     "soato_code": "1722215",
+     "role": "absorbing"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Senate decision 134-II 2010-12-04; Legislative Chamber 181-II 2010-11-03",
+   "source_url": "https://lex.uz/docs/-2949691",
+   "note_en": "Bandixon district abolished and merged into Qiziriq; re-established 2019 (see bandixon_reestablished_2019)."
+  },
+  {
+   "id": "namangan_boundary_2015",
+   "type": "boundary_transfer",
+   "date": "2015-12-04",
+   "effect_year": 2016,
+   "districts": [
+    {
+     "soato_code": "1714401",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1714212",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714229",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714224",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714242",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714207",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714236",
+     "role": "losing"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Legislative Chamber 267-III 2015-11-04; Senate SQ-73-III 2015-12-04; Cabinet resolution 179 2016-05-31",
+   "source_url": "https://kadrovik.uz/oz/doc?id=468899_o‘zbekiston_respublikasi_vazirlar_mahkamasining_31_05_2016_y_179-son_o‘zbekiston_respublikasi_oliy_majlisi_qonunchilik_palatasi_hamda_senatining_namangan_viloyatining_namangan_shahri_namangan_uychi_to‘raqo‘rg‘on_yangiqo‘rg‘on_kosonsoy_va_chortoq_tumanlari_chegaralarini_o‘zgartirish_to‘g‘risidagi_qarorlarini_amalga_oshirish_chora-tadbirlari_to‘g‘risidagi_qarori&prodid=1_vse_zakonodatelstvo_uzbekistana",
+   "note_en": "Boundaries of Namangan city and Namangan, Uychi, To'raqo'rg'on, Yangiqo'rg'on, Kosonsoy and Chortoq districts changed."
+  },
+  {
+   "id": "zomin_zarbdor_2017",
+   "type": "boundary_transfer",
+   "date": "2017-05-27",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1708220",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1708218",
+     "role": "losing"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Senate plenary decision 2017-05-27 (act number not retrieved)",
+   "source_url": "http://kun.uz/news/2017/05/29/zomin-va-zarbdor-tumanlari-cegaralari-uzgartirilmokda",
+   "note_en": "Over 20,000 ha of cotton/grain land transferred from Zomin to Zarbdor as Zomin moved away from cotton/grain; explains Zarbdor +25.3% population break in 2018."
+  },
+  {
+   "id": "shahrisabz_city_2017",
+   "type": "formation",
+   "date": "2017-07-11",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1710405",
+     "role": "new"
+    },
+    {
+     "soato_code": "1710245",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Presidential resolution PQ-3124 2017-07-11",
+   "source_url": "https://lex.uz/mact/-3262295",
+   "note_en": "Shahrisabz city hokimiyat established; city moved to regional-subordination category, separated from Shahrisabz district in statistics from 2018; explains district -34.2% break."
+  },
+  {
+   "id": "xiva_city_2017",
+   "type": "formation",
+   "date": "2017-07-11",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1733406",
+     "role": "new"
+    },
+    {
+     "soato_code": "1733226",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Presidential resolution PQ-3124 2017-07-11",
+   "source_url": "https://lex.uz/mact/-3262295",
+   "note_en": "Khiva city hokimiyat established and Xiva city/district boundaries changed; city regional-subordination from 2018 in statistics; explains Xiva district -34.7% break."
+  },
+  {
+   "id": "nurafshon_rename_2017",
+   "type": "rename",
+   "date": "2017-08-24",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1727401",
+     "role": "renamed"
+    },
+    {
+     "soato_code": "1727253",
+     "role": "losing"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Senate decision SQ-207-III 2017-08-24",
+   "source_url": "http://news.muz.uz/news/47647/to-ytepa-shahri-nomi-nurafshon-shahri-deb-o-zgartirildi",
+   "note_en": "To'ytepa renamed Nurafshon, made regional-subordination city and Tashkent region centre; boundary with O'rtachirchiq changed (city territory 3,248.2 ha); contributes to O'rtachirchiq -21.0% break in 2018.",
+   "former_name": "To‘ytepa",
+   "aliases": [
+    "To‘ytepa",
+    "Toytepa",
+    "Тўйтепа",
+    "Тойтепа"
+   ]
+  },
+  {
+   "id": "taxiatosh_formation_2017",
+   "type": "formation",
+   "date": "2017-08-09",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1735228",
+     "role": "new"
+    },
+    {
+     "soato_code": "1735236",
+     "role": "parent"
+    }
+   ],
+   "confidence": "siat_note",
+   "source_act": "SIAT metadata: Taxiatosh city closed 2013, formed 2018 as Taxiatosh district; secondary sources date establishment 2017-08-09",
+   "source_url": "https://siat.stat.uz/data/2435/",
+   "note_en": "Taxiatosh district split from Xo'jayli; explains Xo'jayli -33.0% break in 2018. Official act text not retrieved."
+  },
+  {
+   "id": "toshkent_district_2017",
+   "type": "formation",
+   "date": "2017-11-03",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1727265",
+     "role": "new"
+    },
+    {
+     "soato_code": "1727237",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Presidential resolution PQ-3375 2017-11-03",
+   "source_url": "https://president.uz/oz/lists/view/808",
+   "note_en": "Toshkent district formed within former Zangiota territory; with city separations explains Zangiota -65.2% break in 2018."
+  },
+  {
+   "id": "ohangaron_city_2017",
+   "type": "formation",
+   "date": "2017-11-03",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1727415",
+     "role": "new"
+    },
+    {
+     "soato_code": "1727212",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Presidential resolution PQ-3375 2017-11-03",
+   "source_url": "https://president.uz/oz/lists/view/808",
+   "note_en": "Ohangaron city hokimiyat / regional-subordination city established; explains Ohangaron district -26.7% break in 2018."
+  },
+  {
+   "id": "yangiyol_city_2017",
+   "type": "formation",
+   "date": "2017-11-03",
+   "effect_year": 2018,
+   "districts": [
+    {
+     "soato_code": "1727424",
+     "role": "new"
+    },
+    {
+     "soato_code": "1727259",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Presidential resolution PQ-3375 2017-11-03",
+   "source_url": "https://president.uz/oz/lists/view/808",
+   "note_en": "Yangiyo'l city hokimiyat / regional-subordination city established; explains Yangiyo'l district -24.0% break in 2018."
+  },
+  {
+   "id": "gozgon_city_2019",
+   "type": "formation",
+   "date": "2019-05-03",
+   "effect_year": 2020,
+   "districts": [
+    {
+     "soato_code": "1712412",
+     "role": "new"
+    },
+    {
+     "soato_code": "1712238",
+     "role": "parent"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Legislative Chamber 2491-III 2019-05-02; Senate SQ-419-III 2019-05-03; Cabinet resolution 584 2020-09-24",
+   "source_url": "https://www.gazeta.uz/oz/2019/06/20/gozgon/",
+   "note_en": "G'ozg'on settlement converted to G'ozg'on city, regional-subordination, separated from Nurota district; SIAT first panel year 2020."
+  },
+  {
+   "id": "bozatov_reestablished_2019",
+   "type": "formation",
+   "date": "2019-08-30",
+   "effect_year": 2020,
+   "districts": [
+    {
+     "soato_code": "1735209",
+     "role": "new"
+    },
+    {
+     "soato_code": "1735212",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1735240",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Legislative Chamber 2711-III 2019-08-27; Senate QQ-585-III 2019-08-30; Cabinet resolution 243 2020-04-18",
+   "source_url": "https://test.lex.uz/acts/-4794590",
+   "note_en": "Bo'zatov district re-established from parts of Kegeyli and Chimboy (earlier Bo'zatov existed 1979-2004, except 1988-1990); explains Kegeyli -19.1% break in 2020."
+  },
+  {
+   "id": "namangan_xonobod_boundary_2019",
+   "type": "boundary_transfer",
+   "date": "2019-10-12",
+   "effect_year": 2020,
+   "districts": [
+    {
+     "soato_code": "1714401",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1714224",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714207",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714212",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1714242",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1703408",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1703220",
+     "role": "losing"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Senate decisions 2019-10-12 (23rd plenary; act numbers not retrieved)",
+   "source_url": "https://uza.uz/oz/posts/o-zbekiston-respublikasi-oliy-majlisi-senatining-yigirma-uch-12-10-2019",
+   "note_en": "3,665 ha transferred to Namangan city (Namangan district 2,592; Kosonsoy 528; Yangiqo'rg'on 362; To'raqo'rg'on 183); Xonobod city expanded by over 1,200 ha from Qo'rg'ontepa."
+  },
+  {
+   "id": "boston_rename_2019",
+   "type": "rename",
+   "date": "2019-10-12",
+   "effect_year": 2020,
+   "districts": [
+    {
+     "soato_code": "1703209",
+     "role": "renamed"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Legislative Chamber 2019-09-30; Senate 2019-10-12",
+   "source_url": "https://www.gazeta.uz/oz/2019/10/12/boz-boston/",
+   "note_en": "Bo'z district renamed Bo'ston. District centre settlement retained the name Bo'z in reports at the time.",
+   "former_name": "Bo‘z",
+   "aliases": [
+    "Bo‘z",
+    "Boz",
+    "Бўз",
+    "Буз"
+   ]
+  },
+  {
+   "id": "bandixon_reestablished_2019",
+   "type": "formation",
+   "date": "2019-11-30",
+   "effect_year": 2020,
+   "districts": [
+    {
+     "soato_code": "1722203",
+     "role": "new"
+    },
+    {
+     "soato_code": "1722215",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1722204",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1722214",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Legislative Chamber 2932-III and Senate SQ-539-III 2019-11-30; Cabinet resolution 58 2020-01-31",
+   "source_url": "https://lex.uz/en/acts/-4720421?ONDATE=01.02.2020+00",
+   "note_en": "Bandixon district re-established; boundaries with Qiziriq, Boysun and Qumqo'rg'on changed; explains Qiziriq -33.5% break in 2020."
+  },
+  {
+   "id": "tuproqqala_formation_2020",
+   "type": "formation",
+   "date": "2020-03-24",
+   "effect_year": 2021,
+   "districts": [
+    {
+     "soato_code": "1733221",
+     "role": "new"
+    },
+    {
+     "soato_code": "1733220",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Legislative Chamber 184-IV 2020-03-23; Senate SQ-61-IV 2020-03-24; Presidential resolution PQ-4671 2020-04-11",
+   "source_url": "https://lex.uz/en/docs/-5140108",
+   "note_en": "Tuproqqal'a district split from eastern Xazorasp (centre Pitnak, 15 mahallas); explains Xazorasp -20.3% break in 2021."
+  },
+  {
+   "id": "yangihayot_formation_2020",
+   "type": "formation",
+   "date": "2020-09-11",
+   "effect_year": 2021,
+   "districts": [
+    {
+     "soato_code": "1726292",
+     "role": "new"
+    },
+    {
+     "soato_code": "1726283",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1726264",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1727237",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1727233",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1727259",
+     "role": "parent"
+    },
+    {
+     "soato_code": "1727253",
+     "role": "parent"
+    }
+   ],
+   "confidence": "official_act",
+   "source_act": "Legislative Chamber 443-IV 2020-09-08; Senate SQ-135-IV 2020-09-11; Presidential resolution PQ-4888 2020-11-11",
+   "source_url": "https://lex.uz/docs/-5094720",
+   "note_en": "Yangihayot district formed in Tashkent city from parts of Sirg'ali and Bektemir and transferred Tashkent-region land (Zangiota, Quyichirchiq, Yangiyo'l, O'rtachirchiq), 4,419.6 ha; explains Sirg'ali -33.3% break in 2021."
+  },
+  {
+   "id": "tashkent_expansion_2021",
+   "type": "boundary_transfer",
+   "date": "2021-08-27",
+   "effect_year": 2022,
+   "districts": [
+    {
+     "soato_code": "1726283",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1726264",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1726269",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1726290",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1727237",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1727239",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1727253",
+     "role": "losing"
+    },
+    {
+     "soato_code": "1727248",
+     "role": "losing"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Senate decision 2021-08-27 (18th plenary; act number not retrieved)",
+   "source_url": "https://www.gazeta.uz/oz/2021/08/27/tashkent/",
+   "note_en": "7,853.3 ha transferred from Tashkent region to Tashkent city (Zangiota to Sirg'ali 1,827.1; Yuqorichirchiq to Bektemir 490.0; O'rtachirchiq to Bektemir 1,134.2; Qibray to Mirzo Ulug'bek 2,294.6 and Yashnobod 2,107.4 ha; 42 mahallas, 95,872 residents) and 171.3 ha back to the region."
+  },
+  {
+   "id": "kokdala_formation_2022",
+   "type": "formation",
+   "date": "2022-03-17",
+   "effect_year": 2023,
+   "districts": [
+    {
+     "soato_code": "1710240",
+     "role": "new"
+    },
+    {
+     "soato_code": "1710242",
+     "role": "parent"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Legislative Chamber 1901-IV 2022-03-02; Senate SQ-503-IV 2022-03-17; Presidential resolution 2022-04-19",
+   "source_url": "https://www.gazeta.uz/oz/2022/03/17/kokdala/",
+   "note_en": "Ko'kdala district established from part of Chiroqchi (centre Yettitom, 171,000 ha, about 176-177 thousand people, 32 mahallas). Legal formation 2022, not 2023; 2023 is first SIAT panel year and Chiroqchi -38.4% break year. This confirms and corrects the Phase 8.0 seed."
+  },
+  {
+   "id": "namangan_davlatobod_2022",
+   "type": "boundary_transfer",
+   "date": "2022-09-14",
+   "effect_year": 2023,
+   "districts": [
+    {
+     "soato_code": "1714401",
+     "role": "gaining"
+    },
+    {
+     "soato_code": "1714224",
+     "role": "losing"
+    }
+   ],
+   "confidence": "secondary_report",
+   "source_act": "Senate decision 2022-09-14 (32nd plenary; act number not retrieved)",
+   "source_url": "http://kun.uz/news/2022/09/14/namangan-viloyatidagi-tuman-va-shaharlar-chegaralarini-ozgartirish-maqullandi",
+   "note_en": "472.2 ha transferred from To'raqo'rg'on district to Davlatobod district of Namangan city for the Yangi Namangan complex."
   }
  ]
 }
