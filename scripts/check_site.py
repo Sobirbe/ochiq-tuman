@@ -126,6 +126,30 @@ check(all(float(r["pm25_population_weighted_ugm3"]) > 0 for r in _rows), "pm25 c
 _html = (root / "index.html").read_text(encoding="utf-8")
 check("pm25chart" in _html and "1714401+1714212" in _html, "pm25 embedded series missing")
 
+# --- Phase 7.1 official environment series ---
+_env = _json.loads((root / "data/environment_official.json").read_text(encoding="utf-8"))
+_erows = list(_csv.DictReader(open(root / "data/environment_official.csv", encoding="utf-8")))
+check(len(_erows) == 10682, f"environment csv rows {len(_erows)} != 10682")
+for _iid, _meta in _env["indicators"].items():
+    _r = [r for r in _erows if r["indicator_id"] == _iid]
+    check(bool(_r), f"{_iid}: no environment rows")
+    check(all(r["spatial_support"] == _meta["spatial_support"] for r in _r),
+          f"{_iid}: spatial support mismatch")
+    if _meta["spatial_support"] == "district_measured":
+        check({r["geography_code"] for r in _r} == panel_codes,
+              f"{_iid}: district coverage incomplete")
+    else:
+        check(not ({r["geography_code"] for r in _r} & panel_codes),
+              f"{_iid}: context indicator leaked into districts")
+    _reg_entry = next((i for i in reg["indicators"] if i["indicator_id"] == _iid), None)
+    check(_reg_entry is not None, f"{_iid}: missing from registry")
+    if _reg_entry:
+        check(_reg_entry["coverage"]["observations"] == len(_r),
+              f"{_iid}: registry coverage stale")
+check('id="envstats"' in _html and 'id="regstats"' in _html and "sewage_share" in _html,
+      "environment section/embedded data missing from index.html")
+check((root / "docs/SIAT_ENV_INVENTORY.md").exists(), "SIAT env inventory missing")
+
 if failures:
     print("FAIL")
     for msg in failures:

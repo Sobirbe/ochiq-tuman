@@ -15,7 +15,7 @@
   "context",
   "document"
  ],
- "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md.",
+ "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md. Phase 7.1: SIAT section 3 inventoried in docs/SIAT_ENV_INVENTORY.md; regional/national context never copied into districts.",
  "indicators": [
   {
    "indicator_id": "population",
@@ -719,6 +719,391 @@
     "en": "PM2.5 exposure (population-weighted)"
    },
    "definition_status": "pending"
+  },
+  {
+   "indicator_id": "sewage_share",
+   "theme": "environment",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1242/"
+   ],
+   "calculation": "published SIAT series, unmodified; 2010-2015 all-zero placeholder years dropped",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Kanalizatsiya ta’minoti (%)",
+    "uz-Cyrl": "Канализация таъминоти (%)",
+    "kaa": "Kanalizaciya menen támiyinlew (%)",
+    "ru": "Жильё с канализацией (%)",
+    "en": "Dwellings with sewage"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "gas_share",
+   "theme": "environment",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1243/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3296,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Tabiiy gaz ta’minoti (%)",
+    "uz-Cyrl": "Табиий газ таъминоти (%)",
+    "kaa": "Tábiyiy gaz benen támiyinlew (%)",
+    "ru": "Жильё с природным газом (%)",
+    "en": "Dwellings with natural gas"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "hot_water_share",
+   "theme": "environment",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3196/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Issiq suv ta’minoti (%)",
+    "uz-Cyrl": "Иссиқ сув таъминоти (%)",
+    "kaa": "Íssı suw menen támiyinlew (%)",
+    "ru": "Жильё с горячим водоснабжением (%)",
+    "en": "Dwellings with hot water"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "heating_share",
+   "theme": "environment",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3197/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 2060,
+    "years": [
+     2016,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Isitish ta’minoti (%)",
+    "uz-Cyrl": "Иситиш таъминоти (%)",
+    "kaa": "Jılıtıw menen támiyinlew (%)",
+    "ru": "Жильё с отоплением (%)",
+    "en": "Dwellings with heating"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "air_pollutant_emissions",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand tons",
+   "polarity": "higher_worse",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1569/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Atmosferaga chiqarilgan ifloslantiruvchi moddalar",
+    "uz-Cyrl": "Атмосферага чиқарилган ифлослантирувчи моддалар",
+    "kaa": "Atmosferaǵa shıǵarılǵan pataslandırıwshı zatlar",
+    "ru": "Выбросы загрязняющих веществ в атмосферу",
+    "en": "Pollutants released into the atmosphere"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "protected_areas",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand hectares",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1570/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Muhofaza etiladigan tabiiy hududlar",
+    "uz-Cyrl": "Муҳофаза этиладиган табиий ҳудудлар",
+    "kaa": "Qorǵalatuǵın tábiyiy aymaqlar",
+    "ru": "Охраняемые природные территории",
+    "en": "Protected natural areas"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "forest_area",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand hectares",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3502/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 143,
+    "years": [
+     2013,
+     2023
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "O‘rmon maydoni",
+    "uz-Cyrl": "Ўрмон майдони",
+    "kaa": "Toǵay maydanı",
+    "ru": "Площадь лесов",
+    "en": "Forest area"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "solid_waste_removed",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand cubic meters",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3748/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Olib chiqilgan qattiq maishiy chiqindilar",
+    "uz-Cyrl": "Олиб чиқилган қаттиқ маиший чиқиндилар",
+    "kaa": "Alıp shıǵılǵan qattı turmıs shıǵındıları",
+    "ru": "Вывезено твёрдых бытовых отходов",
+    "en": "Solid household waste removed"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "waste_to_recycling",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "tonne",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3744/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Qayta ishlash zavodlariga olib borilgan chiqindilar",
+    "uz-Cyrl": "Қайта ишлаш заводларига олиб борилган чиқиндилар",
+    "kaa": "Qayta islew zavodlarına alıp barılǵan shıǵındılar",
+    "ru": "Отходы, вывезенные на перерабатывающие заводы",
+    "en": "Waste taken to recycling plants"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "waste_collection_points",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "units",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3753/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 154,
+    "years": [
+     2015,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Chiqindi to‘plash shoxobchalari soni",
+    "uz-Cyrl": "Чиқинди тўплаш шохобчалари сони",
+    "kaa": "Shıǵındı jıynaw punktleri sanı",
+    "ru": "Число пунктов сбора отходов",
+    "en": "Number of waste collection points"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "water_withdrawal_total",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "million cubic meters",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3505/"
+   ],
+   "calculation": "published SIAT series, unmodified",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 13,
+    "years": [
+     2013,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_environment.py (Phase 7.1 inventory + admission test); publish only after review",
+   "labels": {
+    "uz-Latn": "Jami suv olish",
+    "uz-Cyrl": "Жами сув олиш",
+    "kaa": "Jalǵız suw alıw",
+    "ru": "Общий водозабор",
+    "en": "Total water withdrawal"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
   }
  ]
 }

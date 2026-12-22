@@ -38,7 +38,8 @@ from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 | 6.8 | Automated statistical update pipeline | Implemented |
 | 6.8.1 | Update staging and regression testing | Review in progress |
 | 7.0 | Historical air pollution | Implemented — population-weighted PM2.5 exposure 2015–2024, 204 districts + Namangan combined group; browser/mobile QA pending |
-| 7.1–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
+| 7.1 | Official environmental statistics | Implemented — SIAT section 3 inventoried (74 datasets); 5 district indicators + regional/national context published; browser/mobile QA pending |
+| 7.2–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
 
 Implemented website features still require comprehensive browser and mobile
 testing.
@@ -82,3 +83,15 @@ testing.
 - Names are also embedded in `index.html` because the Pages workflow copies
   only named files; `scripts/check_site.py` verifies the embedded copy
   against `data/district_names.json`.
+
+### 2026-12-22 — Phase 7.1 official environmental statistics
+- SIAT section 3 (Environment and ecology) fully inventoried:
+  `docs/SIAT_ENV_INVENTORY.md` — 74 datasets, 16 district-level,
+  38 regional, 20 national. True ecology (emissions, protected areas,
+  forest, waste) is regional-only; water withdrawal national-only.
+- Published district indicators: sewage, natural gas, hot water and
+  heating provision (% of dwellings),
+  all 206 districts (`data/environment_official.csv`, reproducible via
+  `scripts/build_siat_environment.py`).
+- Regional context panel on the profile (emissions, protected areas,
+  forest, waste) labelled as regional figures, never district values.
