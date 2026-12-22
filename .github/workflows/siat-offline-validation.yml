@@ -6,6 +6,7 @@ on:
       - 'scripts/recalculate_siat.py'
       - 'scripts/normalize_siat.py'
       - 'scripts/audit_siat_schema.py'
+      - 'scripts/audit_siat_metadata.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,6 +41,7 @@ jobs:
               shutil.copyfile(p,dest/p.name)
           shutil.copyfile(manifest,dest/"manifest.json")
           PY
+      - run: python scripts/audit_siat_metadata.py
       - run: python scripts/audit_siat_schema.py
       - run: python scripts/normalize_siat.py
       - run: python scripts/recalculate_siat.py
@@ -48,6 +50,7 @@ jobs:
         with:
           name: siat-offline-validation
           path: |
+            build/siat_metadata_review.json
             build/siat_schema_audit.json
             build/siat_normalized.csv
             build/siat_normalization_report.json
