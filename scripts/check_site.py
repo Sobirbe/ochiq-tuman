@@ -62,6 +62,32 @@ for ind in reg["indicators"]:
         check(ind["coverage"]["districts_with_data"] in (0, None),
               f"{iid}: context indicator must not claim district coverage")
 
+
+# --- District names and region membership ---
+names = json.loads((root / "data/district_names.json").read_text(encoding="utf-8"))
+panel_codes = {r["soato_code"] for r in panel}
+name_codes = [d["soato_code"] for d in names["districts"]]
+check(len(name_codes) == len(set(name_codes)), "duplicate district in district_names.json")
+check(set(name_codes) == panel_codes, "district_names.json codes differ from panel")
+region_codes = {r["code"] for r in names["regions"]}
+check(len(region_codes) == 14, f"expected 14 regions, got {len(region_codes)}")
+counts = {}
+for d in names["districts"]:
+    check(d["region_code"] == d["soato_code"][:4], f"{d['soato_code']}: region_code is not SOATO prefix")
+    check(d["region_code"] in region_codes, f"{d['soato_code']}: unknown region {d['region_code']}")
+    counts[d["region_code"]] = counts.get(d["region_code"], 0) + 1
+    for field in ("name_uz_lat", "name_uz_cyrl", "name_ru", "name_en"):
+        check(bool(d.get(field)), f"{d['soato_code']}: missing {field}")
+check(sum(counts.values()) == universe, "region counts do not sum to district universe")
+kaa = sum(1 for d in names["districts"] if d.get("name_kaa_lat"))
+index_html = (root / "index.html").read_text(encoding="utf-8")
+for code in panel_codes:
+    check(code in index_html, f"{code}: missing from embedded district data in index.html")
+for token in ('id="region"', 'id="locator"', 'id="inset"', 'id="search"'):
+    check(token in index_html, f"index.html missing {token}")
+check("GRP per capita" not in index_html and "YAHM jon boshiga" not in index_html,
+      "GRP per capita must not appear on the district profile")
+
 # --- Translation rows: every row has key + 5 languages, no empty cells ---
 lang_js = (root / "language.js").read_text(encoding="utf-8")
 rows = re.findall(r'\[((?:"(?:[^"\\]|\\.)*"\s*,?\s*){6})\]', lang_js)
@@ -93,4 +119,6 @@ if failures:
         print(" -", msg)
     sys.exit(1)
 print(f"OK: {len(ids)} registry indicators, {len(rows)} translation rows, "
-      f"{universe} districts, links/IDs/headers clean")
+      f"{universe} districts in {len(region_codes)} regions, "
+      f"names uz-Latn/uz-Cyrl/ru/en {universe}/{universe}, kaa {kaa}/{universe}, "
+      f"links/IDs/headers clean")

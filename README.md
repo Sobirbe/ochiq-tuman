@@ -12,7 +12,8 @@ see the spatial-support classes in `docs/ROADMAP.md`.
 
 ## Pages
 
-- `index.html` — district profile: KPI cards, population trend,
+- `index.html` — district profile: multi-script search, region-then-district
+  picker, regional locator map with national inset, KPI cards, population trend,
   latest-statistics table, current temperature and PM2.5 (Open-Meteo, modelled)
 - `history.html` — historical explorer: indicator, two districts, year range,
   chart, table, CSV download
@@ -27,6 +28,9 @@ see the spatial-support classes in `docs/ROADMAP.md`.
   official SIAT (National Statistics Agency) district statistics, 206 units,
   joined by SOATO code and year. Missing values stay missing, never zero;
   regional GRP is never substituted for district GRP.
+- `data/district_names.json` — official SIAT classifier names (Uzbek
+  Latin/Cyrillic, Russian, English) and region membership for all 206
+  districts; Karakalpak names pending a verified source.
 - `data/indicator_registry.json` — one record per indicator: theme, tier,
   spatial-support class, unit, polarity, source, coverage, update path,
   five-language labels.
