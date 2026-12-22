@@ -17,9 +17,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
       - run: pip install shapely==2.1.2 pyproj==3.7.2
@@ -32,8 +32,8 @@ jobs:
           python -c 'import json; from shapely.geometry import shape,mapping; d=json.load(open("build/district_candidates.geojson")); [(f.update(geometry=mapping(shape(f["geometry"]).simplify(0.0002,preserve_topology=True)))) for f in d["features"]]; json.dump(d,open("_site/data/district_maps.geojson","w"),separators=(",",":"))'
           cp data/SIAT_panel.csv data/SIAT_dictionary.csv build/district_area.json _site/data/
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5.0.1
         id: deployment
