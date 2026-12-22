@@ -1,0 +1,21 @@
+name: SIAT structured API probe
+on:
+  push:
+    paths:
+      - 'scripts/probe_siat_api.py'
+      - '.github/workflows/siat-api-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python scripts/probe_siat_api.py
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: siat-api-probe
+          path: build/siat_api_probe.json
