@@ -1,22 +1,21 @@
 name: SIAT multi-series download
 on:
-  push:
-    paths:
-      - 'scripts/download_siat_series.py'
-      - '.github/workflows/siat-series-download.yml'
+  schedule:
+    - cron: '30 5 2 * *'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
       - run: python scripts/download_siat_series.py
       - run: python scripts/audit_siat_schema.py
       - run: python scripts/normalize_siat.py
       - run: python scripts/recalculate_siat.py
+      - run: python scripts/stage_siat_update.py
       - uses: actions/upload-artifact@v7.0.1
         if: always()
         with:
@@ -28,3 +27,4 @@ jobs:
             build/siat_normalization_report.json
             build/siat_recalculated.csv
             build/siat_recalculation_report.json
+            build/siat_update_review.json
