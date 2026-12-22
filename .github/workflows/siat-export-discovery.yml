@@ -1,0 +1,20 @@
+name: SIAT export discovery
+on:
+  push:
+    paths:
+      - '.github/workflows/siat-export-discovery.yml'
+      - 'scripts/discover_siat_exports.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python scripts/discover_siat_exports.py
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: siat-export-links
+          path: build/siat_export_links.json
