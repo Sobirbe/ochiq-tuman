@@ -7,6 +7,7 @@ on:
       - 'scripts/normalize_siat.py'
       - 'scripts/audit_siat_schema.py'
       - 'scripts/audit_siat_metadata.py'
+      - 'scripts/stage_siat_update.py'
   workflow_dispatch:
 permissions:
   contents: read
