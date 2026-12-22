@@ -1,0 +1,76 @@
+{
+ "generated": "2026-12-22",
+ "phase": "8.0",
+ "note": "National context only; never copied into districts. Pre-2010 points are sparse (1991/1995/2000/2005) as published; no interpolation.",
+ "series": {
+  "national_population": {
+   "siat_dataset": 2441,
+   "unit": "thousand persons",
+   "spatial_support": "national_context",
+   "source_url": "https://siat.stat.uz/data/2441/",
+   "points": {
+    "1991": 20607.7,
+    "1995": 22461.6,
+    "2000": 24487.7,
+    "2005": 26021.3,
+    "2010": 29215.9,
+    "2011": 29689.1,
+    "2012": 30139.5,
+    "2013": 30596.6,
+    "2014": 31110.7,
+    "2015": 31654.6,
+    "2016": 32228.0,
+    "2017": 32788.1,
+    "2018": 33327.4,
+    "2019": 33928.4,
+    "2020": 34585.0,
+    "2021": 35258.4,
+    "2022": 35981.5,
+    "2023": 36766.7,
+    "2024": 37559.1,
+    "2025": 38321.6,
+    "2026": 39023.6
+   }
+  },
+  "national_births": {
+   "siat_dataset": 2429,
+   "unit": "thousand persons",
+   "spatial_support": "national_context",
+   "source_url": "https://siat.stat.uz/data/2429/",
+   "points": {
+    "1991": 723.4,
+    "1995": 678.0,
+    "2000": 527.6,
+    "2005": 533.5,
+    "2010": 634.8,
+    "2015": 734.1,
+    "2020": 841.8,
+    "2021": 905.2,
+    "2022": 932.2,
+    "2023": 962.0,
+    "2024": 926.4,
+    "2025": 879.6
+   }
+  },
+  "national_deaths": {
+   "siat_dataset": 2431,
+   "unit": "thousand persons",
+   "spatial_support": "national_context",
+   "source_url": "https://siat.stat.uz/data/2431/",
+   "points": {
+    "1991": 130.3,
+    "1995": 145.4,
+    "2000": 135.6,
+    "2005": 140.6,
+    "2010": 138.4,
+    "2015": 152.0,
+    "2020": 175.6,
+    "2021": 174.5,
+    "2022": 172.1,
+    "2023": 172.8,
+    "2024": 174.4,
+    "2025": 177.1
+   }
+  }
+ }
+}

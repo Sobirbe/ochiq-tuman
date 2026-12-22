@@ -15,7 +15,7 @@
   "context",
   "document"
  ],
- "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md. Phase 7.1: SIAT section 3 inventoried in docs/SIAT_ENV_INVENTORY.md; regional/national context never copied into districts.",
+ "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md. Phase 7.1: SIAT section 3 inventoried in docs/SIAT_ENV_INVENTORY.md; regional/national context never copied into districts. Phase 8.0: national-context demographic series from 1991; district pre-2010 catalogued as gap in docs/HISTORICAL_INVENTORY.md; administrative crosswalk seed in data/admin_crosswalk.json.",
  "indicators": [
   {
    "indicator_id": "population",
@@ -1279,6 +1279,114 @@
    },
    "definition": null,
    "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "national_population",
+   "theme": "demography",
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "thousand persons",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Committee of Uzbekistan (30-year macro indicators, section 5)",
+   "source_urls": [
+    "https://siat.stat.uz/data/2441/"
+   ],
+   "calculation": "published national total; sparse pre-2010 points as published, no interpolation",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 21,
+    "years": [
+     1991,
+     2026
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_historical.py",
+   "labels": {
+    "uz-Latn": "Doimiy aholi soni (milliy)",
+    "uz-Cyrl": "Доимий аҳоли сони (миллий)",
+    "kaa": "Turaqlı xalıq sanı (milliy)",
+    "ru": "Постоянное население (страна)",
+    "en": "Permanent population (national)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definition not yet written",
+   "comparability": "National context since 1991; never copied into districts. District series start 2010 (see docs/HISTORICAL_INVENTORY.md)."
+  },
+  {
+   "indicator_id": "national_births",
+   "theme": "demography",
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "thousand persons",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Committee of Uzbekistan (30-year macro indicators, section 5)",
+   "source_urls": [
+    "https://siat.stat.uz/data/2429/"
+   ],
+   "calculation": "published national total; sparse pre-2010 points as published, no interpolation",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 12,
+    "years": [
+     1991,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_historical.py",
+   "labels": {
+    "uz-Latn": "Tug‘ilganlar soni (milliy)",
+    "uz-Cyrl": "Туғилганлар сони (миллий)",
+    "kaa": "Tuwılǵanlar sanı (milliy)",
+    "ru": "Число родившихся (страна)",
+    "en": "Number of births (national)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definition not yet written",
+   "comparability": "National context since 1991; never copied into districts. District series start 2010 (see docs/HISTORICAL_INVENTORY.md)."
+  },
+  {
+   "indicator_id": "national_deaths",
+   "theme": "demography",
+   "tier": "context",
+   "spatial_support": "national_context",
+   "unit": "thousand persons",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Committee of Uzbekistan (30-year macro indicators, section 5)",
+   "source_urls": [
+    "https://siat.stat.uz/data/2431/"
+   ],
+   "calculation": "published national total; sparse pre-2010 points as published, no interpolation",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 12,
+    "years": [
+     1991,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_historical.py",
+   "labels": {
+    "uz-Latn": "Vafot etganlar soni (milliy)",
+    "uz-Cyrl": "Вафот этганлар сони (миллий)",
+    "kaa": "Qaytıs bolǵanlar sanı (milliy)",
+    "ru": "Число умерших (страна)",
+    "en": "Number of deaths (national)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definition not yet written",
+   "comparability": "National context since 1991; never copied into districts. District series start 2010 (see docs/HISTORICAL_INVENTORY.md)."
   }
  ]
 }

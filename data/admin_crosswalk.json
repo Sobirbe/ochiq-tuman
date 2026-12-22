@@ -1,0 +1,267 @@
+{
+ "generated": "2026-12-22",
+ "phase": "8.0 seed for 8.1",
+ "status": "Formations sourced from SIAT metadata; breaks detected from panel and flagged pending official confirmation. Series are flagged, never spliced.",
+ "breaks_by_soato": {
+  "1708220": [
+   2018
+  ],
+  "1710242": [
+   2023
+  ],
+  "1710245": [
+   2018
+  ],
+  "1722215": [
+   2020
+  ],
+  "1726283": [
+   2021
+  ],
+  "1726292": [
+   2022
+  ],
+  "1727212": [
+   2018
+  ],
+  "1727237": [
+   2018
+  ],
+  "1727253": [
+   2018
+  ],
+  "1727259": [
+   2018
+  ],
+  "1733220": [
+   2021
+  ],
+  "1733226": [
+   2018
+  ],
+  "1735212": [
+   2020
+  ],
+  "1735236": [
+   2018
+  ]
+ },
+ "events": [
+  {
+   "soato_code": "1710240",
+   "district_name_uz_lat": "Ko‘kdala tumani",
+   "event": "formation",
+   "year": 2023,
+   "note": "First panel year 2023; formation year to confirm against official source (Phase 8.1)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1710405",
+   "district_name_uz_lat": "Shahrisabz shahri",
+   "event": "formation",
+   "year": 2018,
+   "note": "Shahrisabz city established 2018 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1712412",
+   "district_name_uz_lat": "G‘ozg‘on shahri",
+   "event": "formation",
+   "year": 2020,
+   "note": "Gazgan city established 2020 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1722203",
+   "district_name_uz_lat": "Bandixon tumani",
+   "event": "formation",
+   "year": 2020,
+   "note": "Bandikhan district established 2020 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1726292",
+   "district_name_uz_lat": "Yangihayot tumani",
+   "event": "formation",
+   "year": 2021,
+   "note": "Yangihayot district established 2021 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1727265",
+   "district_name_uz_lat": "Toshkent tumani",
+   "event": "formation",
+   "year": 2018,
+   "note": "Tashkent district established 2018 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1727401",
+   "district_name_uz_lat": "Nurafshon shahri",
+   "event": "formation",
+   "year": 2018,
+   "note": "Nurafshan city established 2018 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1727415",
+   "district_name_uz_lat": "Ohangaron shahri",
+   "event": "formation",
+   "year": 2018,
+   "note": "Ahangaron city established 2018 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1727424",
+   "district_name_uz_lat": "Yangiyo‘lshahri",
+   "event": "formation",
+   "year": 2018,
+   "note": "Yangiyul city established 2018 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1733221",
+   "district_name_uz_lat": "Tuproqqal’a tumani",
+   "event": "formation",
+   "year": 2021,
+   "note": "Tuproqqala district established 2021 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1733406",
+   "district_name_uz_lat": "Xiva shahri",
+   "event": "formation",
+   "year": 2018,
+   "note": "Khiva city established 2018 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1735209",
+   "district_name_uz_lat": "Bo‘zatov tumani",
+   "event": "formation",
+   "year": 2020,
+   "note": "Bozatov district established 2020 (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1735228",
+   "district_name_uz_lat": "Taxiatosh tumani",
+   "event": "formation",
+   "year": 2018,
+   "note": "Takhiatash city closed 2013, formed 2018 as Takhiatash district (SIAT metadata note)",
+   "source": "SIAT dataset metadata (2429/2431) + panel first year"
+  },
+  {
+   "soato_code": "1708220",
+   "district_name_uz_lat": "Zarbdor tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 59200 (2017) -> 74200 (2018), +25.3%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1710242",
+   "district_name_uz_lat": "Chiroqchi tumani",
+   "event": "series_break",
+   "year": 2023,
+   "note": "Population 436200 (2022) -> 268600 (2023), -38.4%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1710245",
+   "district_name_uz_lat": "Shahrisabz tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 340800 (2017) -> 224200 (2018), -34.2%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1722215",
+   "district_name_uz_lat": "Qiziriq tumani",
+   "event": "series_break",
+   "year": 2020,
+   "note": "Population 160700 (2019) -> 106800 (2020), -33.5%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1726283",
+   "district_name_uz_lat": "Sirg‘ali tumani",
+   "event": "series_break",
+   "year": 2021,
+   "note": "Population 285300 (2020) -> 190200 (2021), -33.3%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1726292",
+   "district_name_uz_lat": "Yangihayot tumani",
+   "event": "series_break",
+   "year": 2022,
+   "note": "Population 113200 (2021) -> 131300 (2022), +16.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1727212",
+   "district_name_uz_lat": "Ohangaron tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 137700 (2017) -> 101000 (2018), -26.7%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1727237",
+   "district_name_uz_lat": "Zangiota tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 631100 (2017) -> 219900 (2018), -65.2%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1727253",
+   "district_name_uz_lat": "O‘rtachirchiq tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 188700 (2017) -> 149000 (2018), -21.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1727259",
+   "district_name_uz_lat": "Yangiyo‘l tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 270400 (2017) -> 205400 (2018), -24.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1733220",
+   "district_name_uz_lat": "Xazorasp tumani",
+   "event": "series_break",
+   "year": 2021,
+   "note": "Population 252800 (2020) -> 201400 (2021), -20.3%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1733226",
+   "district_name_uz_lat": "Xiva tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 233200 (2017) -> 152200 (2018), -34.7%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1735212",
+   "district_name_uz_lat": "Kegeyli tumani",
+   "event": "series_break",
+   "year": 2020,
+   "note": "Population 90000 (2019) -> 72800 (2020), -19.1%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  },
+  {
+   "soato_code": "1735236",
+   "district_name_uz_lat": "Xo‘jayli tumani",
+   "event": "series_break",
+   "year": 2018,
+   "note": "Population 218600 (2017) -> 146400 (2018), -33.0%: boundary/administrative change, not organic change; official act to confirm (Phase 8.1)",
+   "source": "Detected in SIAT panel; threshold >12% YoY"
+  }
+ ]
+}
