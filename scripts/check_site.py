@@ -150,6 +150,31 @@ check('id="envstats"' in _html and 'id="regstats"' in _html and "sewage_share" i
       "environment section/embedded data missing from index.html")
 check((root / "docs/SIAT_ENV_INVENTORY.md").exists(), "SIAT env inventory missing")
 
+# --- Phase 7.2 satellite environment series ---
+_sat = _json.loads((root / "data/environment_satellite.json").read_text(encoding="utf-8"))
+_srows = list(_csv.DictReader(open(root / "data/environment_satellite.csv", encoding="utf-8")))
+check(len(_srows) == 1025, f"satellite csv rows {len(_srows)} != 1025")
+for _iid, _meta in _sat["indicators"].items():
+    _r = [r for r in _srows if r["indicator_id"] == _iid]
+    check(len(_r) == 205, f"{_iid}: satellite groups {len(_r)} != 205")
+    _pub = [r for r in _r if r["value"] != ""]
+    check(len(_pub) == len(_meta["districts"]), f"{_iid}: published count differs csv/json")
+    check(all(r["spatial_support"] == "district_aggregated_grid" and r["quality_flag"] == "modelled" for r in _r),
+          f"{_iid}: satellite rows must be district_aggregated_grid/modelled")
+    check(all(0 <= float(r["coverage_share"]) <= 1 for r in _r), f"{_iid}: coverage share out of range")
+    for r in _pub:
+        check(abs(float(r["value"]) - _meta["districts"][r["district_code"]]) < 0.005,
+              f"{_iid}/{r['district_code']}: csv/json value mismatch")
+    _reg_entry = next((i for i in reg["indicators"] if i["indicator_id"] == _iid), None)
+    check(_reg_entry is not None and _reg_entry["coverage"]["observations"] == len(_pub),
+          f"{_iid}: registry coverage stale")
+_lst = [r for r in _srows if r["indicator_id"] == "summer_lst_population_weighted"]
+check(all(r["value"] == "" or float(r["coverage_share"]) >= 0.5 for r in _lst),
+      "LST published below 50% population coverage")
+check("sq.m per person" not in _html, "excluded housing-area placeholder leaked into embedded ENV")
+check('id="satstats"' in _html and "vegetation_fraction_sentinel" in _html and "1714401+1714212" in _html,
+      "satellite section/embedded data missing from index.html")
+
 if failures:
     print("FAIL")
     for msg in failures:

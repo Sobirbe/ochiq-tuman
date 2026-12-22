@@ -39,7 +39,8 @@ from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 | 6.8.1 | Update staging and regression testing | Review in progress |
 | 7.0 | Historical air pollution | Implemented — population-weighted PM2.5 exposure 2015–2024, 204 districts + Namangan combined group; browser/mobile QA pending |
 | 7.1 | Official environmental statistics | Implemented — SIAT section 3 inventoried (74 datasets); 5 district indicators + regional/national context published; browser/mobile QA pending |
-| 7.2–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
+| 7.2 | Satellite environmental indicators | Implemented — Sentinel-2 vegetation + change, Landsat summer LST (population-weighted, coverage-gated), GHSL built-up share, TerraClimate water deficit from Ochiq Mahalla layers; browser/mobile QA pending |
+| 7.3–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
 
 Implemented website features still require comprehensive browser and mobile
 testing.
