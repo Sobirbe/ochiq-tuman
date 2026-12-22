@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - '.github/workflows/siat-offline-validation.yml'
+      - 'scripts/recalculate_siat.py'
+      - 'scripts/normalize_siat.py'
+      - 'scripts/audit_siat_schema.py'
   workflow_dispatch:
 permissions:
   contents: read
