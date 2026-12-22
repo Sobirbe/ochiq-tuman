@@ -151,3 +151,27 @@ testing.
   reset and deep-link zoom) with desktop/mobile screenshots in
   English/Karakalpak/Russian. Comprehensive browser/mobile QA still
   pending.
+
+### 2026-12-22 — Environmental sector-row navigation
+
+- Single-row sticky sector bar on the homepage/profile (`index.html`) and
+  the environmental dashboard (`map.html`), RemitWatch-style: five
+  sectors in one row in all five languages (compact labels, no wrapping;
+  horizontally scrollable single row on mobile, no page overflow).
+- Sectors group all 19 environmental indicators exactly once
+  (checker-enforced): Air (PM2.5 exposure, current PM2.5), Land
+  (vegetation, vegetation change, built-up), Heat & water (summer LST,
+  climatic water deficit, national water withdrawal, current
+  temperature), Housing (sewage, gas, hot water, heating), Region
+  (emissions, protected areas, forest, solid waste, recycling, waste
+  collection points — regional context only, never district values).
+- Profile environment content regrouped into five same-page sector
+  sections with centred headings; sector click jumps to the section,
+  active sector highlighted (scroll-spy), `?sector=` + `#sector-…` URL
+  state, language preserved.
+- Dashboard sector click filters the indicator picker and small
+  multiples to that sector and loads its first indicator; `?sector=`
+  deep links and indicator deep links select the matching sector.
+- Verified headlessly (desktop + mobile, all five languages): one-row
+  fit with no page overflow, sector click filtering/jumping, URL state,
+  no console errors. Comprehensive browser/mobile QA still pending.

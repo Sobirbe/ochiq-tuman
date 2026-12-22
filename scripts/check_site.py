@@ -172,7 +172,7 @@ _lst = [r for r in _srows if r["indicator_id"] == "summer_lst_population_weighte
 check(all(r["value"] == "" or float(r["coverage_share"]) >= 0.5 for r in _lst),
       "LST published below 50% population coverage")
 check("sq.m per person" not in _html, "excluded housing-area placeholder leaked into embedded ENV")
-check('id="satstats"' in _html and "vegetation_fraction_sentinel" in _html and "1714401+1714212" in _html,
+check('id="landstats"' in _html and 'id="heatstats"' in _html and "vegetation_fraction_sentinel" in _html and "1714401+1714212" in _html,
       "satellite section/embedded data missing from index.html")
 
 # --- Phase 7.3 environmental dashboard ---
@@ -279,6 +279,45 @@ if len(_palettes) == 2:
               for v in _pal.values()), "colour ramp must be five hex colours")
     check(len({tuple(v) for v in _pal.values()}) == len(_pal),
           "every environmental indicator must have a distinct colour ramp")
+
+
+# --- Sector-row navigation: every environmental indicator in exactly one sector ---
+_sectors = {}
+for _page, _text in (("index.html", _html), ("map.html", _map_html)):
+    _ms = re.search(r"const ENV_SECTORS=(\[.*?\]);\n", _text, re.S)
+    check(_ms is not None, f"{_page}: ENV_SECTORS missing")
+    if _ms:
+        _sectors[_page] = _json.loads(_ms.group(1))
+    check('id="sectorbar"' in _text and "sectorbar" in _text,
+          f"{_page}: sector bar missing")
+if len(_sectors) == 2:
+    check(_sectors["index.html"] == _sectors["map.html"],
+          "sector definitions differ between profile and dashboard")
+    _secs = _sectors["map.html"]
+    _sec_ids = [x["id"] for x in _secs]
+    check(len(_sec_ids) == len(set(_sec_ids)) == 5, f"sector ids {_sec_ids}")
+    _assigned = [iid for x in _secs for iid in x["indicators"]]
+    check(len(_assigned) == len(set(_assigned)),
+          "an environmental indicator is assigned to more than one sector")
+    check(set(_assigned) == _env_ids,
+          f"sector coverage differs from registry environment theme: "
+          f"{sorted(set(_assigned) ^ _env_ids)}")
+    for _sec in _secs:
+        for _lang in ("uz-Latn", "uz-Cyrl", "kaa", "ru", "en"):
+            check(bool(_sec["labels"].get(_lang)),
+                  f"sector {_sec['id']}: missing {_lang} label")
+        check(f'id="sector-{_sec["id"]}"' in _html,
+              f"profile sector section missing: {_sec['id']}")
+        check(f'data-sector-heading="{_sec["id"]}"' in _html,
+              f"profile sector heading missing: {_sec['id']}")
+check("sectorIndicators()" in _map_html and "selectSector" in _map_html
+      and 'searchParams.set("sector"' in _map_html,
+      "dashboard sector filtering / URL state missing")
+check("selectSector" in _html and 'searchParams.set("sector"' in _html,
+      "profile sector navigation / URL state missing")
+check("flex-wrap:nowrap" in _html and "flex-wrap:nowrap" in _map_html
+      and "overflow-x:auto" in _html and "overflow-x:auto" in _map_html,
+      "sector bar must stay one row (nowrap + horizontal scroll on mobile)")
 
 # --- Inline script syntax (Phase 7.1 script-break regression guard) ---
 import shutil as _shutil, subprocess as _subprocess, tempfile as _tempfile
