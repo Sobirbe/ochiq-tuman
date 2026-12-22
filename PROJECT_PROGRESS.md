@@ -43,7 +43,8 @@ from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 | 7.3 | Environmental dashboard | Implemented — `map.html` dashboard over all 19 environmental registry indicators: choropleth, ranking, trend, distribution, current point conditions; spatial supports never mixed; headless desktop/mobile screenshots checked, comprehensive browser/mobile QA pending |
 | 8.0 | Historical data expansion | Implemented — inventory in `docs/HISTORICAL_INVENTORY.md`: SIAT district series verified to start 2010 (wage 2017, services 2020); national-context population/births/deaths published from 1991; district pre-2010 catalogued as gap (GESIS ZA8463 academic-only, yearbooks print/paywalled); crosswalk seed `data/admin_crosswalk.json` (13 formations, 14 flagged series breaks); browser/mobile QA pending |
 | 8.1 | Administrative history | Implemented — `data/admin_crosswalk.json` v2: 20 events (12 formations, 5 boundary transfers, 2 renames, 1 merger; 11 official-act, 1 SIAT-note, 8 secondary-report), 13/14 flagged breaks explained + Yangihayot 2022 partial, Ko‘kdala corrected to legal 2022; Overview timeline, population-chart break markers, To‘ytepa/Bo‘z search aliases; `docs/ADMIN_HISTORY.md`; browser/mobile QA pending |
-| 8.2–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
+| 8.2 | Additional economic indicators | Implemented — SIAT section 1 inventoried (507 annual datasets geography-verified); 12 district economy series in panel (nominal labelled current prices, unformed-district zeros as missing), regional GRP/agriculture context in Region sector, grouped latest statistics; district GRP remains a gap, district agriculture excluded as all-zero placeholder; browser/mobile QA pending |
+| 8.3–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
 
 Implemented website features still require comprehensive browser and mobile
 testing.

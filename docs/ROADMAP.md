@@ -43,7 +43,7 @@ testing; "Verified"/"Completed" is used only after checks have actually run.
 | 7.3 | Environmental dashboard | Historical trends and environmental maps |
 | 8.0 | Historical data expansion | Extend statistical coverage before 2010 wherever official data exists — done 2026-12-22: national context from 1991 published, district pre-2010 catalogued as gap (see `docs/HISTORICAL_INVENTORY.md`) |
 | 8.1 | Administrative history | District formations, mergers, divisions and renaming — done 2026-12-22: 20 events with labelled confidence, timeline + break markers + former-name search aliases (see `docs/ADMIN_HISTORY.md`) |
-| 8.2 | Additional economic indicators | Industry, agriculture, investment, construction and district-level output where available |
+| 8.2 | Additional economic indicators | Industry, agriculture, investment, construction and district-level output where available — done 2026-12-22: SIAT section 1 inventoried (1,772 leaves, 507 annual geography-verified: 114 district, 127 regional, 143 national, 123 other); 12 district series published (industry, investment, construction, housing commissioned, market services, exports/imports, small business), regional GRP/agriculture as context, district agriculture excluded as all-zero placeholder (see `docs/SIAT_ECON_INVENTORY.md`) |
 | 8.3 | Social infrastructure | Education, healthcare, utilities and public services |
 | 9.0 | Public finance | District budgets, expenditure and revenue |
 | 9.1 | Open Budget integration | Participatory budgeting and winning projects |
