@@ -12,8 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - run: pip install shapely==2.1.2
@@ -32,7 +32,7 @@ jobs:
           print(json.dumps(report))
           assert len(features) == 205 and len(codes) == 206, "Coverage differs from baseline"
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.1
         if: always()
         with:
           name: boundary-candidate-qa
