@@ -41,7 +41,8 @@ from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 | 7.1 | Official environmental statistics | Implemented — SIAT section 3 inventoried (74 datasets); 5 district indicators + regional/national context published; browser/mobile QA pending |
 | 7.2 | Satellite environmental indicators | Implemented — Sentinel-2 vegetation + change, Landsat summer LST (population-weighted, coverage-gated), GHSL built-up share, TerraClimate water deficit from Ochiq Mahalla layers; browser/mobile QA pending |
 | 7.3 | Environmental dashboard | Implemented — `map.html` dashboard over all 19 environmental registry indicators: choropleth, ranking, trend, distribution, current point conditions; spatial supports never mixed; headless desktop/mobile screenshots checked, comprehensive browser/mobile QA pending |
-| 8.0–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
+| 8.0 | Historical data expansion | Implemented — inventory in `docs/HISTORICAL_INVENTORY.md`: SIAT district series verified to start 2010 (wage 2017, services 2020); national-context population/births/deaths published from 1991; district pre-2010 catalogued as gap (GESIS ZA8463 academic-only, yearbooks print/paywalled); crosswalk seed `data/admin_crosswalk.json` (13 formations, 14 flagged series breaks); browser/mobile QA pending |
+| 8.1–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
 
 Implemented website features still require comprehensive browser and mobile
 testing.

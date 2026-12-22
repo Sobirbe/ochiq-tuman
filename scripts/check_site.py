@@ -313,6 +313,37 @@ check("flex-wrap:nowrap" in _html and "flex-wrap:nowrap" in _map_html
       and "overflow-x:auto" in _html and "overflow-x:auto" in _map_html,
       "sector bar must stay one row (nowrap + horizontal scroll on mobile)")
 
+
+# --- Phase 8.0 historical context + crosswalk ---
+_hist = json.loads((root / "data/historical_context.json").read_text(encoding="utf-8"))
+_cross = json.loads((root / "data/admin_crosswalk.json").read_text(encoding="utf-8"))
+for _iid, _s in _hist["series"].items():
+    check(_iid in ids, f"historical indicator {_iid} missing from registry")
+    check(_s["spatial_support"] == "national_context",
+          f"{_iid} must stay national_context")
+    _years = sorted(map(int, _s["points"]))
+    check(_years[0] == 1991, f"{_iid} earliest year {_years[0]} != 1991")
+    check(all(v > 0 for v in _s["points"].values()),
+          f"{_iid} has placeholder zero")
+_panel_rows = list(csv.DictReader(open(root / "data/SIAT_panel.csv", encoding="utf-8-sig")))
+check(all(not r["population"] or float(r["population"]) > 0 for r in _panel_rows),
+      "panel population contains placeholder zero")
+check(min(int(r["year"]) for r in _panel_rows) == 2010,
+      "panel earliest year changed; update docs/HISTORICAL_INVENTORY.md")
+_m = re.search(r"const HIST=(\{.*?\});\nfunction drawHist", _html, re.S)
+check(_m is not None, "embedded HIST missing from index.html")
+if _m:
+    _emb = json.loads(_m.group(1))
+    check(_emb["national_population"] == _hist["series"]["national_population"]["points"],
+          "embedded national population != data/historical_context.json")
+    check(_emb["breaks"] == _cross["breaks_by_soato"],
+          "embedded breaks != data/admin_crosswalk.json")
+_hist_html = (root / "history.html").read_text(encoding="utf-8")
+check("const BREAKS=" in _hist_html and 'id="breaknote"' in _hist_html,
+      "history explorer break flags missing")
+check((root / "docs/HISTORICAL_INVENTORY.md").exists(),
+      "docs/HISTORICAL_INVENTORY.md missing")
+
 # --- Inline script syntax (Phase 7.1 script-break regression guard) ---
 import shutil as _shutil, subprocess as _subprocess, tempfile as _tempfile
 _node = _shutil.which("node")
