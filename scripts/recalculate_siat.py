@@ -39,11 +39,11 @@ with open("build/siat_recalculated.csv","w",encoding="utf-8",newline="") as f:
     for (code,year),x in sorted(raw.items()):
         for i,fn in formulas.items():
             k=(code,year,i);old=baseline.get(k)
+            if x.get(246,D(0))<=0:
+                counts[i]["population_unconfirmed"]+=1;continue
             try: v=fn(x)
             except (KeyError,ZeroDivisionError):
                 counts[i]["unavailable"]+=1;continue
-            if x.get(246,D(0))<=0:
-                counts[i]["population_unconfirmed"]+=1;continue
             if not v.is_finite(): raise ValueError(k)
             seen.add(k)
             status="new" if old is None else "exact" if v==old else "rounding_compatible" if abs(v-old)<=D(5).scaleb(old.as_tuple().exponent-1) else "different"
