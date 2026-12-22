@@ -24,7 +24,14 @@ expected_panel = ["district_id", "soato_code", "district_name_uz_lat", "year",
                   "kids_3_5", "kids_7_13", "unemployment", "employed", "wage",
                   "enterprises_rate", "new_firms_rate", "doctors_rate",
                   "beds_rate", "outpatient", "water_share", "retail_pc",
-                  "services_pc"]
+                  "services_pc",
+                  # Phase 8.2 district economy (scripts/build_siat_economy.py)
+                  "industry_output", "industry_volume_index",
+                  "investment_fixed_assets", "investment_fixed_assets_pc",
+                  "construction_output", "housing_commissioned_area",
+                  "market_services_output", "export_volume", "export_pc",
+                  "import_volume", "small_businesses_operating",
+                  "small_businesses_new"]
 with open(root / "data/SIAT_panel.csv", encoding="utf-8-sig", newline="") as f:
     panel = list(csv.DictReader(f))
     check(f.name and panel, "panel empty")
@@ -380,6 +387,57 @@ check((root / "docs/ADMIN_HISTORY.md").exists(), "docs/ADMIN_HISTORY.md missing"
 _lang_js = (root / "language.js").read_text(encoding="utf-8")
 check("],," not in _lang_js and "]\n[" not in _lang_js,
       "language.js sparse/missing-comma row would break translations at runtime")
+
+# --- Phase 8.2 economic indicators ---
+_econ_ids = ["industry_output", "industry_volume_index", "investment_fixed_assets",
+             "investment_fixed_assets_pc", "construction_output",
+             "housing_commissioned_area", "market_services_output",
+             "export_volume", "export_pc", "import_volume",
+             "small_businesses_operating", "small_businesses_new"]
+for _iid in _econ_ids:
+    check(_iid in ids and _iid in dictionary, f"{_iid}: economy indicator missing")
+    _vals = [r for r in panel if r[_iid].strip() != ""]
+    check(len({r["soato_code"] for r in _vals}) == 206,
+          f"{_iid}: district coverage incomplete")
+    check(all(float(r[_iid]) >= 0 for r in _vals), f"{_iid}: negative value")
+    # zero only where the district existed that year (population present)
+    check(all(float(r[_iid]) != 0 or (r["population"].strip()
+              and float(r["population"]) > 0) for r in _vals),
+          f"{_iid}: zero published for a district that did not exist yet")
+    check("current prices" in _reg_by_id[_iid]["unit"]
+          or _iid in ("industry_volume_index", "housing_commissioned_area",
+                      "export_volume", "export_pc", "import_volume",
+                      "small_businesses_operating", "small_businesses_new"),
+          f"{_iid}: nominal series must be labelled current prices")
+_ctx = json.loads((root / "data/economy_context.json").read_text(encoding="utf-8"))
+_crows = list(csv.DictReader(open(root / "data/economy_context.csv", encoding="utf-8")))
+for _iid, _meta in _ctx["indicators"].items():
+    check(_meta["spatial_support"] == "regional_context",
+          f"{_iid}: economy context must stay regional")
+    check(set(_meta["latest"]) <= region_codes and len(_meta["latest"]) >= 13,
+          f"{_iid}: latest keys are not (nearly) the 14 regions")
+    check(not (set(_meta["latest"]) & panel_codes),
+          f"{_iid}: regional economy leaked into districts")
+    _r = [r for r in _crows if r["indicator_id"] == _iid]
+    check(_reg_by_id[_iid]["coverage"]["observations"] == len(_r),
+          f"{_iid}: registry coverage stale")
+    check(all(r["geography_code"] in region_codes for r in _r),
+          f"{_iid}: context csv has non-region rows")
+check("grp_regional" in _ctx["indicators"]
+      and "grp_per_capita" not in ids,
+      "regional GRP context missing or GRP per capita re-added")
+_me = re.search(r"/\*ECONCTX_START\*/const ECONCTX=(.*);/\*ECONCTX_END\*/", _html, re.S)
+check(_me is not None, "embedded ECONCTX missing from index.html")
+if _me:
+    check(json.loads(_me.group(1)) == _ctx,
+          "embedded ECONCTX differs from data/economy_context.json")
+check('id="econregstats"' in _html and "drawEconContext" in _html,
+      "regional economic context table missing from Region sector")
+check("Aholi va bandlik" in _html and "Sog‘liq va infratuzilma" in _html,
+      "grouped latest-statistics headers missing")
+check((root / "docs/SIAT_ECON_INVENTORY.md").exists(),
+      "docs/SIAT_ECON_INVENTORY.md missing")
+
 
 # --- Inline script syntax (Phase 7.1 script-break regression guard) ---
 import shutil as _shutil, subprocess as _subprocess, tempfile as _tempfile

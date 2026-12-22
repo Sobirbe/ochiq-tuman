@@ -1387,6 +1387,566 @@
    "definition": null,
    "definition_status": "pending — formal five-language definition not yet written",
    "comparability": "National context since 1991; never copied into districts. District series start 2010 (see docs/HISTORICAL_INVENTORY.md)."
+  },
+  {
+   "indicator_id": "industry_output",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "billion UZS, current prices",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/552/"
+   ],
+   "calculation": "552",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3186,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Sanoat ishlab chiqarishi (mlrd so‘m, joriy narxlarda)",
+    "uz-Cyrl": "Саноат ишлаб чиқариши (млрд сўм, жорий нархларда)",
+    "kaa": "Sanaat óndirisi (mlrd som, házirgi bahalarda)",
+    "ru": "Промышленное производство (млрд сум, текущие цены)",
+    "en": "Industrial production (billion UZS, current prices)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "industry_volume_index",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "% of previous year",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/569/"
+   ],
+   "calculation": "569",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3185,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Sanoat fizik hajmi indeksi (oldingi yilga, %)",
+    "uz-Cyrl": "Саноат физик ҳажми индекси (олдинги йилга, %)",
+    "kaa": "Sanaat fizikalıq kólemi indeksi (aldıńǵı jılǵa, %)",
+    "ru": "Индекс физического объёма промышленности (% к пред. году)",
+    "en": "Industrial production volume index (% of previous year)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "investment_fixed_assets",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "billion UZS, current prices",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1326/"
+   ],
+   "calculation": "1326",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3191,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Asosiy kapitalga investitsiyalar (mlrd so‘m, joriy narxlarda)",
+    "uz-Cyrl": "Асосий капиталга инвестициялар (млрд сўм, жорий нархларда)",
+    "kaa": "Tiykarǵı kapitalǵa investiciyalar (mlrd som, házirgi bahalarda)",
+    "ru": "Инвестиции в основной капитал (млрд сум, текущие цены)",
+    "en": "Fixed-asset investment (billion UZS, current prices)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "investment_fixed_assets_pc",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "thousand UZS, current prices",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1328/"
+   ],
+   "calculation": "1328",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3190,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Investitsiyalar jon boshiga (ming so‘m, joriy narxlarda)",
+    "uz-Cyrl": "Инвестициялар жон бошига (минг сўм, жорий нархларда)",
+    "kaa": "Investiciyalar jan basına (mıń som, házirgi bahalarda)",
+    "ru": "Инвестиции на душу населения (тыс. сум, текущие цены)",
+    "en": "Fixed-asset investment per capita (thousand UZS, current prices)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "construction_output",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "billion UZS, current prices",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2402/"
+   ],
+   "calculation": "2402",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3196,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Qurilish ishlari hajmi (mlrd so‘m, joriy narxlarda)",
+    "uz-Cyrl": "Қурилиш ишлари ҳажми (млрд сўм, жорий нархларда)",
+    "kaa": "Qurılıs jumısları kólemi (mlrd som, házirgi bahalarda)",
+    "ru": "Объём строительных работ (млрд сум, текущие цены)",
+    "en": "Construction works (billion UZS, current prices)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "housing_commissioned_area",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "thousand sq m",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1905/"
+   ],
+   "calculation": "1905",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3181,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Foydalanishga topshirilgan uy-joy maydoni (ming m²)",
+    "uz-Cyrl": "Фойдаланишга топширилган уй-жой майдони (минг м²)",
+    "kaa": "Paydalanıwǵa tapsırılǵan úy-jay maydanı (mıń m²)",
+    "ru": "Введённая площадь жилья (тыс. м²)",
+    "en": "Commissioned housing area (thousand sq m)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "market_services_output",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "billion UZS, current prices",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/4482/"
+   ],
+   "calculation": "4482",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 1233,
+    "years": [
+     2020,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Bozor xizmatlari hajmi (mlrd so‘m, joriy narxlarda)",
+    "uz-Cyrl": "Бозор хизматлари ҳажми (млрд сўм, жорий нархларда)",
+    "kaa": "Bazar xızmetleri kólemi (mlrd som, házirgi bahalarda)",
+    "ru": "Объём рыночных услуг (млрд сум, текущие цены)",
+    "en": "Market services output (billion UZS, current prices)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "export_volume",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "million USD",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2360/"
+   ],
+   "calculation": "2360",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3192,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Eksport hajmi (mln AQSh dollari)",
+    "uz-Cyrl": "Экспорт ҳажми (млн АҚШ доллари)",
+    "kaa": "Eksport kólemi (mln AQSh dolları)",
+    "ru": "Объём экспорта (млн долл. США)",
+    "en": "Exports (million USD)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "export_pc",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "USD",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2362/"
+   ],
+   "calculation": "2362",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3190,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Eksport jon boshiga (AQSh dollari)",
+    "uz-Cyrl": "Экспорт жон бошига (АҚШ доллари)",
+    "kaa": "Eksport jan basına (AQSh dolları)",
+    "ru": "Экспорт на душу населения (долл. США)",
+    "en": "Exports per capita (USD)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "import_volume",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "million USD",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2361/"
+   ],
+   "calculation": "2361",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3183,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Import hajmi (mln AQSh dollari)",
+    "uz-Cyrl": "Импорт ҳажми (млн АҚШ доллари)",
+    "kaa": "Import kólemi (mln AQSh dolları)",
+    "ru": "Объём импорта (млн долл. США)",
+    "en": "Imports (million USD)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "small_businesses_operating",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "units, at 1 January",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/261/"
+   ],
+   "calculation": "261",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3391,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Faol kichik biznes subyektlari (1-yanvar holatiga)",
+    "uz-Cyrl": "Фаол кичик бизнес субъектлари (1-январ ҳолатига)",
+    "kaa": "Háreketdegi kishi biznes subyektleri (1-yanvar jaǵdayına)",
+    "ru": "Действующие субъекты малого бизнеса (на 1 января)",
+    "en": "Operating small businesses (at 1 January)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "small_businesses_new",
+   "theme": "economy",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "units per year",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/264/"
+   ],
+   "calculation": "264",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3191,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Yangi tashkil etilgan kichik biznes subyektlari",
+    "uz-Cyrl": "Янги ташкил этилган кичик бизнес субъектлари",
+    "kaa": "Jańa dúzilgen kishi biznes subyektleri",
+    "ru": "Вновь созданные субъекты малого бизнеса",
+    "en": "Newly created small businesses"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "grp_regional",
+   "theme": "economy",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "billion UZS, current prices",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1299/"
+   ],
+   "calculation": "1299",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Yalpi hududiy mahsulot (mlrd so‘m, joriy narxlarda)",
+    "uz-Cyrl": "Ялпи ҳудудий маҳсулот (млрд сўм, жорий нархларда)",
+    "kaa": "Jalpi aymaqlıq ónim (mlrd som, házirgi bahalarda)",
+    "ru": "Валовой региональный продукт (млрд сум, текущие цены)",
+    "en": "Gross regional product (billion UZS, current prices)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "grp_growth_regional",
+   "theme": "economy",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "% of previous year",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/658/"
+   ],
+   "calculation": "658",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Yalpi hududiy mahsulot o‘sishi (oldingi yilga, %)",
+    "uz-Cyrl": "Ялпи ҳудудий маҳсулот ўсиши (олдинги йилга, %)",
+    "kaa": "Jalpi aymaqlıq ónim ósiwi (aldıńǵı jılǵa, %)",
+    "ru": "Рост валового регионального продукта (% к пред. году)",
+    "en": "Gross regional product growth (% of previous year)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "agriculture_output_pc_regional",
+   "theme": "economy",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "thousand UZS, actual prices",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/4711/"
+   ],
+   "calculation": "4711",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 224,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Qishloq xo‘jaligi mahsuloti jon boshiga (ming so‘m, amaldagi narxlarda)",
+    "uz-Cyrl": "Қишлоқ хўжалиги маҳсулоти жон бошига (минг сўм, амалдаги нархларда)",
+    "kaa": "Awıl xojalıǵı ónimi jan basına (mıń som, ámeldegi bahalarda)",
+    "ru": "Продукция сельского хозяйства на душу населения (тыс. сум, фактические цены)",
+    "en": "Agriculture, forestry and fisheries output per capita (thousand UZS, actual prices)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "agriculture_growth_regional",
+   "theme": "economy",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "% of previous year",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1476/"
+   ],
+   "calculation": "1476",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 208,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "scripts/build_siat_economy.py (Phase 8.2)",
+   "labels": {
+    "uz-Latn": "Qishloq xo‘jaligi mahsuloti o‘sishi (oldingi yilga, %)",
+    "uz-Cyrl": "Қишлоқ хўжалиги маҳсулоти ўсиши (олдинги йилга, %)",
+    "kaa": "Awıl xojalıǵı ónimi ósiwi (aldıńǵı jılǵa, %)",
+    "ru": "Рост продукции сельского хозяйства (% к пред. году)",
+    "en": "Agriculture, forestry and fisheries output growth (% of previous year)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
   }
  ]
 }

@@ -16,3 +16,15 @@ outpatient,Outpatient facilities,facilities,1362,https://siat.stat.uz/data/1362/
 water_share,Dwellings with water supply,%,2631,https://siat.stat.uz/data/2631/
 retail_pc,Retail turnover per capita,UZS,1000 × 2706,https://siat.stat.uz/data/2706/
 services_pc,Market services per capita,UZS,1000 × 3414,https://siat.stat.uz/data/3414/
+industry_output,Industrial production,"billion UZS, current prices",552,https://siat.stat.uz/data/552/
+industry_volume_index,Industrial production volume index,% of previous year,569,https://siat.stat.uz/data/569/
+investment_fixed_assets,Fixed-asset investment,"billion UZS, current prices",1326,https://siat.stat.uz/data/1326/
+investment_fixed_assets_pc,Fixed-asset investment per capita,"thousand UZS, current prices",1328,https://siat.stat.uz/data/1328/
+construction_output,Construction works,"billion UZS, current prices",2402,https://siat.stat.uz/data/2402/
+housing_commissioned_area,Commissioned housing area,thousand sq m,1905,https://siat.stat.uz/data/1905/
+market_services_output,Market services output,"billion UZS, current prices",4482,https://siat.stat.uz/data/4482/
+export_volume,Exports,million USD,2360,https://siat.stat.uz/data/2360/
+export_pc,Exports per capita,USD,2362,https://siat.stat.uz/data/2362/
+import_volume,Imports,million USD,2361,https://siat.stat.uz/data/2361/
+small_businesses_operating,Operating small businesses,"units, at 1 January",261,https://siat.stat.uz/data/261/
+small_businesses_new,Newly created small businesses,units per year,264,https://siat.stat.uz/data/264/
