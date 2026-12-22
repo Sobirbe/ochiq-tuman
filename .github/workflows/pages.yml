@@ -22,14 +22,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install shapely==2.1.2
-      - run: python scripts/build_boundaries.py && python scripts/validate_map_crosswalk.py
+      - run: pip install shapely==2.1.2 pyproj==3.7.2
+      - run: python scripts/build_boundaries.py && python scripts/validate_map_crosswalk.py && python scripts/build_area.py
       - name: Stage public files
         run: |
           mkdir -p _site/data
           cp index.html map.html _site/
           python -c 'import json; from shapely.geometry import shape,mapping; d=json.load(open("build/district_candidates.geojson")); [(f.update(geometry=mapping(shape(f["geometry"]).simplify(0.0002,preserve_topology=True)))) for f in d["features"]]; json.dump(d,open("_site/data/district_maps.geojson","w"),separators=(",",":"))'
-          cp data/SIAT_panel.csv _site/data/
+          cp data/SIAT_panel.csv build/district_area.json _site/data/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
