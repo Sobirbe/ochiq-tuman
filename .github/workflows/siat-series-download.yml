@@ -16,6 +16,7 @@ jobs:
       - run: python scripts/download_siat_series.py
       - run: python scripts/audit_siat_schema.py
       - run: python scripts/normalize_siat.py
+      - run: python scripts/recalculate_siat.py
       - uses: actions/upload-artifact@v7.0.1
         if: always()
         with:
@@ -25,3 +26,5 @@ jobs:
             build/siat_schema_audit.json
             build/siat_normalized.csv
             build/siat_normalization_report.json
+            build/siat_recalculated.csv
+            build/siat_recalculation_report.json
