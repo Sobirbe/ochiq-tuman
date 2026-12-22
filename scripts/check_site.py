@@ -223,6 +223,63 @@ check('id="indicator"' in _map_html and 'id="ranking"' in _map_html
       and 'id="trend"' in _map_html and 'id="distribution"' in _map_html,
       "environmental dashboard view missing from map.html")
 
+
+# --- Map-improvements slice: tiles, small multiples, profile mini-maps, colour ramps ---
+_tile_ids = re.findall(r'data-env-tile="([^"]+)"', _html)
+check(len(_tile_ids) == 5 and len(set(_tile_ids)) == 5, f"homepage env tiles {_tile_ids}")
+check(set(_tile_ids) <= _env_ids, "homepage tile indicator not in registry environment theme")
+_mt = re.search(r"const ENV_TILES=(\[.*?\]);\n", _html, re.S)
+check(_mt is not None, "ENV_TILES embedded block missing from index.html")
+if _mt:
+    _tiles = _json.loads(_mt.group(1))
+    check([t["id"] for t in _tiles] == _tile_ids, "ENV_TILES order/ids differ from tile anchors")
+    for _t in _tiles:
+        _d = next(i for i in _dash["indicators"] if i["id"] == _t["id"])
+        check(_t["labels"] == _d["labels"] and _t["support"] == _d["spatial_support"]
+              and _t["unit"] == _d["unit"] and _t["period"] == _d["period"],
+              f"{_t['id']}: tile metadata differs from dashboard data")
+        check(_t["year"] == (_d["years"][-1] if _d["years"] else None),
+              f"{_t['id']}: tile latest year stale")
+        check(f'href="map.html?indicator={_t["id"]}"' in _html,
+              f"{_t['id']}: tile deep link missing")
+_mm = re.search(r"const ENV_MINI=(\{.*?\});\n", _html, re.S)
+check(_mm is not None, "ENV_MINI embedded block missing from index.html")
+if _mm:
+    _mini = _json.loads(_mm.group(1))
+    _expected_mini = {i["id"] for i in _dash["indicators"]
+                      if i["spatial_support"] != "point_station"}
+    check(set(_mini) == _expected_mini,
+          f"profile mini-map indicators {sorted(set(_mini) ^ _expected_mini)} differ from dashboard")
+    for _iid, _meta in _mini.items():
+        _d = next(i for i in _dash["indicators"] if i["id"] == _iid)
+        check(_meta["support"] == _d["spatial_support"] and _meta["polarity"] == _d["polarity"]
+              and _meta["unit"] == _d["unit"]
+              and _meta["year"] == (_d["years"][-1] if _d["years"] else None),
+              f"{_iid}: mini-map metadata differs from dashboard data")
+check('id="envtiles"' in _html and 'data-mini="pm25_exposure_population_weighted"' in _html
+      and "miniCell(" in _html and "paintMiniMaps" in _html,
+      "homepage tiles / profile mini-maps missing from index.html")
+check('id="smallmultiples"' in _map_html and "renderSmallMultiples" in _map_html,
+      "small multiples missing from map.html")
+check('id="resetmap"' in _map_html and "flyToBounds" in _map_html
+      and "mapZoomed" in _map_html,
+      "zoom-to-district / reset control missing from map.html")
+_palettes = {}
+for _page, _text in (("index.html", _html), ("map.html", _map_html)):
+    _mp = re.search(r"const INDICATOR_PALETTES=(\{.*?\});\n", _text, re.S)
+    check(_mp is not None, f"{_page}: INDICATOR_PALETTES missing")
+    if _mp:
+        _palettes[_page] = _json.loads(_mp.group(1))
+if len(_palettes) == 2:
+    check(_palettes["index.html"] == _palettes["map.html"],
+          "indicator colour ramps differ between profile and dashboard")
+    _pal = _palettes["map.html"]
+    check(set(_pal) == _env_ids, "colour ramps must cover every environmental indicator")
+    check(all(len(v) == 5 and all(re.fullmatch(r"#[0-9a-f]{6}", c) for c in v)
+              for v in _pal.values()), "colour ramp must be five hex colours")
+    check(len({tuple(v) for v in _pal.values()}) == len(_pal),
+          "every environmental indicator must have a distinct colour ramp")
+
 # --- Inline script syntax (Phase 7.1 script-break regression guard) ---
 import shutil as _shutil, subprocess as _subprocess, tempfile as _tempfile
 _node = _shutil.which("node")

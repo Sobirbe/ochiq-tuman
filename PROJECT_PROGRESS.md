@@ -122,3 +122,32 @@ testing.
   Russian) checked locally with the live GeoJSON; OSM tiles and
   Open-Meteo were unreachable from the headless sandbox, so tile/current
   rendering on the live site still needs a visual glance.
+
+### 2026-12-22 — Map-improvements slice (presentation only)
+- Homepage environmental tiles (PM2.5 exposure, vegetation, surface
+  temperature, sewage, regional emissions) deep-link into the dashboard
+  with indicator/district/year/language preset; spatial-support badge and
+  latest year/period on each tile.
+- Small multiples on `map.html`: miniature choropleths for all 16 mappable
+  environmental indicators (district maps for district supports, region
+  maps for regional context; national/point skipped), each with legend
+  strip, range, unit and year; click loads the full dashboard.
+- Profile mini-maps: every environmental figure (PM2.5, official,
+  regional/national context, satellite) carries a tiny national
+  choropleth with the selected district/region outlined and a legend
+  strip; click deep-links to the dashboard. Missing regional values now
+  show as "—" instead of the row disappearing.
+- Every environmental indicator has its own distinct semantic colour
+  ramp (vegetation greens, PM2.5 blues/purples, LST oranges/reds, water
+  blues, built-up greys, diverging brown–teal centred on zero for
+  vegetation change), identical across dashboard, small multiples, tiles
+  and profile mini-maps; `scripts/check_site.py` enforces coverage,
+  distinctness and cross-page consistency.
+- Choosing a district on the map (click, picker, ranking, deep link)
+  smoothly zooms to mostly that district with muted neighbours visible,
+  without page scroll or layout change; "Reset map" returns to the
+  country view. Verified headlessly (large Kungrad district zoom 6.5,
+  tiny Yunusabad zoom 11, scroll position and map height unchanged,
+  reset and deep-link zoom) with desktop/mobile screenshots in
+  English/Karakalpak/Russian. Comprehensive browser/mobile QA still
+  pending.
