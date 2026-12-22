@@ -1,0 +1,18 @@
+indicator_id,label,unit,SIAT calculation,series URLs
+population,Resident population,people,1000 × 246,https://siat.stat.uz/data/246/
+births_rate,"Births per 1,000","per 1,000",223 / 246,https://siat.stat.uz/data/246/ https://siat.stat.uz/data/223/
+net_migration,"Net migration per 1,000","per 1,000",(238 − 239) / 246,https://siat.stat.uz/data/246/
+age65_share,Residents aged 65+,%,0.1 × 1191 / 246,https://siat.stat.uz/data/246/ https://siat.stat.uz/data/1191/
+kids_3_5,Children aged 3–5,people,2838,https://siat.stat.uz/data/2838/
+kids_7_13,Children aged 7–13,people,2837,https://siat.stat.uz/data/2837/
+unemployment,Unemployment rate,%,1875,https://siat.stat.uz/data/1875/
+employed,Employment,people,1000 × 567,https://siat.stat.uz/data/567/
+wage,Average monthly wage,UZS,500,https://siat.stat.uz/data/500/
+enterprises_rate,"Active enterprises per 1,000","per 1,000",256 / 246,https://siat.stat.uz/data/246/ https://siat.stat.uz/data/256/
+new_firms_rate,"New firms per 1,000","per 1,000",259 / 246,https://siat.stat.uz/data/246/ https://siat.stat.uz/data/259/
+doctors_rate,"Doctors per 10,000","per 10,000",10 × 2846 / 246,https://siat.stat.uz/data/246/ https://siat.stat.uz/data/2846/
+beds_rate,"Hospital beds per 10,000","per 10,000",10000 × 1432 / 246,https://siat.stat.uz/data/246/ https://siat.stat.uz/data/1432/
+outpatient,Outpatient facilities,facilities,1362,https://siat.stat.uz/data/1362/
+water_share,Dwellings with water supply,%,2631,https://siat.stat.uz/data/2631/
+retail_pc,Retail turnover per capita,UZS,1000 × 2706,https://siat.stat.uz/data/2706/
+services_pc,Market services per capita,UZS,1000 × 3414,https://siat.stat.uz/data/3414/
