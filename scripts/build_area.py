@@ -11,8 +11,9 @@ for f in json.loads(Path("build/district_candidates.geojson").read_text())["feat
     parts = [geom] if geom.geom_type == "Polygon" else geom.geoms
     area = sum(abs(g.geometry_area_perimeter(orient(p, sign=1))[0]) for p in parts)/1e6
     assert isfinite(area) and area > 0
+    point = geom.representative_point()
     codes = f["properties"]["soato_candidates"]
     for code in codes:
-        out[code] = {"area_km2":round(area, 4) if len(codes)==1 else None,"combined":len(codes)>1,"source":"indicative mahalla union, WGS84"}
+        out[code] = {"area_km2":round(area, 4) if len(codes)==1 else None,"latitude":round(point.y,5),"longitude":round(point.x,5),"combined":len(codes)>1,"source":"indicative mahalla union, WGS84"}
 Path("build/district_area.json").write_text(json.dumps(out))
 assert len(out)==206
