@@ -30,6 +30,7 @@ jobs:
           cp index.html map.html history.html language.js _site/
           cp -r flags _site/
           python -c 'import json; from shapely.geometry import shape,mapping; d=json.load(open("build/district_candidates.geojson")); [(f.update(geometry=mapping(shape(f["geometry"]).simplify(0.0002,preserve_topology=True)))) for f in d["features"]]; json.dump(d,open("_site/data/district_maps.geojson","w"),separators=(",",":"))'
+          cp data/SIAT_panel.csv data/SIAT_dictionary.csv build/district_area.json _site/data/
           cp data/indicator_registry.json data/district_names.json data/environment_dashboard.json data/environment_official.csv data/environment_official.json data/environment_satellite.csv data/environment_satellite.json data/pm25_district_2015_2024.csv data/pm25_district_2015_2024.json data/historical_context.csv data/historical_context.json data/admin_crosswalk.json _site/data/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v5.0.1
