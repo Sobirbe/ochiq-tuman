@@ -26,7 +26,7 @@ def main():
     header=headers[0]; idx=header.index("2010")
     matches=[r for r in p.rows if len(r)==len(header) and r[0]=="Nukus shahri"]
     if len(matches)!=1: raise ValueError("Population reference row missing or ambiguous")
-    value=Decimal(matches[0][idx])*1000
+    value=Decimal(matches[0][idx].replace("\u00a0","").replace(" ","").replace(",","."))*1000
     with open("data/SIAT_long.csv",encoding="utf-8-sig") as f:
         baseline=[r for r in csv.DictReader(f) if r["soato_code"]=="1735401" and r["year"]=="2010" and r["indicator_id"]=="population"]
     assert len(baseline)==1
