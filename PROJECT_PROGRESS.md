@@ -14,3 +14,10 @@
 - Validate boundaries and historical crosswalks.
 - Implement profile API and interactive maps.
 - Configure tests, refresh workflows and deployment.
+
+## 2026-12-22 — Phase 6.7.6
+- Offline run 51069299094 passed; pinned source archive 17550016034 verified.
+- 18 raw series, 206 matching codes per series, 56,856 raw observations.
+- 17 formulas reproduced: 27547 exact, 24160 rounding-compatible, zero reported differences or baseline omissions; 3 new candidates (water, retail, services).
+- Not yet certified for publication: independently verify source units (especially beds and age65), historical zero placeholders, and three new candidates. Baseline unchanged.
+- Next: metadata/unit audit, then guarded update pipeline; Phase 7 reuse Ochiq Mahalla PM2.5 (2015–2024) and discover official ecological series.
