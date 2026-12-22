@@ -12,7 +12,10 @@ def load(path):
                 raise ValueError(f"Duplicate observation: {k}")
             if not k[0].isdigit() or not k[1].isdigit() or not k[2]:
                 raise ValueError(f"Invalid observation key: {k}")
-            if r["source_type"] != "SIAT" or not r["source_url"].startswith("https://siat.stat.uz/data/"):
+            urls = r["source_url"].split()
+            if r["source_type"] not in ("SIAT", "SIAT derived") or not urls or not all(
+                u.startswith("https://siat.stat.uz/data/") for u in urls
+            ):
                 raise ValueError(f"Unverified source: {k}")
             try:
                 v = Decimal(r["value"]) if r["value"].strip() else None
