@@ -1,0 +1,52 @@
+name: SIAT offline validation
+on:
+  push:
+    paths:
+      - '.github/workflows/siat-offline-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Retrieve pinned successful source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build
+          gh api repos/${{ github.repository }}/actions/artifacts/17550016034/zip > build/source.zip
+          echo '946cab50a154b5336dd23eea63cafec476efa803712899633e93ef29628e4ca4  build/source.zip' | sha256sum -c -
+          unzip -q build/source.zip -d build/reused
+          python - <<'PY'
+          import pathlib, shutil, json, hashlib
+          root=pathlib.Path("build/reused")
+          manifests=list(root.rglob("manifest.json"))
+          assert len(manifests)==1
+          manifest=manifests[0]
+          dest=pathlib.Path("build/siat_raw")
+          dest.mkdir(exist_ok=True)
+          rows=json.loads(manifest.read_text())
+          assert len(rows)==18 and all(r["status"]=="downloaded" for r in rows)
+          for r in rows:
+              p=manifest.parent/(str(r["id"])+".json")
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==r["sha256"]
+              shutil.copyfile(p,dest/p.name)
+          shutil.copyfile(manifest,dest/"manifest.json")
+          PY
+      - run: python scripts/audit_siat_schema.py
+      - run: python scripts/normalize_siat.py
+      - run: python scripts/recalculate_siat.py
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: siat-offline-validation
+          path: |
+            build/siat_schema_audit.json
+            build/siat_normalized.csv
+            build/siat_normalization_report.json
+            build/siat_recalculated.csv
+            build/siat_recalculation_report.json
