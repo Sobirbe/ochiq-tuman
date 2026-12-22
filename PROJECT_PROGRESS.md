@@ -1,23 +1,70 @@
 # Ochiq Tuman — project progress
 
-## Repository initialization
-- Preserve the Milestone 3 research archive as the import baseline; import and verify before publishing any statistics.
-- Use National Statistics Agency (stat.uz / SIAT) as authority for administrative units and changes.
-- Join observations by SOATO and reference year; preserve original codes and source provenance.
-- Validate district polygons independently; never substitute points for boundaries.
-- District profile: centered name, population, territory, population density, district GRP per capita where officially available, current temperature and PM2.5 with timestamps.
-- Missing values must remain null; never substitute regional GRP for district GRP.
-- Languages: Uzbek Latin, Uzbek Cyrillic, English, Russian.
+Live site: https://sobirbe.github.io/ochiq-tuman/ (GitHub Pages, deployed
+from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
+`docs/GAPS.md`. Indicator registry: `data/indicator_registry.json`.
 
-## Pending
-- Import research archive and verify counts/checksums.
-- Validate boundaries and historical crosswalks.
-- Implement profile API and interactive maps.
-- Configure tests, refresh workflows and deployment.
+## Principles
 
-## 2026-12-22 — Phase 6.7.6
+- National Statistics Agency (stat.uz / SIAT) is the authority for
+  administrative units and changes; observations join by SOATO and year,
+  preserving original codes and source provenance.
+- Missing values remain null, never zero; regional GRP is never substituted
+  for district GRP (district GRP is not published — see `docs/GAPS.md`).
+- Every indicator carries a spatial-support class; regional/national figures
+  are context, never copied into districts. See `docs/ROADMAP.md`.
+- Languages: O‘zbekcha (Latin), Ўзбекча (Cyrillic), Qaraqalpaqsha, Русский,
+  English. Karakalpak labels await native review (Phase 13.1).
+- "Implemented" = built, comprehensive browser/mobile testing still owed.
+  "Verified"/"Completed" only after checks have actually run.
+
+## Phase status
+
+| Phase | Development area | Status |
+|---|---|---|
+| 1.0 | District-level database foundation | Completed |
+| 1.1 | Official SIAT data collection | Completed |
+| 1.2 | Administrative classification and SOATO codes | Completed |
+| 1.3 | District boundary preparation | Completed |
+| 2.0 | Website and GitHub Pages infrastructure | Completed |
+| 2.3 | Interactive district maps | Implemented |
+| 2.4 | Territory and population density | Implemented |
+| 3.0 | Current weather and PM2.5 | Implemented |
+| 4.0 | Historical visualization and district comparison | Implemented |
+| 5.0 | Five-language interface | Refinement in progress |
+| 5.2 | GitHub infrastructure modernization | Completed |
+| 6.0–6.6 | Automated SIAT retrieval infrastructure | Completed |
+| 6.7 | Statistical normalization and reproducibility | Verified |
+| 6.8 | Automated statistical update pipeline | Implemented |
+| 6.8.1 | Update staging and regression testing | Review in progress |
+| 7.0–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
+
+Implemented website features still require comprehensive browser and mobile
+testing.
+
+## Log
+
+### 2026-12-22 — Phase 6.7.6
 - Offline run 51069299094 passed; pinned source archive 17550016034 verified.
 - 18 raw series, 206 matching codes per series, 56,856 raw observations.
-- 17 formulas reproduced: 27547 exact, 24160 rounding-compatible, zero reported differences or baseline omissions; 3 new candidates (water, retail, services).
-- Not yet certified for publication: independently verify source units (especially beds and age65), historical zero placeholders, and three new candidates. Baseline unchanged.
-- Next: metadata/unit audit, then guarded update pipeline; Phase 7 reuse Ochiq Mahalla PM2.5 (2015–2024) and discover official ecological series.
+- 17 formulas reproduced: 27547 exact, 24160 rounding-compatible, zero
+  reported differences or baseline omissions; 3 new candidates (water,
+  retail, services).
+- Not yet certified for publication: independently verify source units
+  (especially beds and age65), historical zero placeholders, and three new
+  candidates. Baseline unchanged.
+
+### 2026-12-22 — Foundations slice (5.0 refinement, registry, roadmap)
+- `docs/ROADMAP.md` (23 remaining phases retained) and `docs/GAPS.md` added.
+- `data/indicator_registry.json`: 17 SIAT core indicators + current
+  temperature/PM2.5 context indicators (GRP per capita removed from the
+  headline set; gaps register only), with tier, spatial-support class,
+  polarity, source, computed coverage and five-language labels.
+- Language refinement: fixed mismatched/untranslated strings, localised
+  numbers/dates across profile, history and map, `?lang=` URL state with
+  localStorage persistence, localised aria labels and page titles.
+- `scripts/check_site.py` added (registry, translations, links, IDs, CSV
+  headers).
+- 6.8.1 review: staging script reviewed; findings in the PR description.
+- Next: Phase 7.0 historical air pollution (Ochiq Mahalla PM2.5, 2015–2024)
+  after provenance/aggregation/licence verification.

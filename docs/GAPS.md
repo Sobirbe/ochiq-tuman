@@ -1,0 +1,22 @@
+# Gaps register
+
+Indicators that are not published here, and why. A gap is documented, never
+filled by invention, interpolation or a substituted regional value. In the UI
+these show as "not published", never zero.
+
+| Indicator | Theme | Where it exists | Why not published | Roadmap |
+|---|---|---|---|---|
+| District GRP / GRP per capita | Economy | Regional (viloyat) level | Not published at district level; regional GRP must never be substituted for district GRP | 8.2 if an official district series appears |
+| Historical PM2.5 district series | Environment | Ochiq Mahalla data, 2015–2024 | Provenance, spatial unit, aggregation to districts, licence and comparability with current Open-Meteo values not yet verified | 7.0 |
+| Official ecological indicators | Environment | SIAT (to be inventoried) | District-level series not yet collected/verified | 7.1 |
+| NDVI / land cover / surface water | Environment | Satellite grids (Sentinel, Landsat, MODIS, WorldCover, JRC) | Aggregation method, resolution, licence and uncertainty not yet defined | 7.2 |
+| District budgets | Public finance | Official budget publications | Not yet collected at district level with execution/allocation distinction | 9.0 |
+| District names in Uzbek Cyrillic, Karakalpak (Latin/Cyrillic), Russian, English | Reference | Various official sources | Not yet sourced and verified per SOATO code; unverified names are left blank, never invented | 5.0 / 13.1 |
+| Formal indicator definitions in five languages | Reference | — | Registry records mark `definition_status: pending`; Karakalpak labels await native review | 13.1 |
+| Supplementary mixed-source observations (8,296) | Various | Local research database | Provider-specific reuse terms not verified; see `docs/DATA_POLICY.md` | When terms verified |
+| Emissions inventories, groundwater, biodiversity at district level | Environment | Regional/national or basin level | No honest district split; publish at native geography as regional/national context if at all | 7.1–7.2 assessment |
+
+Admission test for closing a gap: district granularity or an honest
+spatial-support class, identifiable source and licence, definition and unit,
+stated coverage, an update path, five-language labels or a marked translation
+gap. See `docs/ROADMAP.md`.

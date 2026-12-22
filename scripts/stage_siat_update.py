@@ -14,6 +14,7 @@ for r in rows:
     k=key(r)
     if k in seen or k[0] not in codes or k[2] not in indicators: raise ValueError(k)
     seen.add(k)
+    if not r["candidate"].strip(): raise ValueError(("blank candidate",k))
     v=Decimal(r["candidate"])
     if not v.is_finite(): raise ValueError(k)
     status=r["status"]
@@ -23,6 +24,7 @@ for r in rows:
     if status in ("different","new"): changes.append(r)
 missing=sorted(old.keys()-seen)
 report={"baseline_sha256":hashlib.sha256(baseline.read_bytes()).hexdigest(),"counts":dict(counts),"missing_baseline":missing,"review_required":changes,"publication_authorized":False}
+Path("build").mkdir(exist_ok=True)
 Path("build/siat_update_review.json").write_text(json.dumps(report,indent=2))
 print(json.dumps({"counts":dict(counts),"missing":len(missing),"publication_authorized":False}))
 print(json.dumps({"candidate_preview":changes[:20],"preview_truncated":len(changes)>20},ensure_ascii=False))

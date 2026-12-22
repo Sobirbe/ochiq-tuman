@@ -6,4 +6,4 @@ Baseline: 206 units; 51,707 official observations; 8,296 supplementary observati
 
 Architecture: local SQLite research database, reproducible Python exports, static JSON/GeoJSON on GitHub Pages. Publish only explicitly approved tables; do not commit the full mixed-source database. District boundaries require separate provenance and licence checks.
 
-Status: official data reuse policy verified; data upload and deployment pending.
+Status: official data reuse policy verified; approved SIAT tables published and deployed at https://sobirbe.github.io/ochiq-tuman/. Supplementary data remain unpublished until provider terms are verified.

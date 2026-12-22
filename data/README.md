@@ -8,4 +8,4 @@ Imported 2026-12-22. All three Git blob hashes independently matched the origina
 | SIAT_panel.csv | 678880821169e13a4d1ab95157fbe09069266f5d |
 | SIAT_dictionary.csv | e47f378e52a5ceea3eab5c5ac3195d460190df90 |
 
-Source: National Statistics Agency of Uzbekistan, SIAT (https://siat.stat.uz/). Preserve source attribution and distinguish derived indicators from direct observations. Supplementary mixed-source data excluded. Phase 1.2 complete; next phase: validated district boundaries and SOATO mapping. No website deployment yet.
+Source: National Statistics Agency of Uzbekistan, SIAT (https://siat.stat.uz/). Preserve source attribution and distinguish derived indicators from direct observations. Supplementary mixed-source data excluded. Website deployed at https://sobirbe.github.io/ochiq-tuman/ (GitHub Pages). `indicator_registry.json` documents every published indicator (tier, spatial-support class, source, coverage, labels); see `docs/ROADMAP.md` and `docs/GAPS.md`.
