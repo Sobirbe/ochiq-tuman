@@ -1,0 +1,22 @@
+(()=>{const langs=[["uz","Özbekça"],["cy","Ўзбекча"],["en","English"],["ru","Русский"]],rows=[
+["Tarixiy ma’lumotlar · Historical Explorer","Tarixiy ma’lumotlar","Тарихий маълумотлар","Historical Explorer","Исторические данные"],
+["Historical Data Explorer","Tarixiy ma’lumotlar","Тарихий маълумотлар","Historical Data Explorer","Исторические данные"],
+["Tumanlar xaritasi","Tumanlar xaritasi","Туманлар харитаси","District map","Карта районов"],
+["Indicator","Ko‘rsatkich","Кўрсаткич","Indicator","Показатель"],
+["District","Tuman","Туман","District","Район"],
+["Compare with","Taqqoslash","Таққослаш","Compare with","Сравнить с"],
+["From","Boshlanish yili","Бошланиш йили","From","С года"],
+["To","Yakuniy yil","Якуний йил","To","По год"],
+["Download CSV","CSV yuklab olish","Скачать CSV","Download CSV","Скачать CSV"],
+["Aholi soni","Aholi soni","Аҳоли сони","Population","Население"],
+["Hudud maydoni","Hudud maydoni","Ҳудуд майдони","Territory","Площадь"],
+["Aholi zichligi","Aholi zichligi","Аҳоли зичлиги","Population density","Плотность населения"],
+["YAHM jon boshiga","YAHM jon boshiga","ЯҲМ жон бошига","GRP per capita","ВРП на душу населения"],
+["Harorat","Harorat","Ҳарорат","Temperature","Температура"],
+["PM2.5","PM2.5","PM2.5","PM2.5","PM2.5"],
+["Ma’lumot yo‘q","Ma’lumot yo‘q","Маълумот йўқ","No data","Нет данных"],
+["None","Yo‘q","Йўқ","None","Нет"],
+["Year","Yil","Йил","Year","Год"],
+["Tuman xaritasini ochish","Tuman xaritasini ochish","Туман харитасини очиш","Open district map","Открыть карту района"],
+["Official SIAT district statistics · missing observations are not zero.","SIAT rasmiy tuman statistikasi · mavjud bo‘lmagan qiymatlar nol emas.","SIAT расмий туман статистикаси · мавжуд бўлмаган қийматлар нол эмас.","Official SIAT district statistics · missing observations are not zero.","Официальная районная статистика SIAT · пропуски не равны нулю."]];
+const lookup=new Map();for(const row of rows)for(const v of row)lookup.set(v,row);let lang;try{lang=localStorage.getItem("ot-language")}catch{}if(!langs.some(x=>x[0]===lang))lang="uz";const originals=new WeakMap();function translate(){document.documentElement.lang=lang==="cy"?"uz-Cyrl":lang;const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.parentElement.closest("script,style,svg,#ot-language"))continue;const t=n.nodeValue.trim(),old=originals.get(n),row=lookup.get(t)||old;if(!row)continue;originals.set(n,row);const v=row[1+langs.findIndex(x=>x[0]===lang)];if(t!==v)n.nodeValue=n.nodeValue.replace(t,v)}}const bar=document.createElement("div");bar.style.cssText="display:flex;justify-content:flex-end;padding:12px";const select=document.createElement("select");select.id="ot-language";select.setAttribute("aria-label","Language");for(const [v,t] of langs){const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o)}select.value=lang;bar.append(select);document.body.prepend(bar);select.onchange=()=>{lang=select.value;try{localStorage.setItem("ot-language",lang)}catch{}translate()};translate();let scheduled=false;new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;translate()})}}).observe(document.body,{childList:true,subtree:true,characterData:true})})();
