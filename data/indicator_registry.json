@@ -1,688 +1,724 @@
 {
-  "schema_version": 1,
-  "generated": "2026-12-22",
-  "district_universe": 206,
-  "spatial_support_classes": [
-    "district_measured",
-    "district_aggregated_grid",
-    "point_station",
-    "regional_context",
-    "national_context"
-  ],
-  "tiers": [
-    "core",
-    "extended",
-    "context",
-    "document"
-  ],
-  "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md.",
-  "indicators": [
-    {
-      "indicator_id": "population",
-      "theme": "demography",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "people",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/"
-      ],
-      "calculation": "1000 × 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3381,
-        "years": [
-          2010,
-          2026
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Aholi soni",
-        "uz-Cyrl": "Аҳоли сони",
-        "kaa": "Turaqlı xalıq sanı",
-        "ru": "Постоянное население",
-        "en": "Resident population"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "births_rate",
-      "theme": "demography",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "per 1,000",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/",
-        "https://siat.stat.uz/data/223/"
-      ],
-      "calculation": "223 / 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Tug‘ilish (1000 kishiga)",
-        "uz-Cyrl": "Туғилиш (1000 кишига)",
-        "kaa": "1000 adamǵa tuwılıw",
-        "ru": "Рождаемость на 1000",
-        "en": "Births per 1,000"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "net_migration",
-      "theme": "demography",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "per 1,000",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/"
-      ],
-      "calculation": "(238 − 239) / 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Migratsiya saldosi (1000 kishiga)",
-        "uz-Cyrl": "Миграция сальдоси (1000 кишига)",
-        "kaa": "1000 adamǵa migraciya saldosı",
-        "ru": "Сальдо миграции на 1000",
-        "en": "Net migration per 1,000"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "age65_share",
-      "theme": "demography",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "%",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/",
-        "https://siat.stat.uz/data/1191/"
-      ],
-      "calculation": "0.1 × 1191 / 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3381,
-        "years": [
-          2010,
-          2026
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "65 yosh va undan katta (%)",
-        "uz-Cyrl": "65 ёш ва ундан катта (%)",
-        "kaa": "65 jastan joqarı (%)",
-        "ru": "Население 65+ (%)",
-        "en": "Residents aged 65+"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "kids_3_5",
-      "theme": "demography",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "people",
-      "polarity": "neutral",
-      "quality_flag": "official",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/2838/"
-      ],
-      "calculation": "2838",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3381,
-        "years": [
-          2010,
-          2026
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "3–5 yoshli bolalar",
-        "uz-Cyrl": "3–5 ёшли болалар",
-        "kaa": "3–5 jastaǵı balalar",
-        "ru": "Дети 3–5 лет",
-        "en": "Children aged 3–5"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "kids_7_13",
-      "theme": "demography",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "people",
-      "polarity": "neutral",
-      "quality_flag": "official",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/2837/"
-      ],
-      "calculation": "2837",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3381,
-        "years": [
-          2010,
-          2026
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "7–13 yoshli bolalar",
-        "uz-Cyrl": "7–13 ёшли болалар",
-        "kaa": "7–13 jastaǵı balalar",
-        "ru": "Дети 7–13 лет",
-        "en": "Children aged 7–13"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "unemployment",
-      "theme": "labour",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "%",
-      "polarity": "higher_worse",
-      "quality_flag": "official",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/1875/"
-      ],
-      "calculation": "1875",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Ishsizlik (%)",
-        "uz-Cyrl": "Ишсизлик (%)",
-        "kaa": "Jumıssızlıq (%)",
-        "ru": "Безработица (%)",
-        "en": "Unemployment rate"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "employed",
-      "theme": "labour",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "people",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/567/"
-      ],
-      "calculation": "1000 × 567",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Band aholi",
-        "uz-Cyrl": "Банд аҳоли",
-        "kaa": "Bánt xalıq",
-        "ru": "Занятое население",
-        "en": "Employment"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "wage",
-      "theme": "economy",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "UZS",
-      "polarity": "higher_better",
-      "quality_flag": "official",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/500/"
-      ],
-      "calculation": "500",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 1824,
-        "years": [
-          2017,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Oylik ish haqi (so‘m)",
-        "uz-Cyrl": "Ойлик иш ҳақи (сўм)",
-        "kaa": "Orta aylıq is haqı",
-        "ru": "Средняя месячная зарплата",
-        "en": "Average monthly wage"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "enterprises_rate",
-      "theme": "economy",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "per 1,000",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/",
-        "https://siat.stat.uz/data/256/"
-      ],
-      "calculation": "256 / 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3381,
-        "years": [
-          2010,
-          2026
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Faol korxonalar (1000 kishiga)",
-        "uz-Cyrl": "Фаол корхоналар (1000 кишига)",
-        "kaa": "1000 adamǵa belsendi kárxanalar",
-        "ru": "Действующие предприятия на 1000",
-        "en": "Active enterprises per 1,000"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "new_firms_rate",
-      "theme": "economy",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "per 1,000",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/",
-        "https://siat.stat.uz/data/259/"
-      ],
-      "calculation": "259 / 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Yangi korxonalar (1000 kishiga)",
-        "uz-Cyrl": "Янги корхоналар (1000 кишига)",
-        "kaa": "1000 adamǵa jańa kárxanalar",
-        "ru": "Новые предприятия на 1000",
-        "en": "New firms per 1,000"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "doctors_rate",
-      "theme": "health",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "per 10,000",
-      "polarity": "higher_better",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/",
-        "https://siat.stat.uz/data/2846/"
-      ],
-      "calculation": "10 × 2846 / 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Shifokorlar (10000 kishiga)",
-        "uz-Cyrl": "Шифокорлар (10000 кишига)",
-        "kaa": "10000 adamǵa shıpakerler",
-        "ru": "Врачи на 10000",
-        "en": "Doctors per 10,000"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "beds_rate",
-      "theme": "health",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "per 10,000",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/246/",
-        "https://siat.stat.uz/data/1432/"
-      ],
-      "calculation": "10000 × 1432 / 246",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Shifoxona o‘rinlari (10000 kishiga)",
-        "uz-Cyrl": "Шифохона ўринлари (10000 кишига)",
-        "kaa": "10000 adamǵa emlewxana orınları",
-        "ru": "Больничные койки на 10000",
-        "en": "Hospital beds per 10,000"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "outpatient",
-      "theme": "health",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "facilities",
-      "polarity": "neutral",
-      "quality_flag": "official",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/1362/"
-      ],
-      "calculation": "1362",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3175,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Ambulatoriya muassasalari",
-        "uz-Cyrl": "Амбулатория муассасалари",
-        "kaa": "Ambulatoriya mákemeleri",
-        "ru": "Амбулаторные учреждения",
-        "en": "Outpatient facilities"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "water_share",
-      "theme": "infrastructure",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "%",
-      "polarity": "higher_better",
-      "quality_flag": "official",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/2631/"
-      ],
-      "calculation": "2631",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3174,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Suv ta’minoti (%)",
-        "uz-Cyrl": "Сув таъминоти (%)",
-        "kaa": "Suw menen támiyinlew (%)",
-        "ru": "Жильё с водоснабжением (%)",
-        "en": "Dwellings with water supply"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "retail_pc",
-      "theme": "economy",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "UZS",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/2706/"
-      ],
-      "calculation": "1000 × 2706",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 3174,
-        "years": [
-          2010,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Chakana savdo (jon boshiga, so‘m)",
-        "uz-Cyrl": "Чакана савдо (жон бошига, сўм)",
-        "kaa": "Jan basına usaqlap sawda",
-        "ru": "Розничный оборот на душу населения",
-        "en": "Retail turnover per capita"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "services_pc",
-      "theme": "economy",
-      "tier": "core",
-      "spatial_support": "district_measured",
-      "unit": "UZS",
-      "polarity": "neutral",
-      "quality_flag": "derived",
-      "source": "SIAT — National Statistics Agency of Uzbekistan",
-      "source_urls": [
-        "https://siat.stat.uz/data/3414/"
-      ],
-      "calculation": "1000 × 3414",
-      "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
-      "coverage": {
-        "districts_with_data": 206,
-        "districts_total": 206,
-        "observations": 1230,
-        "years": [
-          2020,
-          2025
-        ]
-      },
-      "update_frequency": "annual (SIAT publication cycle)",
-      "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
-      "labels": {
-        "uz-Latn": "Xizmatlar (jon boshiga, so‘m)",
-        "uz-Cyrl": "Хизматлар (жон бошига, сўм)",
-        "kaa": "Jan basına bazar xızmetleri",
-        "ru": "Рыночные услуги на душу населения",
-        "en": "Market services per capita"
-      },
-      "definition": null,
-      "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
-    },
-    {
-      "indicator_id": "temperature_current",
-      "theme": "environment",
-      "tier": "context",
-      "spatial_support": "point_station",
-      "spatial_support_note": "Open-Meteo modelled grid value at the district reference coordinates; not a station measurement and not a district mean.",
-      "unit": "°C",
-      "polarity": "neutral",
-      "quality_flag": "modelled",
-      "source": "Open-Meteo",
-      "source_urls": [
-        "https://api.open-meteo.com/v1/forecast"
-      ],
-      "calculation": "current=temperature_2m at district reference coordinates",
-      "licence": "Open-Meteo terms; attribution shown in UI",
-      "coverage": {
-        "districts_with_data": null,
-        "districts_total": 206,
-        "observations": null,
-        "years": null
-      },
-      "update_frequency": "real-time (10-minute client cache)",
-      "update_path": "Live API call from district profile; no stored series",
-      "labels": {
-        "uz-Latn": "Harorat",
-        "uz-Cyrl": "Ҳарорат",
-        "kaa": "Temperatura",
-        "ru": "Температура",
-        "en": "Temperature"
-      },
-      "definition": null,
-      "definition_status": "pending — Phase 7.3 environmental dashboard"
-    },
-    {
-      "indicator_id": "pm25_current",
-      "theme": "environment",
-      "tier": "context",
-      "spatial_support": "point_station",
-      "spatial_support_note": "Open-Meteo air-quality modelled grid value at the district reference coordinates; not a station measurement and not a district mean. Historical district series is Roadmap Phase 7.0.",
-      "unit": "µg/m³",
-      "polarity": "higher_worse",
-      "quality_flag": "modelled",
-      "source": "Open-Meteo Air Quality",
-      "source_urls": [
-        "https://air-quality-api.open-meteo.com/v1/air-quality"
-      ],
-      "calculation": "current=pm2_5 at district reference coordinates",
-      "licence": "Open-Meteo terms; attribution shown in UI",
-      "coverage": {
-        "districts_with_data": null,
-        "districts_total": 206,
-        "observations": null,
-        "years": null
-      },
-      "update_frequency": "real-time (10-minute client cache)",
-      "update_path": "Live API call from district profile; no stored series",
-      "labels": {
-        "uz-Latn": "PM2.5",
-        "uz-Cyrl": "PM2.5",
-        "kaa": "PM2.5",
-        "ru": "PM2.5",
-        "en": "PM2.5"
-      },
-      "definition": null,
-      "definition_status": "pending — Phase 7.0/7.3"
-    }
-  ]
+ "schema_version": 1,
+ "generated": "2026-12-22",
+ "district_universe": 206,
+ "spatial_support_classes": [
+  "district_measured",
+  "district_aggregated_grid",
+  "point_station",
+  "regional_context",
+  "national_context"
+ ],
+ "tiers": [
+  "core",
+  "extended",
+  "context",
+  "document"
+ ],
+ "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md.",
+ "indicators": [
+  {
+   "indicator_id": "population",
+   "theme": "demography",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "people",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/"
+   ],
+   "calculation": "1000 × 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3381,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Aholi soni",
+    "uz-Cyrl": "Аҳоли сони",
+    "kaa": "Turaqlı xalıq sanı",
+    "ru": "Постоянное население",
+    "en": "Resident population"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "births_rate",
+   "theme": "demography",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "per 1,000",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/",
+    "https://siat.stat.uz/data/223/"
+   ],
+   "calculation": "223 / 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Tug‘ilish (1000 kishiga)",
+    "uz-Cyrl": "Туғилиш (1000 кишига)",
+    "kaa": "1000 adamǵa tuwılıw",
+    "ru": "Рождаемость на 1000",
+    "en": "Births per 1,000"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "net_migration",
+   "theme": "demography",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "per 1,000",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/"
+   ],
+   "calculation": "(238 − 239) / 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Migratsiya saldosi (1000 kishiga)",
+    "uz-Cyrl": "Миграция сальдоси (1000 кишига)",
+    "kaa": "1000 adamǵa migraciya saldosı",
+    "ru": "Сальдо миграции на 1000",
+    "en": "Net migration per 1,000"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "age65_share",
+   "theme": "demography",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/",
+    "https://siat.stat.uz/data/1191/"
+   ],
+   "calculation": "0.1 × 1191 / 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3381,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "65 yosh va undan katta (%)",
+    "uz-Cyrl": "65 ёш ва ундан катта (%)",
+    "kaa": "65 jastan joqarı (%)",
+    "ru": "Население 65+ (%)",
+    "en": "Residents aged 65+"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "kids_3_5",
+   "theme": "demography",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "people",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2838/"
+   ],
+   "calculation": "2838",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3381,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "3–5 yoshli bolalar",
+    "uz-Cyrl": "3–5 ёшли болалар",
+    "kaa": "3–5 jastaǵı balalar",
+    "ru": "Дети 3–5 лет",
+    "en": "Children aged 3–5"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "kids_7_13",
+   "theme": "demography",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "people",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2837/"
+   ],
+   "calculation": "2837",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3381,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "7–13 yoshli bolalar",
+    "uz-Cyrl": "7–13 ёшли болалар",
+    "kaa": "7–13 jastaǵı balalar",
+    "ru": "Дети 7–13 лет",
+    "en": "Children aged 7–13"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "unemployment",
+   "theme": "labour",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_worse",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1875/"
+   ],
+   "calculation": "1875",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Ishsizlik (%)",
+    "uz-Cyrl": "Ишсизлик (%)",
+    "kaa": "Jumıssızlıq (%)",
+    "ru": "Безработица (%)",
+    "en": "Unemployment rate"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "employed",
+   "theme": "labour",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "people",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/567/"
+   ],
+   "calculation": "1000 × 567",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Band aholi",
+    "uz-Cyrl": "Банд аҳоли",
+    "kaa": "Bánt xalıq",
+    "ru": "Занятое население",
+    "en": "Employment"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "wage",
+   "theme": "economy",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "UZS",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/500/"
+   ],
+   "calculation": "500",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 1824,
+    "years": [
+     2017,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Oylik ish haqi (so‘m)",
+    "uz-Cyrl": "Ойлик иш ҳақи (сўм)",
+    "kaa": "Orta aylıq is haqı",
+    "ru": "Средняя месячная зарплата",
+    "en": "Average monthly wage"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "enterprises_rate",
+   "theme": "economy",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "per 1,000",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/",
+    "https://siat.stat.uz/data/256/"
+   ],
+   "calculation": "256 / 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3381,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Faol korxonalar (1000 kishiga)",
+    "uz-Cyrl": "Фаол корхоналар (1000 кишига)",
+    "kaa": "1000 adamǵa belsendi kárxanalar",
+    "ru": "Действующие предприятия на 1000",
+    "en": "Active enterprises per 1,000"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "new_firms_rate",
+   "theme": "economy",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "per 1,000",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/",
+    "https://siat.stat.uz/data/259/"
+   ],
+   "calculation": "259 / 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Yangi korxonalar (1000 kishiga)",
+    "uz-Cyrl": "Янги корхоналар (1000 кишига)",
+    "kaa": "1000 adamǵa jańa kárxanalar",
+    "ru": "Новые предприятия на 1000",
+    "en": "New firms per 1,000"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "doctors_rate",
+   "theme": "health",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "per 10,000",
+   "polarity": "higher_better",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/",
+    "https://siat.stat.uz/data/2846/"
+   ],
+   "calculation": "10 × 2846 / 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Shifokorlar (10000 kishiga)",
+    "uz-Cyrl": "Шифокорлар (10000 кишига)",
+    "kaa": "10000 adamǵa shıpakerler",
+    "ru": "Врачи на 10000",
+    "en": "Doctors per 10,000"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "beds_rate",
+   "theme": "health",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "per 10,000",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/246/",
+    "https://siat.stat.uz/data/1432/"
+   ],
+   "calculation": "10000 × 1432 / 246",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Shifoxona o‘rinlari (10000 kishiga)",
+    "uz-Cyrl": "Шифохона ўринлари (10000 кишига)",
+    "kaa": "10000 adamǵa emlewxana orınları",
+    "ru": "Больничные койки на 10000",
+    "en": "Hospital beds per 10,000"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "outpatient",
+   "theme": "health",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "facilities",
+   "polarity": "neutral",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/1362/"
+   ],
+   "calculation": "1362",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3175,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Ambulatoriya muassasalari",
+    "uz-Cyrl": "Амбулатория муассасалари",
+    "kaa": "Ambulatoriya mákemeleri",
+    "ru": "Амбулаторные учреждения",
+    "en": "Outpatient facilities"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "water_share",
+   "theme": "infrastructure",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "official",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2631/"
+   ],
+   "calculation": "2631",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3174,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Suv ta’minoti (%)",
+    "uz-Cyrl": "Сув таъминоти (%)",
+    "kaa": "Suw menen támiyinlew (%)",
+    "ru": "Жильё с водоснабжением (%)",
+    "en": "Dwellings with water supply"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "retail_pc",
+   "theme": "economy",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "UZS",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/2706/"
+   ],
+   "calculation": "1000 × 2706",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 3174,
+    "years": [
+     2010,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Chakana savdo (jon boshiga, so‘m)",
+    "uz-Cyrl": "Чакана савдо (жон бошига, сўм)",
+    "kaa": "Jan basına usaqlap sawda",
+    "ru": "Розничный оборот на душу населения",
+    "en": "Retail turnover per capita"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "services_pc",
+   "theme": "economy",
+   "tier": "core",
+   "spatial_support": "district_measured",
+   "unit": "UZS",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "SIAT — National Statistics Agency of Uzbekistan",
+   "source_urls": [
+    "https://siat.stat.uz/data/3414/"
+   ],
+   "calculation": "1000 × 3414",
+   "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 1230,
+    "years": [
+     2020,
+     2025
+    ]
+   },
+   "update_frequency": "annual (SIAT publication cycle)",
+   "update_path": "Automated SIAT retrieval + staging review (Phases 6.0–6.8.1); publish only after review",
+   "labels": {
+    "uz-Latn": "Xizmatlar (jon boshiga, so‘m)",
+    "uz-Cyrl": "Хизматлар (жон бошига, сўм)",
+    "kaa": "Jan basına bazar xızmetleri",
+    "ru": "Рыночные услуги на душу населения",
+    "en": "Market services per capita"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "temperature_current",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "point_station",
+   "spatial_support_note": "Open-Meteo modelled grid value at the district reference coordinates; not a station measurement and not a district mean.",
+   "unit": "°C",
+   "polarity": "neutral",
+   "quality_flag": "modelled",
+   "source": "Open-Meteo",
+   "source_urls": [
+    "https://api.open-meteo.com/v1/forecast"
+   ],
+   "calculation": "current=temperature_2m at district reference coordinates",
+   "licence": "Open-Meteo terms; attribution shown in UI",
+   "coverage": {
+    "districts_with_data": null,
+    "districts_total": 206,
+    "observations": null,
+    "years": null
+   },
+   "update_frequency": "real-time (10-minute client cache)",
+   "update_path": "Live API call from district profile; no stored series",
+   "labels": {
+    "uz-Latn": "Harorat",
+    "uz-Cyrl": "Ҳарорат",
+    "kaa": "Temperatura",
+    "ru": "Температура",
+    "en": "Temperature"
+   },
+   "definition": null,
+   "definition_status": "pending — Phase 7.3 environmental dashboard"
+  },
+  {
+   "indicator_id": "pm25_current",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "point_station",
+   "spatial_support_note": "Open-Meteo air-quality modelled grid value at the district reference coordinates; not a station measurement and not a district mean. Historical district series is Roadmap Phase 7.0.",
+   "unit": "µg/m³",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "Open-Meteo Air Quality",
+   "source_urls": [
+    "https://air-quality-api.open-meteo.com/v1/air-quality"
+   ],
+   "calculation": "current=pm2_5 at district reference coordinates",
+   "licence": "Open-Meteo terms; attribution shown in UI",
+   "coverage": {
+    "districts_with_data": null,
+    "districts_total": 206,
+    "observations": null,
+    "years": null
+   },
+   "update_frequency": "real-time (10-minute client cache)",
+   "update_path": "Live API call from district profile; no stored series",
+   "labels": {
+    "uz-Latn": "PM2.5",
+    "uz-Cyrl": "PM2.5",
+    "kaa": "PM2.5",
+    "ru": "PM2.5",
+    "en": "PM2.5"
+   },
+   "definition": null,
+   "definition_status": "pending — Phase 7.0/7.3"
+  },
+  {
+   "indicator_id": "pm25_exposure_population_weighted",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "spatial_support_note": "Population-weighted mean of mahalla annual PM2.5 (ACAG ~1km grid aggregated to mahallas in Ochiq Mahalla). Namangan city + Namangan district published as one combined group (1714401+1714212), never split. Not comparable with pm25_current (Open-Meteo/CAMS hourly); do not splice.",
+   "unit": "µg/m³",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "ACAG V6.GL.03 satellite-derived surface PM2.5 (Shen et al., Washington University in St. Louis) via Sobirbe/ochiq-mahalla; weights GHSL GHS-POP 2025 modelled mahalla population, fixed all years",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla/blob/main/research/air_quality/README.md"
+   ],
+   "calculation": "sum(GHSL2025 pop_i * mahalla PM2.5_i)/sum(pop_i) per district-year; scripts/build_pm25_district.py",
+   "licence": "CC BY 4.0 (ACAG, attribution required; exact citation/DOI unverified)",
+   "coverage": {
+    "districts_with_data": 204,
+    "district_groups": 205,
+    "districts_total": 206,
+    "observations": 2050,
+    "years": [
+     2015,
+     2024
+    ]
+   },
+   "update_frequency": "annual, when ACAG/Ochiq Mahalla refresh",
+   "update_path": "rerun scripts/build_pm25_district.py with refreshed Ochiq Mahalla inputs",
+   "labels": {
+    "uz-Latn": "PM2.5 ta’siri (aholi bilan vaznlangan)",
+    "uz-Cyrl": "PM2.5 таъсири (аҳоли билан вазнланган)",
+    "kaa": "PM2.5 tásiri (xalıq penen salmaqlanǵan)",
+    "ru": "Воздействие PM2.5 (взвешено по населению)",
+    "en": "PM2.5 exposure (population-weighted)"
+   },
+   "definition_status": "pending"
+  }
+ ]
 }

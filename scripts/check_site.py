@@ -113,6 +113,19 @@ for page in ("index.html", "history.html", "map.html"):
             continue
         check((root / target).exists(), f"{page}: broken internal link {href}")
 
+# --- Phase 7.0 PM2.5 district series ---
+import csv as _csv, json as _json
+_pm = _json.loads((root / "data/pm25_district_2015_2024.json").read_text(encoding="utf-8"))
+check(_pm["years"] == list(range(2015, 2025)), "pm25 years")
+check(len(_pm["districts"]) == 205, "pm25 district groups != 205")
+check(all(len(v) == 10 and all(0 < x < 200 for x in v) for v in _pm["districts"].values()),
+      "pm25 values missing/zero/implausible")
+_rows = list(_csv.DictReader(open(root / "data/pm25_district_2015_2024.csv", encoding="utf-8")))
+check(len(_rows) == 2050, "pm25 csv rows != 2050")
+check(all(float(r["pm25_population_weighted_ugm3"]) > 0 for r in _rows), "pm25 csv zero/missing")
+_html = (root / "index.html").read_text(encoding="utf-8")
+check("pm25chart" in _html and "1714401+1714212" in _html, "pm25 embedded series missing")
+
 if failures:
     print("FAIL")
     for msg in failures:

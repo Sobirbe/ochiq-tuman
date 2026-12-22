@@ -37,7 +37,8 @@ from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 | 6.7 | Statistical normalization and reproducibility | Verified |
 | 6.8 | Automated statistical update pipeline | Implemented |
 | 6.8.1 | Update staging and regression testing | Review in progress |
-| 7.0–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
+| 7.0 | Historical air pollution | Implemented — population-weighted PM2.5 exposure 2015–2024, 204 districts + Namangan combined group; browser/mobile QA pending |
+| 7.1–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
 
 Implemented website features still require comprehensive browser and mobile
 testing.
@@ -66,7 +67,7 @@ testing.
 - `scripts/check_site.py` added (registry, translations, links, IDs, CSV
   headers).
 - 6.8.1 review: staging script reviewed; findings in the PR description.
-- Next: Phase 7.0 historical air pollution (Ochiq Mahalla PM2.5, 2015–2024)
+- Next: Phase 7.1 official environmental statistics from SIAT
   after provenance/aggregation/licence verification.
 
 ### 2026-12-22 — District selection and locator slice
