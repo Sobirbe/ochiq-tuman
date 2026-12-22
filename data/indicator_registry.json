@@ -1104,6 +1104,181 @@
    },
    "definition": null,
    "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "vegetation_fraction_sentinel",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "%",
+   "polarity": "higher_better",
+   "quality_flag": "modelled",
+   "source": "Sentinel-2 vegetation fraction via Ochiq Mahalla stage 11.2b3 (20/100 m sampling); includes crops",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, area-weighted; see scripts/build_satellite_environment.py",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "scripts/build_satellite_environment.py (Phase 7.2); publish only after review",
+   "labels": {
+    "uz-Latn": "O‘simlik qoplami ulushi (Sentinel-2, yoz)",
+    "uz-Cyrl": "Ўсимлик қоплами улуши (Sentinel-2, ёз)",
+    "kaa": "Ósimlik qaplamı úlesi (Sentinel-2, jaz)",
+    "ru": "Доля растительного покрова (Sentinel-2, лето)",
+    "en": "Vegetation cover share (Sentinel-2, summer)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "vegetation_change",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "percentage points",
+   "polarity": "higher_better",
+   "quality_flag": "modelled",
+   "source": "Sentinel-2 vegetation fraction change via Ochiq Mahalla stage 11.2b4; includes crops",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, area-weighted; see scripts/build_satellite_environment.py",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2019,
+     2026
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "scripts/build_satellite_environment.py (Phase 7.2); publish only after review",
+   "labels": {
+    "uz-Latn": "O‘simlik qoplami o‘zgarishi",
+    "uz-Cyrl": "Ўсимлик қоплами ўзгариши",
+    "kaa": "Ósimlik qaplamı ózgerisi",
+    "ru": "Изменение растительного покрова",
+    "en": "Vegetation cover change"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "summer_lst_population_weighted",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "°C",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "Landsat summer land-surface temperature (mean of pixel temporal medians) via Ochiq Mahalla stage 11.2b3; surface, not air, temperature",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, population-weighted; see scripts/build_satellite_environment.py",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply",
+   "coverage": {
+    "districts_with_data": 177,
+    "districts_total": 206,
+    "observations": 177,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "scripts/build_satellite_environment.py (Phase 7.2); publish only after review",
+   "labels": {
+    "uz-Latn": "Yozgi yer sirt harorati (aholi bilan vaznlangan)",
+    "uz-Cyrl": "Ёзги ер сирт ҳарорати (аҳоли билан вазнланган)",
+    "kaa": "Jazǵı jer beti temperaturası (xalıq penen salmaqlanǵan)",
+    "ru": "Летняя температура поверхности (взвеш. по населению)",
+    "en": "Summer land-surface temperature (population-weighted)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "built_up_share_ghsl",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "%",
+   "polarity": "neutral",
+   "quality_flag": "modelled",
+   "source": "GHSL GHS-BUILT-S 2025 built surface via Ochiq Mahalla stage 10.8d; modelled estimate",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, built_share-weighted; see scripts/build_satellite_environment.py",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     2025,
+     2025
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "scripts/build_satellite_environment.py (Phase 7.2); publish only after review",
+   "labels": {
+    "uz-Latn": "Qurilgan hudud ulushi (GHSL)",
+    "uz-Cyrl": "Қурилган ҳудуд улуши (GHSL)",
+    "kaa": "Qurılǵan aymaq úlesi (GHSL)",
+    "ru": "Доля застроенной территории (GHSL)",
+    "en": "Built-up area share (GHSL)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
+  },
+  {
+   "indicator_id": "climatic_water_deficit",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "district_aggregated_grid",
+   "unit": "mm/year",
+   "polarity": "higher_worse",
+   "quality_flag": "modelled",
+   "source": "TerraClimate climatic water deficit via Ochiq Mahalla stage 10.7; modelled water balance, not irrigation/drinking-water availability",
+   "source_urls": [
+    "https://github.com/Sobirbe/ochiq-mahalla"
+   ],
+   "calculation": "mahalla values aggregated to district, area-weighted; see scripts/build_satellite_environment.py",
+   "licence": "Ochiq Mahalla CC BY 4.0; underlying provider terms apply",
+   "coverage": {
+    "districts_with_data": 205,
+    "districts_total": 206,
+    "observations": 205,
+    "years": [
+     1991,
+     2020
+    ]
+   },
+   "update_frequency": "as source layers refresh",
+   "update_path": "scripts/build_satellite_environment.py (Phase 7.2); publish only after review",
+   "labels": {
+    "uz-Latn": "Iqlimiy suv tanqisligi (1991–2020)",
+    "uz-Cyrl": "Иқлимий сув танқислиги (1991–2020)",
+    "kaa": "Klimatlıq suw jetispewshiligi (1991–2020)",
+    "ru": "Климатический дефицит воды (1991–2020)",
+    "en": "Climatic water deficit (1991–2020)"
+   },
+   "definition": null,
+   "definition_status": "pending — formal five-language definitions in Phase 13.1; Karakalpak labels pending native review"
   }
  ]
 }
