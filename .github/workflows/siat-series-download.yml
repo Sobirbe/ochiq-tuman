@@ -1,0 +1,21 @@
+name: SIAT multi-series download
+on:
+  push:
+    paths:
+      - 'scripts/download_siat_series.py'
+      - '.github/workflows/siat-series-download.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python scripts/download_siat_series.py
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: siat-raw-series
+          path: build/siat_raw/
