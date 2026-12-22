@@ -175,6 +175,76 @@ check("sq.m per person" not in _html, "excluded housing-area placeholder leaked 
 check('id="satstats"' in _html and "vegetation_fraction_sentinel" in _html and "1714401+1714212" in _html,
       "satellite section/embedded data missing from index.html")
 
+# --- Phase 7.3 environmental dashboard ---
+_dash = _json.loads((root / "data/environment_dashboard.json").read_text(encoding="utf-8"))
+_map_html = (root / "map.html").read_text(encoding="utf-8")
+_m = re.search(r"/\*ENV_DASH_START\*/const ENV_DASH=(.*);/\*ENV_DASH_END\*/", _map_html, re.S)
+check(_m is not None, "ENV_DASH embedded block missing from map.html")
+if _m:
+    check(_json.loads(_m.group(1)) == _dash,
+          "embedded ENV_DASH differs from data/environment_dashboard.json; "
+          "rerun scripts/build_environment_dashboard.py")
+_env_ids = {i["indicator_id"] for i in reg["indicators"] if i["theme"] == "environment"}
+check({i["id"] for i in _dash["indicators"]} == _env_ids,
+      "dashboard indicators differ from registry environment theme")
+check(len(_dash["districts"]) == 206 and len(_dash["regions"]) == 14,
+      "dashboard district/region counts wrong")
+_combined = _dash["combined_group"]
+_groups = (panel_codes - set(_combined.split("+"))) | {_combined}
+check(len(_groups) == 205, "map groups != 205")
+_reg_by_id = {i["indicator_id"]: i for i in reg["indicators"]}
+for _ind in _dash["indicators"]:
+    _iid, _support = _ind["id"], _ind["spatial_support"]
+    check(_support == _reg_by_id[_iid]["spatial_support"],
+          f"{_iid}: dashboard spatial support differs from registry")
+    check(_ind["quality_flag"] == _reg_by_id[_iid]["quality_flag"],
+          f"{_iid}: dashboard quality flag differs from registry")
+    _keys = set(_ind["values"])
+    if _support == "district_measured":
+        check(_keys == panel_codes, f"{_iid}: district keys incomplete")
+    elif _support == "district_aggregated_grid":
+        check(_keys == _groups, f"{_iid}: map-group keys != 205 groups/206 districts")
+    elif _support == "regional_context":
+        check(_keys == region_codes, f"{_iid}: regional keys are not the 14 regions")
+        check(not (_keys & panel_codes), f"{_iid}: regional values leaked into district layer")
+    elif _support == "national_context":
+        check(_keys == {"1700"}, f"{_iid}: national key must be 1700 only")
+    elif _support == "point_station":
+        check(_keys == set(), f"{_iid}: current point indicator must store no series")
+    if _ind["years"]:
+        check(all(isinstance(v, list) and len(v) == len(_ind["years"])
+                  for v in _ind["values"].values()),
+              f"{_iid}: series length differs from years")
+_lst_dash = next(i for i in _dash["indicators"]
+                 if i["id"] == "summer_lst_population_weighted")
+check(sum(v is None for v in _lst_dash["values"].values()) == 28,
+      "LST missing groups != 28 (coverage gate must stay visible)")
+check('id="indicator"' in _map_html and 'id="ranking"' in _map_html
+      and 'id="trend"' in _map_html and 'id="distribution"' in _map_html,
+      "environmental dashboard view missing from map.html")
+
+# --- Inline script syntax (Phase 7.1 script-break regression guard) ---
+import shutil as _shutil, subprocess as _subprocess, tempfile as _tempfile
+_node = _shutil.which("node")
+if _node:
+    for _page in ("index.html", "history.html", "map.html"):
+        _html_page = (root / _page).read_text(encoding="utf-8")
+        for _n, _script in enumerate(re.findall(r"<script>(.*?)</script>", _html_page, re.S)):
+            with _tempfile.NamedTemporaryFile("w", suffix=".js", delete=False,
+                                              encoding="utf-8") as _tmp:
+                _tmp.write(_script)
+                _tmp_path = _tmp.name
+            _res = _subprocess.run([_node, "--check", _tmp_path],
+                                   capture_output=True, text=True)
+            check(_res.returncode == 0,
+                  f"{_page} inline script {_n} fails node --check: {_res.stderr[:300]}")
+    _res = _subprocess.run([_node, "--check", str(root / "language.js")],
+                           capture_output=True, text=True)
+    check(_res.returncode == 0, f"language.js fails node --check: {_res.stderr[:300]}")
+else:
+    print("note: node not found, inline script syntax check skipped")
+
+
 if failures:
     print("FAIL")
     for msg in failures:

@@ -40,7 +40,8 @@ from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 | 7.0 | Historical air pollution | Implemented — population-weighted PM2.5 exposure 2015–2024, 204 districts + Namangan combined group; browser/mobile QA pending |
 | 7.1 | Official environmental statistics | Implemented — SIAT section 3 inventoried (74 datasets); 5 district indicators + regional/national context published; browser/mobile QA pending |
 | 7.2 | Satellite environmental indicators | Implemented — Sentinel-2 vegetation + change, Landsat summer LST (population-weighted, coverage-gated), GHSL built-up share, TerraClimate water deficit from Ochiq Mahalla layers; browser/mobile QA pending |
-| 7.3–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
+| 7.3 | Environmental dashboard | Implemented — `map.html` dashboard over all 19 environmental registry indicators: choropleth, ranking, trend, distribution, current point conditions; spatial supports never mixed; headless desktop/mobile screenshots checked, comprehensive browser/mobile QA pending |
+| 8.0–15.0 | Roadmap phases | Not started — see `docs/ROADMAP.md` |
 
 Implemented website features still require comprehensive browser and mobile
 testing.
@@ -96,3 +97,28 @@ testing.
   `scripts/build_siat_environment.py`).
 - Regional context panel on the profile (emissions, protected areas,
   forest, waste) labelled as regional figures, never district values.
+
+### 2026-12-22 — Phase 7.3 environmental dashboard
+- `map.html` is now the environmental dashboard (the Pages workflow copies
+  only named files, so no new page): indicator picker across all 19
+  environmental registry entries, year picker, district picker, Leaflet
+  choropleth, ranking table, distribution summary + histogram, trend vs
+  median, and current Open-Meteo temperature/PM2.5 for the selected
+  district as a separate point panel.
+- Spatial support enforced in data and UI: district choropleths/rankings
+  only for `district_measured` (206 districts; Namangan polygon grey
+  because its two districts have separate official values) and
+  `district_aggregated_grid` (205 map groups, Namangan combined, LST
+  missing for 28 groups); regional values coloured by region area and
+  ranked over 14 regions; national water withdrawal uncoloured;
+  current point values never spliced with historical PM2.5.
+- `scripts/build_environment_dashboard.py` generates
+  `data/environment_dashboard.json` from the published Phase 7.0–7.2
+  files and embeds an identical copy in `map.html`;
+  `scripts/check_site.py` verifies embedded == file, registry key sets,
+  geography-key leakage, LST missing count, and `node --check` on every
+  inline script (Phase 7.1 script-break regression guard).
+- Headless Chromium screenshots (desktop + mobile, English/Karakalpak/
+  Russian) checked locally with the live GeoJSON; OSM tiles and
+  Open-Meteo were unreachable from the headless sandbox, so tile/current
+  rendering on the live site still needs a visual glance.
