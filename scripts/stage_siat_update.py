@@ -25,4 +25,5 @@ missing=sorted(old.keys()-seen)
 report={"baseline_sha256":hashlib.sha256(baseline.read_bytes()).hexdigest(),"counts":dict(counts),"missing_baseline":missing,"review_required":changes,"publication_authorized":False}
 Path("build/siat_update_review.json").write_text(json.dumps(report,indent=2))
 print(json.dumps({"counts":dict(counts),"missing":len(missing),"publication_authorized":False}))
+print(json.dumps({"candidate_preview":changes[:20],"preview_truncated":len(changes)>20},ensure_ascii=False))
 if missing: raise SystemExit("Baseline coverage loss; review required")
