@@ -1,0 +1,39 @@
+name: Boundary candidate QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/build_boundaries.py
+      - .github/workflows/boundary-qa.yml
+permissions:
+  contents: read
+jobs:
+  boundary-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install shapely==2.1.2
+      - run: python scripts/build_boundaries.py
+      - name: Check candidate coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("build/district_candidates.geojson")
+          features = json.loads(p.read_text())["features"]
+          codes = [c for f in features for c in f["properties"]["soato_candidates"]]
+          assert len(codes) == len(set(codes)), "Duplicate statistical codes"
+          report = {"map_groups": len(features), "unique_codes": len(set(codes)), "expected_groups": 205, "expected_codes": 206, "status": "candidate_only", "codes": sorted(codes)}
+          Path("build/boundary_qa.json").write_text(json.dumps(report, indent=2))
+          print(json.dumps(report))
+          assert len(features) == 205 and len(codes) == 206, "Coverage differs from baseline"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boundary-candidate-qa
+          path: build/boundary_qa.json
