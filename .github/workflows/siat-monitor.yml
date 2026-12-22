@@ -1,0 +1,23 @@
+name: SIAT source monitor
+on:
+  schedule:
+    - cron: '0 5 2 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python scripts/monitor_siat.py
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: siat-source-monitor
+          path: build/siat_monitor.json
+          if-no-files-found: error
