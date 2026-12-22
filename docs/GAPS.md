@@ -7,7 +7,7 @@ these show as "not published", never zero.
 | Indicator | Theme | Where it exists | Why not published | Roadmap |
 |---|---|---|---|---|
 | District GRP / GRP per capita | Economy | Regional (viloyat) level | Not published at district level; regional GRP must never be substituted for district GRP | 8.2 if an official district series appears |
-| Historical PM2.5 district series | Environment | Ochiq Mahalla data, 2015–2024 | Provenance, spatial unit, aggregation to districts, licence and comparability with current Open-Meteo values not yet verified | 7.0 |
+| Historical PM2.5 district series | Environment | Published Phase 7.0: population-weighted exposure 2015–2024 (ACAG via Ochiq Mahalla, GHSL 2025 weights) | Remaining: exact ACAG citation/DOI unverified; Namangan city+district combined group; not comparable with current Open-Meteo PM2.5 | 7.0 |
 | Official ecological indicators | Environment | SIAT (to be inventoried) | District-level series not yet collected/verified | 7.1 |
 | NDVI / land cover / surface water | Environment | Satellite grids (Sentinel, Landsat, MODIS, WorldCover, JRC) | Aggregation method, resolution, licence and uncertainty not yet defined | 7.2 |
 | District budgets | Public finance | Official budget publications | Not yet collected at district level with execution/allocation distinction | 9.0 |

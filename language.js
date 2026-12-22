@@ -1,4 +1,7 @@
 (()=>{const langs=[["uz","🇺🇿 O‘zbekcha"],["cy","🇺🇿 Ўзбекча"],["en","🇬🇧 English"],["ru","🇷🇺 Русский"],["kaa","Qaraqalpaqsha"]],rows=[
+["PM2.5 ta’siri (2015–2024)","PM2.5 ta’siri (2015–2024)","PM2.5 таъсири (2015–2024)","PM2.5 exposure (2015–2024)","Воздействие PM2.5 (2015–2024)","PM2.5 tásiri (2015–2024)"],
+["Aholi bilan vaznlangan yillik o‘rtacha PM2.5","Aholi bilan vaznlangan yillik o‘rtacha PM2.5","Аҳоли билан вазнланган йиллик ўртача PM2.5","Population-weighted annual mean PM2.5","Среднегодовой PM2.5, взвешенный по населению","Xalıq penen salmaqlanǵan jıllıq ortasha PM2.5"],
+["Modellashtirilgan baho (ACAG sun’iy yo‘ldosh), stansiya o‘lchovi emas","Modellashtirilgan baho (ACAG sun’iy yo‘ldosh), stansiya o‘lchovi emas","Моделлаштирилган баҳо (ACAG сунъий йўлдош), станция ўлчови эмас","Modelled estimate (ACAG satellite), not a station measurement","Модельная оценка (спутник ACAG), не измерение станции","Modellestirilgen baha (ACAG jasalma joldas), stanciya ólshewi emes"],
 ["Tarixiy ma’lumotlar · Historical Explorer","Tarixiy ma’lumotlar","Тарихий маълумотлар","Historical Explorer","Исторические данные","Tariyxıy maǵlıwmatlar"],
 ["Historical Data Explorer","Tarixiy ma’lumotlar","Тарихий маълумотлар","Historical Data Explorer","Исторические данные","Tariyxıy maǵlıwmatlar"],
 ["Tumanlar xaritasi","Tumanlar xaritasi","Туманлар харитаси","District map","Карта районов","Rayonlar kartası"],
