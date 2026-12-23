@@ -379,12 +379,26 @@ check("function regionBorderOverlay" in _map_html
       and "drawLeafletRegionBorders" in _map_html
       and _map_html.count("regionBorderOverlay(") >= 5,
       "map.html: regional border overlay missing")
-# Borders must be unmistakable in rendered pixels (Sobir 2026-12-23 could not
-# see them): inline style stroke-width, because page CSS such as
-# "#landingmap path{stroke-width:.5}" overrides the presentation attribute.
+# Borders: inline style stroke-width (page CSS overrides the attribute), but
+# softened slate at roughly half the PR #18 thickness (Sobir 2026-12-23:
+# "too dark and thick") while staying above district lines.
 for _src, _name in ((_html, "index.html"), (_map_html, "map.html")):
-    check('style="stroke:#10283d;stroke-width:' in _src,
-          f"{_name}: region borders need inline-style dark thick stroke")
+    check('style="stroke:#5a7186;stroke-width:' in _src
+          and "#10283d" not in _src,
+          f"{_name}: region borders need softened slate inline stroke")
+# Aral Sea basemap context + subtle clean map frame (Sobir 2026-12-23).
+check("OT_ARAL" in _lang_js and "OTAralSvg" in _lang_js
+      and "Natural Earth" in _lang_js,
+      "language.js: Aral Sea geometry/helper missing")
+check("OTAralSvg" in _html and "aral-note" in _html
+      and "#landingmap{" in _html and "border:1px solid #8aa0b2" in _html,
+      "index.html: Aral overlay / landing frame missing")
+check("aralForFeatures" in _map_html and "OT_ARAL" in _map_html
+      and "aral-water" in _map_html,
+      "map.html: Aral overlay / legend missing")
+for _key in ("Aral Sea: remaining water",
+             "Aral Sea: exposed bed since the late 1950s"):
+    check(_key in _lang_js, f"language.js: Aral translation row missing: {_key}")
 
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher
