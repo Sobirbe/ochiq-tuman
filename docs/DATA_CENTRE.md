@@ -29,11 +29,12 @@ file is pending deploy), with search and format filter in five languages.
   composite sheets). Regeneration is byte-identical (fixed zip timestamps
   and document dates).
 - **GeoJSON boundaries**: `data/district_maps.geojson` is generated in CI
-  from pdlpad/SOATO mahalla contours (CC BY 4.0, revision pinned in
-  `scripts/build_boundaries.py`), simplified, 205 research groups.
-  Candidate boundaries, **not official administrative boundaries**; not in
-  the repository, so the manifest carries no local checksum for it (same
-  for `data/district_area.json`).
+  from the committed `data/boundary_source.geojson` — an OpenStreetMap
+  (ODbL) / HDX COD-AB (CC BY-IGO) / pdlpad (CC BY 4.0) planar partition,
+  205 research groups; construction and audit in `docs/BOUNDARIES.md`.
+  Candidate boundaries, **not official administrative boundaries**; the
+  deployed file is simplified in CI, so the manifest carries no local
+  checksum for it (same for `data/district_area.json`).
 - **Citation**: in the manifest and on the page — cite Ochiq Tuman plus
   the underlying source named in the codebook for every indicator used.
 - **Static-file API**: no server API. Deployed files live at

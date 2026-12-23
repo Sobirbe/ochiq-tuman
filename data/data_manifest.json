@@ -17,7 +17,7 @@
   "12.0 research data centre: catalogue, codebook, Excel workbook, manifest with checksums",
   "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)"
  ],
- "citation": "Ochiq Tuman (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; pdlpad/SOATO for research boundaries).",
+ "citation": "Ochiq Tuman (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
  "datasets": [
   {
    "dataset_id": "panel",
@@ -762,8 +762,8 @@
   },
   {
    "dataset_id": "boundaries",
-   "description_en": "205 research boundary groups generated in CI from mahalla contours, simplified. Candidate, not official administrative boundaries; licence review noted in docs.",
-   "documentation": "README.md",
+   "description_en": "205 research boundary groups: OpenStreetMap/HDX/pdlpad planar partition (docs/BOUNDARIES.md), simplified. Candidate, not official administrative boundaries.",
+   "documentation": "docs/BOUNDARIES.md",
    "files": [
     {
      "bytes": null,
@@ -777,7 +777,7 @@
     }
    ],
    "geography": "district_aggregated_grid geometry (205 groups)",
-   "licence": "CC BY 4.0 with attribution to the source named",
+   "licence": "ODbL + CC BY-IGO + CC BY 4.0",
    "names": {
     "cy": "Туман чегаралари (GeoJSON)",
     "en": "District boundaries (GeoJSON)",
@@ -786,13 +786,13 @@
     "uz": "Tuman chegaralari (GeoJSON)"
    },
    "rows": null,
-   "source": "pdlpad/SOATO mahalla contours merged by district (revision pinned in scripts/build_boundaries.py)",
+   "source": "OpenStreetMap admin_level=6 (ODbL) + HDX COD-AB (CC BY-IGO) + pdlpad/SOATO (CC BY 4.0); see docs/BOUNDARIES.md",
    "years": null
   },
   {
    "dataset_id": "district_area",
    "description_en": "District area derived from the research boundaries, generated in CI.",
-   "documentation": "README.md",
+   "documentation": "docs/BOUNDARIES.md",
    "files": [
     {
      "bytes": null,
@@ -806,7 +806,7 @@
     }
    ],
    "geography": "derived from research boundaries",
-   "licence": "CC BY 4.0 with attribution to the source named",
+   "licence": "ODbL + CC BY-IGO + CC BY 4.0",
    "names": {
     "cy": "Туман майдони",
     "en": "District area",
@@ -815,7 +815,7 @@
     "uz": "Tuman maydoni"
    },
    "rows": null,
-   "source": "Derived from pdlpad/SOATO contours",
+   "source": "Derived from research boundary partition",
    "years": null
   },
   {
@@ -852,7 +852,7 @@
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 32479,
+     "bytes": 32488,
      "deployed_as_file": false,
      "format": "json",
      "generated_in_ci": false,
