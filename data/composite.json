@@ -1,0 +1,7838 @@
+{
+ "phase": "10.3",
+ "note": "Relative position among districts (percentile-based), not welfare; never replaces the underlying indicators. Equal domain weights are provisional pending Sobir's decision. Missing components are never imputed.",
+ "weights_provisional": true,
+ "base_weights": {
+  "economy_work": 0.25,
+  "health": 0.25,
+  "housing_utilities": 0.25,
+  "environment": 0.25
+ },
+ "domains": {
+  "economy_work": {
+   "labels": {
+    "uz-Latn": "Iqtisodiyot va mehnat",
+    "uz-Cyrl": "Иқтисодиёт ва меҳнат",
+    "kaa": "Ekonomika hám miynet",
+    "ru": "Экономика и труд",
+    "en": "Economy & work"
+   },
+   "components": [
+    "wage",
+    "unemployment",
+    "retail_pc",
+    "services_pc",
+    "enterprises_rate"
+   ]
+  },
+  "health": {
+   "labels": {
+    "uz-Latn": "Sog‘liq",
+    "uz-Cyrl": "Соғлиқ",
+    "kaa": "Densawlıq",
+    "ru": "Здоровье",
+    "en": "Health"
+   },
+   "components": [
+    "doctors_rate",
+    "beds_rate",
+    "vaccination_measles",
+    "incidence_viral_hepatitis",
+    "incidence_acute_intestinal"
+   ]
+  },
+  "housing_utilities": {
+   "labels": {
+    "uz-Latn": "Uy-joy va kommunal xizmatlar",
+    "uz-Cyrl": "Уй-жой ва коммунал хизматлар",
+    "kaa": "Úy-jay hám kommunal xızmetler",
+    "ru": "Жильё и коммунальные услуги",
+    "en": "Housing & utilities"
+   },
+   "components": [
+    "water_share",
+    "sewage_share",
+    "gas_share",
+    "hot_water_share",
+    "heating_share"
+   ]
+  },
+  "environment": {
+   "labels": {
+    "uz-Latn": "Atrof-muhit",
+    "uz-Cyrl": "Атроф-муҳит",
+    "kaa": "Qorshaǵan ortalıq",
+    "ru": "Окружающая среда",
+    "en": "Environment"
+   },
+   "components": [
+    "pm25_exposure_population_weighted",
+    "vegetation_fraction_sentinel",
+    "vegetation_change"
+   ]
+  }
+ },
+ "components": {
+  "wage": {
+   "domain": "economy_work",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "formal earnings level (nominal, within-year position only)",
+   "n_districts": 206
+  },
+  "unemployment": {
+   "domain": "economy_work",
+   "source": "panel",
+   "year": "2025",
+   "polarity": -1,
+   "justification": "labour-market slack",
+   "n_districts": 206
+  },
+  "retail_pc": {
+   "domain": "economy_work",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "consumer-market activity per capita (nominal)",
+   "n_districts": 206
+  },
+  "services_pc": {
+   "domain": "economy_work",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "market-services activity per capita (nominal)",
+   "n_districts": 206
+  },
+  "enterprises_rate": {
+   "domain": "economy_work",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "business density per 1,000 residents",
+   "n_districts": 206
+  },
+  "doctors_rate": {
+   "domain": "health",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "medical staffing per 10,000 (supply, concentrated in cities)",
+   "n_districts": 206
+  },
+  "beds_rate": {
+   "domain": "health",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "hospital capacity per 10,000 (supply)",
+   "n_districts": 206
+  },
+  "vaccination_measles": {
+   "domain": "health",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "preventive coverage, children under 1",
+   "n_districts": 206
+  },
+  "incidence_viral_hepatitis": {
+   "domain": "health",
+   "source": "panel",
+   "year": "2025",
+   "polarity": -1,
+   "justification": "disease burden per 100,000",
+   "n_districts": 206
+  },
+  "incidence_acute_intestinal": {
+   "domain": "health",
+   "source": "panel",
+   "year": "2025",
+   "polarity": -1,
+   "justification": "water/food-borne disease burden per 100,000",
+   "n_districts": 206
+  },
+  "water_share": {
+   "domain": "housing_utilities",
+   "source": "panel",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "dwellings with water supply",
+   "n_districts": 206
+  },
+  "sewage_share": {
+   "domain": "housing_utilities",
+   "source": "env_official",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "dwellings with sewerage",
+   "n_districts": 206
+  },
+  "gas_share": {
+   "domain": "housing_utilities",
+   "source": "env_official",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "dwellings with natural gas",
+   "n_districts": 206
+  },
+  "hot_water_share": {
+   "domain": "housing_utilities",
+   "source": "env_official",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "dwellings with hot water",
+   "n_districts": 206
+  },
+  "heating_share": {
+   "domain": "housing_utilities",
+   "source": "env_official",
+   "year": "2025",
+   "polarity": 1,
+   "justification": "dwellings with heating",
+   "n_districts": 206
+  },
+  "pm25_exposure_population_weighted": {
+   "domain": "environment",
+   "source": "pm25",
+   "year": "2024",
+   "polarity": -1,
+   "justification": "population-weighted PM2.5 exposure (modelled, ACAG)",
+   "n_districts": 204
+  },
+  "vegetation_fraction_sentinel": {
+   "domain": "environment",
+   "source": "satellite",
+   "year": "summer 2025",
+   "polarity": 1,
+   "justification": "vegetation cover share (Sentinel-2, modelled)",
+   "n_districts": 204
+  },
+  "vegetation_change": {
+   "domain": "environment",
+   "source": "satellite",
+   "year": "2019-20 vs 2024-26",
+   "polarity": 1,
+   "justification": "vegetation cover change (modelled)",
+   "n_districts": 204
+  }
+ },
+ "normalisation": "mid-rank percentile 0-100 per component, polarity-adjusted (100 = best observed)",
+ "missing_rule": "domain needs >=half its components; composite needs >=3 of 4 domains and >=14 of 18 components (>=75%); weights renormalised over present domains; no imputation",
+ "sensitivity": {
+  "equal_indicator": {
+   "weights": {
+    "economy_work": 0.2777777777777778,
+    "health": 0.2777777777777778,
+    "housing_utilities": 0.2777777777777778,
+    "environment": 0.16666666666666666
+   },
+   "spearman_vs_baseline": 0.9923,
+   "n_scored": 206
+  },
+  "economy_heavy": {
+   "weights": {
+    "economy_work": 0.4,
+    "health": 0.2,
+    "housing_utilities": 0.2,
+    "environment": 0.2
+   },
+   "spearman_vs_baseline": 0.9801,
+   "n_scored": 206
+  },
+  "environment_heavy": {
+   "weights": {
+    "economy_work": 0.2,
+    "health": 0.2,
+    "housing_utilities": 0.2,
+    "environment": 0.4
+   },
+   "spearman_vs_baseline": 0.956,
+   "n_scored": 206
+  },
+  "without_economy_work": {
+   "weights": {
+    "economy_work": 0.0,
+    "health": 0.3333333333333333,
+    "housing_utilities": 0.3333333333333333,
+    "environment": 0.3333333333333333
+   },
+   "spearman_vs_baseline": 0.9191,
+   "n_scored": 204
+  },
+  "without_health": {
+   "weights": {
+    "economy_work": 0.3333333333333333,
+    "health": 0.0,
+    "housing_utilities": 0.3333333333333333,
+    "environment": 0.3333333333333333
+   },
+   "spearman_vs_baseline": 0.9568,
+   "n_scored": 204
+  },
+  "without_housing_utilities": {
+   "weights": {
+    "economy_work": 0.3333333333333333,
+    "health": 0.3333333333333333,
+    "housing_utilities": 0.0,
+    "environment": 0.3333333333333333
+   },
+   "spearman_vs_baseline": 0.9085,
+   "n_scored": 204
+  },
+  "without_environment": {
+   "weights": {
+    "economy_work": 0.3333333333333333,
+    "health": 0.3333333333333333,
+    "housing_utilities": 0.3333333333333333,
+    "environment": 0.0
+   },
+   "spearman_vs_baseline": 0.9462,
+   "n_scored": 206
+  }
+ },
+ "n_scored": 206,
+ "districts": {
+  "1703202": {
+   "score": 46.48,
+   "rank": 117,
+   "n": 206,
+   "domains": {
+    "economy_work": 53.32,
+    "health": 53.66,
+    "housing_utilities": 35.66,
+    "environment": 43.27
+   },
+   "rank_range": [
+    100,
+    137
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 68.8,
+    "unemployment": 78.3,
+    "retail_pc": 49.3,
+    "services_pc": 51.2,
+    "enterprises_rate": 19.0,
+    "doctors_rate": 39.0,
+    "beds_rate": 37.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 23.9,
+    "incidence_acute_intestinal": 92.4,
+    "water_share": 31.2,
+    "sewage_share": 4.4,
+    "gas_share": 54.1,
+    "hot_water_share": 36.8,
+    "heating_share": 51.7,
+    "pm25_exposure_population_weighted": 10.8,
+    "vegetation_fraction_sentinel": 89.2,
+    "vegetation_change": 29.8
+   }
+  },
+  "1703203": {
+   "score": 33.97,
+   "rank": 190,
+   "n": 206,
+   "domains": {
+    "economy_work": 39.95,
+    "health": 46.1,
+    "housing_utilities": 23.71,
+    "environment": 26.11
+   },
+   "rank_range": [
+    164,
+    197
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 41.5,
+    "unemployment": 60.7,
+    "retail_pc": 46.3,
+    "services_pc": 44.4,
+    "enterprises_rate": 6.8,
+    "doctors_rate": 12.2,
+    "beds_rate": 25.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 39.5,
+    "incidence_acute_intestinal": 78.0,
+    "water_share": 25.9,
+    "sewage_share": 15.6,
+    "gas_share": 27.3,
+    "hot_water_share": 23.7,
+    "heating_share": 26.1,
+    "pm25_exposure_population_weighted": 15.8,
+    "vegetation_fraction_sentinel": 58.1,
+    "vegetation_change": 4.4
+   }
+  },
+  "1703206": {
+   "score": 44.71,
+   "rank": 129,
+   "n": 206,
+   "domains": {
+    "economy_work": 44.98,
+    "health": 59.51,
+    "housing_utilities": 20.73,
+    "environment": 53.61
+   },
+   "rank_range": [
+    87,
+    148
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 8.8,
+    "unemployment": 60.7,
+    "retail_pc": 68.3,
+    "services_pc": 61.5,
+    "enterprises_rate": 25.6,
+    "doctors_rate": 45.6,
+    "beds_rate": 71.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 51.7,
+    "incidence_acute_intestinal": 53.2,
+    "water_share": 55.1,
+    "sewage_share": 1.0,
+    "gas_share": 29.8,
+    "hot_water_share": 11.0,
+    "heating_share": 6.8,
+    "pm25_exposure_population_weighted": 4.4,
+    "vegetation_fraction_sentinel": 98.5,
+    "vegetation_change": 57.9
+   }
+  },
+  "1703209": {
+   "score": 44.07,
+   "rank": 135,
+   "n": 206,
+   "domains": {
+    "economy_work": 37.56,
+    "health": 61.17,
+    "housing_utilities": 19.17,
+    "environment": 58.37
+   },
+   "rank_range": [
+    88,
+    160
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 27.3,
+    "unemployment": 24.9,
+    "retail_pc": 26.3,
+    "services_pc": 42.9,
+    "enterprises_rate": 66.3,
+    "doctors_rate": 52.7,
+    "beds_rate": 36.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 50.2,
+    "incidence_acute_intestinal": 91.0,
+    "water_share": 57.6,
+    "sewage_share": 2.4,
+    "gas_share": 17.8,
+    "hot_water_share": 4.4,
+    "heating_share": 13.7,
+    "pm25_exposure_population_weighted": 1.5,
+    "vegetation_fraction_sentinel": 95.6,
+    "vegetation_change": 78.1
+   }
+  },
+  "1703210": {
+   "score": 36.75,
+   "rank": 177,
+   "n": 206,
+   "domains": {
+    "economy_work": 23.8,
+    "health": 66.0,
+    "housing_utilities": 23.02,
+    "environment": 34.15
+   },
+   "rank_range": [
+    158,
+    196
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 36.1,
+    "unemployment": 33.9,
+    "retail_pc": 9.3,
+    "services_pc": 37.1,
+    "enterprises_rate": 2.7,
+    "doctors_rate": 42.9,
+    "beds_rate": 78.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 76.1,
+    "incidence_acute_intestinal": 57.1,
+    "water_share": 40.0,
+    "sewage_share": 4.9,
+    "gas_share": 55.1,
+    "hot_water_share": 2.4,
+    "heating_share": 12.7,
+    "pm25_exposure_population_weighted": 21.2,
+    "vegetation_fraction_sentinel": 68.0,
+    "vegetation_change": 13.3
+   }
+  },
+  "1703211": {
+   "score": 41.17,
+   "rank": 159,
+   "n": 206,
+   "domains": {
+    "economy_work": 21.27,
+    "health": 65.07,
+    "housing_utilities": 26.29,
+    "environment": 52.05
+   },
+   "rank_range": [
+    110,
+    182
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 17.6,
+    "unemployment": 24.9,
+    "retail_pc": 2.9,
+    "services_pc": 54.1,
+    "enterprises_rate": 6.8,
+    "doctors_rate": 32.0,
+    "beds_rate": 77.1,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 89.5,
+    "incidence_acute_intestinal": 98.8,
+    "water_share": 93.4,
+    "sewage_share": 5.9,
+    "gas_share": 21.5,
+    "hot_water_share": 1.0,
+    "heating_share": 9.8,
+    "pm25_exposure_population_weighted": 36.9,
+    "vegetation_fraction_sentinel": 82.3,
+    "vegetation_change": 36.9
+   }
+  },
+  "1703214": {
+   "score": 36.51,
+   "rank": 178,
+   "n": 206,
+   "domains": {
+    "economy_work": 29.27,
+    "health": 67.02,
+    "housing_utilities": 13.22,
+    "environment": 36.54
+   },
+   "rank_range": [
+    142,
+    197
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 64.4,
+    "unemployment": 43.9,
+    "retail_pc": 7.8,
+    "services_pc": 29.8,
+    "enterprises_rate": 0.5,
+    "doctors_rate": 66.6,
+    "beds_rate": 70.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 37.6,
+    "incidence_acute_intestinal": 84.9,
+    "water_share": 46.8,
+    "sewage_share": 1.5,
+    "gas_share": 9.3,
+    "hot_water_share": 0.5,
+    "heating_share": 8.0,
+    "pm25_exposure_population_weighted": 3.9,
+    "vegetation_fraction_sentinel": 97.5,
+    "vegetation_change": 8.1
+   }
+  },
+  "1703217": {
+   "score": 47.31,
+   "rank": 108,
+   "n": 206,
+   "domains": {
+    "economy_work": 40.78,
+    "health": 66.98,
+    "housing_utilities": 21.56,
+    "environment": 59.93
+   },
+   "rank_range": [
+    65,
+    142
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 2.4,
+    "unemployment": 16.6,
+    "retail_pc": 58.5,
+    "services_pc": 53.7,
+    "enterprises_rate": 72.7,
+    "doctors_rate": 61.5,
+    "beds_rate": 20.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 79.0,
+    "incidence_acute_intestinal": 98.8,
+    "water_share": 60.5,
+    "sewage_share": 0.0,
+    "gas_share": 45.4,
+    "hot_water_share": 0.0,
+    "heating_share": 2.0,
+    "pm25_exposure_population_weighted": 2.0,
+    "vegetation_fraction_sentinel": 90.1,
+    "vegetation_change": 87.7
+   }
+  },
+  "1703220": {
+   "score": 53.62,
+   "rank": 75,
+   "n": 206,
+   "domains": {
+    "economy_work": 38.05,
+    "health": 62.15,
+    "housing_utilities": 41.46,
+    "environment": 72.82
+   },
+   "rank_range": [
+    50,
+    105
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 61.5,
+    "unemployment": 24.9,
+    "retail_pc": 54.6,
+    "services_pc": 42.4,
+    "enterprises_rate": 6.8,
+    "doctors_rate": 66.6,
+    "beds_rate": 42.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 57.1,
+    "incidence_acute_intestinal": 69.3,
+    "water_share": 83.7,
+    "sewage_share": 44.9,
+    "gas_share": 29.3,
+    "hot_water_share": 21.5,
+    "heating_share": 28.0,
+    "pm25_exposure_population_weighted": 48.3,
+    "vegetation_fraction_sentinel": 93.6,
+    "vegetation_change": 76.6
+   }
+  },
+  "1703224": {
+   "score": 46.61,
+   "rank": 116,
+   "n": 206,
+   "domains": {
+    "economy_work": 53.76,
+    "health": 59.85,
+    "housing_utilities": 37.85,
+    "environment": 34.98
+   },
+   "rank_range": [
+    77,
+    144
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 93.2,
+    "unemployment": 74.4,
+    "retail_pc": 57.1,
+    "services_pc": 32.7,
+    "enterprises_rate": 11.5,
+    "doctors_rate": 32.9,
+    "beds_rate": 74.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 23.4,
+    "incidence_acute_intestinal": 93.2,
+    "water_share": 89.3,
+    "sewage_share": 21.0,
+    "gas_share": 31.2,
+    "hot_water_share": 15.1,
+    "heating_share": 32.7,
+    "pm25_exposure_population_weighted": 8.4,
+    "vegetation_fraction_sentinel": 61.1,
+    "vegetation_change": 35.5
+   }
+  },
+  "1703227": {
+   "score": 41.42,
+   "rank": 153,
+   "n": 206,
+   "domains": {
+    "economy_work": 41.27,
+    "health": 63.41,
+    "housing_utilities": 22.24,
+    "environment": 38.75
+   },
+   "rank_range": [
+    116,
+    176
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 51.7,
+    "unemployment": 53.4,
+    "retail_pc": 40.0,
+    "services_pc": 47.3,
+    "enterprises_rate": 13.9,
+    "doctors_rate": 48.0,
+    "beds_rate": 79.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 34.6,
+    "incidence_acute_intestinal": 79.5,
+    "water_share": 26.8,
+    "sewage_share": 18.0,
+    "gas_share": 33.4,
+    "hot_water_share": 11.0,
+    "heating_share": 22.0,
+    "pm25_exposure_population_weighted": 13.3,
+    "vegetation_fraction_sentinel": 86.7,
+    "vegetation_change": 16.3
+   }
+  },
+  "1703230": {
+   "score": 42.3,
+   "rank": 147,
+   "n": 206,
+   "domains": {
+    "economy_work": 41.56,
+    "health": 53.27,
+    "housing_utilities": 26.93,
+    "environment": 47.45
+   },
+   "rank_range": [
+    119,
+    159
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 49.3,
+    "unemployment": 60.7,
+    "retail_pc": 73.7,
+    "services_pc": 20.5,
+    "enterprises_rate": 3.7,
+    "doctors_rate": 29.5,
+    "beds_rate": 41.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 47.3,
+    "incidence_acute_intestinal": 72.7,
+    "water_share": 62.4,
+    "sewage_share": 31.7,
+    "gas_share": 13.7,
+    "hot_water_share": 9.0,
+    "heating_share": 17.8,
+    "pm25_exposure_population_weighted": 10.3,
+    "vegetation_fraction_sentinel": 91.1,
+    "vegetation_change": 40.9
+   }
+  },
+  "1703232": {
+   "score": 40.07,
+   "rank": 164,
+   "n": 206,
+   "domains": {
+    "economy_work": 38.15,
+    "health": 68.54,
+    "housing_utilities": 21.76,
+    "environment": 31.86
+   },
+   "rank_range": [
+    127,
+    188
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 57.6,
+    "unemployment": 69.8,
+    "retail_pc": 34.1,
+    "services_pc": 28.3,
+    "enterprises_rate": 1.0,
+    "doctors_rate": 52.7,
+    "beds_rate": 75.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 40.7,
+    "incidence_acute_intestinal": 98.8,
+    "water_share": 30.7,
+    "sewage_share": 2.0,
+    "gas_share": 24.9,
+    "hot_water_share": 30.7,
+    "heating_share": 20.5,
+    "pm25_exposure_population_weighted": 15.3,
+    "vegetation_fraction_sentinel": 80.3,
+    "vegetation_change": 0.0
+   }
+  },
+  "1703236": {
+   "score": 50.81,
+   "rank": 89,
+   "n": 206,
+   "domains": {
+    "economy_work": 62.0,
+    "health": 56.83,
+    "housing_utilities": 36.88,
+    "environment": 47.54
+   },
+   "rank_range": [
+    66,
+    115
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 25.4,
+    "unemployment": 86.3,
+    "retail_pc": 80.0,
+    "services_pc": 78.0,
+    "enterprises_rate": 40.2,
+    "doctors_rate": 37.6,
+    "beds_rate": 50.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 43.9,
+    "incidence_acute_intestinal": 77.1,
+    "water_share": 59.3,
+    "sewage_share": 13.2,
+    "gas_share": 63.9,
+    "hot_water_share": 18.8,
+    "heating_share": 29.3,
+    "pm25_exposure_population_weighted": 37.4,
+    "vegetation_fraction_sentinel": 57.1,
+    "vegetation_change": 48.0
+   }
+  },
+  "1703401": {
+   "score": 66.36,
+   "rank": 27,
+   "n": 206,
+   "domains": {
+    "economy_work": 85.07,
+    "health": 72.54,
+    "housing_utilities": 72.2,
+    "environment": 35.63
+   },
+   "rank_range": [
+    20,
+    44
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 87.8,
+    "unemployment": 82.0,
+    "retail_pc": 85.4,
+    "services_pc": 87.8,
+    "enterprises_rate": 82.4,
+    "doctors_rate": 98.5,
+    "beds_rate": 97.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 25.9,
+    "incidence_acute_intestinal": 65.9,
+    "water_share": 54.1,
+    "sewage_share": 87.3,
+    "gas_share": 68.3,
+    "hot_water_share": 84.4,
+    "heating_share": 66.8,
+    "pm25_exposure_population_weighted": 29.1,
+    "vegetation_fraction_sentinel": 21.2,
+    "vegetation_change": 56.7
+   }
+  },
+  "1703408": {
+   "score": 64.42,
+   "rank": 36,
+   "n": 206,
+   "domains": {
+    "economy_work": 63.02,
+    "health": 58.63,
+    "housing_utilities": 76.1,
+    "environment": 59.93
+   },
+   "rank_range": [
+    19,
+    46
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 77.6,
+    "unemployment": 65.4,
+    "retail_pc": 41.5,
+    "services_pc": 82.0,
+    "enterprises_rate": 48.8,
+    "doctors_rate": 75.6,
+    "beds_rate": 84.9,
+    "vaccination_measles": 15.6,
+    "incidence_viral_hepatitis": 58.5,
+    "incidence_acute_intestinal": 58.5,
+    "water_share": 68.3,
+    "sewage_share": 86.8,
+    "gas_share": 64.4,
+    "hot_water_share": 82.0,
+    "heating_share": 79.0,
+    "pm25_exposure_population_weighted": 63.5,
+    "vegetation_fraction_sentinel": 62.6,
+    "vegetation_change": 53.7
+   }
+  },
+  "1706204": {
+   "score": 43.49,
+   "rank": 138,
+   "n": 206,
+   "domains": {
+    "economy_work": 48.78,
+    "health": 51.8,
+    "housing_utilities": 15.76,
+    "environment": 57.64
+   },
+   "rank_range": [
+    86,
+    155
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 54.1,
+    "unemployment": 33.9,
+    "retail_pc": 30.7,
+    "services_pc": 63.4,
+    "enterprises_rate": 61.7,
+    "doctors_rate": 60.0,
+    "beds_rate": 28.5,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 79.5,
+    "incidence_acute_intestinal": 62.9,
+    "water_share": 12.2,
+    "sewage_share": 19.5,
+    "gas_share": 22.0,
+    "hot_water_share": 19.8,
+    "heating_share": 5.4,
+    "pm25_exposure_population_weighted": 86.7,
+    "vegetation_fraction_sentinel": 12.3,
+    "vegetation_change": 73.9
+   }
+  },
+  "1706207": {
+   "score": 51.99,
+   "rank": 82,
+   "n": 206,
+   "domains": {
+    "economy_work": 57.46,
+    "health": 56.2,
+    "housing_utilities": 25.17,
+    "environment": 69.13
+   },
+   "rank_range": [
+    34,
+    109
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 52.7,
+    "unemployment": 53.4,
+    "retail_pc": 63.9,
+    "services_pc": 59.0,
+    "enterprises_rate": 58.3,
+    "doctors_rate": 51.0,
+    "beds_rate": 62.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 42.0,
+    "incidence_acute_intestinal": 50.2,
+    "water_share": 26.3,
+    "sewage_share": 17.6,
+    "gas_share": 56.6,
+    "hot_water_share": 16.6,
+    "heating_share": 8.8,
+    "pm25_exposure_population_weighted": 69.5,
+    "vegetation_fraction_sentinel": 78.3,
+    "vegetation_change": 59.6
+   }
+  },
+  "1706212": {
+   "score": 45.56,
+   "rank": 124,
+   "n": 206,
+   "domains": {
+    "economy_work": 49.95,
+    "health": 61.37,
+    "housing_utilities": 16.39,
+    "environment": 54.52
+   },
+   "rank_range": [
+    67,
+    145
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 34.6,
+    "unemployment": 43.9,
+    "retail_pc": 33.2,
+    "services_pc": 73.2,
+    "enterprises_rate": 64.9,
+    "doctors_rate": 59.0,
+    "beds_rate": 47.3,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 88.3,
+    "incidence_acute_intestinal": 70.2,
+    "water_share": 10.2,
+    "sewage_share": 3.9,
+    "gas_share": 60.5,
+    "hot_water_share": 3.4,
+    "heating_share": 3.9,
+    "pm25_exposure_population_weighted": 65.5,
+    "vegetation_fraction_sentinel": 88.2,
+    "vegetation_change": 9.9
+   }
+  },
+  "1706215": {
+   "score": 40.05,
+   "rank": 165,
+   "n": 206,
+   "domains": {
+    "economy_work": 53.41,
+    "health": 40.34,
+    "housing_utilities": 22.78,
+    "environment": 43.68
+   },
+   "rank_range": [
+    133,
+    185
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 22.0,
+    "unemployment": 53.4,
+    "retail_pc": 76.6,
+    "services_pc": 68.8,
+    "enterprises_rate": 46.3,
+    "doctors_rate": 35.1,
+    "beds_rate": 30.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 15.6,
+    "incidence_acute_intestinal": 44.9,
+    "water_share": 23.9,
+    "sewage_share": 13.7,
+    "gas_share": 66.3,
+    "hot_water_share": 3.9,
+    "heating_share": 6.1,
+    "pm25_exposure_population_weighted": 62.1,
+    "vegetation_fraction_sentinel": 7.4,
+    "vegetation_change": 61.6
+   }
+  },
+  "1706219": {
+   "score": 52.83,
+   "rank": 78,
+   "n": 206,
+   "domains": {
+    "economy_work": 68.68,
+    "health": 46.93,
+    "housing_utilities": 35.27,
+    "environment": 60.43
+   },
+   "rank_range": [
+    48,
+    113
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 58.5,
+    "unemployment": 65.4,
+    "retail_pc": 74.6,
+    "services_pc": 67.3,
+    "enterprises_rate": 77.6,
+    "doctors_rate": 38.5,
+    "beds_rate": 16.8,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 55.1,
+    "incidence_acute_intestinal": 48.8,
+    "water_share": 21.0,
+    "sewage_share": 41.5,
+    "gas_share": 73.2,
+    "hot_water_share": 35.9,
+    "heating_share": 4.9,
+    "pm25_exposure_population_weighted": 60.1,
+    "vegetation_fraction_sentinel": 45.3,
+    "vegetation_change": 75.9
+   }
+  },
+  "1706230": {
+   "score": 44.5,
+   "rank": 131,
+   "n": 206,
+   "domains": {
+    "economy_work": 50.73,
+    "health": 37.95,
+    "housing_utilities": 24.63,
+    "environment": 64.7
+   },
+   "rank_range": [
+    96,
+    156
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 47.8,
+    "unemployment": 53.4,
+    "retail_pc": 67.3,
+    "services_pc": 40.5,
+    "enterprises_rate": 44.6,
+    "doctors_rate": 60.0,
+    "beds_rate": 35.6,
+    "vaccination_measles": 15.6,
+    "incidence_viral_hepatitis": 13.2,
+    "incidence_acute_intestinal": 65.4,
+    "water_share": 24.4,
+    "sewage_share": 31.2,
+    "gas_share": 28.3,
+    "hot_water_share": 31.2,
+    "heating_share": 8.0,
+    "pm25_exposure_population_weighted": 84.7,
+    "vegetation_fraction_sentinel": 52.2,
+    "vegetation_change": 57.1
+   }
+  },
+  "1706232": {
+   "score": 70.83,
+   "rank": 11,
+   "n": 206,
+   "domains": {
+    "economy_work": 85.66,
+    "health": 66.98,
+    "housing_utilities": 77.32,
+    "environment": 53.37
+   },
+   "rank_range": [
+    6,
+    23
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 91.7,
+    "unemployment": 65.4,
+    "retail_pc": 89.8,
+    "services_pc": 88.3,
+    "enterprises_rate": 93.2,
+    "doctors_rate": 88.8,
+    "beds_rate": 76.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 32.2,
+    "incidence_acute_intestinal": 62.0,
+    "water_share": 94.1,
+    "sewage_share": 75.1,
+    "gas_share": 89.5,
+    "hot_water_share": 72.7,
+    "heating_share": 55.1,
+    "pm25_exposure_population_weighted": 73.9,
+    "vegetation_fraction_sentinel": 11.3,
+    "vegetation_change": 74.9
+   }
+  },
+  "1706240": {
+   "score": 41.52,
+   "rank": 151,
+   "n": 206,
+   "domains": {
+    "economy_work": 53.9,
+    "health": 51.46,
+    "housing_utilities": 21.95,
+    "environment": 38.75
+   },
+   "rank_range": [
+    115,
+    179
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 53.7,
+    "unemployment": 43.9,
+    "retail_pc": 37.6,
+    "services_pc": 71.2,
+    "enterprises_rate": 63.2,
+    "doctors_rate": 49.8,
+    "beds_rate": 24.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 48.8,
+    "incidence_acute_intestinal": 59.0,
+    "water_share": 14.1,
+    "sewage_share": 28.8,
+    "gas_share": 37.1,
+    "hot_water_share": 29.3,
+    "heating_share": 0.5,
+    "pm25_exposure_population_weighted": 71.4,
+    "vegetation_fraction_sentinel": 5.4,
+    "vegetation_change": 39.4
+   }
+  },
+  "1706242": {
+   "score": 50.94,
+   "rank": 88,
+   "n": 206,
+   "domains": {
+    "economy_work": 62.54,
+    "health": 59.61,
+    "housing_utilities": 33.66,
+    "environment": 47.95
+   },
+   "rank_range": [
+    57,
+    116
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 53.2,
+    "unemployment": 43.9,
+    "retail_pc": 67.8,
+    "services_pc": 66.8,
+    "enterprises_rate": 81.0,
+    "doctors_rate": 65.1,
+    "beds_rate": 37.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 78.0,
+    "incidence_acute_intestinal": 42.0,
+    "water_share": 35.1,
+    "sewage_share": 36.1,
+    "gas_share": 61.0,
+    "hot_water_share": 35.1,
+    "heating_share": 1.0,
+    "pm25_exposure_population_weighted": 69.0,
+    "vegetation_fraction_sentinel": 10.3,
+    "vegetation_change": 64.5
+   }
+  },
+  "1706246": {
+   "score": 45.9,
+   "rank": 121,
+   "n": 206,
+   "domains": {
+    "economy_work": 47.9,
+    "health": 54.0,
+    "housing_utilities": 23.17,
+    "environment": 58.54
+   },
+   "rank_range": [
+    82,
+    135
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 1.5,
+    "unemployment": 53.4,
+    "retail_pc": 56.6,
+    "services_pc": 60.0,
+    "enterprises_rate": 68.0,
+    "doctors_rate": 78.5,
+    "beds_rate": 14.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 83.4,
+    "incidence_acute_intestinal": 18.0,
+    "water_share": 18.5,
+    "sewage_share": 22.9,
+    "gas_share": 47.8,
+    "hot_water_share": 20.5,
+    "heating_share": 6.1,
+    "pm25_exposure_population_weighted": 72.4,
+    "vegetation_fraction_sentinel": 35.0,
+    "vegetation_change": 68.2
+   }
+  },
+  "1706258": {
+   "score": 41.35,
+   "rank": 156,
+   "n": 206,
+   "domains": {
+    "economy_work": 34.98,
+    "health": 49.41,
+    "housing_utilities": 19.51,
+    "environment": 61.49
+   },
+   "rank_range": [
+    110,
+    172
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 23.4,
+    "unemployment": 53.4,
+    "retail_pc": 22.0,
+    "services_pc": 28.8,
+    "enterprises_rate": 47.3,
+    "doctors_rate": 63.4,
+    "beds_rate": 7.3,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 66.6,
+    "incidence_acute_intestinal": 67.8,
+    "water_share": 7.3,
+    "sewage_share": 22.4,
+    "gas_share": 42.4,
+    "hot_water_share": 22.0,
+    "heating_share": 3.4,
+    "pm25_exposure_population_weighted": 68.5,
+    "vegetation_fraction_sentinel": 83.0,
+    "vegetation_change": 33.0
+   }
+  },
+  "1706401": {
+   "score": 72.64,
+   "rank": 6,
+   "n": 206,
+   "domains": {
+    "economy_work": 92.59,
+    "health": 53.46,
+    "housing_utilities": 90.83,
+    "environment": 53.69
+   },
+   "rank_range": [
+    2,
+    14
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 85.9,
+    "unemployment": 97.6,
+    "retail_pc": 91.2,
+    "services_pc": 93.7,
+    "enterprises_rate": 94.6,
+    "doctors_rate": 99.0,
+    "beds_rate": 97.6,
+    "vaccination_measles": 4.9,
+    "incidence_viral_hepatitis": 39.0,
+    "incidence_acute_intestinal": 26.8,
+    "water_share": 98.0,
+    "sewage_share": 95.6,
+    "gas_share": 96.6,
+    "hot_water_share": 88.8,
+    "heating_share": 75.1,
+    "pm25_exposure_population_weighted": 75.4,
+    "vegetation_fraction_sentinel": 42.9,
+    "vegetation_change": 42.9
+   }
+  },
+  "1706403": {
+   "score": 68.02,
+   "rank": 18,
+   "n": 206,
+   "domains": {
+    "economy_work": 85.56,
+    "health": 79.37,
+    "housing_utilities": 80.39,
+    "environment": 26.77
+   },
+   "rank_range": [
+    10,
+    45
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 92.2,
+    "unemployment": 96.1,
+    "retail_pc": 75.1,
+    "services_pc": 80.0,
+    "enterprises_rate": 84.4,
+    "doctors_rate": 91.2,
+    "beds_rate": 85.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 84.9,
+    "incidence_acute_intestinal": 59.5,
+    "water_share": 98.0,
+    "sewage_share": 90.2,
+    "gas_share": 61.7,
+    "hot_water_share": 83.2,
+    "heating_share": 68.8,
+    "pm25_exposure_population_weighted": 51.7,
+    "vegetation_fraction_sentinel": 15.8,
+    "vegetation_change": 12.8
+   }
+  },
+  "1708201": {
+   "score": 44.37,
+   "rank": 132,
+   "n": 206,
+   "domains": {
+    "economy_work": 33.02,
+    "health": 54.1,
+    "housing_utilities": 36.59,
+    "environment": 53.78
+   },
+   "rank_range": [
+    109,
+    143
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 24.9,
+    "unemployment": 4.1,
+    "retail_pc": 32.2,
+    "services_pc": 19.0,
+    "enterprises_rate": 84.9,
+    "doctors_rate": 34.1,
+    "beds_rate": 11.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 80.5,
+    "incidence_acute_intestinal": 68.8,
+    "water_share": 56.8,
+    "sewage_share": 23.4,
+    "gas_share": 31.7,
+    "hot_water_share": 32.0,
+    "heating_share": 39.0,
+    "pm25_exposure_population_weighted": 83.7,
+    "vegetation_fraction_sentinel": 48.8,
+    "vegetation_change": 28.8
+   }
+  },
+  "1708204": {
+   "score": 41.33,
+   "rank": 157,
+   "n": 206,
+   "domains": {
+    "economy_work": 46.29,
+    "health": 48.34,
+    "housing_utilities": 24.29,
+    "environment": 46.39
+   },
+   "rank_range": [
+    121,
+    168
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 65.4,
+    "unemployment": 53.4,
+    "retail_pc": 48.8,
+    "services_pc": 35.6,
+    "enterprises_rate": 28.3,
+    "doctors_rate": 8.3,
+    "beds_rate": 27.3,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 44.9,
+    "incidence_acute_intestinal": 85.9,
+    "water_share": 2.0,
+    "sewage_share": 35.6,
+    "gas_share": 14.1,
+    "hot_water_share": 45.4,
+    "heating_share": 24.4,
+    "pm25_exposure_population_weighted": 80.3,
+    "vegetation_fraction_sentinel": 31.5,
+    "vegetation_change": 27.3
+   }
+  },
+  "1708209": {
+   "score": 41.26,
+   "rank": 158,
+   "n": 206,
+   "domains": {
+    "economy_work": 55.27,
+    "health": 46.29,
+    "housing_utilities": 24.88,
+    "environment": 38.59
+   },
+   "rank_range": [
+    124,
+    182
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 72.2,
+    "unemployment": 69.8,
+    "retail_pc": 39.5,
+    "services_pc": 50.2,
+    "enterprises_rate": 44.6,
+    "doctors_rate": 2.7,
+    "beds_rate": 33.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 31.2,
+    "incidence_acute_intestinal": 89.0,
+    "water_share": 9.8,
+    "sewage_share": 17.1,
+    "gas_share": 55.6,
+    "hot_water_share": 25.6,
+    "heating_share": 16.3,
+    "pm25_exposure_population_weighted": 72.9,
+    "vegetation_fraction_sentinel": 9.4,
+    "vegetation_change": 33.5
+   }
+  },
+  "1708212": {
+   "score": 47.2,
+   "rank": 109,
+   "n": 206,
+   "domains": {
+    "economy_work": 38.05,
+    "health": 43.37,
+    "housing_utilities": 60.24,
+    "environment": 47.13
+   },
+   "rank_range": [
+    96,
+    150
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 26.8,
+    "unemployment": 33.9,
+    "retail_pc": 26.8,
+    "services_pc": 51.7,
+    "enterprises_rate": 51.0,
+    "doctors_rate": 4.9,
+    "beds_rate": 36.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 56.6,
+    "incidence_acute_intestinal": 43.9,
+    "water_share": 41.2,
+    "sewage_share": 69.8,
+    "gas_share": 67.8,
+    "hot_water_share": 71.2,
+    "heating_share": 51.2,
+    "pm25_exposure_population_weighted": 64.5,
+    "vegetation_fraction_sentinel": 32.0,
+    "vegetation_change": 44.8
+   }
+  },
+  "1708215": {
+   "score": 49.73,
+   "rank": 95,
+   "n": 206,
+   "domains": {
+    "economy_work": 32.83,
+    "health": 68.54,
+    "housing_utilities": 38.34,
+    "environment": 59.2
+   },
+   "rank_range": [
+    71,
+    131
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 23.9,
+    "unemployment": 6.8,
+    "retail_pc": 51.2,
+    "services_pc": 26.3,
+    "enterprises_rate": 55.9,
+    "doctors_rate": 31.2,
+    "beds_rate": 65.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 87.3,
+    "incidence_acute_intestinal": 83.4,
+    "water_share": 55.1,
+    "sewage_share": 33.7,
+    "gas_share": 41.0,
+    "hot_water_share": 33.9,
+    "heating_share": 28.0,
+    "pm25_exposure_population_weighted": 81.8,
+    "vegetation_fraction_sentinel": 67.0,
+    "vegetation_change": 28.8
+   }
+  },
+  "1708218": {
+   "score": 47.15,
+   "rank": 110,
+   "n": 206,
+   "domains": {
+    "economy_work": 45.95,
+    "health": 56.2,
+    "housing_utilities": 51.22,
+    "environment": 35.22
+   },
+   "rank_range": [
+    76,
+    141
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 54.6,
+    "unemployment": 53.4,
+    "retail_pc": 55.6,
+    "services_pc": 27.8,
+    "enterprises_rate": 38.3,
+    "doctors_rate": 27.1,
+    "beds_rate": 82.9,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 76.8,
+    "incidence_acute_intestinal": 52.2,
+    "water_share": 25.1,
+    "sewage_share": 68.8,
+    "gas_share": 41.5,
+    "hot_water_share": 74.9,
+    "heating_share": 45.9,
+    "pm25_exposure_population_weighted": 56.9,
+    "vegetation_fraction_sentinel": 31.0,
+    "vegetation_change": 17.7
+   }
+  },
+  "1708220": {
+   "score": 48.99,
+   "rank": 99,
+   "n": 206,
+   "domains": {
+    "economy_work": 33.46,
+    "health": 48.68,
+    "housing_utilities": 48.05,
+    "environment": 65.76
+   },
+   "rank_range": [
+    77,
+    122
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 48.8,
+    "unemployment": 43.9,
+    "retail_pc": 19.5,
+    "services_pc": 2.4,
+    "enterprises_rate": 52.7,
+    "doctors_rate": 23.4,
+    "beds_rate": 2.9,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 96.6,
+    "incidence_acute_intestinal": 92.4,
+    "water_share": 66.6,
+    "sewage_share": 41.0,
+    "gas_share": 51.7,
+    "hot_water_share": 45.9,
+    "heating_share": 35.1,
+    "pm25_exposure_population_weighted": 74.4,
+    "vegetation_fraction_sentinel": 75.9,
+    "vegetation_change": 47.0
+   }
+  },
+  "1708223": {
+   "score": 57.24,
+   "rank": 60,
+   "n": 206,
+   "domains": {
+    "economy_work": 32.1,
+    "health": 69.27,
+    "housing_utilities": 52.39,
+    "environment": 75.21
+   },
+   "rank_range": [
+    15,
+    83
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 31.7,
+    "unemployment": 1.7,
+    "retail_pc": 42.0,
+    "services_pc": 22.0,
+    "enterprises_rate": 63.2,
+    "doctors_rate": 40.7,
+    "beds_rate": 73.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 99.0,
+    "incidence_acute_intestinal": 58.0,
+    "water_share": 82.7,
+    "sewage_share": 42.9,
+    "gas_share": 53.7,
+    "hot_water_share": 46.8,
+    "heating_share": 35.9,
+    "pm25_exposure_population_weighted": 78.8,
+    "vegetation_fraction_sentinel": 54.7,
+    "vegetation_change": 92.1
+   }
+  },
+  "1708225": {
+   "score": 53.75,
+   "rank": 73,
+   "n": 206,
+   "domains": {
+    "economy_work": 41.17,
+    "health": 63.32,
+    "housing_utilities": 49.27,
+    "environment": 61.25
+   },
+   "rank_range": [
+    56,
+    97
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 70.7,
+    "unemployment": 60.7,
+    "retail_pc": 13.2,
+    "services_pc": 2.9,
+    "enterprises_rate": 58.3,
+    "doctors_rate": 25.1,
+    "beds_rate": 17.8,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 99.5,
+    "incidence_acute_intestinal": 98.8,
+    "water_share": 62.0,
+    "sewage_share": 56.6,
+    "gas_share": 50.2,
+    "hot_water_share": 55.1,
+    "heating_share": 22.4,
+    "pm25_exposure_population_weighted": 84.2,
+    "vegetation_fraction_sentinel": 46.8,
+    "vegetation_change": 52.7
+   }
+  },
+  "1708228": {
+   "score": 59.43,
+   "rank": 52,
+   "n": 206,
+   "domains": {
+    "economy_work": 43.51,
+    "health": 74.68,
+    "housing_utilities": 38.1,
+    "environment": 81.44
+   },
+   "rank_range": [
+    10,
+    76
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 11.2,
+    "unemployment": 43.9,
+    "retail_pc": 58.0,
+    "services_pc": 43.9,
+    "enterprises_rate": 60.5,
+    "doctors_rate": 54.4,
+    "beds_rate": 79.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 65.9,
+    "incidence_acute_intestinal": 98.8,
+    "water_share": 86.3,
+    "sewage_share": 8.3,
+    "gas_share": 59.0,
+    "hot_water_share": 24.6,
+    "heating_share": 12.2,
+    "pm25_exposure_population_weighted": 76.4,
+    "vegetation_fraction_sentinel": 70.0,
+    "vegetation_change": 98.0
+   }
+  },
+  "1708235": {
+   "score": 41.53,
+   "rank": 150,
+   "n": 206,
+   "domains": {
+    "economy_work": 30.93,
+    "health": 62.63,
+    "housing_utilities": 19.02,
+    "environment": 53.53
+   },
+   "rank_range": [
+    107,
+    171
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 3.4,
+    "unemployment": 1.7,
+    "retail_pc": 48.3,
+    "services_pc": 24.9,
+    "enterprises_rate": 76.3,
+    "doctors_rate": 16.6,
+    "beds_rate": 29.3,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 97.1,
+    "incidence_acute_intestinal": 94.9,
+    "water_share": 19.0,
+    "sewage_share": 9.3,
+    "gas_share": 42.0,
+    "hot_water_share": 5.4,
+    "heating_share": 19.5,
+    "pm25_exposure_population_weighted": 89.7,
+    "vegetation_fraction_sentinel": 5.9,
+    "vegetation_change": 65.0
+   }
+  },
+  "1708237": {
+   "score": 41.61,
+   "rank": 149,
+   "n": 206,
+   "domains": {
+    "economy_work": 28.78,
+    "health": 66.39,
+    "housing_utilities": 24.15,
+    "environment": 47.13
+   },
+   "rank_range": [
+    118,
+    180
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 40.0,
+    "unemployment": 10.2,
+    "retail_pc": 15.1,
+    "services_pc": 1.0,
+    "enterprises_rate": 77.6,
+    "doctors_rate": 55.9,
+    "beds_rate": 82.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 86.1,
+    "incidence_acute_intestinal": 32.2,
+    "water_share": 30.2,
+    "sewage_share": 11.2,
+    "gas_share": 49.8,
+    "hot_water_share": 11.7,
+    "heating_share": 17.8,
+    "pm25_exposure_population_weighted": 60.6,
+    "vegetation_fraction_sentinel": 7.9,
+    "vegetation_change": 72.9
+   }
+  },
+  "1708401": {
+   "score": 67.42,
+   "rank": 22,
+   "n": 206,
+   "domains": {
+    "economy_work": 89.76,
+    "health": 71.71,
+    "housing_utilities": 72.1,
+    "environment": 36.12
+   },
+   "rank_range": [
+    14,
+    43
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 86.8,
+    "unemployment": 94.1,
+    "retail_pc": 82.9,
+    "services_pc": 92.7,
+    "enterprises_rate": 92.2,
+    "doctors_rate": 92.7,
+    "beds_rate": 95.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 76.8,
+    "incidence_acute_intestinal": 18.5,
+    "water_share": 75.1,
+    "sewage_share": 79.0,
+    "gas_share": 74.1,
+    "hot_water_share": 79.0,
+    "heating_share": 53.2,
+    "pm25_exposure_population_weighted": 68.0,
+    "vegetation_fraction_sentinel": 15.3,
+    "vegetation_change": 25.1
+   }
+  },
+  "1710207": {
+   "score": 31.99,
+   "rank": 195,
+   "n": 206,
+   "domains": {
+    "economy_work": 25.32,
+    "health": 36.44,
+    "housing_utilities": 24.24,
+    "environment": 41.95
+   },
+   "rank_range": [
+    189,
+    196
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 62.9,
+    "unemployment": 24.9,
+    "retail_pc": 25.4,
+    "services_pc": 4.4,
+    "enterprises_rate": 9.0,
+    "doctors_rate": 36.1,
+    "beds_rate": 2.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 33.7,
+    "incidence_acute_intestinal": 35.1,
+    "water_share": 0.5,
+    "sewage_share": 44.4,
+    "gas_share": 38.0,
+    "hot_water_share": 7.8,
+    "heating_share": 30.5,
+    "pm25_exposure_population_weighted": 58.6,
+    "vegetation_fraction_sentinel": 11.8,
+    "vegetation_change": 55.4
+   }
+  },
+  "1710212": {
+   "score": 26.29,
+   "rank": 202,
+   "n": 206,
+   "domains": {
+    "economy_work": 34.15,
+    "health": 31.32,
+    "housing_utilities": 5.56,
+    "environment": 34.15
+   },
+   "rank_range": [
+    195,
+    204
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 70.2,
+    "unemployment": 6.8,
+    "retail_pc": 39.0,
+    "services_pc": 23.9,
+    "enterprises_rate": 30.7,
+    "doctors_rate": 1.0,
+    "beds_rate": 10.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 35.6,
+    "incidence_acute_intestinal": 34.1,
+    "water_share": 1.5,
+    "sewage_share": 10.2,
+    "gas_share": 11.2,
+    "hot_water_share": 2.0,
+    "heating_share": 2.9,
+    "pm25_exposure_population_weighted": 83.3,
+    "vegetation_fraction_sentinel": 4.9,
+    "vegetation_change": 14.3
+   }
+  },
+  "1710220": {
+   "score": 21.53,
+   "rank": 206,
+   "n": 206,
+   "domains": {
+    "economy_work": 25.61,
+    "health": 20.54,
+    "housing_utilities": 3.02,
+    "environment": 36.95
+   },
+   "rank_range": [
+    202,
+    206
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 2.9,
+    "unemployment": 65.4,
+    "retail_pc": 9.8,
+    "services_pc": 38.5,
+    "enterprises_rate": 11.5,
+    "doctors_rate": 5.6,
+    "beds_rate": 8.8,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 32.7,
+    "incidence_acute_intestinal": 35.6,
+    "water_share": 1.0,
+    "sewage_share": 5.4,
+    "gas_share": 2.9,
+    "hot_water_share": 1.5,
+    "heating_share": 4.4,
+    "pm25_exposure_population_weighted": 70.0,
+    "vegetation_fraction_sentinel": 26.1,
+    "vegetation_change": 14.8
+   }
+  },
+  "1710224": {
+   "score": 38.9,
+   "rank": 169,
+   "n": 206,
+   "domains": {
+    "economy_work": 26.44,
+    "health": 26.63,
+    "housing_utilities": 33.71,
+    "environment": 68.8
+   },
+   "rank_range": [
+    135,
+    192
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 4.9,
+    "unemployment": 6.8,
+    "retail_pc": 45.4,
+    "services_pc": 57.6,
+    "enterprises_rate": 17.6,
+    "doctors_rate": 4.1,
+    "beds_rate": 4.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 42.9,
+    "incidence_acute_intestinal": 5.9,
+    "water_share": 4.9,
+    "sewage_share": 63.4,
+    "gas_share": 34.1,
+    "hot_water_share": 38.8,
+    "heating_share": 27.3,
+    "pm25_exposure_population_weighted": 49.3,
+    "vegetation_fraction_sentinel": 64.0,
+    "vegetation_change": 93.1
+   }
+  },
+  "1710229": {
+   "score": 28.58,
+   "rank": 200,
+   "n": 206,
+   "domains": {
+    "economy_work": 20.93,
+    "health": 16.63,
+    "housing_utilities": 14.68,
+    "environment": 62.07
+   },
+   "rank_range": [
+    185,
+    204
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 13.2,
+    "unemployment": 43.9,
+    "retail_pc": 20.5,
+    "services_pc": 15.6,
+    "enterprises_rate": 11.5,
+    "doctors_rate": 23.9,
+    "beds_rate": 9.3,
+    "vaccination_measles": 6.6,
+    "incidence_viral_hepatitis": 24.4,
+    "incidence_acute_intestinal": 19.0,
+    "water_share": 0.0,
+    "sewage_share": 16.6,
+    "gas_share": 21.0,
+    "hot_water_share": 18.8,
+    "heating_share": 17.1,
+    "pm25_exposure_population_weighted": 53.2,
+    "vegetation_fraction_sentinel": 43.8,
+    "vegetation_change": 89.2
+   }
+  },
+  "1710232": {
+   "score": 37.62,
+   "rank": 175,
+   "n": 206,
+   "domains": {
+    "economy_work": 49.22,
+    "health": 50.73,
+    "housing_utilities": 26.24,
+    "environment": 24.3
+   },
+   "rank_range": [
+    133,
+    192
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 22.4,
+    "unemployment": 91.0,
+    "retail_pc": 45.9,
+    "services_pc": 56.1,
+    "enterprises_rate": 30.7,
+    "doctors_rate": 77.8,
+    "beds_rate": 71.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 21.0,
+    "incidence_acute_intestinal": 8.3,
+    "water_share": 81.2,
+    "sewage_share": 20.0,
+    "gas_share": 2.2,
+    "hot_water_share": 13.7,
+    "heating_share": 14.1,
+    "pm25_exposure_population_weighted": 45.8,
+    "vegetation_fraction_sentinel": 26.6,
+    "vegetation_change": 0.5
+   }
+  },
+  "1710233": {
+   "score": 35.82,
+   "rank": 180,
+   "n": 206,
+   "domains": {
+    "economy_work": 38.59,
+    "health": 40.93,
+    "housing_utilities": 9.27,
+    "environment": 54.52
+   },
+   "rank_range": [
+    138,
+    190
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 1.0,
+    "unemployment": 24.9,
+    "retail_pc": 62.4,
+    "services_pc": 70.2,
+    "enterprises_rate": 34.4,
+    "doctors_rate": 62.4,
+    "beds_rate": 68.8,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 36.6,
+    "incidence_acute_intestinal": 24.9,
+    "water_share": 9.3,
+    "sewage_share": 21.5,
+    "gas_share": 4.9,
+    "hot_water_share": 8.3,
+    "heating_share": 2.4,
+    "pm25_exposure_population_weighted": 65.0,
+    "vegetation_fraction_sentinel": 14.3,
+    "vegetation_change": 84.2
+   }
+  },
+  "1710234": {
+   "score": 43.32,
+   "rank": 140,
+   "n": 206,
+   "domains": {
+    "economy_work": 62.34,
+    "health": 42.78,
+    "housing_utilities": 26.93,
+    "environment": 41.22
+   },
+   "rank_range": [
+    108,
+    180
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 67.3,
+    "unemployment": 69.8,
+    "retail_pc": 36.6,
+    "services_pc": 80.5,
+    "enterprises_rate": 57.6,
+    "doctors_rate": 24.4,
+    "beds_rate": 59.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 29.3,
+    "incidence_acute_intestinal": 25.9,
+    "water_share": 7.8,
+    "sewage_share": 39.5,
+    "gas_share": 49.3,
+    "hot_water_share": 22.9,
+    "heating_share": 15.1,
+    "pm25_exposure_population_weighted": 59.6,
+    "vegetation_fraction_sentinel": 9.9,
+    "vegetation_change": 54.2
+   }
+  },
+  "1710235": {
+   "score": 42.81,
+   "rank": 144,
+   "n": 206,
+   "domains": {
+    "economy_work": 52.05,
+    "health": 40.39,
+    "housing_utilities": 23.61,
+    "environment": 55.17
+   },
+   "rank_range": [
+    106,
+    165
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 89.8,
+    "unemployment": 43.9,
+    "retail_pc": 28.3,
+    "services_pc": 58.0,
+    "enterprises_rate": 40.2,
+    "doctors_rate": 11.7,
+    "beds_rate": 14.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 60.7,
+    "incidence_acute_intestinal": 39.5,
+    "water_share": 19.5,
+    "sewage_share": 29.8,
+    "gas_share": 14.9,
+    "hot_water_share": 22.4,
+    "heating_share": 31.5,
+    "pm25_exposure_population_weighted": 63.1,
+    "vegetation_fraction_sentinel": 23.6,
+    "vegetation_change": 78.8
+   }
+  },
+  "1710237": {
+   "score": 40.13,
+   "rank": 162,
+   "n": 206,
+   "domains": {
+    "economy_work": 26.15,
+    "health": 48.34,
+    "housing_utilities": 10.34,
+    "environment": 75.7
+   },
+   "rank_range": [
+    102,
+    196
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 48.3,
+    "unemployment": 4.1,
+    "retail_pc": 16.1,
+    "services_pc": 48.3,
+    "enterprises_rate": 13.9,
+    "doctors_rate": 8.3,
+    "beds_rate": 8.3,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 88.8,
+    "incidence_acute_intestinal": 61.0,
+    "water_share": 2.4,
+    "sewage_share": 14.1,
+    "gas_share": 12.4,
+    "hot_water_share": 12.4,
+    "heating_share": 10.2,
+    "pm25_exposure_population_weighted": 70.9,
+    "vegetation_fraction_sentinel": 65.0,
+    "vegetation_change": 91.1
+   }
+  },
+  "1710240": {
+   "score": 26.27,
+   "rank": 203,
+   "n": 206,
+   "domains": {
+    "economy_work": 10.44,
+    "health": 8.24,
+    "housing_utilities": 23.51,
+    "environment": 62.89
+   },
+   "rank_range": [
+    186,
+    206
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 7.3,
+    "unemployment": 24.9,
+    "retail_pc": 20.0,
+    "services_pc": 0.0,
+    "enterprises_rate": 0.0,
+    "doctors_rate": 0.0,
+    "beds_rate": 1.5,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 3.9,
+    "incidence_acute_intestinal": 7.8,
+    "water_share": 14.6,
+    "sewage_share": 58.0,
+    "gas_share": 3.4,
+    "hot_water_share": 41.5,
+    "heating_share": 0.0,
+    "pm25_exposure_population_weighted": 75.9,
+    "vegetation_fraction_sentinel": 20.2,
+    "vegetation_change": 92.6
+   }
+  },
+  "1710242": {
+   "score": 24.71,
+   "rank": 205,
+   "n": 206,
+   "domains": {
+    "economy_work": 18.29,
+    "health": 15.17,
+    "housing_utilities": 26.63,
+    "environment": 38.75
+   },
+   "rank_range": [
+    195,
+    205
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 8.3,
+    "unemployment": 16.6,
+    "retail_pc": 63.4,
+    "services_pc": 0.5,
+    "enterprises_rate": 2.7,
+    "doctors_rate": 12.7,
+    "beds_rate": 6.3,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 1.0,
+    "incidence_acute_intestinal": 13.9,
+    "water_share": 66.6,
+    "sewage_share": 26.8,
+    "gas_share": 1.0,
+    "hot_water_share": 27.3,
+    "heating_share": 11.5,
+    "pm25_exposure_population_weighted": 64.0,
+    "vegetation_fraction_sentinel": 20.7,
+    "vegetation_change": 31.5
+   }
+  },
+  "1710245": {
+   "score": 34.14,
+   "rank": 187,
+   "n": 206,
+   "domains": {
+    "economy_work": 19.22,
+    "health": 52.83,
+    "housing_utilities": 26.1,
+    "environment": 38.42
+   },
+   "rank_range": [
+    172,
+    194
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 17.1,
+    "unemployment": 33.9,
+    "retail_pc": 8.3,
+    "services_pc": 31.7,
+    "enterprises_rate": 5.1,
+    "doctors_rate": 28.8,
+    "beds_rate": 72.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 26.8,
+    "incidence_acute_intestinal": 60.5,
+    "water_share": 71.2,
+    "sewage_share": 9.8,
+    "gas_share": 8.3,
+    "hot_water_share": 19.8,
+    "heating_share": 21.5,
+    "pm25_exposure_population_weighted": 61.1,
+    "vegetation_fraction_sentinel": 38.4,
+    "vegetation_change": 15.8
+   }
+  },
+  "1710250": {
+   "score": 27.98,
+   "rank": 201,
+   "n": 206,
+   "domains": {
+    "economy_work": 15.71,
+    "health": 33.51,
+    "housing_utilities": 26.83,
+    "environment": 35.88
+   },
+   "rank_range": [
+    195,
+    202
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 0.5,
+    "unemployment": 33.9,
+    "retail_pc": 18.0,
+    "services_pc": 5.9,
+    "enterprises_rate": 20.2,
+    "doctors_rate": 22.4,
+    "beds_rate": 23.2,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 28.3,
+    "incidence_acute_intestinal": 51.7,
+    "water_share": 73.2,
+    "sewage_share": 30.2,
+    "gas_share": 3.9,
+    "hot_water_share": 16.1,
+    "heating_share": 10.7,
+    "pm25_exposure_population_weighted": 66.5,
+    "vegetation_fraction_sentinel": 33.0,
+    "vegetation_change": 8.1
+   }
+  },
+  "1710401": {
+   "score": 60.71,
+   "rank": 46,
+   "n": 206,
+   "domains": {
+    "economy_work": 87.02,
+    "health": 51.46,
+    "housing_utilities": 77.76,
+    "environment": 26.6
+   },
+   "rank_range": [
+    36,
+    87
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 84.4,
+    "unemployment": 78.3,
+    "retail_pc": 91.7,
+    "services_pc": 89.3,
+    "enterprises_rate": 91.5,
+    "doctors_rate": 97.6,
+    "beds_rate": 99.0,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 27.8,
+    "incidence_acute_intestinal": 4.9,
+    "water_share": 70.7,
+    "sewage_share": 82.0,
+    "gas_share": 96.6,
+    "hot_water_share": 69.3,
+    "heating_share": 70.2,
+    "pm25_exposure_population_weighted": 30.0,
+    "vegetation_fraction_sentinel": 27.6,
+    "vegetation_change": 22.2
+   }
+  },
+  "1710405": {
+   "score": 58.9,
+   "rank": 56,
+   "n": 206,
+   "domains": {
+    "economy_work": 74.2,
+    "health": 68.44,
+    "housing_utilities": 61.61,
+    "environment": 31.36
+   },
+   "rank_range": [
+    41,
+    79
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 55.6,
+    "unemployment": 94.1,
+    "retail_pc": 82.0,
+    "services_pc": 67.8,
+    "enterprises_rate": 71.5,
+    "doctors_rate": 87.8,
+    "beds_rate": 77.8,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 62.2,
+    "incidence_acute_intestinal": 39.0,
+    "water_share": 86.3,
+    "sewage_share": 55.1,
+    "gas_share": 43.9,
+    "hot_water_share": 73.7,
+    "heating_share": 49.0,
+    "pm25_exposure_population_weighted": 30.5,
+    "vegetation_fraction_sentinel": 48.3,
+    "vegetation_change": 15.3
+   }
+  },
+  "1712211": {
+   "score": 49.19,
+   "rank": 97,
+   "n": 206,
+   "domains": {
+    "economy_work": 75.66,
+    "health": 44.1,
+    "housing_utilities": 28.73,
+    "environment": 48.28
+   },
+   "rank_range": [
+    63,
+    162
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 92.7,
+    "unemployment": 53.4,
+    "retail_pc": 78.0,
+    "services_pc": 70.7,
+    "enterprises_rate": 83.4,
+    "doctors_rate": 79.0,
+    "beds_rate": 42.4,
+    "vaccination_measles": 15.6,
+    "incidence_viral_hepatitis": 4.9,
+    "incidence_acute_intestinal": 78.5,
+    "water_share": 29.0,
+    "sewage_share": 22.0,
+    "gas_share": 54.6,
+    "hot_water_share": 18.0,
+    "heating_share": 20.0,
+    "pm25_exposure_population_weighted": 77.3,
+    "vegetation_fraction_sentinel": 1.5,
+    "vegetation_change": 66.0
+   }
+  },
+  "1712216": {
+   "score": 48.16,
+   "rank": 103,
+   "n": 206,
+   "domains": {
+    "economy_work": 58.93,
+    "health": 55.07,
+    "housing_utilities": 31.37,
+    "environment": 47.29
+   },
+   "rank_range": [
+    80,
+    132
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 4.4,
+    "unemployment": 69.8,
+    "retail_pc": 73.2,
+    "services_pc": 64.4,
+    "enterprises_rate": 82.9,
+    "doctors_rate": 81.0,
+    "beds_rate": 26.6,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 38.0,
+    "incidence_acute_intestinal": 87.8,
+    "water_share": 63.9,
+    "sewage_share": 11.7,
+    "gas_share": 61.7,
+    "hot_water_share": 4.9,
+    "heating_share": 14.6,
+    "pm25_exposure_population_weighted": 56.9,
+    "vegetation_fraction_sentinel": 17.7,
+    "vegetation_change": 67.2
+   }
+  },
+  "1712230": {
+   "score": 42.7,
+   "rank": 145,
+   "n": 206,
+   "domains": {
+    "economy_work": 65.56,
+    "health": 37.85,
+    "housing_utilities": 27.8,
+    "environment": 39.57
+   },
+   "rank_range": [
+    106,
+    188
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 44.9,
+    "unemployment": 94.1,
+    "retail_pc": 55.1,
+    "services_pc": 52.2,
+    "enterprises_rate": 81.5,
+    "doctors_rate": 61.0,
+    "beds_rate": 66.8,
+    "vaccination_measles": 15.6,
+    "incidence_viral_hepatitis": 8.8,
+    "incidence_acute_intestinal": 37.1,
+    "water_share": 59.3,
+    "sewage_share": 12.7,
+    "gas_share": 44.9,
+    "hot_water_share": 6.6,
+    "heating_share": 15.6,
+    "pm25_exposure_population_weighted": 51.2,
+    "vegetation_fraction_sentinel": 50.7,
+    "vegetation_change": 16.7
+   }
+  },
+  "1712234": {
+   "score": 53.01,
+   "rank": 77,
+   "n": 206,
+   "domains": {
+    "economy_work": 83.76,
+    "health": 52.29,
+    "housing_utilities": 41.17,
+    "environment": 34.81
+   },
+   "rank_range": [
+    51,
+    149
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 81.0,
+    "unemployment": 78.3,
+    "retail_pc": 87.3,
+    "services_pc": 84.4,
+    "enterprises_rate": 87.8,
+    "doctors_rate": 69.8,
+    "beds_rate": 21.5,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 74.6,
+    "incidence_acute_intestinal": 53.7,
+    "water_share": 87.6,
+    "sewage_share": 2.9,
+    "gas_share": 96.6,
+    "hot_water_share": 7.3,
+    "heating_share": 11.5,
+    "pm25_exposure_population_weighted": 50.7,
+    "vegetation_fraction_sentinel": 32.5,
+    "vegetation_change": 21.2
+   }
+  },
+  "1712238": {
+   "score": 45.05,
+   "rank": 128,
+   "n": 206,
+   "domains": {
+    "economy_work": 49.46,
+    "health": 27.66,
+    "housing_utilities": 47.66,
+    "environment": 55.42
+   },
+   "rank_range": [
+    94,
+    145
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 15.6,
+    "unemployment": 43.9,
+    "retail_pc": 64.4,
+    "services_pc": 45.9,
+    "enterprises_rate": 77.6,
+    "doctors_rate": 36.1,
+    "beds_rate": 20.2,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 5.4,
+    "incidence_acute_intestinal": 34.6,
+    "water_share": 43.7,
+    "sewage_share": 56.1,
+    "gas_share": 52.7,
+    "hot_water_share": 43.9,
+    "heating_share": 42.0,
+    "pm25_exposure_population_weighted": 93.1,
+    "vegetation_fraction_sentinel": 3.9,
+    "vegetation_change": 69.2
+   }
+  },
+  "1712244": {
+   "score": 47.13,
+   "rank": 111,
+   "n": 206,
+   "domains": {
+    "economy_work": 70.59,
+    "health": 49.12,
+    "housing_utilities": 11.9,
+    "environment": 56.9
+   },
+   "rank_range": [
+    46,
+    170
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 67.8,
+    "unemployment": 53.4,
+    "retail_pc": 70.2,
+    "services_pc": 74.6,
+    "enterprises_rate": 86.8,
+    "doctors_rate": 71.0,
+    "beds_rate": 35.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 6.6,
+    "incidence_acute_intestinal": 57.6,
+    "water_share": 17.1,
+    "sewage_share": 6.8,
+    "gas_share": 0.2,
+    "hot_water_share": 12.4,
+    "heating_share": 22.9,
+    "pm25_exposure_population_weighted": 99.5,
+    "vegetation_fraction_sentinel": 0.0,
+    "vegetation_change": 71.2
+   }
+  },
+  "1712248": {
+   "score": 64.55,
+   "rank": 35,
+   "n": 206,
+   "domains": {
+    "economy_work": 85.12,
+    "health": 46.24,
+    "housing_utilities": 69.95,
+    "environment": 56.9
+   },
+   "rank_range": [
+    22,
+    59
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 100.0,
+    "unemployment": 86.3,
+    "retail_pc": 88.8,
+    "services_pc": 76.6,
+    "enterprises_rate": 73.9,
+    "doctors_rate": 73.7,
+    "beds_rate": 46.6,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 0.0,
+    "incidence_acute_intestinal": 91.0,
+    "water_share": 80.2,
+    "sewage_share": 91.2,
+    "gas_share": 5.4,
+    "hot_water_share": 91.7,
+    "heating_share": 81.2,
+    "pm25_exposure_population_weighted": 99.0,
+    "vegetation_fraction_sentinel": 0.5,
+    "vegetation_change": 71.2
+   }
+  },
+  "1712251": {
+   "score": 39.9,
+   "rank": 167,
+   "n": 206,
+   "domains": {
+    "economy_work": 45.9,
+    "health": 46.98,
+    "housing_utilities": 27.8,
+    "environment": 38.92
+   },
+   "rank_range": [
+    143,
+    177
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 20.0,
+    "unemployment": 65.4,
+    "retail_pc": 66.8,
+    "services_pc": 21.5,
+    "enterprises_rate": 55.9,
+    "doctors_rate": 54.4,
+    "beds_rate": 22.0,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 68.3,
+    "incidence_acute_intestinal": 48.3,
+    "water_share": 42.4,
+    "sewage_share": 27.3,
+    "gas_share": 32.7,
+    "hot_water_share": 15.6,
+    "heating_share": 21.0,
+    "pm25_exposure_population_weighted": 46.3,
+    "vegetation_fraction_sentinel": 28.1,
+    "vegetation_change": 42.4
+   }
+  },
+  "1712401": {
+   "score": 65.87,
+   "rank": 28,
+   "n": 206,
+   "domains": {
+    "economy_work": 95.9,
+    "health": 45.95,
+    "housing_utilities": 88.15,
+    "environment": 33.5
+   },
+   "rank_range": [
+    15,
+    69
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 96.1,
+    "unemployment": 100.0,
+    "retail_pc": 95.6,
+    "services_pc": 94.1,
+    "enterprises_rate": 93.7,
+    "doctors_rate": 92.2,
+    "beds_rate": 93.2,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 2.9,
+    "incidence_acute_intestinal": 21.5,
+    "water_share": 82.0,
+    "sewage_share": 90.7,
+    "gas_share": 92.2,
+    "hot_water_share": 92.9,
+    "heating_share": 82.9,
+    "pm25_exposure_population_weighted": 49.8,
+    "vegetation_fraction_sentinel": 30.5,
+    "vegetation_change": 20.2
+   }
+  },
+  "1712408": {
+   "score": 70.91,
+   "rank": 10,
+   "n": 206,
+   "domains": {
+    "economy_work": 86.59,
+    "health": 57.07,
+    "housing_utilities": 89.07,
+    "environment": 50.9
+   },
+   "rank_range": [
+    4,
+    19
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 98.5,
+    "unemployment": 98.8,
+    "retail_pc": 84.4,
+    "services_pc": 84.9,
+    "enterprises_rate": 66.3,
+    "doctors_rate": 85.6,
+    "beds_rate": 60.5,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 41.5,
+    "incidence_acute_intestinal": 69.8,
+    "water_share": 68.8,
+    "sewage_share": 92.7,
+    "gas_share": 96.6,
+    "hot_water_share": 95.6,
+    "heating_share": 91.7,
+    "pm25_exposure_population_weighted": 95.1,
+    "vegetation_fraction_sentinel": 3.0,
+    "vegetation_change": 54.7
+   }
+  },
+  "1712412": {
+   "score": 51.19,
+   "rank": 86,
+   "n": 206,
+   "domains": {
+    "economy_work": 52.78,
+    "health": 51.07,
+    "housing_utilities": 46.39,
+    "environment": 54.52
+   },
+   "rank_range": [
+    81,
+    94
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 5.4,
+    "unemployment": 96.1,
+    "retail_pc": 0.0,
+    "services_pc": 63.9,
+    "enterprises_rate": 98.5,
+    "doctors_rate": 89.3,
+    "beds_rate": 0.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 54.1,
+    "incidence_acute_intestinal": 36.6,
+    "water_share": 36.3,
+    "sewage_share": 34.1,
+    "gas_share": 64.9,
+    "hot_water_share": 40.5,
+    "heating_share": 56.1,
+    "pm25_exposure_population_weighted": 97.0,
+    "vegetation_fraction_sentinel": 1.0,
+    "vegetation_change": 65.5
+   }
+  },
+  "1714204": {
+   "score": 51.29,
+   "rank": 85,
+   "n": 206,
+   "domains": {
+    "economy_work": 47.71,
+    "health": 49.37,
+    "housing_utilities": 48.83,
+    "environment": 59.28
+   },
+   "rank_range": [
+    79,
+    92
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 45.4,
+    "unemployment": 69.8,
+    "retail_pc": 22.9,
+    "services_pc": 50.7,
+    "enterprises_rate": 49.8,
+    "doctors_rate": 69.3,
+    "beds_rate": 56.3,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 10.2,
+    "incidence_acute_intestinal": 82.9,
+    "water_share": 86.3,
+    "sewage_share": 38.0,
+    "gas_share": 40.5,
+    "hot_water_share": 47.8,
+    "heating_share": 31.5,
+    "pm25_exposure_population_weighted": 8.9,
+    "vegetation_fraction_sentinel": 80.8,
+    "vegetation_change": 88.2
+   }
+  },
+  "1714207": {
+   "score": 35.74,
+   "rank": 181,
+   "n": 206,
+   "domains": {
+    "economy_work": 25.46,
+    "health": 30.24,
+    "housing_utilities": 47.51,
+    "environment": 39.74
+   },
+   "rank_range": [
+    162,
+    198
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 10.2,
+    "unemployment": 33.9,
+    "retail_pc": 44.9,
+    "services_pc": 22.4,
+    "enterprises_rate": 15.9,
+    "doctors_rate": 42.9,
+    "beds_rate": 73.7,
+    "vaccination_measles": 3.4,
+    "incidence_viral_hepatitis": 0.5,
+    "incidence_acute_intestinal": 30.7,
+    "water_share": 72.7,
+    "sewage_share": 52.2,
+    "gas_share": 14.9,
+    "hot_water_share": 54.4,
+    "heating_share": 43.4,
+    "pm25_exposure_population_weighted": 6.4,
+    "vegetation_fraction_sentinel": 53.7,
+    "vegetation_change": 59.1
+   }
+  },
+  "1714212": {
+   "score": 39.95,
+   "rank": 166,
+   "n": 206,
+   "domains": {
+    "economy_work": 28.54,
+    "health": 38.73,
+    "housing_utilities": 52.59,
+    "environment": null
+   },
+   "rank_range": [
+    144,
+    168
+   ],
+   "components_present": 15,
+   "component_pct": {
+    "wage": 25.9,
+    "unemployment": 10.2,
+    "retail_pc": 35.6,
+    "services_pc": 55.1,
+    "enterprises_rate": 15.9,
+    "doctors_rate": 37.6,
+    "beds_rate": 69.3,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 4.4,
+    "incidence_acute_intestinal": 40.5,
+    "water_share": 84.6,
+    "sewage_share": 48.3,
+    "gas_share": 26.6,
+    "hot_water_share": 62.0,
+    "heating_share": 41.5,
+    "pm25_exposure_population_weighted": null,
+    "vegetation_fraction_sentinel": null,
+    "vegetation_change": null
+   }
+  },
+  "1714216": {
+   "score": 38.69,
+   "rank": 170,
+   "n": 206,
+   "domains": {
+    "economy_work": 46.0,
+    "health": 30.78,
+    "housing_utilities": 44.15,
+    "environment": 33.83
+   },
+   "rank_range": [
+    140,
+    184
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 26.3,
+    "unemployment": 60.7,
+    "retail_pc": 70.7,
+    "services_pc": 41.5,
+    "enterprises_rate": 30.7,
+    "doctors_rate": 41.7,
+    "beds_rate": 49.3,
+    "vaccination_measles": 8.8,
+    "incidence_viral_hepatitis": 18.0,
+    "incidence_acute_intestinal": 36.1,
+    "water_share": 75.6,
+    "sewage_share": 53.2,
+    "gas_share": 0.2,
+    "hot_water_share": 53.7,
+    "heating_share": 38.0,
+    "pm25_exposure_population_weighted": 1.0,
+    "vegetation_fraction_sentinel": 96.6,
+    "vegetation_change": 3.9
+   }
+  },
+  "1714219": {
+   "score": 49.0,
+   "rank": 98,
+   "n": 206,
+   "domains": {
+    "economy_work": 43.51,
+    "health": 52.0,
+    "housing_utilities": 51.71,
+    "environment": 48.77
+   },
+   "rank_range": [
+    88,
+    113
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 49.8,
+    "unemployment": 33.9,
+    "retail_pc": 50.2,
+    "services_pc": 46.8,
+    "enterprises_rate": 36.8,
+    "doctors_rate": 51.0,
+    "beds_rate": 80.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 22.4,
+    "incidence_acute_intestinal": 31.2,
+    "water_share": 63.4,
+    "sewage_share": 50.2,
+    "gas_share": 44.4,
+    "hot_water_share": 55.6,
+    "heating_share": 44.9,
+    "pm25_exposure_population_weighted": 24.1,
+    "vegetation_fraction_sentinel": 22.7,
+    "vegetation_change": 99.5
+   }
+  },
+  "1714224": {
+   "score": 44.29,
+   "rank": 133,
+   "n": 206,
+   "domains": {
+    "economy_work": 44.68,
+    "health": 44.39,
+    "housing_utilities": 54.93,
+    "environment": 33.17
+   },
+   "rank_range": [
+    97,
+    166
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 75.6,
+    "unemployment": 33.9,
+    "retail_pc": 56.1,
+    "services_pc": 42.0,
+    "enterprises_rate": 15.9,
+    "doctors_rate": 22.4,
+    "beds_rate": 76.1,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 14.6,
+    "incidence_acute_intestinal": 66.8,
+    "water_share": 79.0,
+    "sewage_share": 60.5,
+    "gas_share": 23.9,
+    "hot_water_share": 62.9,
+    "heating_share": 48.3,
+    "pm25_exposure_population_weighted": 5.9,
+    "vegetation_fraction_sentinel": 76.4,
+    "vegetation_change": 17.2
+   }
+  },
+  "1714229": {
+   "score": 44.54,
+   "rank": 130,
+   "n": 206,
+   "domains": {
+    "economy_work": 39.22,
+    "health": 40.24,
+    "housing_utilities": 52.49,
+    "environment": 46.22
+   },
+   "rank_range": [
+    118,
+    155
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 44.4,
+    "unemployment": 60.7,
+    "retail_pc": 37.1,
+    "services_pc": 38.0,
+    "enterprises_rate": 15.9,
+    "doctors_rate": 73.2,
+    "beds_rate": 63.2,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 11.2,
+    "incidence_acute_intestinal": 33.7,
+    "water_share": 74.6,
+    "sewage_share": 57.6,
+    "gas_share": 22.4,
+    "hot_water_share": 64.9,
+    "heating_share": 42.9,
+    "pm25_exposure_population_weighted": 3.4,
+    "vegetation_fraction_sentinel": 83.7,
+    "vegetation_change": 51.5
+   }
+  },
+  "1714234": {
+   "score": 45.28,
+   "rank": 126,
+   "n": 206,
+   "domains": {
+    "economy_work": 35.17,
+    "health": 61.8,
+    "housing_utilities": 45.71,
+    "environment": 38.42
+   },
+   "rank_range": [
+    99,
+    149
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 43.9,
+    "unemployment": 4.1,
+    "retail_pc": 54.1,
+    "services_pc": 45.4,
+    "enterprises_rate": 28.3,
+    "doctors_rate": 65.9,
+    "beds_rate": 57.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 37.1,
+    "incidence_acute_intestinal": 73.7,
+    "water_share": 64.6,
+    "sewage_share": 43.4,
+    "gas_share": 30.7,
+    "hot_water_share": 52.2,
+    "heating_share": 37.6,
+    "pm25_exposure_population_weighted": 3.0,
+    "vegetation_fraction_sentinel": 90.6,
+    "vegetation_change": 21.7
+   }
+  },
+  "1714236": {
+   "score": 42.87,
+   "rank": 143,
+   "n": 206,
+   "domains": {
+    "economy_work": 38.83,
+    "health": 43.9,
+    "housing_utilities": 55.07,
+    "environment": 33.66
+   },
+   "rank_range": [
+    110,
+    171
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 60.5,
+    "unemployment": 10.2,
+    "retail_pc": 53.2,
+    "services_pc": 39.5,
+    "enterprises_rate": 30.7,
+    "doctors_rate": 48.0,
+    "beds_rate": 83.4,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 14.1,
+    "incidence_acute_intestinal": 45.9,
+    "water_share": 85.4,
+    "sewage_share": 59.5,
+    "gas_share": 30.2,
+    "hot_water_share": 60.0,
+    "heating_share": 40.2,
+    "pm25_exposure_population_weighted": 5.4,
+    "vegetation_fraction_sentinel": 55.7,
+    "vegetation_change": 39.9
+   }
+  },
+  "1714237": {
+   "score": 37.79,
+   "rank": 174,
+   "n": 206,
+   "domains": {
+    "economy_work": 29.85,
+    "health": 32.0,
+    "housing_utilities": 45.8,
+    "environment": 43.51
+   },
+   "rank_range": [
+    150,
+    187
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 28.8,
+    "unemployment": 10.2,
+    "retail_pc": 42.9,
+    "services_pc": 36.6,
+    "enterprises_rate": 30.7,
+    "doctors_rate": 42.9,
+    "beds_rate": 70.2,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 6.6,
+    "incidence_acute_intestinal": 28.3,
+    "water_share": 37.6,
+    "sewage_share": 60.0,
+    "gas_share": 26.6,
+    "hot_water_share": 61.0,
+    "heating_share": 43.9,
+    "pm25_exposure_population_weighted": 9.4,
+    "vegetation_fraction_sentinel": 40.9,
+    "vegetation_change": 80.3
+   }
+  },
+  "1714242": {
+   "score": 43.73,
+   "rank": 136,
+   "n": 206,
+   "domains": {
+    "economy_work": 26.0,
+    "health": 47.9,
+    "housing_utilities": 40.93,
+    "environment": 60.1
+   },
+   "rank_range": [
+    100,
+    154
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 45.9,
+    "unemployment": 16.6,
+    "retail_pc": 43.4,
+    "services_pc": 15.1,
+    "enterprises_rate": 9.0,
+    "doctors_rate": 39.8,
+    "beds_rate": 72.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 5.9,
+    "incidence_acute_intestinal": 46.3,
+    "water_share": 13.2,
+    "sewage_share": 58.5,
+    "gas_share": 23.4,
+    "hot_water_share": 60.5,
+    "heating_share": 49.0,
+    "pm25_exposure_population_weighted": 9.9,
+    "vegetation_fraction_sentinel": 84.7,
+    "vegetation_change": 85.7
+   }
+  },
+  "1714401": {
+   "score": 69.41,
+   "rank": 16,
+   "n": 206,
+   "domains": {
+    "economy_work": 77.07,
+    "health": 44.54,
+    "housing_utilities": 86.63,
+    "environment": null
+   },
+   "rank_range": [
+    5,
+    40
+   ],
+   "components_present": 15,
+   "component_pct": {
+    "wage": 79.5,
+    "unemployment": 74.4,
+    "retail_pc": 82.4,
+    "services_pc": 81.0,
+    "enterprises_rate": 68.0,
+    "doctors_rate": 87.3,
+    "beds_rate": 90.7,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 3.4,
+    "incidence_acute_intestinal": 13.2,
+    "water_share": 98.0,
+    "sewage_share": 97.1,
+    "gas_share": 63.4,
+    "hot_water_share": 94.6,
+    "heating_share": 80.0,
+    "pm25_exposure_population_weighted": null,
+    "vegetation_fraction_sentinel": null,
+    "vegetation_change": null
+   }
+  },
+  "1718203": {
+   "score": 40.1,
+   "rank": 163,
+   "n": 206,
+   "domains": {
+    "economy_work": 41.37,
+    "health": 48.54,
+    "housing_utilities": 27.8,
+    "environment": 42.69
+   },
+   "rank_range": [
+    144,
+    167
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 19.0,
+    "unemployment": 60.7,
+    "retail_pc": 24.4,
+    "services_pc": 60.5,
+    "enterprises_rate": 42.2,
+    "doctors_rate": 19.0,
+    "beds_rate": 32.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 40.0,
+    "incidence_acute_intestinal": 76.1,
+    "water_share": 20.5,
+    "sewage_share": 15.1,
+    "gas_share": 39.5,
+    "hot_water_share": 23.7,
+    "heating_share": 40.2,
+    "pm25_exposure_population_weighted": 54.2,
+    "vegetation_fraction_sentinel": 68.5,
+    "vegetation_change": 5.4
+   }
+  },
+  "1718206": {
+   "score": 41.41,
+   "rank": 154,
+   "n": 206,
+   "domains": {
+    "economy_work": 35.37,
+    "health": 17.61,
+    "housing_utilities": 42.05,
+    "environment": 70.61
+   },
+   "rank_range": [
+    105,
+    183
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 21.5,
+    "unemployment": 24.9,
+    "retail_pc": 76.1,
+    "services_pc": 18.5,
+    "enterprises_rate": 35.9,
+    "doctors_rate": 13.9,
+    "beds_rate": 13.2,
+    "vaccination_measles": 15.6,
+    "incidence_viral_hepatitis": 21.5,
+    "incidence_acute_intestinal": 23.9,
+    "water_share": 49.0,
+    "sewage_share": 35.1,
+    "gas_share": 12.4,
+    "hot_water_share": 53.2,
+    "heating_share": 60.5,
+    "pm25_exposure_population_weighted": 61.6,
+    "vegetation_fraction_sentinel": 61.6,
+    "vegetation_change": 88.7
+   }
+  },
+  "1718209": {
+   "score": 50.11,
+   "rank": 94,
+   "n": 206,
+   "domains": {
+    "economy_work": 60.15,
+    "health": 38.88,
+    "housing_utilities": 36.05,
+    "environment": 65.35
+   },
+   "rank_range": [
+    73,
+    118
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 59.5,
+    "unemployment": 91.0,
+    "retail_pc": 53.7,
+    "services_pc": 65.9,
+    "enterprises_rate": 30.7,
+    "doctors_rate": 46.3,
+    "beds_rate": 34.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 9.3,
+    "incidence_acute_intestinal": 29.3,
+    "water_share": 23.4,
+    "sewage_share": 20.5,
+    "gas_share": 24.4,
+    "hot_water_share": 57.8,
+    "heating_share": 54.1,
+    "pm25_exposure_population_weighted": 57.6,
+    "vegetation_fraction_sentinel": 63.1,
+    "vegetation_change": 75.4
+   }
+  },
+  "1718212": {
+   "score": 35.24,
+   "rank": 182,
+   "n": 206,
+   "domains": {
+    "economy_work": 21.61,
+    "health": 34.59,
+    "housing_utilities": 29.85,
+    "environment": 54.93
+   },
+   "rank_range": [
+    163,
+    193
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 27.8,
+    "unemployment": 24.9,
+    "retail_pc": 27.3,
+    "services_pc": 16.6,
+    "enterprises_rate": 11.5,
+    "doctors_rate": 15.9,
+    "beds_rate": 19.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 15.1,
+    "incidence_acute_intestinal": 47.1,
+    "water_share": 22.0,
+    "sewage_share": 26.3,
+    "gas_share": 17.1,
+    "hot_water_share": 51.2,
+    "heating_share": 32.7,
+    "pm25_exposure_population_weighted": 50.2,
+    "vegetation_fraction_sentinel": 56.7,
+    "vegetation_change": 57.9
+   }
+  },
+  "1718215": {
+   "score": 33.76,
+   "rank": 191,
+   "n": 206,
+   "domains": {
+    "economy_work": 21.27,
+    "health": 41.51,
+    "housing_utilities": 29.07,
+    "environment": 43.19
+   },
+   "rank_range": [
+    176,
+    193
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 33.2,
+    "unemployment": 33.9,
+    "retail_pc": 14.1,
+    "services_pc": 13.7,
+    "enterprises_rate": 11.5,
+    "doctors_rate": 10.0,
+    "beds_rate": 48.8,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 44.4,
+    "incidence_acute_intestinal": 62.4,
+    "water_share": 31.7,
+    "sewage_share": 28.3,
+    "gas_share": 32.2,
+    "hot_water_share": 29.8,
+    "heating_share": 23.4,
+    "pm25_exposure_population_weighted": 47.8,
+    "vegetation_fraction_sentinel": 36.5,
+    "vegetation_change": 45.3
+   }
+  },
+  "1718216": {
+   "score": 33.5,
+   "rank": 192,
+   "n": 206,
+   "domains": {
+    "economy_work": 28.29,
+    "health": 24.78,
+    "housing_utilities": 24.78,
+    "environment": 56.16
+   },
+   "rank_range": [
+    169,
+    199
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 50.2,
+    "unemployment": 0.2,
+    "retail_pc": 31.2,
+    "services_pc": 25.4,
+    "enterprises_rate": 34.4,
+    "doctors_rate": 6.6,
+    "beds_rate": 34.1,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 9.8,
+    "incidence_acute_intestinal": 45.4,
+    "water_share": 51.2,
+    "sewage_share": 7.3,
+    "gas_share": 11.7,
+    "hot_water_share": 28.8,
+    "heating_share": 24.9,
+    "pm25_exposure_population_weighted": 91.1,
+    "vegetation_fraction_sentinel": 6.9,
+    "vegetation_change": 70.4
+   }
+  },
+  "1718218": {
+   "score": 37.05,
+   "rank": 176,
+   "n": 206,
+   "domains": {
+    "economy_work": 37.46,
+    "health": 29.41,
+    "housing_utilities": 44.54,
+    "environment": 36.78
+   },
+   "rank_range": [
+    153,
+    191
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 40.5,
+    "unemployment": 53.4,
+    "retail_pc": 60.0,
+    "services_pc": 24.4,
+    "enterprises_rate": 9.0,
+    "doctors_rate": 2.0,
+    "beds_rate": 7.3,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 43.4,
+    "incidence_acute_intestinal": 66.3,
+    "water_share": 65.4,
+    "sewage_share": 24.9,
+    "gas_share": 16.1,
+    "hot_water_share": 65.6,
+    "heating_share": 50.7,
+    "pm25_exposure_population_weighted": 41.9,
+    "vegetation_fraction_sentinel": 67.5,
+    "vegetation_change": 1.0
+   }
+  },
+  "1718224": {
+   "score": 32.58,
+   "rank": 193,
+   "n": 206,
+   "domains": {
+    "economy_work": 17.76,
+    "health": 29.95,
+    "housing_utilities": 33.51,
+    "environment": 49.1
+   },
+   "rank_range": [
+    178,
+    198
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 12.2,
+    "unemployment": 16.6,
+    "retail_pc": 10.2,
+    "services_pc": 30.7,
+    "enterprises_rate": 19.0,
+    "doctors_rate": 28.0,
+    "beds_rate": 12.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 10.7,
+    "incidence_acute_intestinal": 23.4,
+    "water_share": 48.0,
+    "sewage_share": 24.4,
+    "gas_share": 22.9,
+    "hot_water_share": 27.8,
+    "heating_share": 44.4,
+    "pm25_exposure_population_weighted": 62.6,
+    "vegetation_fraction_sentinel": 38.9,
+    "vegetation_change": 45.8
+   }
+  },
+  "1718227": {
+   "score": 32.46,
+   "rank": 194,
+   "n": 206,
+   "domains": {
+    "economy_work": 28.24,
+    "health": 26.78,
+    "housing_utilities": 25.22,
+    "environment": 49.59
+   },
+   "rank_range": [
+    172,
+    198
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 30.2,
+    "unemployment": 24.9,
+    "retail_pc": 3.4,
+    "services_pc": 55.6,
+    "enterprises_rate": 27.1,
+    "doctors_rate": 6.6,
+    "beds_rate": 16.8,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 12.7,
+    "incidence_acute_intestinal": 55.9,
+    "water_share": 47.3,
+    "sewage_share": 12.2,
+    "gas_share": 33.4,
+    "hot_water_share": 14.6,
+    "heating_share": 18.5,
+    "pm25_exposure_population_weighted": 59.1,
+    "vegetation_fraction_sentinel": 71.4,
+    "vegetation_change": 18.2
+   }
+  },
+  "1718230": {
+   "score": 34.94,
+   "rank": 185,
+   "n": 206,
+   "domains": {
+    "economy_work": 20.59,
+    "health": 27.9,
+    "housing_utilities": 54.98,
+    "environment": 36.29
+   },
+   "rank_range": [
+    166,
+    201
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 33.7,
+    "unemployment": 16.6,
+    "retail_pc": 12.7,
+    "services_pc": 17.1,
+    "enterprises_rate": 22.9,
+    "doctors_rate": 25.1,
+    "beds_rate": 15.6,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 2.4,
+    "incidence_acute_intestinal": 68.3,
+    "water_share": 82.7,
+    "sewage_share": 46.3,
+    "gas_share": 37.6,
+    "hot_water_share": 68.8,
+    "heating_share": 39.5,
+    "pm25_exposure_population_weighted": 47.3,
+    "vegetation_fraction_sentinel": 17.2,
+    "vegetation_change": 44.3
+   }
+  },
+  "1718233": {
+   "score": 52.01,
+   "rank": 81,
+   "n": 206,
+   "domains": {
+    "economy_work": 72.98,
+    "health": 35.46,
+    "housing_utilities": 49.37,
+    "environment": 50.25
+   },
+   "rank_range": [
+    59,
+    129
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 59.0,
+    "unemployment": 91.0,
+    "retail_pc": 85.9,
+    "services_pc": 74.1,
+    "enterprises_rate": 54.9,
+    "doctors_rate": 48.8,
+    "beds_rate": 67.3,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 11.7,
+    "incidence_acute_intestinal": 37.6,
+    "water_share": 49.8,
+    "sewage_share": 64.9,
+    "gas_share": 36.1,
+    "hot_water_share": 50.7,
+    "heating_share": 45.4,
+    "pm25_exposure_population_weighted": 70.4,
+    "vegetation_fraction_sentinel": 39.9,
+    "vegetation_change": 40.4
+   }
+  },
+  "1718235": {
+   "score": 34.92,
+   "rank": 186,
+   "n": 206,
+   "domains": {
+    "economy_work": 20.39,
+    "health": 41.61,
+    "housing_utilities": 32.78,
+    "environment": 44.91
+   },
+   "rank_range": [
+    164,
+    190
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 50.7,
+    "unemployment": 0.2,
+    "retail_pc": 4.4,
+    "services_pc": 12.2,
+    "enterprises_rate": 34.4,
+    "doctors_rate": 20.2,
+    "beds_rate": 39.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 26.3,
+    "incidence_acute_intestinal": 47.1,
+    "water_share": 25.1,
+    "sewage_share": 42.0,
+    "gas_share": 17.8,
+    "hot_water_share": 50.2,
+    "heating_share": 28.8,
+    "pm25_exposure_population_weighted": 74.9,
+    "vegetation_fraction_sentinel": 4.4,
+    "vegetation_change": 55.4
+   }
+  },
+  "1718236": {
+   "score": 38.36,
+   "rank": 171,
+   "n": 206,
+   "domains": {
+    "economy_work": 27.66,
+    "health": 34.44,
+    "housing_utilities": 43.56,
+    "environment": 47.78
+   },
+   "rank_range": [
+    152,
+    180
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 22.9,
+    "unemployment": 53.4,
+    "retail_pc": 49.8,
+    "services_pc": 10.2,
+    "enterprises_rate": 2.0,
+    "doctors_rate": 10.0,
+    "beds_rate": 63.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 7.8,
+    "incidence_acute_intestinal": 15.1,
+    "water_share": 55.1,
+    "sewage_share": 62.0,
+    "gas_share": 6.3,
+    "hot_water_share": 58.5,
+    "heating_share": 35.9,
+    "pm25_exposure_population_weighted": 52.7,
+    "vegetation_fraction_sentinel": 47.3,
+    "vegetation_change": 43.3
+   }
+  },
+  "1718238": {
+   "score": 47.6,
+   "rank": 106,
+   "n": 206,
+   "domains": {
+    "economy_work": 49.61,
+    "health": 25.37,
+    "housing_utilities": 37.27,
+    "environment": 78.16
+   },
+   "rank_range": [
+    70,
+    161
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 63.4,
+    "unemployment": 78.3,
+    "retail_pc": 16.6,
+    "services_pc": 56.6,
+    "enterprises_rate": 33.2,
+    "doctors_rate": 17.1,
+    "beds_rate": 18.5,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 8.3,
+    "incidence_acute_intestinal": 41.0,
+    "water_share": 70.0,
+    "sewage_share": 27.8,
+    "gas_share": 20.0,
+    "hot_water_share": 33.9,
+    "heating_share": 34.6,
+    "pm25_exposure_population_weighted": 48.8,
+    "vegetation_fraction_sentinel": 91.6,
+    "vegetation_change": 94.1
+   }
+  },
+  "1718401": {
+   "score": 67.65,
+   "rank": 21,
+   "n": 206,
+   "domains": {
+    "economy_work": 91.07,
+    "health": 57.71,
+    "housing_utilities": 83.56,
+    "environment": 38.26
+   },
+   "rank_range": [
+    15,
+    44
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 84.9,
+    "unemployment": 98.8,
+    "retail_pc": 89.3,
+    "services_pc": 92.2,
+    "enterprises_rate": 90.2,
+    "doctors_rate": 96.6,
+    "beds_rate": 94.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 18.5,
+    "incidence_acute_intestinal": 3.9,
+    "water_share": 84.6,
+    "sewage_share": 87.8,
+    "gas_share": 81.0,
+    "hot_water_share": 83.9,
+    "heating_share": 80.5,
+    "pm25_exposure_population_weighted": 66.0,
+    "vegetation_fraction_sentinel": 18.2,
+    "vegetation_change": 30.5
+   }
+  },
+  "1718406": {
+   "score": 63.09,
+   "rank": 41,
+   "n": 206,
+   "domains": {
+    "economy_work": 73.56,
+    "health": 68.15,
+    "housing_utilities": 75.02,
+    "environment": 35.63
+   },
+   "rank_range": [
+    35,
+    56
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 52.2,
+    "unemployment": 82.0,
+    "retail_pc": 80.5,
+    "services_pc": 77.6,
+    "enterprises_rate": 75.6,
+    "doctors_rate": 82.4,
+    "beds_rate": 82.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 46.3,
+    "incidence_acute_intestinal": 54.6,
+    "water_share": 45.6,
+    "sewage_share": 81.0,
+    "gas_share": 96.6,
+    "hot_water_share": 80.5,
+    "heating_share": 71.5,
+    "pm25_exposure_population_weighted": 54.7,
+    "vegetation_fraction_sentinel": 8.4,
+    "vegetation_change": 43.8
+   }
+  },
+  "1722201": {
+   "score": 30.77,
+   "rank": 199,
+   "n": 206,
+   "domains": {
+    "economy_work": 13.66,
+    "health": 50.59,
+    "housing_utilities": 21.22,
+    "environment": 37.6
+   },
+   "rank_range": [
+    183,
+    201
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 9.3,
+    "unemployment": 16.6,
+    "retail_pc": 31.7,
+    "services_pc": 3.9,
+    "enterprises_rate": 6.8,
+    "doctors_rate": 3.4,
+    "beds_rate": 45.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 52.7,
+    "incidence_acute_intestinal": 75.6,
+    "water_share": 38.3,
+    "sewage_share": 49.8,
+    "gas_share": 2.2,
+    "hot_water_share": 6.6,
+    "heating_share": 9.3,
+    "pm25_exposure_population_weighted": 42.4,
+    "vegetation_fraction_sentinel": 39.4,
+    "vegetation_change": 31.0
+   }
+  },
+  "1722202": {
+   "score": 34.0,
+   "rank": 189,
+   "n": 206,
+   "domains": {
+    "economy_work": 37.56,
+    "health": 51.8,
+    "housing_utilities": 11.41,
+    "environment": 35.22
+   },
+   "rank_range": [
+    157,
+    193
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 29.8,
+    "unemployment": 10.2,
+    "retail_pc": 65.4,
+    "services_pc": 35.1,
+    "enterprises_rate": 47.3,
+    "doctors_rate": 29.5,
+    "beds_rate": 59.5,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 98.0,
+    "incidence_acute_intestinal": 60.0,
+    "water_share": 8.3,
+    "sewage_share": 8.8,
+    "gas_share": 7.8,
+    "hot_water_share": 13.2,
+    "heating_share": 19.0,
+    "pm25_exposure_population_weighted": 19.0,
+    "vegetation_fraction_sentinel": 50.2,
+    "vegetation_change": 36.5
+   }
+  },
+  "1722203": {
+   "score": 35.16,
+   "rank": 184,
+   "n": 206,
+   "domains": {
+    "economy_work": 34.78,
+    "health": 39.22,
+    "housing_utilities": 17.61,
+    "environment": 49.01
+   },
+   "rank_range": [
+    164,
+    188
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 24.4,
+    "unemployment": 60.7,
+    "retail_pc": 25.9,
+    "services_pc": 39.0,
+    "enterprises_rate": 23.9,
+    "doctors_rate": 13.2,
+    "beds_rate": 23.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 73.2,
+    "incidence_acute_intestinal": 11.2,
+    "water_share": 5.9,
+    "sewage_share": 18.5,
+    "gas_share": 10.7,
+    "hot_water_share": 39.8,
+    "heating_share": 13.2,
+    "pm25_exposure_population_weighted": 45.3,
+    "vegetation_fraction_sentinel": 34.5,
+    "vegetation_change": 67.2
+   }
+  },
+  "1722204": {
+   "score": 30.99,
+   "rank": 198,
+   "n": 206,
+   "domains": {
+    "economy_work": 26.63,
+    "health": 53.66,
+    "housing_utilities": 17.07,
+    "environment": 26.6
+   },
+   "rank_range": [
+    181,
+    202
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 14.1,
+    "unemployment": 4.1,
+    "retail_pc": 59.5,
+    "services_pc": 19.5,
+    "enterprises_rate": 35.9,
+    "doctors_rate": 17.8,
+    "beds_rate": 66.3,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 52.2,
+    "incidence_acute_intestinal": 56.6,
+    "water_share": 8.8,
+    "sewage_share": 33.2,
+    "gas_share": 25.9,
+    "hot_water_share": 10.2,
+    "heating_share": 7.3,
+    "pm25_exposure_population_weighted": 67.0,
+    "vegetation_fraction_sentinel": 6.4,
+    "vegetation_change": 6.4
+   }
+  },
+  "1722207": {
+   "score": 40.83,
+   "rank": 160,
+   "n": 206,
+   "domains": {
+    "economy_work": 34.88,
+    "health": 42.73,
+    "housing_utilities": 28.49,
+    "environment": 57.22
+   },
+   "rank_range": [
+    137,
+    169
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 37.6,
+    "unemployment": 33.9,
+    "retail_pc": 52.7,
+    "services_pc": 31.2,
+    "enterprises_rate": 19.0,
+    "doctors_rate": 15.9,
+    "beds_rate": 30.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 17.6,
+    "incidence_acute_intestinal": 74.6,
+    "water_share": 15.6,
+    "sewage_share": 42.4,
+    "gas_share": 4.4,
+    "hot_water_share": 46.3,
+    "heating_share": 33.7,
+    "pm25_exposure_population_weighted": 14.5,
+    "vegetation_fraction_sentinel": 60.1,
+    "vegetation_change": 97.0
+   }
+  },
+  "1722210": {
+   "score": 45.17,
+   "rank": 127,
+   "n": 206,
+   "domains": {
+    "economy_work": 48.63,
+    "health": 54.1,
+    "housing_utilities": 52.98,
+    "environment": 24.96
+   },
+   "rank_range": [
+    69,
+    160
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 20.5,
+    "unemployment": 86.3,
+    "retail_pc": 81.5,
+    "services_pc": 34.6,
+    "enterprises_rate": 20.2,
+    "doctors_rate": 30.5,
+    "beds_rate": 64.9,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 61.5,
+    "incidence_acute_intestinal": 71.7,
+    "water_share": 33.2,
+    "sewage_share": 68.3,
+    "gas_share": 35.6,
+    "hot_water_share": 72.2,
+    "heating_share": 55.6,
+    "pm25_exposure_population_weighted": 20.7,
+    "vegetation_fraction_sentinel": 43.3,
+    "vegetation_change": 10.8
+   }
+  },
+  "1722212": {
+   "score": 31.4,
+   "rank": 197,
+   "n": 206,
+   "domains": {
+    "economy_work": 39.61,
+    "health": 23.85,
+    "housing_utilities": 28.29,
+    "environment": 33.83
+   },
+   "rank_range": [
+    177,
+    200
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 38.5,
+    "unemployment": 82.0,
+    "retail_pc": 35.1,
+    "services_pc": 14.1,
+    "enterprises_rate": 28.3,
+    "doctors_rate": 27.1,
+    "beds_rate": 3.4,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 27.3,
+    "incidence_acute_intestinal": 19.5,
+    "water_share": 27.3,
+    "sewage_share": 25.9,
+    "gas_share": 8.8,
+    "hot_water_share": 49.8,
+    "heating_share": 29.8,
+    "pm25_exposure_population_weighted": 39.9,
+    "vegetation_fraction_sentinel": 41.9,
+    "vegetation_change": 19.7
+   }
+  },
+  "1722214": {
+   "score": 36.48,
+   "rank": 179,
+   "n": 206,
+   "domains": {
+    "economy_work": 27.17,
+    "health": 48.0,
+    "housing_utilities": 32.83,
+    "environment": 37.93
+   },
+   "rank_range": [
+    167,
+    184
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 35.1,
+    "unemployment": 24.9,
+    "retail_pc": 12.2,
+    "services_pc": 49.8,
+    "enterprises_rate": 13.9,
+    "doctors_rate": 11.0,
+    "beds_rate": 24.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 81.5,
+    "incidence_acute_intestinal": 47.8,
+    "water_share": 69.3,
+    "sewage_share": 34.6,
+    "gas_share": 15.6,
+    "hot_water_share": 14.1,
+    "heating_share": 30.5,
+    "pm25_exposure_population_weighted": 36.0,
+    "vegetation_fraction_sentinel": 16.7,
+    "vegetation_change": 61.1
+   }
+  },
+  "1722215": {
+   "score": 41.85,
+   "rank": 148,
+   "n": 206,
+   "domains": {
+    "economy_work": 39.56,
+    "health": 31.07,
+    "housing_utilities": 28.78,
+    "environment": 67.98
+   },
+   "rank_range": [
+    122,
+    179
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 5.9,
+    "unemployment": 43.9,
+    "retail_pc": 65.9,
+    "services_pc": 40.0,
+    "enterprises_rate": 42.2,
+    "doctors_rate": 4.1,
+    "beds_rate": 58.5,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 63.4,
+    "incidence_acute_intestinal": 9.3,
+    "water_share": 36.3,
+    "sewage_share": 45.4,
+    "gas_share": 7.1,
+    "hot_water_share": 21.0,
+    "heating_share": 34.1,
+    "pm25_exposure_population_weighted": 32.0,
+    "vegetation_fraction_sentinel": 71.9,
+    "vegetation_change": 100.0
+   }
+  },
+  "1722217": {
+   "score": 35.18,
+   "rank": 183,
+   "n": 206,
+   "domains": {
+    "economy_work": 26.29,
+    "health": 54.05,
+    "housing_utilities": 37.07,
+    "environment": 23.32
+   },
+   "rank_range": [
+    149,
+    196
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 71.7,
+    "unemployment": 16.6,
+    "retail_pc": 10.7,
+    "services_pc": 23.4,
+    "enterprises_rate": 9.0,
+    "doctors_rate": 26.1,
+    "beds_rate": 44.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 60.0,
+    "incidence_acute_intestinal": 64.6,
+    "water_share": 27.8,
+    "sewage_share": 29.3,
+    "gas_share": 28.3,
+    "hot_water_share": 61.5,
+    "heating_share": 38.5,
+    "pm25_exposure_population_weighted": 38.9,
+    "vegetation_fraction_sentinel": 28.6,
+    "vegetation_change": 2.5
+   }
+  },
+  "1722220": {
+   "score": 42.93,
+   "rank": 142,
+   "n": 206,
+   "domains": {
+    "economy_work": 49.46,
+    "health": 61.32,
+    "housing_utilities": 38.78,
+    "environment": 22.17
+   },
+   "rank_range": [
+    83,
+    173
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 66.3,
+    "unemployment": 4.1,
+    "retail_pc": 30.2,
+    "services_pc": 75.1,
+    "enterprises_rate": 71.5,
+    "doctors_rate": 37.6,
+    "beds_rate": 88.8,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 94.1,
+    "incidence_acute_intestinal": 10.7,
+    "water_share": 6.3,
+    "sewage_share": 50.7,
+    "gas_share": 38.5,
+    "hot_water_share": 65.6,
+    "heating_share": 32.7,
+    "pm25_exposure_population_weighted": 0.5,
+    "vegetation_fraction_sentinel": 27.1,
+    "vegetation_change": 38.9
+   }
+  },
+  "1722221": {
+   "score": 25.37,
+   "rank": 204,
+   "n": 206,
+   "domains": {
+    "economy_work": 16.44,
+    "health": 33.8,
+    "housing_utilities": 11.66,
+    "environment": 39.57
+   },
+   "rank_range": [
+    199,
+    204
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 11.7,
+    "unemployment": 16.6,
+    "retail_pc": 33.7,
+    "services_pc": 6.3,
+    "enterprises_rate": 13.9,
+    "doctors_rate": 21.2,
+    "beds_rate": 10.5,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 53.7,
+    "incidence_acute_intestinal": 63.7,
+    "water_share": 43.7,
+    "sewage_share": 0.5,
+    "gas_share": 9.8,
+    "hot_water_share": 2.9,
+    "heating_share": 1.5,
+    "pm25_exposure_population_weighted": 33.0,
+    "vegetation_fraction_sentinel": 51.2,
+    "vegetation_change": 34.5
+   }
+  },
+  "1722223": {
+   "score": 31.58,
+   "rank": 196,
+   "n": 206,
+   "domains": {
+    "economy_work": 32.93,
+    "health": 47.56,
+    "housing_utilities": 21.46,
+    "environment": 24.38
+   },
+   "rank_range": [
+    176,
+    200
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 10.7,
+    "unemployment": 43.9,
+    "retail_pc": 50.7,
+    "services_pc": 21.0,
+    "enterprises_rate": 38.3,
+    "doctors_rate": 21.2,
+    "beds_rate": 31.7,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 87.8,
+    "incidence_acute_intestinal": 55.1,
+    "water_share": 4.1,
+    "sewage_share": 47.8,
+    "gas_share": 7.1,
+    "hot_water_share": 5.9,
+    "heating_share": 42.4,
+    "pm25_exposure_population_weighted": 11.3,
+    "vegetation_fraction_sentinel": 13.8,
+    "vegetation_change": 48.0
+   }
+  },
+  "1722226": {
+   "score": 38.36,
+   "rank": 172,
+   "n": 206,
+   "domains": {
+    "economy_work": 27.85,
+    "health": 50.68,
+    "housing_utilities": 42.88,
+    "environment": 32.02
+   },
+   "rank_range": [
+    140,
+    178
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 18.5,
+    "unemployment": 16.6,
+    "retail_pc": 72.7,
+    "services_pc": 9.8,
+    "enterprises_rate": 21.7,
+    "doctors_rate": 8.3,
+    "beds_rate": 4.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 91.2,
+    "incidence_acute_intestinal": 74.1,
+    "water_share": 70.0,
+    "sewage_share": 32.2,
+    "gas_share": 18.5,
+    "hot_water_share": 52.7,
+    "heating_share": 41.0,
+    "pm25_exposure_population_weighted": 22.7,
+    "vegetation_fraction_sentinel": 54.2,
+    "vegetation_change": 19.2
+   }
+  },
+  "1722401": {
+   "score": 56.76,
+   "rank": 64,
+   "n": 206,
+   "domains": {
+    "economy_work": 90.59,
+    "health": 56.1,
+    "housing_utilities": 72.0,
+    "environment": 8.37
+   },
+   "rank_range": [
+    33,
+    125
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 87.3,
+    "unemployment": 91.0,
+    "retail_pc": 92.2,
+    "services_pc": 89.8,
+    "enterprises_rate": 92.7,
+    "doctors_rate": 95.1,
+    "beds_rate": 96.6,
+    "vaccination_measles": 8.8,
+    "incidence_viral_hepatitis": 64.4,
+    "incidence_acute_intestinal": 15.6,
+    "water_share": 32.7,
+    "sewage_share": 88.8,
+    "gas_share": 75.1,
+    "hot_water_share": 87.8,
+    "heating_share": 75.6,
+    "pm25_exposure_population_weighted": 0.0,
+    "vegetation_fraction_sentinel": 21.7,
+    "vegetation_change": 3.4
+   }
+  },
+  "1724206": {
+   "score": 54.79,
+   "rank": 69,
+   "n": 206,
+   "domains": {
+    "economy_work": 31.46,
+    "health": 37.32,
+    "housing_utilities": 72.98,
+    "environment": 77.42
+   },
+   "rank_range": [
+    33,
+    109
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 15.1,
+    "unemployment": 16.6,
+    "retail_pc": 34.6,
+    "services_pc": 14.6,
+    "enterprises_rate": 76.3,
+    "doctors_rate": 55.9,
+    "beds_rate": 43.4,
+    "vaccination_measles": 8.8,
+    "incidence_viral_hepatitis": 63.9,
+    "incidence_acute_intestinal": 14.6,
+    "water_share": 95.6,
+    "sewage_share": 83.4,
+    "gas_share": 40.0,
+    "hot_water_share": 82.4,
+    "heating_share": 63.4,
+    "pm25_exposure_population_weighted": 80.8,
+    "vegetation_fraction_sentinel": 73.4,
+    "vegetation_change": 78.1
+   }
+  },
+  "1724212": {
+   "score": 45.32,
+   "rank": 125,
+   "n": 206,
+   "domains": {
+    "economy_work": 26.68,
+    "health": 31.85,
+    "housing_utilities": 54.93,
+    "environment": 67.82
+   },
+   "rank_range": [
+    89,
+    155
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 81.5,
+    "unemployment": 16.6,
+    "retail_pc": 0.5,
+    "services_pc": 13.2,
+    "enterprises_rate": 21.7,
+    "doctors_rate": 11.0,
+    "beds_rate": 1.0,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 55.6,
+    "incidence_acute_intestinal": 63.7,
+    "water_share": 50.2,
+    "sewage_share": 73.7,
+    "gas_share": 43.4,
+    "hot_water_share": 48.3,
+    "heating_share": 59.0,
+    "pm25_exposure_population_weighted": 44.3,
+    "vegetation_fraction_sentinel": 77.8,
+    "vegetation_change": 81.3
+   }
+  },
+  "1724216": {
+   "score": 43.73,
+   "rank": 137,
+   "n": 206,
+   "domains": {
+    "economy_work": 27.85,
+    "health": 19.46,
+    "housing_utilities": 49.02,
+    "environment": 78.57
+   },
+   "rank_range": [
+    88,
+    182
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 51.2,
+    "unemployment": 33.9,
+    "retail_pc": 2.4,
+    "services_pc": 2.0,
+    "enterprises_rate": 49.8,
+    "doctors_rate": 8.3,
+    "beds_rate": 48.3,
+    "vaccination_measles": 6.6,
+    "incidence_viral_hepatitis": 13.7,
+    "incidence_acute_intestinal": 20.5,
+    "water_share": 67.8,
+    "sewage_share": 53.7,
+    "gas_share": 34.9,
+    "hot_water_share": 51.7,
+    "heating_share": 37.1,
+    "pm25_exposure_population_weighted": 67.5,
+    "vegetation_fraction_sentinel": 81.3,
+    "vegetation_change": 86.9
+   }
+  },
+  "1724220": {
+   "score": 41.36,
+   "rank": 155,
+   "n": 206,
+   "domains": {
+    "economy_work": 18.93,
+    "health": 12.73,
+    "housing_utilities": 56.2,
+    "environment": 77.59
+   },
+   "rank_range": [
+    92,
+    191
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 6.3,
+    "unemployment": 33.9,
+    "retail_pc": 6.3,
+    "services_pc": 3.4,
+    "enterprises_rate": 44.6,
+    "doctors_rate": 13.9,
+    "beds_rate": 7.3,
+    "vaccination_measles": 3.4,
+    "incidence_viral_hepatitis": 22.0,
+    "incidence_acute_intestinal": 17.1,
+    "water_share": 48.0,
+    "sewage_share": 67.3,
+    "gas_share": 50.7,
+    "hot_water_share": 56.8,
+    "heating_share": 58.0,
+    "pm25_exposure_population_weighted": 53.7,
+    "vegetation_fraction_sentinel": 83.0,
+    "vegetation_change": 96.1
+   }
+  },
+  "1724226": {
+   "score": 55.52,
+   "rank": 67,
+   "n": 206,
+   "domains": {
+    "economy_work": 37.27,
+    "health": 31.76,
+    "housing_utilities": 67.66,
+    "environment": 85.39
+   },
+   "rank_range": [
+    36,
+    111
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 62.0,
+    "unemployment": 24.9,
+    "retail_pc": 2.0,
+    "services_pc": 17.6,
+    "enterprises_rate": 80.0,
+    "doctors_rate": 20.2,
+    "beds_rate": 61.0,
+    "vaccination_measles": 3.4,
+    "incidence_viral_hepatitis": 68.8,
+    "incidence_acute_intestinal": 5.4,
+    "water_share": 62.9,
+    "sewage_share": 77.6,
+    "gas_share": 65.9,
+    "hot_water_share": 74.9,
+    "heating_share": 57.1,
+    "pm25_exposure_population_weighted": 82.3,
+    "vegetation_fraction_sentinel": 74.9,
+    "vegetation_change": 99.0
+   }
+  },
+  "1724228": {
+   "score": 46.28,
+   "rank": 119,
+   "n": 206,
+   "domains": {
+    "economy_work": 35.61,
+    "health": 23.41,
+    "housing_utilities": 49.41,
+    "environment": 76.68
+   },
+   "rank_range": [
+    77,
+    166
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 62.4,
+    "unemployment": 10.2,
+    "retail_pc": 29.3,
+    "services_pc": 11.2,
+    "enterprises_rate": 64.9,
+    "doctors_rate": 8.3,
+    "beds_rate": 31.2,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 49.5,
+    "incidence_acute_intestinal": 16.1,
+    "water_share": 67.3,
+    "sewage_share": 59.0,
+    "gas_share": 58.0,
+    "hot_water_share": 35.9,
+    "heating_share": 26.8,
+    "pm25_exposure_population_weighted": 71.9,
+    "vegetation_fraction_sentinel": 60.6,
+    "vegetation_change": 97.5
+   }
+  },
+  "1724231": {
+   "score": 59.2,
+   "rank": 55,
+   "n": 206,
+   "domains": {
+    "economy_work": 58.63,
+    "health": 33.76,
+    "housing_utilities": 69.02,
+    "environment": 75.37
+   },
+   "rank_range": [
+    27,
+    64
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 71.2,
+    "unemployment": 43.9,
+    "retail_pc": 59.0,
+    "services_pc": 66.3,
+    "enterprises_rate": 52.7,
+    "doctors_rate": 34.6,
+    "beds_rate": 25.9,
+    "vaccination_measles": 15.6,
+    "incidence_viral_hepatitis": 19.5,
+    "incidence_acute_intestinal": 73.2,
+    "water_share": 77.3,
+    "sewage_share": 67.8,
+    "gas_share": 62.9,
+    "hot_water_share": 67.3,
+    "heating_share": 69.8,
+    "pm25_exposure_population_weighted": 52.2,
+    "vegetation_fraction_sentinel": 88.7,
+    "vegetation_change": 85.2
+   }
+  },
+  "1724235": {
+   "score": 46.76,
+   "rank": 113,
+   "n": 206,
+   "domains": {
+    "economy_work": 21.07,
+    "health": 45.37,
+    "housing_utilities": 54.44,
+    "environment": 66.17
+   },
+   "rank_range": [
+    72,
+    145
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 42.0,
+    "unemployment": 33.9,
+    "retail_pc": 1.0,
+    "services_pc": 1.5,
+    "enterprises_rate": 27.1,
+    "doctors_rate": 26.1,
+    "beds_rate": 57.6,
+    "vaccination_measles": 1.7,
+    "incidence_viral_hepatitis": 70.2,
+    "incidence_acute_intestinal": 71.2,
+    "water_share": 53.7,
+    "sewage_share": 47.3,
+    "gas_share": 96.6,
+    "hot_water_share": 49.3,
+    "heating_share": 25.4,
+    "pm25_exposure_population_weighted": 43.8,
+    "vegetation_fraction_sentinel": 59.6,
+    "vegetation_change": 95.1
+   }
+  },
+  "1724401": {
+   "score": 69.98,
+   "rank": 14,
+   "n": 206,
+   "domains": {
+    "economy_work": 90.15,
+    "health": 58.59,
+    "housing_utilities": 84.05,
+    "environment": 47.13
+   },
+   "rank_range": [
+    8,
+    29
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 85.4,
+    "unemployment": 86.3,
+    "retail_pc": 90.7,
+    "services_pc": 93.2,
+    "enterprises_rate": 95.1,
+    "doctors_rate": 95.6,
+    "beds_rate": 100.0,
+    "vaccination_measles": 8.8,
+    "incidence_viral_hepatitis": 60.7,
+    "incidence_acute_intestinal": 27.8,
+    "water_share": 80.2,
+    "sewage_share": 88.3,
+    "gas_share": 87.8,
+    "hot_water_share": 85.6,
+    "heating_share": 78.3,
+    "pm25_exposure_population_weighted": 36.5,
+    "vegetation_fraction_sentinel": 63.5,
+    "vegetation_change": 41.4
+   }
+  },
+  "1724410": {
+   "score": 64.32,
+   "rank": 37,
+   "n": 206,
+   "domains": {
+    "economy_work": 69.56,
+    "health": 66.2,
+    "housing_utilities": 87.95,
+    "environment": 33.58
+   },
+   "rank_range": [
+    31,
+    60
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 95.6,
+    "unemployment": 96.1,
+    "retail_pc": 15.6,
+    "services_pc": 62.0,
+    "enterprises_rate": 78.5,
+    "doctors_rate": 88.3,
+    "beds_rate": 90.2,
+    "vaccination_measles": 0.0,
+    "incidence_viral_hepatitis": 62.2,
+    "incidence_acute_intestinal": 90.2,
+    "water_share": 81.2,
+    "sewage_share": 91.7,
+    "gas_share": 96.6,
+    "hot_water_share": 93.7,
+    "heating_share": 76.6,
+    "pm25_exposure_population_weighted": 31.0,
+    "vegetation_fraction_sentinel": 45.8,
+    "vegetation_change": 23.9
+   }
+  },
+  "1724413": {
+   "score": 59.4,
+   "rank": 53,
+   "n": 206,
+   "domains": {
+    "economy_work": 79.66,
+    "health": 55.37,
+    "housing_utilities": 74.98,
+    "environment": 27.59
+   },
+   "rank_range": [
+    38,
+    83
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 75.1,
+    "unemployment": 91.0,
+    "retail_pc": 77.1,
+    "services_pc": 75.6,
+    "enterprises_rate": 79.5,
+    "doctors_rate": 81.5,
+    "beds_rate": 95.6,
+    "vaccination_measles": 6.6,
+    "incidence_viral_hepatitis": 72.2,
+    "incidence_acute_intestinal": 21.0,
+    "water_share": 49.0,
+    "sewage_share": 75.6,
+    "gas_share": 78.5,
+    "hot_water_share": 88.3,
+    "heating_share": 83.4,
+    "pm25_exposure_population_weighted": 24.6,
+    "vegetation_fraction_sentinel": 46.3,
+    "vegetation_change": 11.8
+   }
+  },
+  "1726262": {
+   "score": 67.74,
+   "rank": 20,
+   "n": 206,
+   "domains": {
+    "economy_work": 89.56,
+    "health": 56.88,
+    "housing_utilities": 92.83,
+    "environment": 31.69
+   },
+   "rank_range": [
+    12,
+    43
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 76.1,
+    "unemployment": 86.3,
+    "retail_pc": 94.6,
+    "services_pc": 95.1,
+    "enterprises_rate": 95.6,
+    "doctors_rate": 89.8,
+    "beds_rate": 81.0,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 84.1,
+    "incidence_acute_intestinal": 1.5,
+    "water_share": 83.7,
+    "sewage_share": 95.1,
+    "gas_share": 96.6,
+    "hot_water_share": 97.6,
+    "heating_share": 91.2,
+    "pm25_exposure_population_weighted": 21.7,
+    "vegetation_fraction_sentinel": 24.6,
+    "vegetation_change": 48.8
+   }
+  },
+  "1726264": {
+   "score": 65.35,
+   "rank": 32,
+   "n": 206,
+   "domains": {
+    "economy_work": 93.76,
+    "health": 35.56,
+    "housing_utilities": 88.73,
+    "environment": 43.35
+   },
+   "rank_range": [
+    5,
+    68
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 88.3,
+    "unemployment": 86.3,
+    "retail_pc": 98.5,
+    "services_pc": 98.0,
+    "enterprises_rate": 97.6,
+    "doctors_rate": 74.9,
+    "beds_rate": 9.8,
+    "vaccination_measles": 6.6,
+    "incidence_viral_hepatitis": 86.1,
+    "incidence_acute_intestinal": 0.5,
+    "water_share": 52.0,
+    "sewage_share": 98.0,
+    "gas_share": 96.6,
+    "hot_water_share": 99.5,
+    "heating_share": 97.6,
+    "pm25_exposure_population_weighted": 23.2,
+    "vegetation_fraction_sentinel": 40.4,
+    "vegetation_change": 66.5
+   }
+  },
+  "1726266": {
+   "score": 72.39,
+   "rank": 7,
+   "n": 206,
+   "domains": {
+    "economy_work": 97.17,
+    "health": 70.88,
+    "housing_utilities": 91.8,
+    "environment": 29.72
+   },
+   "rank_range": [
+    4,
+    24
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 99.0,
+    "unemployment": 94.1,
+    "retail_pc": 96.6,
+    "services_pc": 99.0,
+    "enterprises_rate": 97.1,
+    "doctors_rate": 94.6,
+    "beds_rate": 89.3,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 90.7,
+    "incidence_acute_intestinal": 4.4,
+    "water_share": 89.8,
+    "sewage_share": 94.1,
+    "gas_share": 90.7,
+    "hot_water_share": 96.6,
+    "heating_share": 87.8,
+    "pm25_exposure_population_weighted": 12.8,
+    "vegetation_fraction_sentinel": 37.9,
+    "vegetation_change": 38.4
+   }
+  },
+  "1726269": {
+   "score": 72.72,
+   "rank": 5,
+   "n": 206,
+   "domains": {
+    "economy_work": 96.98,
+    "health": 72.63,
+    "housing_utilities": 90.88,
+    "environment": 30.38
+   },
+   "rank_range": [
+    3,
+    21
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 98.0,
+    "unemployment": 97.6,
+    "retail_pc": 94.1,
+    "services_pc": 97.1,
+    "enterprises_rate": 98.0,
+    "doctors_rate": 96.1,
+    "beds_rate": 92.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 92.2,
+    "incidence_acute_intestinal": 6.8,
+    "water_share": 90.5,
+    "sewage_share": 93.7,
+    "gas_share": 86.8,
+    "hot_water_share": 96.1,
+    "heating_share": 87.3,
+    "pm25_exposure_population_weighted": 13.8,
+    "vegetation_fraction_sentinel": 49.3,
+    "vegetation_change": 28.1
+   }
+  },
+  "1726273": {
+   "score": 70.05,
+   "rank": 12,
+   "n": 206,
+   "domains": {
+    "economy_work": 97.9,
+    "health": 63.95,
+    "housing_utilities": 91.9,
+    "environment": 26.44
+   },
+   "rank_range": [
+    8,
+    38
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 99.5,
+    "unemployment": 91.0,
+    "retail_pc": 99.5,
+    "services_pc": 100.0,
+    "enterprises_rate": 99.5,
+    "doctors_rate": 94.1,
+    "beds_rate": 98.5,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 95.6,
+    "incidence_acute_intestinal": 3.4,
+    "water_share": 92.2,
+    "sewage_share": 99.5,
+    "gas_share": 82.0,
+    "hot_water_share": 97.1,
+    "heating_share": 88.8,
+    "pm25_exposure_population_weighted": 12.3,
+    "vegetation_fraction_sentinel": 29.6,
+    "vegetation_change": 37.4
+   }
+  },
+  "1726277": {
+   "score": 70.05,
+   "rank": 13,
+   "n": 206,
+   "domains": {
+    "economy_work": 94.2,
+    "health": 57.76,
+    "housing_utilities": 92.93,
+    "environment": 35.3
+   },
+   "rank_range": [
+    7,
+    35
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 97.6,
+    "unemployment": 86.3,
+    "retail_pc": 98.0,
+    "services_pc": 97.6,
+    "enterprises_rate": 91.5,
+    "doctors_rate": 90.2,
+    "beds_rate": 83.9,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 71.7,
+    "incidence_acute_intestinal": 1.0,
+    "water_share": 91.5,
+    "sewage_share": 96.6,
+    "gas_share": 84.4,
+    "hot_water_share": 98.5,
+    "heating_share": 93.7,
+    "pm25_exposure_population_weighted": 17.7,
+    "vegetation_fraction_sentinel": 24.1,
+    "vegetation_change": 64.0
+   }
+  },
+  "1726280": {
+   "score": 71.7,
+   "rank": 9,
+   "n": 206,
+   "domains": {
+    "economy_work": 90.83,
+    "health": 67.95,
+    "housing_utilities": 96.0,
+    "environment": 32.02
+   },
+   "rank_range": [
+    6,
+    23
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 91.2,
+    "unemployment": 91.0,
+    "retail_pc": 86.8,
+    "services_pc": 96.1,
+    "enterprises_rate": 89.0,
+    "doctors_rate": 97.1,
+    "beds_rate": 91.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 74.1,
+    "incidence_acute_intestinal": 2.0,
+    "water_share": 92.7,
+    "sewage_share": 97.6,
+    "gas_share": 96.6,
+    "hot_water_share": 99.0,
+    "heating_share": 94.1,
+    "pm25_exposure_population_weighted": 16.7,
+    "vegetation_fraction_sentinel": 29.1,
+    "vegetation_change": 50.2
+   }
+  },
+  "1726283": {
+   "score": 61.69,
+   "rank": 45,
+   "n": 206,
+   "domains": {
+    "economy_work": 92.78,
+    "health": 49.95,
+    "housing_utilities": 88.1,
+    "environment": 15.93
+   },
+   "rank_range": [
+    21,
+    90
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 93.7,
+    "unemployment": 82.0,
+    "retail_pc": 97.6,
+    "services_pc": 96.6,
+    "enterprises_rate": 94.1,
+    "doctors_rate": 80.0,
+    "beds_rate": 50.2,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 77.6,
+    "incidence_acute_intestinal": 0.0,
+    "water_share": 78.5,
+    "sewage_share": 93.2,
+    "gas_share": 88.3,
+    "hot_water_share": 95.1,
+    "heating_share": 85.4,
+    "pm25_exposure_population_weighted": 19.7,
+    "vegetation_fraction_sentinel": 23.2,
+    "vegetation_change": 4.9
+   }
+  },
+  "1726287": {
+   "score": 71.85,
+   "rank": 8,
+   "n": 206,
+   "domains": {
+    "economy_work": 98.63,
+    "health": 68.34,
+    "housing_utilities": 92.59,
+    "environment": 27.83
+   },
+   "rank_range": [
+    5,
+    31
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 97.1,
+    "unemployment": 97.6,
+    "retail_pc": 99.0,
+    "services_pc": 99.5,
+    "enterprises_rate": 100.0,
+    "doctors_rate": 90.7,
+    "beds_rate": 68.3,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 98.5,
+    "incidence_acute_intestinal": 8.8,
+    "water_share": 87.6,
+    "sewage_share": 99.5,
+    "gas_share": 83.2,
+    "hot_water_share": 92.9,
+    "heating_share": 99.8,
+    "pm25_exposure_population_weighted": 14.5,
+    "vegetation_fraction_sentinel": 34.0,
+    "vegetation_change": 35.0
+   }
+  },
+  "1726290": {
+   "score": 66.77,
+   "rank": 24,
+   "n": 206,
+   "domains": {
+    "economy_work": 95.37,
+    "health": 72.63,
+    "housing_utilities": 86.44,
+    "environment": 12.64
+   },
+   "rank_range": [
+    7,
+    62
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 96.6,
+    "unemployment": 91.0,
+    "retail_pc": 97.1,
+    "services_pc": 95.6,
+    "enterprises_rate": 96.6,
+    "doctors_rate": 93.7,
+    "beds_rate": 94.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 93.2,
+    "incidence_acute_intestinal": 6.3,
+    "water_share": 78.0,
+    "sewage_share": 92.2,
+    "gas_share": 83.9,
+    "hot_water_share": 94.1,
+    "heating_share": 83.9,
+    "pm25_exposure_population_weighted": 11.8,
+    "vegetation_fraction_sentinel": 18.7,
+    "vegetation_change": 7.4
+   }
+  },
+  "1726292": {
+   "score": 64.96,
+   "rank": 34,
+   "n": 206,
+   "domains": {
+    "economy_work": 84.98,
+    "health": 61.56,
+    "housing_utilities": 91.46,
+    "environment": 21.84
+   },
+   "rank_range": [
+    13,
+    62
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 82.9,
+    "unemployment": 82.0,
+    "retail_pc": 79.5,
+    "services_pc": 90.7,
+    "enterprises_rate": 89.8,
+    "doctors_rate": 86.8,
+    "beds_rate": 53.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 89.5,
+    "incidence_acute_intestinal": 2.4,
+    "water_share": 90.5,
+    "sewage_share": 96.1,
+    "gas_share": 80.0,
+    "hot_water_share": 98.0,
+    "heating_share": 92.7,
+    "pm25_exposure_population_weighted": 27.1,
+    "vegetation_fraction_sentinel": 35.5,
+    "vegetation_change": 3.0
+   }
+  },
+  "1726294": {
+   "score": 77.81,
+   "rank": 2,
+   "n": 206,
+   "domains": {
+    "economy_work": 98.44,
+    "health": 74.63,
+    "housing_utilities": 97.76,
+    "environment": 40.39
+   },
+   "rank_range": [
+    1,
+    5
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 95.1,
+    "unemployment": 99.5,
+    "retail_pc": 100.0,
+    "services_pc": 98.5,
+    "enterprises_rate": 99.0,
+    "doctors_rate": 98.0,
+    "beds_rate": 92.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 94.9,
+    "incidence_acute_intestinal": 12.7,
+    "water_share": 98.0,
+    "sewage_share": 99.5,
+    "gas_share": 91.5,
+    "hot_water_share": 100.0,
+    "heating_share": 99.8,
+    "pm25_exposure_population_weighted": 20.2,
+    "vegetation_fraction_sentinel": 42.4,
+    "vegetation_change": 58.6
+   }
+  },
+  "1727206": {
+   "score": 47.04,
+   "rank": 112,
+   "n": 206,
+   "domains": {
+    "economy_work": 46.63,
+    "health": 29.71,
+    "housing_utilities": 68.98,
+    "environment": 42.86
+   },
+   "rank_range": [
+    84,
+    168
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 9.8,
+    "unemployment": 24.9,
+    "retail_pc": 77.6,
+    "services_pc": 72.7,
+    "enterprises_rate": 48.3,
+    "doctors_rate": 14.9,
+    "beds_rate": 54.6,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 24.9,
+    "incidence_acute_intestinal": 12.2,
+    "water_share": 72.2,
+    "sewage_share": 54.1,
+    "gas_share": 80.5,
+    "hot_water_share": 70.7,
+    "heating_share": 67.3,
+    "pm25_exposure_population_weighted": 58.1,
+    "vegetation_fraction_sentinel": 69.0,
+    "vegetation_change": 1.5
+   }
+  },
+  "1727212": {
+   "score": 46.39,
+   "rank": 118,
+   "n": 206,
+   "domains": {
+    "economy_work": 49.41,
+    "health": 25.37,
+    "housing_utilities": 67.51,
+    "environment": 43.27
+   },
+   "rank_range": [
+    81,
+    170
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 78.5,
+    "unemployment": 43.9,
+    "retail_pc": 27.8,
+    "services_pc": 37.6,
+    "enterprises_rate": 59.3,
+    "doctors_rate": 5.6,
+    "beds_rate": 2.4,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 25.4,
+    "incidence_acute_intestinal": 81.5,
+    "water_share": 73.9,
+    "sewage_share": 66.3,
+    "gas_share": 70.0,
+    "hot_water_share": 66.3,
+    "heating_share": 61.0,
+    "pm25_exposure_population_weighted": 38.4,
+    "vegetation_fraction_sentinel": 22.2,
+    "vegetation_change": 69.2
+   }
+  },
+  "1727220": {
+   "score": 47.53,
+   "rank": 107,
+   "n": 206,
+   "domains": {
+    "economy_work": 38.24,
+    "health": 26.98,
+    "housing_utilities": 76.29,
+    "environment": 48.6
+   },
+   "rank_range": [
+    75,
+    173
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 6.8,
+    "unemployment": 78.3,
+    "retail_pc": 17.6,
+    "services_pc": 62.9,
+    "enterprises_rate": 25.6,
+    "doctors_rate": 17.8,
+    "beds_rate": 28.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 1.5,
+    "incidence_acute_intestinal": 11.7,
+    "water_share": 65.9,
+    "sewage_share": 79.5,
+    "gas_share": 87.3,
+    "hot_water_share": 78.0,
+    "heating_share": 70.7,
+    "pm25_exposure_population_weighted": 33.5,
+    "vegetation_fraction_sentinel": 74.4,
+    "vegetation_change": 37.9
+   }
+  },
+  "1727224": {
+   "score": 66.49,
+   "rank": 25,
+   "n": 206,
+   "domains": {
+    "economy_work": 76.0,
+    "health": 49.95,
+    "housing_utilities": 68.59,
+    "environment": 71.43
+   },
+   "rank_range": [
+    9,
+    48
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 78.0,
+    "unemployment": 69.8,
+    "retail_pc": 79.0,
+    "services_pc": 82.4,
+    "enterprises_rate": 70.7,
+    "doctors_rate": 51.0,
+    "beds_rate": 89.8,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 58.0,
+    "incidence_acute_intestinal": 22.9,
+    "water_share": 33.9,
+    "sewage_share": 80.5,
+    "gas_share": 70.0,
+    "hot_water_share": 86.3,
+    "heating_share": 72.2,
+    "pm25_exposure_population_weighted": 55.2,
+    "vegetation_fraction_sentinel": 65.5,
+    "vegetation_change": 93.6
+   }
+  },
+  "1727228": {
+   "score": 46.73,
+   "rank": 115,
+   "n": 206,
+   "domains": {
+    "economy_work": 39.56,
+    "health": 39.27,
+    "housing_utilities": 56.05,
+    "environment": 52.05
+   },
+   "rank_range": [
+    105,
+    147
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 3.9,
+    "unemployment": 10.2,
+    "retail_pc": 72.2,
+    "services_pc": 69.3,
+    "enterprises_rate": 42.2,
+    "doctors_rate": 19.0,
+    "beds_rate": 39.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 19.0,
+    "incidence_acute_intestinal": 43.4,
+    "water_share": 52.0,
+    "sewage_share": 61.0,
+    "gas_share": 48.8,
+    "hot_water_share": 59.0,
+    "heating_share": 59.5,
+    "pm25_exposure_population_weighted": 56.2,
+    "vegetation_fraction_sentinel": 77.3,
+    "vegetation_change": 22.7
+   }
+  },
+  "1727233": {
+   "score": 49.59,
+   "rank": 96,
+   "n": 206,
+   "domains": {
+    "economy_work": 41.22,
+    "health": 19.22,
+    "housing_utilities": 73.95,
+    "environment": 63.96
+   },
+   "rank_range": [
+    55,
+    158
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 35.6,
+    "unemployment": 24.9,
+    "retail_pc": 23.4,
+    "services_pc": 65.4,
+    "enterprises_rate": 56.8,
+    "doctors_rate": 14.9,
+    "beds_rate": 26.6,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 16.3,
+    "incidence_acute_intestinal": 10.2,
+    "water_share": 58.5,
+    "sewage_share": 70.7,
+    "gas_share": 96.6,
+    "hot_water_share": 77.6,
+    "heating_share": 66.3,
+    "pm25_exposure_population_weighted": 46.8,
+    "vegetation_fraction_sentinel": 72.7,
+    "vegetation_change": 72.4
+   }
+  },
+  "1727237": {
+   "score": 63.04,
+   "rank": 42,
+   "n": 206,
+   "domains": {
+    "economy_work": 77.85,
+    "health": 54.63,
+    "housing_utilities": 80.0,
+    "environment": 39.66
+   },
+   "rank_range": [
+    33,
+    55
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 47.3,
+    "unemployment": 69.8,
+    "retail_pc": 93.7,
+    "services_pc": 90.2,
+    "enterprises_rate": 88.3,
+    "doctors_rate": 62.0,
+    "beds_rate": 93.7,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 53.2,
+    "incidence_acute_intestinal": 22.4,
+    "water_share": 73.9,
+    "sewage_share": 81.5,
+    "gas_share": 91.5,
+    "hot_water_share": 84.9,
+    "heating_share": 68.3,
+    "pm25_exposure_population_weighted": 28.6,
+    "vegetation_fraction_sentinel": 66.5,
+    "vegetation_change": 23.9
+   }
+  },
+  "1727239": {
+   "score": 50.44,
+   "rank": 91,
+   "n": 206,
+   "domains": {
+    "economy_work": 70.15,
+    "health": 40.73,
+    "housing_utilities": 57.56,
+    "environment": 33.33
+   },
+   "rank_range": [
+    58,
+    141
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 73.2,
+    "unemployment": 53.4,
+    "retail_pc": 71.7,
+    "services_pc": 78.5,
+    "enterprises_rate": 73.9,
+    "doctors_rate": 22.4,
+    "beds_rate": 40.2,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 93.7,
+    "incidence_acute_intestinal": 27.3,
+    "water_share": 15.1,
+    "sewage_share": 74.6,
+    "gas_share": 76.3,
+    "hot_water_share": 57.8,
+    "heating_share": 63.9,
+    "pm25_exposure_population_weighted": 34.5,
+    "vegetation_fraction_sentinel": 51.7,
+    "vegetation_change": 13.8
+   }
+  },
+  "1727248": {
+   "score": 68.83,
+   "rank": 17,
+   "n": 206,
+   "domains": {
+    "economy_work": 82.24,
+    "health": 55.02,
+    "housing_utilities": 87.46,
+    "environment": 50.57
+   },
+   "rank_range": [
+    9,
+    29
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 89.3,
+    "unemployment": 65.4,
+    "retail_pc": 86.3,
+    "services_pc": 86.3,
+    "enterprises_rate": 83.9,
+    "doctors_rate": 76.3,
+    "beds_rate": 88.3,
+    "vaccination_measles": 4.9,
+    "incidence_viral_hepatitis": 91.7,
+    "incidence_acute_intestinal": 13.9,
+    "water_share": 93.4,
+    "sewage_share": 84.9,
+    "gas_share": 92.7,
+    "hot_water_share": 86.8,
+    "heating_share": 79.5,
+    "pm25_exposure_population_weighted": 25.6,
+    "vegetation_fraction_sentinel": 66.0,
+    "vegetation_change": 60.1
+   }
+  },
+  "1727249": {
+   "score": 57.55,
+   "rank": 58,
+   "n": 206,
+   "domains": {
+    "economy_work": 55.66,
+    "health": 61.12,
+    "housing_utilities": 66.05,
+    "environment": 47.37
+   },
+   "rank_range": [
+    50,
+    74
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 0.0,
+    "unemployment": 69.8,
+    "retail_pc": 62.9,
+    "services_pc": 71.7,
+    "enterprises_rate": 73.9,
+    "doctors_rate": 32.0,
+    "beds_rate": 81.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 49.5,
+    "incidence_acute_intestinal": 67.3,
+    "water_share": 29.8,
+    "sewage_share": 74.1,
+    "gas_share": 75.6,
+    "hot_water_share": 73.2,
+    "heating_share": 77.6,
+    "pm25_exposure_population_weighted": 41.4,
+    "vegetation_fraction_sentinel": 70.9,
+    "vegetation_change": 29.8
+   }
+  },
+  "1727250": {
+   "score": 46.76,
+   "rank": 114,
+   "n": 206,
+   "domains": {
+    "economy_work": 55.8,
+    "health": 30.78,
+    "housing_utilities": 64.15,
+    "environment": 36.29
+   },
+   "rank_range": [
+    79,
+    165
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 56.6,
+    "unemployment": 43.9,
+    "retail_pc": 68.8,
+    "services_pc": 57.1,
+    "enterprises_rate": 52.7,
+    "doctors_rate": 40.7,
+    "beds_rate": 24.4,
+    "vaccination_measles": 2.4,
+    "incidence_viral_hepatitis": 35.1,
+    "incidence_acute_intestinal": 51.2,
+    "water_share": 32.2,
+    "sewage_share": 71.2,
+    "gas_share": 72.4,
+    "hot_water_share": 79.8,
+    "heating_share": 65.1,
+    "pm25_exposure_population_weighted": 44.8,
+    "vegetation_fraction_sentinel": 62.1,
+    "vegetation_change": 2.0
+   }
+  },
+  "1727253": {
+   "score": 48.55,
+   "rank": 101,
+   "n": 206,
+   "domains": {
+    "economy_work": 54.34,
+    "health": 22.29,
+    "housing_utilities": 66.0,
+    "environment": 51.56
+   },
+   "rank_range": [
+    61,
+    151
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 79.0,
+    "unemployment": 43.9,
+    "retail_pc": 11.2,
+    "services_pc": 73.7,
+    "enterprises_rate": 63.9,
+    "doctors_rate": 2.7,
+    "beds_rate": 0.5,
+    "vaccination_measles": 1.0,
+    "incidence_viral_hepatitis": 82.9,
+    "incidence_acute_intestinal": 24.4,
+    "water_share": 12.7,
+    "sewage_share": 72.7,
+    "gas_share": 89.5,
+    "hot_water_share": 81.0,
+    "heating_share": 74.1,
+    "pm25_exposure_population_weighted": 37.9,
+    "vegetation_fraction_sentinel": 70.4,
+    "vegetation_change": 46.3
+   }
+  },
+  "1727256": {
+   "score": 53.97,
+   "rank": 71,
+   "n": 206,
+   "domains": {
+    "economy_work": 42.63,
+    "health": 54.93,
+    "housing_utilities": 70.54,
+    "environment": 47.78
+   },
+   "rank_range": [
+    58,
+    111
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 16.1,
+    "unemployment": 43.9,
+    "retail_pc": 52.2,
+    "services_pc": 68.3,
+    "enterprises_rate": 32.7,
+    "doctors_rate": 32.9,
+    "beds_rate": 61.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 20.5,
+    "incidence_acute_intestinal": 84.4,
+    "water_share": 42.9,
+    "sewage_share": 84.4,
+    "gas_share": 77.1,
+    "hot_water_share": 83.2,
+    "heating_share": 65.1,
+    "pm25_exposure_population_weighted": 43.3,
+    "vegetation_fraction_sentinel": 73.9,
+    "vegetation_change": 26.1
+   }
+  },
+  "1727259": {
+   "score": 50.22,
+   "rank": 92,
+   "n": 206,
+   "domains": {
+    "economy_work": 50.93,
+    "health": 32.44,
+    "housing_utilities": 62.83,
+    "environment": 54.68
+   },
+   "rank_range": [
+    67,
+    131
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 69.3,
+    "unemployment": 33.9,
+    "retail_pc": 41.0,
+    "services_pc": 72.2,
+    "enterprises_rate": 38.3,
+    "doctors_rate": 0.5,
+    "beds_rate": 3.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 33.2,
+    "incidence_acute_intestinal": 49.3,
+    "water_share": 11.2,
+    "sewage_share": 80.0,
+    "gas_share": 85.4,
+    "hot_water_share": 75.6,
+    "heating_share": 62.0,
+    "pm25_exposure_population_weighted": 32.5,
+    "vegetation_fraction_sentinel": 81.8,
+    "vegetation_change": 49.8
+   }
+  },
+  "1727265": {
+   "score": 47.8,
+   "rank": 105,
+   "n": 206,
+   "domains": {
+    "economy_work": 57.9,
+    "health": 20.34,
+    "housing_utilities": 75.37,
+    "environment": 37.6
+   },
+   "rank_range": [
+    64,
+    172
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 58.0,
+    "unemployment": 65.4,
+    "retail_pc": 83.4,
+    "services_pc": 79.0,
+    "enterprises_rate": 3.7,
+    "doctors_rate": 1.5,
+    "beds_rate": 12.7,
+    "vaccination_measles": 4.9,
+    "incidence_viral_hepatitis": 65.1,
+    "incidence_acute_intestinal": 17.6,
+    "water_share": 44.4,
+    "sewage_share": 85.9,
+    "gas_share": 96.6,
+    "hot_water_share": 85.6,
+    "heating_share": 64.4,
+    "pm25_exposure_population_weighted": 27.6,
+    "vegetation_fraction_sentinel": 53.2,
+    "vegetation_change": 32.0
+   }
+  },
+  "1727401": {
+   "score": 65.65,
+   "rank": 29,
+   "n": 206,
+   "domains": {
+    "economy_work": 86.83,
+    "health": 62.83,
+    "housing_utilities": 83.56,
+    "environment": 29.39
+   },
+   "rank_range": [
+    16,
+    51
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 94.6,
+    "unemployment": 82.0,
+    "retail_pc": 75.6,
+    "services_pc": 91.2,
+    "enterprises_rate": 90.7,
+    "doctors_rate": 100.0,
+    "beds_rate": 98.0,
+    "vaccination_measles": 0.5,
+    "incidence_viral_hepatitis": 82.4,
+    "incidence_acute_intestinal": 33.2,
+    "water_share": 71.7,
+    "sewage_share": 85.4,
+    "gas_share": 77.8,
+    "hot_water_share": 89.8,
+    "heating_share": 93.2,
+    "pm25_exposure_population_weighted": 29.6,
+    "vegetation_fraction_sentinel": 52.7,
+    "vegetation_change": 5.9
+   }
+  },
+  "1727404": {
+   "score": 65.03,
+   "rank": 33,
+   "n": 206,
+   "domains": {
+    "economy_work": 82.24,
+    "health": 62.2,
+    "housing_utilities": 87.76,
+    "environment": 27.91
+   },
+   "rank_range": [
+    20,
+    55
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 94.1,
+    "unemployment": 78.3,
+    "retail_pc": 90.2,
+    "services_pc": 86.8,
+    "enterprises_rate": 61.7,
+    "doctors_rate": 64.4,
+    "beds_rate": 84.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 42.4,
+    "incidence_acute_intestinal": 44.4,
+    "water_share": 98.0,
+    "sewage_share": 83.9,
+    "gas_share": 86.1,
+    "hot_water_share": 78.5,
+    "heating_share": 92.2,
+    "pm25_exposure_population_weighted": 19.0,
+    "vegetation_fraction_sentinel": 37.4,
+    "vegetation_change": 27.3
+   }
+  },
+  "1727407": {
+   "score": 59.21,
+   "rank": 54,
+   "n": 206,
+   "domains": {
+    "economy_work": 77.71,
+    "health": 49.56,
+    "housing_utilities": 82.49,
+    "environment": 27.09
+   },
+   "rank_range": [
+    39,
+    94
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 82.4,
+    "unemployment": 69.8,
+    "retail_pc": 81.0,
+    "services_pc": 81.5,
+    "enterprises_rate": 73.9,
+    "doctors_rate": 65.1,
+    "beds_rate": 85.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 2.0,
+    "incidence_acute_intestinal": 20.0,
+    "water_share": 91.5,
+    "sewage_share": 86.3,
+    "gas_share": 74.6,
+    "hot_water_share": 87.3,
+    "heating_share": 72.7,
+    "pm25_exposure_population_weighted": 2.5,
+    "vegetation_fraction_sentinel": 36.9,
+    "vegetation_change": 41.9
+   }
+  },
+  "1727413": {
+   "score": 67.83,
+   "rank": 19,
+   "n": 206,
+   "domains": {
+    "economy_work": 79.07,
+    "health": 60.44,
+    "housing_utilities": 89.95,
+    "environment": 41.87
+   },
+   "rank_range": [
+    19,
+    37
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 80.0,
+    "unemployment": 74.4,
+    "retail_pc": 84.9,
+    "services_pc": 83.9,
+    "enterprises_rate": 72.2,
+    "doctors_rate": 68.8,
+    "beds_rate": 80.5,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 47.8,
+    "incidence_acute_intestinal": 29.8,
+    "water_share": 98.0,
+    "sewage_share": 89.8,
+    "gas_share": 96.6,
+    "hot_water_share": 89.3,
+    "heating_share": 76.1,
+    "pm25_exposure_population_weighted": 23.6,
+    "vegetation_fraction_sentinel": 49.8,
+    "vegetation_change": 52.2
+   }
+  },
+  "1727415": {
+   "score": 60.24,
+   "rank": 48,
+   "n": 206,
+   "domains": {
+    "economy_work": 81.95,
+    "health": 53.71,
+    "housing_utilities": 88.54,
+    "environment": 16.75
+   },
+   "rank_range": [
+    30,
+    98
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 83.4,
+    "unemployment": 74.4,
+    "retail_pc": 74.1,
+    "services_pc": 88.8,
+    "enterprises_rate": 89.0,
+    "doctors_rate": 84.1,
+    "beds_rate": 77.8,
+    "vaccination_measles": 1.7,
+    "incidence_viral_hepatitis": 34.1,
+    "incidence_acute_intestinal": 70.7,
+    "water_share": 77.3,
+    "sewage_share": 94.6,
+    "gas_share": 81.5,
+    "hot_water_share": 90.7,
+    "heating_share": 98.5,
+    "pm25_exposure_population_weighted": 16.3,
+    "vegetation_fraction_sentinel": 25.1,
+    "vegetation_change": 8.9
+   }
+  },
+  "1727419": {
+   "score": 65.58,
+   "rank": 30,
+   "n": 206,
+   "domains": {
+    "economy_work": 83.76,
+    "health": 58.29,
+    "housing_utilities": 87.27,
+    "environment": 33.0
+   },
+   "rank_range": [
+    26,
+    50
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 83.9,
+    "unemployment": 74.4,
+    "retail_pc": 96.1,
+    "services_pc": 85.4,
+    "enterprises_rate": 79.0,
+    "doctors_rate": 83.4,
+    "beds_rate": 87.3,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 85.4,
+    "incidence_acute_intestinal": 7.3,
+    "water_share": 95.1,
+    "sewage_share": 89.3,
+    "gas_share": 86.1,
+    "hot_water_share": 92.2,
+    "heating_share": 73.7,
+    "pm25_exposure_population_weighted": 28.1,
+    "vegetation_fraction_sentinel": 44.3,
+    "vegetation_change": 26.6
+   }
+  },
+  "1727424": {
+   "score": 62.03,
+   "rank": 43,
+   "n": 206,
+   "domains": {
+    "economy_work": 76.24,
+    "health": 64.78,
+    "housing_utilities": 86.73,
+    "environment": 20.36
+   },
+   "rank_range": [
+    28,
+    79
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 42.4,
+    "unemployment": 74.4,
+    "retail_pc": 93.2,
+    "services_pc": 85.9,
+    "enterprises_rate": 85.4,
+    "doctors_rate": 84.1,
+    "beds_rate": 87.8,
+    "vaccination_measles": 8.8,
+    "incidence_viral_hepatitis": 66.6,
+    "incidence_acute_intestinal": 76.6,
+    "water_share": 88.5,
+    "sewage_share": 82.4,
+    "gas_share": 90.2,
+    "hot_water_share": 91.2,
+    "heating_share": 81.2,
+    "pm25_exposure_population_weighted": 25.1,
+    "vegetation_fraction_sentinel": 25.6,
+    "vegetation_change": 10.3
+   }
+  },
+  "1730203": {
+   "score": 52.43,
+   "rank": 79,
+   "n": 206,
+   "domains": {
+    "economy_work": 32.0,
+    "health": 69.61,
+    "housing_utilities": 45.07,
+    "environment": 63.05
+   },
+   "rank_range": [
+    49,
+    115
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 2.0,
+    "unemployment": 33.9,
+    "retail_pc": 14.6,
+    "services_pc": 64.9,
+    "enterprises_rate": 44.6,
+    "doctors_rate": 67.3,
+    "beds_rate": 64.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 46.8,
+    "incidence_acute_intestinal": 94.1,
+    "water_share": 35.6,
+    "sewage_share": 30.7,
+    "gas_share": 53.2,
+    "hot_water_share": 79.8,
+    "heating_share": 26.1,
+    "pm25_exposure_population_weighted": 7.9,
+    "vegetation_fraction_sentinel": 89.7,
+    "vegetation_change": 91.6
+   }
+  },
+  "1730206": {
+   "score": 44.23,
+   "rank": 134,
+   "n": 206,
+   "domains": {
+    "economy_work": 33.76,
+    "health": 43.95,
+    "housing_utilities": 26.98,
+    "environment": 72.25
+   },
+   "rank_range": [
+    101,
+    171
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 68.3,
+    "unemployment": 33.9,
+    "retail_pc": 19.0,
+    "services_pc": 36.1,
+    "enterprises_rate": 11.5,
+    "doctors_rate": 44.9,
+    "beds_rate": 44.1,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 45.9,
+    "incidence_acute_intestinal": 42.9,
+    "water_share": 22.9,
+    "sewage_share": 73.2,
+    "gas_share": 5.9,
+    "hot_water_share": 9.0,
+    "heating_share": 23.9,
+    "pm25_exposure_population_weighted": 35.5,
+    "vegetation_fraction_sentinel": 95.1,
+    "vegetation_change": 86.2
+   }
+  },
+  "1730209": {
+   "score": 45.72,
+   "rank": 123,
+   "n": 206,
+   "domains": {
+    "economy_work": 14.54,
+    "health": 63.8,
+    "housing_utilities": 43.61,
+    "environment": 60.92
+   },
+   "rank_range": [
+    66,
+    161
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 21.0,
+    "unemployment": 33.9,
+    "retail_pc": 5.9,
+    "services_pc": 6.8,
+    "enterprises_rate": 5.1,
+    "doctors_rate": 82.9,
+    "beds_rate": 51.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 20.0,
+    "incidence_acute_intestinal": 89.0,
+    "water_share": 61.5,
+    "sewage_share": 51.2,
+    "gas_share": 10.2,
+    "hot_water_share": 42.4,
+    "heating_share": 52.7,
+    "pm25_exposure_population_weighted": 35.0,
+    "vegetation_fraction_sentinel": 94.6,
+    "vegetation_change": 53.2
+   }
+  },
+  "1730212": {
+   "score": 48.72,
+   "rank": 100,
+   "n": 206,
+   "domains": {
+    "economy_work": 46.73,
+    "health": 57.22,
+    "housing_utilities": 50.2,
+    "environment": 40.72
+   },
+   "rank_range": [
+    72,
+    124
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 57.1,
+    "unemployment": 82.0,
+    "retail_pc": 46.8,
+    "services_pc": 43.4,
+    "enterprises_rate": 4.4,
+    "doctors_rate": 47.1,
+    "beds_rate": 45.4,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 54.6,
+    "incidence_acute_intestinal": 97.1,
+    "water_share": 94.6,
+    "sewage_share": 64.4,
+    "gas_share": 1.5,
+    "hot_water_share": 36.8,
+    "heating_share": 53.7,
+    "pm25_exposure_population_weighted": 17.2,
+    "vegetation_fraction_sentinel": 92.6,
+    "vegetation_change": 12.3
+   }
+  },
+  "1730215": {
+   "score": 38.23,
+   "rank": 173,
+   "n": 206,
+   "domains": {
+    "economy_work": 19.51,
+    "health": 40.98,
+    "housing_utilities": 33.9,
+    "environment": 58.54
+   },
+   "rank_range": [
+    133,
+    185
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 31.2,
+    "unemployment": 43.9,
+    "retail_pc": 11.7,
+    "services_pc": 9.3,
+    "enterprises_rate": 1.5,
+    "doctors_rate": 39.8,
+    "beds_rate": 63.2,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 29.8,
+    "incidence_acute_intestinal": 30.2,
+    "water_share": 39.0,
+    "sewage_share": 57.1,
+    "gas_share": 19.0,
+    "hot_water_share": 38.0,
+    "heating_share": 16.3,
+    "pm25_exposure_population_weighted": 26.6,
+    "vegetation_fraction_sentinel": 58.6,
+    "vegetation_change": 90.4
+   }
+  },
+  "1730218": {
+   "score": 34.01,
+   "rank": 188,
+   "n": 206,
+   "domains": {
+    "economy_work": 19.02,
+    "health": 45.02,
+    "housing_utilities": 26.49,
+    "environment": 45.48
+   },
+   "rank_range": [
+    173,
+    195
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 39.0,
+    "unemployment": 16.6,
+    "retail_pc": 24.9,
+    "services_pc": 7.8,
+    "enterprises_rate": 6.8,
+    "doctors_rate": 47.1,
+    "beds_rate": 50.2,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 36.1,
+    "incidence_acute_intestinal": 49.8,
+    "water_share": 5.4,
+    "sewage_share": 40.0,
+    "gas_share": 13.2,
+    "hot_water_share": 26.6,
+    "heating_share": 47.3,
+    "pm25_exposure_population_weighted": 7.4,
+    "vegetation_fraction_sentinel": 79.8,
+    "vegetation_change": 49.3
+   }
+  },
+  "1730221": {
+   "score": 59.7,
+   "rank": 51,
+   "n": 206,
+   "domains": {
+    "economy_work": 58.68,
+    "health": 57.27,
+    "housing_utilities": 54.88,
+    "environment": 67.98
+   },
+   "rank_range": [
+    31,
+    55
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 41.0,
+    "unemployment": 86.3,
+    "retail_pc": 92.7,
+    "services_pc": 47.8,
+    "enterprises_rate": 25.6,
+    "doctors_rate": 52.7,
+    "beds_rate": 41.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 30.2,
+    "incidence_acute_intestinal": 87.1,
+    "water_share": 56.8,
+    "sewage_share": 70.2,
+    "gas_share": 28.3,
+    "hot_water_share": 56.1,
+    "heating_share": 62.9,
+    "pm25_exposure_population_weighted": 40.9,
+    "vegetation_fraction_sentinel": 93.1,
+    "vegetation_change": 70.0
+   }
+  },
+  "1730224": {
+   "score": 40.22,
+   "rank": 161,
+   "n": 206,
+   "domains": {
+    "economy_work": 22.73,
+    "health": 42.24,
+    "housing_utilities": 37.27,
+    "environment": 58.62
+   },
+   "rank_range": [
+    122,
+    175
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 30.7,
+    "unemployment": 24.9,
+    "retail_pc": 6.8,
+    "services_pc": 27.3,
+    "enterprises_rate": 23.9,
+    "doctors_rate": 56.8,
+    "beds_rate": 56.3,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 30.7,
+    "incidence_acute_intestinal": 25.4,
+    "water_share": 17.6,
+    "sewage_share": 52.7,
+    "gas_share": 25.4,
+    "hot_water_share": 43.9,
+    "heating_share": 46.8,
+    "pm25_exposure_population_weighted": 26.1,
+    "vegetation_fraction_sentinel": 87.7,
+    "vegetation_change": 62.1
+   }
+  },
+  "1730226": {
+   "score": 55.91,
+   "rank": 66,
+   "n": 206,
+   "domains": {
+    "economy_work": 43.46,
+    "health": 60.49,
+    "housing_utilities": 53.85,
+    "environment": 65.85
+   },
+   "rank_range": [
+    41,
+    74
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 29.3,
+    "unemployment": 4.1,
+    "retail_pc": 61.0,
+    "services_pc": 52.7,
+    "enterprises_rate": 70.2,
+    "doctors_rate": 68.0,
+    "beds_rate": 75.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 73.7,
+    "incidence_acute_intestinal": 9.8,
+    "water_share": 20.0,
+    "sewage_share": 66.8,
+    "gas_share": 60.0,
+    "hot_water_share": 63.9,
+    "heating_share": 58.5,
+    "pm25_exposure_population_weighted": 90.6,
+    "vegetation_fraction_sentinel": 33.5,
+    "vegetation_change": 73.4
+   }
+  },
+  "1730227": {
+   "score": 43.06,
+   "rank": 141,
+   "n": 206,
+   "domains": {
+    "economy_work": 35.71,
+    "health": 42.49,
+    "housing_utilities": 48.05,
+    "environment": 45.98
+   },
+   "rank_range": [
+    124,
+    160
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 76.6,
+    "unemployment": 33.9,
+    "retail_pc": 5.4,
+    "services_pc": 41.0,
+    "enterprises_rate": 21.7,
+    "doctors_rate": 28.0,
+    "beds_rate": 58.0,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 31.7,
+    "incidence_acute_intestinal": 52.7,
+    "water_share": 4.1,
+    "sewage_share": 76.6,
+    "gas_share": 20.5,
+    "hot_water_share": 76.6,
+    "heating_share": 62.4,
+    "pm25_exposure_population_weighted": 18.2,
+    "vegetation_fraction_sentinel": 87.2,
+    "vegetation_change": 32.5
+   }
+  },
+  "1730230": {
+   "score": 41.49,
+   "rank": 152,
+   "n": 206,
+   "domains": {
+    "economy_work": 13.32,
+    "health": 63.22,
+    "housing_utilities": 36.54,
+    "environment": 52.87
+   },
+   "rank_range": [
+    92,
+    176
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 37.1,
+    "unemployment": 1.7,
+    "retail_pc": 1.5,
+    "services_pc": 8.8,
+    "enterprises_rate": 17.6,
+    "doctors_rate": 51.0,
+    "beds_rate": 44.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 69.8,
+    "incidence_acute_intestinal": 75.1,
+    "water_share": 38.3,
+    "sewage_share": 49.3,
+    "gas_share": 16.6,
+    "hot_water_share": 42.0,
+    "heating_share": 36.6,
+    "pm25_exposure_population_weighted": 31.5,
+    "vegetation_fraction_sentinel": 47.8,
+    "vegetation_change": 79.3
+   }
+  },
+  "1730233": {
+   "score": 46.27,
+   "rank": 120,
+   "n": 206,
+   "domains": {
+    "economy_work": 29.46,
+    "health": 51.41,
+    "housing_utilities": 51.51,
+    "environment": 52.71
+   },
+   "rank_range": [
+    88,
+    140
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 34.1,
+    "unemployment": 24.9,
+    "retail_pc": 21.5,
+    "services_pc": 49.3,
+    "enterprises_rate": 17.6,
+    "doctors_rate": 43.9,
+    "beds_rate": 69.8,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 50.7,
+    "incidence_acute_intestinal": 50.7,
+    "water_share": 18.0,
+    "sewage_share": 65.4,
+    "gas_share": 56.1,
+    "hot_water_share": 63.4,
+    "heating_share": 54.6,
+    "pm25_exposure_population_weighted": 22.2,
+    "vegetation_fraction_sentinel": 56.2,
+    "vegetation_change": 79.8
+   }
+  },
+  "1730236": {
+   "score": 53.9,
+   "rank": 72,
+   "n": 206,
+   "domains": {
+    "economy_work": 33.76,
+    "health": 60.49,
+    "housing_utilities": 50.73,
+    "environment": 70.61
+   },
+   "rank_range": [
+    38,
+    95
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 32.7,
+    "unemployment": 60.7,
+    "retail_pc": 8.8,
+    "services_pc": 32.2,
+    "enterprises_rate": 34.4,
+    "doctors_rate": 45.6,
+    "beds_rate": 62.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 22.9,
+    "incidence_acute_intestinal": 96.6,
+    "water_share": 44.9,
+    "sewage_share": 69.3,
+    "gas_share": 45.9,
+    "hot_water_share": 43.9,
+    "heating_share": 49.8,
+    "pm25_exposure_population_weighted": 34.0,
+    "vegetation_fraction_sentinel": 96.1,
+    "vegetation_change": 81.8
+   }
+  },
+  "1730238": {
+   "score": 60.59,
+   "rank": 47,
+   "n": 206,
+   "domains": {
+    "economy_work": 28.68,
+    "health": 76.2,
+    "housing_utilities": 64.59,
+    "environment": 72.91
+   },
+   "rank_range": [
+    4,
+    69
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 60.0,
+    "unemployment": 6.8,
+    "retail_pc": 3.9,
+    "services_pc": 48.8,
+    "enterprises_rate": 23.9,
+    "doctors_rate": 72.4,
+    "beds_rate": 52.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 86.8,
+    "incidence_acute_intestinal": 93.7,
+    "water_share": 79.5,
+    "sewage_share": 72.2,
+    "gas_share": 42.9,
+    "hot_water_share": 71.7,
+    "heating_share": 56.6,
+    "pm25_exposure_population_weighted": 39.4,
+    "vegetation_fraction_sentinel": 97.0,
+    "vegetation_change": 82.3
+   }
+  },
+  "1730242": {
+   "score": 51.8,
+   "rank": 83,
+   "n": 206,
+   "domains": {
+    "economy_work": 41.02,
+    "health": 57.32,
+    "housing_utilities": 45.07,
+    "environment": 63.79
+   },
+   "rank_range": [
+    70,
+    102
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 38.0,
+    "unemployment": 1.7,
+    "retail_pc": 42.4,
+    "services_pc": 62.4,
+    "enterprises_rate": 60.5,
+    "doctors_rate": 77.1,
+    "beds_rate": 38.5,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 67.6,
+    "incidence_acute_intestinal": 61.5,
+    "water_share": 40.5,
+    "sewage_share": 65.9,
+    "gas_share": 19.5,
+    "hot_water_share": 47.3,
+    "heating_share": 52.2,
+    "pm25_exposure_population_weighted": 6.9,
+    "vegetation_fraction_sentinel": 86.0,
+    "vegetation_change": 98.5
+   }
+  },
+  "1730401": {
+   "score": 74.1,
+   "rank": 3,
+   "n": 206,
+   "domains": {
+    "economy_work": 86.83,
+    "health": 73.51,
+    "housing_utilities": 86.63,
+    "environment": 49.43
+   },
+   "rank_range": [
+    3,
+    9
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 86.3,
+    "unemployment": 86.3,
+    "retail_pc": 83.9,
+    "services_pc": 91.7,
+    "enterprises_rate": 85.9,
+    "doctors_rate": 93.2,
+    "beds_rate": 96.1,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 72.7,
+    "incidence_acute_intestinal": 77.6,
+    "water_share": 76.1,
+    "sewage_share": 98.5,
+    "gas_share": 77.8,
+    "hot_water_share": 90.2,
+    "heating_share": 90.5,
+    "pm25_exposure_population_weighted": 40.4,
+    "vegetation_fraction_sentinel": 36.0,
+    "vegetation_change": 71.9
+   }
+  },
+  "1730405": {
+   "score": 67.19,
+   "rank": 23,
+   "n": 206,
+   "domains": {
+    "economy_work": 77.46,
+    "health": 64.34,
+    "housing_utilities": 86.88,
+    "environment": 40.07
+   },
+   "rank_range": [
+    23,
+    35
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 73.7,
+    "unemployment": 74.4,
+    "retail_pc": 87.8,
+    "services_pc": 83.4,
+    "enterprises_rate": 68.0,
+    "doctors_rate": 84.9,
+    "beds_rate": 86.8,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 16.3,
+    "incidence_acute_intestinal": 91.7,
+    "water_share": 98.0,
+    "sewage_share": 78.0,
+    "gas_share": 96.6,
+    "hot_water_share": 77.1,
+    "heating_share": 84.6,
+    "pm25_exposure_population_weighted": 42.9,
+    "vegetation_fraction_sentinel": 41.4,
+    "vegetation_change": 36.0
+   }
+  },
+  "1730408": {
+   "score": 63.94,
+   "rank": 38,
+   "n": 206,
+   "domains": {
+    "economy_work": 65.85,
+    "health": 62.2,
+    "housing_utilities": 70.73,
+    "environment": 56.98
+   },
+   "rank_range": [
+    28,
+    44
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 56.1,
+    "unemployment": 86.3,
+    "retail_pc": 47.3,
+    "services_pc": 69.8,
+    "enterprises_rate": 69.8,
+    "doctors_rate": 57.8,
+    "beds_rate": 67.8,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 59.5,
+    "incidence_acute_intestinal": 83.9,
+    "water_share": 60.0,
+    "sewage_share": 77.1,
+    "gas_share": 82.4,
+    "hot_water_share": 74.1,
+    "heating_share": 60.0,
+    "pm25_exposure_population_weighted": 4.9,
+    "vegetation_fraction_sentinel": 69.5,
+    "vegetation_change": 96.6
+   }
+  },
+  "1730412": {
+   "score": 56.73,
+   "rank": 65,
+   "n": 206,
+   "domains": {
+    "economy_work": 64.83,
+    "health": 55.56,
+    "housing_utilities": 75.32,
+    "environment": 31.2
+   },
+   "rank_range": [
+    47,
+    99
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 16.6,
+    "unemployment": 78.3,
+    "retail_pc": 88.3,
+    "services_pc": 76.1,
+    "enterprises_rate": 64.9,
+    "doctors_rate": 71.0,
+    "beds_rate": 55.4,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 67.6,
+    "incidence_acute_intestinal": 55.9,
+    "water_share": 98.0,
+    "sewage_share": 71.7,
+    "gas_share": 68.8,
+    "hot_water_share": 70.2,
+    "heating_share": 67.8,
+    "pm25_exposure_population_weighted": 55.7,
+    "vegetation_fraction_sentinel": 19.2,
+    "vegetation_change": 18.7
+   }
+  },
+  "1733204": {
+   "score": 58.64,
+   "rank": 57,
+   "n": 206,
+   "domains": {
+    "economy_work": 36.34,
+    "health": 70.15,
+    "housing_utilities": 51.56,
+    "environment": 76.52
+   },
+   "rank_range": [
+    11,
+    71
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 32.2,
+    "unemployment": 53.4,
+    "retail_pc": 28.8,
+    "services_pc": 20.0,
+    "enterprises_rate": 47.3,
+    "doctors_rate": 57.8,
+    "beds_rate": 65.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 69.3,
+    "incidence_acute_intestinal": 82.4,
+    "water_share": 45.6,
+    "sewage_share": 6.3,
+    "gas_share": 47.3,
+    "hot_water_share": 76.1,
+    "heating_share": 82.4,
+    "pm25_exposure_population_weighted": 87.2,
+    "vegetation_fraction_sentinel": 79.3,
+    "vegetation_change": 63.1
+   }
+  },
+  "1733208": {
+   "score": 60.08,
+   "rank": 49,
+   "n": 206,
+   "domains": {
+    "economy_work": 44.49,
+    "health": 65.9,
+    "housing_utilities": 40.2,
+    "environment": 89.74
+   },
+   "rank_range": [
+    7,
+    81
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 46.3,
+    "unemployment": 33.9,
+    "retail_pc": 61.5,
+    "services_pc": 25.9,
+    "enterprises_rate": 54.9,
+    "doctors_rate": 68.0,
+    "beds_rate": 60.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 45.4,
+    "incidence_acute_intestinal": 80.7,
+    "water_share": 22.4,
+    "sewage_share": 7.8,
+    "gas_share": 46.3,
+    "hot_water_share": 28.3,
+    "heating_share": 96.1,
+    "pm25_exposure_population_weighted": 86.0,
+    "vegetation_fraction_sentinel": 100.0,
+    "vegetation_change": 83.3
+   }
+  },
+  "1733212": {
+   "score": 57.16,
+   "rank": 61,
+   "n": 206,
+   "domains": {
+    "economy_work": 25.37,
+    "health": 70.93,
+    "housing_utilities": 48.1,
+    "environment": 84.24
+   },
+   "rank_range": [
+    9,
+    96
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 14.6,
+    "unemployment": 24.9,
+    "retail_pc": 17.1,
+    "services_pc": 16.1,
+    "enterprises_rate": 54.1,
+    "doctors_rate": 63.4,
+    "beds_rate": 46.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 81.0,
+    "incidence_acute_intestinal": 88.3,
+    "water_share": 21.5,
+    "sewage_share": 10.7,
+    "gas_share": 65.4,
+    "hot_water_share": 44.9,
+    "heating_share": 98.0,
+    "pm25_exposure_population_weighted": 82.8,
+    "vegetation_fraction_sentinel": 75.4,
+    "vegetation_change": 94.6
+   }
+  },
+  "1733217": {
+   "score": 72.8,
+   "rank": 4,
+   "n": 206,
+   "domains": {
+    "economy_work": 59.37,
+    "health": 78.05,
+    "housing_utilities": 65.02,
+    "environment": 88.75
+   },
+   "rank_range": [
+    1,
+    42
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 46.8,
+    "unemployment": 60.7,
+    "retail_pc": 69.8,
+    "services_pc": 53.2,
+    "enterprises_rate": 66.3,
+    "doctors_rate": 74.9,
+    "beds_rate": 74.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 78.5,
+    "incidence_acute_intestinal": 87.1,
+    "water_share": 46.3,
+    "sewage_share": 62.9,
+    "gas_share": 66.8,
+    "hot_water_share": 59.5,
+    "heating_share": 89.5,
+    "pm25_exposure_population_weighted": 77.8,
+    "vegetation_fraction_sentinel": 98.0,
+    "vegetation_change": 90.4
+   }
+  },
+  "1733220": {
+   "score": 57.55,
+   "rank": 59,
+   "n": 206,
+   "domains": {
+    "economy_work": 40.73,
+    "health": 60.54,
+    "housing_utilities": 49.37,
+    "environment": 79.56
+   },
+   "rank_range": [
+    30,
+    80
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 7.8,
+    "unemployment": 78.3,
+    "retail_pc": 57.6,
+    "services_pc": 29.3,
+    "enterprises_rate": 30.7,
+    "doctors_rate": 33.7,
+    "beds_rate": 11.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 92.7,
+    "incidence_acute_intestinal": 89.8,
+    "water_share": 13.7,
+    "sewage_share": 16.1,
+    "gas_share": 57.1,
+    "hot_water_share": 64.4,
+    "heating_share": 95.6,
+    "pm25_exposure_population_weighted": 88.7,
+    "vegetation_fraction_sentinel": 72.7,
+    "vegetation_change": 77.3
+   }
+  },
+  "1733221": {
+   "score": 65.42,
+   "rank": 31,
+   "n": 206,
+   "domains": {
+    "economy_work": 68.49,
+    "health": 57.17,
+    "housing_utilities": 72.63,
+    "environment": 63.38
+   },
+   "rank_range": [
+    18,
+    45
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 88.8,
+    "unemployment": 74.4,
+    "retail_pc": 66.3,
+    "services_pc": 44.9,
+    "enterprises_rate": 68.0,
+    "doctors_rate": 54.4,
+    "beds_rate": 22.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 48.3,
+    "incidence_acute_intestinal": 85.4,
+    "water_share": 39.5,
+    "sewage_share": 78.5,
+    "gas_share": 76.3,
+    "hot_water_share": 69.8,
+    "heating_share": 99.0,
+    "pm25_exposure_population_weighted": 94.6,
+    "vegetation_fraction_sentinel": 14.8,
+    "vegetation_change": 80.8
+   }
+  },
+  "1733223": {
+   "score": 63.75,
+   "rank": 39,
+   "n": 206,
+   "domains": {
+    "economy_work": 46.24,
+    "health": 65.66,
+    "housing_utilities": 55.9,
+    "environment": 87.19
+   },
+   "rank_range": [
+    7,
+    60
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 28.3,
+    "unemployment": 86.3,
+    "retail_pc": 29.8,
+    "services_pc": 34.1,
+    "enterprises_rate": 52.7,
+    "doctors_rate": 60.0,
+    "beds_rate": 16.1,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 82.0,
+    "incidence_acute_intestinal": 94.9,
+    "water_share": 58.0,
+    "sewage_share": 37.6,
+    "gas_share": 48.3,
+    "hot_water_share": 38.8,
+    "heating_share": 96.8,
+    "pm25_exposure_population_weighted": 79.3,
+    "vegetation_fraction_sentinel": 99.5,
+    "vegetation_change": 82.8
+   }
+  },
+  "1733226": {
+   "score": 50.98,
+   "rank": 87,
+   "n": 206,
+   "domains": {
+    "economy_work": 32.63,
+    "health": 62.49,
+    "housing_utilities": 34.0,
+    "environment": 74.79
+   },
+   "rank_range": [
+    58,
+    126
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 19.5,
+    "unemployment": 53.4,
+    "retail_pc": 7.3,
+    "services_pc": 33.2,
+    "enterprises_rate": 49.8,
+    "doctors_rate": 56.8,
+    "beds_rate": 53.7,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 80.0,
+    "incidence_acute_intestinal": 80.0,
+    "water_share": 6.8,
+    "sewage_share": 3.4,
+    "gas_share": 34.9,
+    "hot_water_share": 42.9,
+    "heating_share": 82.0,
+    "pm25_exposure_population_weighted": 78.3,
+    "vegetation_fraction_sentinel": 59.1,
+    "vegetation_change": 86.9
+   }
+  },
+  "1733230": {
+   "score": 59.76,
+   "rank": 50,
+   "n": 206,
+   "domains": {
+    "economy_work": 37.85,
+    "health": 63.37,
+    "housing_utilities": 48.15,
+    "environment": 89.66
+   },
+   "rank_range": [
+    10,
+    84
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 65.9,
+    "unemployment": 33.9,
+    "retail_pc": 38.5,
+    "services_pc": 10.7,
+    "enterprises_rate": 40.2,
+    "doctors_rate": 41.7,
+    "beds_rate": 17.8,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 100.0,
+    "incidence_acute_intestinal": 82.0,
+    "water_share": 16.6,
+    "sewage_share": 14.6,
+    "gas_share": 57.6,
+    "hot_water_share": 62.4,
+    "heating_share": 89.5,
+    "pm25_exposure_population_weighted": 85.2,
+    "vegetation_fraction_sentinel": 94.1,
+    "vegetation_change": 89.7
+   }
+  },
+  "1733233": {
+   "score": 63.23,
+   "rank": 40,
+   "n": 206,
+   "domains": {
+    "economy_work": 48.0,
+    "health": 67.02,
+    "housing_utilities": 58.1,
+    "environment": 79.8
+   },
+   "rank_range": [
+    8,
+    52
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 36.6,
+    "unemployment": 43.9,
+    "retail_pc": 38.0,
+    "services_pc": 46.3,
+    "enterprises_rate": 75.1,
+    "doctors_rate": 63.4,
+    "beds_rate": 5.9,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 94.9,
+    "incidence_acute_intestinal": 95.6,
+    "water_share": 33.9,
+    "sewage_share": 46.8,
+    "gas_share": 58.5,
+    "hot_water_share": 54.4,
+    "heating_share": 96.8,
+    "pm25_exposure_population_weighted": 90.1,
+    "vegetation_fraction_sentinel": 64.5,
+    "vegetation_change": 84.7
+   }
+  },
+  "1733236": {
+   "score": 66.44,
+   "rank": 26,
+   "n": 206,
+   "domains": {
+    "economy_work": 45.56,
+    "health": 74.29,
+    "housing_utilities": 50.49,
+    "environment": 95.4
+   },
+   "rank_range": [
+    3,
+    56
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 43.4,
+    "unemployment": 43.9,
+    "retail_pc": 18.5,
+    "services_pc": 59.5,
+    "enterprises_rate": 62.4,
+    "doctors_rate": 71.7,
+    "beds_rate": 47.8,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 97.6,
+    "incidence_acute_intestinal": 79.0,
+    "water_share": 37.1,
+    "sewage_share": 23.9,
+    "gas_share": 52.2,
+    "hot_water_share": 48.8,
+    "heating_share": 90.5,
+    "pm25_exposure_population_weighted": 91.6,
+    "vegetation_fraction_sentinel": 99.0,
+    "vegetation_change": 95.6
+   }
+  },
+  "1733401": {
+   "score": 79.8,
+   "rank": 1,
+   "n": 206,
+   "domains": {
+    "economy_work": 94.05,
+    "health": 76.59,
+    "housing_utilities": 90.83,
+    "environment": 57.72
+   },
+   "rank_range": [
+    1,
+    2
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 90.2,
+    "unemployment": 94.1,
+    "retail_pc": 95.1,
+    "services_pc": 94.6,
+    "enterprises_rate": 96.1,
+    "doctors_rate": 99.5,
+    "beds_rate": 99.5,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 65.1,
+    "incidence_acute_intestinal": 98.8,
+    "water_share": 98.0,
+    "sewage_share": 82.9,
+    "gas_share": 96.6,
+    "hot_water_share": 81.5,
+    "heating_share": 95.1,
+    "pm25_exposure_population_weighted": 76.8,
+    "vegetation_fraction_sentinel": 19.7,
+    "vegetation_change": 76.6
+   }
+  },
+  "1733406": {
+   "score": 61.84,
+   "rank": 44,
+   "n": 206,
+   "domains": {
+    "economy_work": 74.0,
+    "health": 53.32,
+    "housing_utilities": 63.46,
+    "environment": 56.57
+   },
+   "rank_range": [
+    32,
+    57
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 74.1,
+    "unemployment": 60.7,
+    "retail_pc": 64.9,
+    "services_pc": 82.9,
+    "enterprises_rate": 87.3,
+    "doctors_rate": 76.3,
+    "beds_rate": 5.4,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 84.1,
+    "incidence_acute_intestinal": 80.7,
+    "water_share": 29.0,
+    "sewage_share": 63.9,
+    "gas_share": 79.0,
+    "hot_water_share": 68.3,
+    "heating_share": 77.1,
+    "pm25_exposure_population_weighted": 73.4,
+    "vegetation_fraction_sentinel": 44.8,
+    "vegetation_change": 51.5
+   }
+  },
+  "1735204": {
+   "score": 43.32,
+   "rank": 139,
+   "n": 206,
+   "domains": {
+    "economy_work": 25.17,
+    "health": 51.22,
+    "housing_utilities": 33.66,
+    "environment": 63.22
+   },
+   "rank_range": [
+    104,
+    163
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 13.7,
+    "unemployment": 53.4,
+    "retail_pc": 13.7,
+    "services_pc": 4.9,
+    "enterprises_rate": 40.2,
+    "doctors_rate": 44.4,
+    "beds_rate": 13.7,
+    "vaccination_measles": 15.6,
+    "incidence_viral_hepatitis": 96.1,
+    "incidence_acute_intestinal": 86.3,
+    "water_share": 3.4,
+    "sewage_share": 25.4,
+    "gas_share": 36.6,
+    "hot_water_share": 17.1,
+    "heating_share": 85.9,
+    "pm25_exposure_population_weighted": 87.7,
+    "vegetation_fraction_sentinel": 76.8,
+    "vegetation_change": 25.1
+   }
+  },
+  "1735207": {
+   "score": 39.35,
+   "rank": 168,
+   "n": 206,
+   "domains": {
+    "economy_work": 28.24,
+    "health": 40.88,
+    "housing_utilities": 32.29,
+    "environment": 55.99
+   },
+   "rank_range": [
+    146,
+    177
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 12.7,
+    "unemployment": 43.9,
+    "retail_pc": 32.7,
+    "services_pc": 7.3,
+    "enterprises_rate": 44.6,
+    "doctors_rate": 49.3,
+    "beds_rate": 19.0,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 56.1,
+    "incidence_acute_intestinal": 38.0,
+    "water_share": 2.9,
+    "sewage_share": 38.5,
+    "gas_share": 39.0,
+    "hot_water_share": 33.2,
+    "heating_share": 47.8,
+    "pm25_exposure_population_weighted": 88.2,
+    "vegetation_fraction_sentinel": 16.3,
+    "vegetation_change": 63.5
+   }
+  },
+  "1735209": {
+   "score": 51.53,
+   "rank": 84,
+   "n": 206,
+   "domains": {
+    "economy_work": 38.05,
+    "health": 56.2,
+    "housing_utilities": 41.12,
+    "environment": 70.77
+   },
+   "rank_range": [
+    67,
+    113
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 39.5,
+    "unemployment": 6.8,
+    "retail_pc": 23.9,
+    "services_pc": 33.7,
+    "enterprises_rate": 86.3,
+    "doctors_rate": 85.6,
+    "beds_rate": 21.0,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 59.0,
+    "incidence_acute_intestinal": 40.0,
+    "water_share": 53.2,
+    "sewage_share": 19.0,
+    "gas_share": 62.4,
+    "hot_water_share": 24.6,
+    "heating_share": 46.3,
+    "pm25_exposure_population_weighted": 98.5,
+    "vegetation_fraction_sentinel": 30.0,
+    "vegetation_change": 83.7
+   }
+  },
+  "1735211": {
+   "score": 50.6,
+   "rank": 90,
+   "n": 206,
+   "domains": {
+    "economy_work": 49.51,
+    "health": 52.2,
+    "housing_utilities": 46.83,
+    "environment": 53.86
+   },
+   "rank_range": [
+    86,
+    100
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 72.7,
+    "unemployment": 24.9,
+    "retail_pc": 60.5,
+    "services_pc": 30.2,
+    "enterprises_rate": 59.3,
+    "doctors_rate": 80.5,
+    "beds_rate": 32.7,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 40.7,
+    "incidence_acute_intestinal": 31.7,
+    "water_share": 16.1,
+    "sewage_share": 54.6,
+    "gas_share": 59.5,
+    "hot_water_share": 17.6,
+    "heating_share": 86.3,
+    "pm25_exposure_population_weighted": 98.0,
+    "vegetation_fraction_sentinel": 12.8,
+    "vegetation_change": 50.7
+   }
+  },
+  "1735212": {
+   "score": 50.16,
+   "rank": 93,
+   "n": 206,
+   "domains": {
+    "economy_work": 34.98,
+    "health": 50.78,
+    "housing_utilities": 49.71,
+    "environment": 65.19
+   },
+   "rank_range": [
+    73,
+    112
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 64.9,
+    "unemployment": 10.2,
+    "retail_pc": 36.1,
+    "services_pc": 12.7,
+    "enterprises_rate": 51.0,
+    "doctors_rate": 86.3,
+    "beds_rate": 53.7,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 75.6,
+    "incidence_acute_intestinal": 26.3,
+    "water_share": 34.6,
+    "sewage_share": 48.8,
+    "gas_share": 73.7,
+    "hot_water_share": 25.6,
+    "heating_share": 65.9,
+    "pm25_exposure_population_weighted": 93.6,
+    "vegetation_fraction_sentinel": 78.8,
+    "vegetation_change": 23.2
+   }
+  },
+  "1735215": {
+   "score": 56.79,
+   "rank": 63,
+   "n": 206,
+   "domains": {
+    "economy_work": 62.88,
+    "health": 45.85,
+    "housing_utilities": 63.17,
+    "environment": 55.25
+   },
+   "rank_range": [
+    53,
+    75
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 80.5,
+    "unemployment": 69.8,
+    "retail_pc": 47.8,
+    "services_pc": 79.5,
+    "enterprises_rate": 36.8,
+    "doctors_rate": 54.4,
+    "beds_rate": 27.8,
+    "vaccination_measles": 12.0,
+    "incidence_viral_hepatitis": 62.9,
+    "incidence_acute_intestinal": 72.2,
+    "water_share": 52.7,
+    "sewage_share": 62.4,
+    "gas_share": 71.5,
+    "hot_water_share": 67.8,
+    "heating_share": 61.5,
+    "pm25_exposure_population_weighted": 95.6,
+    "vegetation_fraction_sentinel": 2.0,
+    "vegetation_change": 68.2
+   }
+  },
+  "1735218": {
+   "score": 54.65,
+   "rank": 70,
+   "n": 206,
+   "domains": {
+    "economy_work": 43.9,
+    "health": 54.73,
+    "housing_utilities": 50.2,
+    "environment": 69.79
+   },
+   "rank_range": [
+    53,
+    85
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 66.8,
+    "unemployment": 16.6,
+    "retail_pc": 43.9,
+    "services_pc": 22.9,
+    "enterprises_rate": 69.3,
+    "doctors_rate": 58.5,
+    "beds_rate": 40.2,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 90.2,
+    "incidence_acute_intestinal": 64.6,
+    "water_share": 50.7,
+    "sewage_share": 43.9,
+    "gas_share": 79.5,
+    "hot_water_share": 26.6,
+    "heating_share": 50.2,
+    "pm25_exposure_population_weighted": 96.6,
+    "vegetation_fraction_sentinel": 92.1,
+    "vegetation_change": 20.7
+   }
+  },
+  "1735222": {
+   "score": 53.69,
+   "rank": 74,
+   "n": 206,
+   "domains": {
+    "economy_work": 58.1,
+    "health": 61.66,
+    "housing_utilities": 52.15,
+    "environment": 42.86
+   },
+   "rank_range": [
+    53,
+    93
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 74.6,
+    "unemployment": 53.4,
+    "retail_pc": 4.9,
+    "services_pc": 77.1,
+    "enterprises_rate": 80.5,
+    "doctors_rate": 82.0,
+    "beds_rate": 51.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 71.0,
+    "incidence_acute_intestinal": 28.8,
+    "water_share": 42.0,
+    "sewage_share": 40.5,
+    "gas_share": 72.4,
+    "hot_water_share": 32.7,
+    "heating_share": 73.2,
+    "pm25_exposure_population_weighted": 100.0,
+    "vegetation_fraction_sentinel": 3.4,
+    "vegetation_change": 25.1
+   }
+  },
+  "1735225": {
+   "score": 57.13,
+   "rank": 62,
+   "n": 206,
+   "domains": {
+    "economy_work": 57.37,
+    "health": 53.95,
+    "housing_utilities": 50.93,
+    "environment": 66.26
+   },
+   "rank_range": [
+    44,
+    65
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 77.1,
+    "unemployment": 43.9,
+    "retail_pc": 44.4,
+    "services_pc": 61.0,
+    "enterprises_rate": 60.5,
+    "doctors_rate": 74.1,
+    "beds_rate": 86.3,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 28.8,
+    "incidence_acute_intestinal": 38.5,
+    "water_share": 41.2,
+    "sewage_share": 37.1,
+    "gas_share": 67.3,
+    "hot_water_share": 39.8,
+    "heating_share": 69.3,
+    "pm25_exposure_population_weighted": 94.1,
+    "vegetation_fraction_sentinel": 57.6,
+    "vegetation_change": 47.0
+   }
+  },
+  "1735228": {
+   "score": 53.13,
+   "rank": 76,
+   "n": 206,
+   "domains": {
+    "economy_work": 40.83,
+    "health": 33.22,
+    "housing_utilities": 72.15,
+    "environment": 66.34
+   },
+   "rank_range": [
+    54,
+    123
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 82.0,
+    "unemployment": 10.2,
+    "retail_pc": 51.7,
+    "services_pc": 18.0,
+    "enterprises_rate": 42.2,
+    "doctors_rate": 70.2,
+    "beds_rate": 34.1,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 17.1,
+    "incidence_acute_intestinal": 16.6,
+    "water_share": 64.6,
+    "sewage_share": 61.5,
+    "gas_share": 83.2,
+    "hot_water_share": 56.8,
+    "heating_share": 94.6,
+    "pm25_exposure_population_weighted": 79.8,
+    "vegetation_fraction_sentinel": 85.2,
+    "vegetation_change": 34.0
+   }
+  },
+  "1735230": {
+   "score": 52.16,
+   "rank": 80,
+   "n": 206,
+   "domains": {
+    "economy_work": 43.95,
+    "health": 58.2,
+    "housing_utilities": 52.98,
+    "environment": 53.53
+   },
+   "rank_range": [
+    71,
+    99
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 61.0,
+    "unemployment": 16.6,
+    "retail_pc": 62.0,
+    "services_pc": 58.5,
+    "enterprises_rate": 21.7,
+    "doctors_rate": 72.4,
+    "beds_rate": 29.8,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 71.0,
+    "incidence_acute_intestinal": 42.4,
+    "water_share": 61.0,
+    "sewage_share": 36.6,
+    "gas_share": 69.3,
+    "hot_water_share": 9.8,
+    "heating_share": 88.3,
+    "pm25_exposure_population_weighted": 97.5,
+    "vegetation_fraction_sentinel": 2.5,
+    "vegetation_change": 60.6
+   }
+  },
+  "1735233": {
+   "score": 42.36,
+   "rank": 146,
+   "n": 206,
+   "domains": {
+    "economy_work": 44.88,
+    "health": 31.56,
+    "housing_utilities": 39.46,
+    "environment": 53.53
+   },
+   "rank_range": [
+    119,
+    156
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 18.0,
+    "unemployment": 53.4,
+    "retail_pc": 69.3,
+    "services_pc": 26.8,
+    "enterprises_rate": 56.8,
+    "doctors_rate": 19.0,
+    "beds_rate": 14.6,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 7.3,
+    "incidence_acute_intestinal": 41.5,
+    "water_share": 10.7,
+    "sewage_share": 45.9,
+    "gas_share": 51.2,
+    "hot_water_share": 32.0,
+    "heating_share": 57.6,
+    "pm25_exposure_population_weighted": 89.2,
+    "vegetation_fraction_sentinel": 8.9,
+    "vegetation_change": 62.6
+   }
+  },
+  "1735236": {
+   "score": 54.86,
+   "rank": 68,
+   "n": 206,
+   "domains": {
+    "economy_work": 47.56,
+    "health": 47.07,
+    "housing_utilities": 65.22,
+    "environment": 59.61
+   },
+   "rank_range": [
+    60,
+    95
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 69.8,
+    "unemployment": 16.6,
+    "retail_pc": 71.2,
+    "services_pc": 54.6,
+    "enterprises_rate": 25.6,
+    "doctors_rate": 79.5,
+    "beds_rate": 37.6,
+    "vaccination_measles": 28.0,
+    "incidence_viral_hepatitis": 57.6,
+    "incidence_acute_intestinal": 32.7,
+    "water_share": 76.6,
+    "sewage_share": 55.6,
+    "gas_share": 84.9,
+    "hot_water_share": 37.6,
+    "heating_share": 71.5,
+    "pm25_exposure_population_weighted": 86.0,
+    "vegetation_fraction_sentinel": 86.0,
+    "vegetation_change": 6.9
+   }
+  },
+  "1735240": {
+   "score": 48.1,
+   "rank": 104,
+   "n": 206,
+   "domains": {
+    "economy_work": 34.2,
+    "health": 51.85,
+    "housing_utilities": 54.15,
+    "environment": 52.22
+   },
+   "rank_range": [
+    82,
+    130
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 63.9,
+    "unemployment": 16.6,
+    "retail_pc": 40.5,
+    "services_pc": 11.7,
+    "enterprises_rate": 38.3,
+    "doctors_rate": 36.1,
+    "beds_rate": 42.4,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 51.2,
+    "incidence_acute_intestinal": 54.1,
+    "water_share": 28.3,
+    "sewage_share": 51.7,
+    "gas_share": 71.5,
+    "hot_water_share": 34.6,
+    "heating_share": 84.6,
+    "pm25_exposure_population_weighted": 92.1,
+    "vegetation_fraction_sentinel": 55.2,
+    "vegetation_change": 9.4
+   }
+  },
+  "1735243": {
+   "score": 48.48,
+   "rank": 102,
+   "n": 206,
+   "domains": {
+    "economy_work": 31.02,
+    "health": 42.73,
+    "housing_utilities": 56.29,
+    "environment": 63.88
+   },
+   "rank_range": [
+    76,
+    132
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 55.1,
+    "unemployment": 16.6,
+    "retail_pc": 22.4,
+    "services_pc": 8.3,
+    "enterprises_rate": 52.7,
+    "doctors_rate": 77.8,
+    "beds_rate": 55.4,
+    "vaccination_measles": 20.0,
+    "incidence_viral_hepatitis": 38.5,
+    "incidence_acute_intestinal": 22.0,
+    "water_share": 56.1,
+    "sewage_share": 39.0,
+    "gas_share": 70.7,
+    "hot_water_share": 41.0,
+    "heating_share": 74.6,
+    "pm25_exposure_population_weighted": 96.1,
+    "vegetation_fraction_sentinel": 84.2,
+    "vegetation_change": 11.3
+   }
+  },
+  "1735250": {
+   "score": 45.76,
+   "rank": 122,
+   "n": 206,
+   "domains": {
+    "economy_work": 34.93,
+    "health": 53.27,
+    "housing_utilities": 41.66,
+    "environment": 53.2
+   },
+   "rank_range": [
+    103,
+    133
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 42.9,
+    "unemployment": 60.7,
+    "retail_pc": 21.0,
+    "services_pc": 5.4,
+    "enterprises_rate": 44.6,
+    "doctors_rate": 30.5,
+    "beds_rate": 52.2,
+    "vaccination_measles": 75.4,
+    "incidence_viral_hepatitis": 12.2,
+    "incidence_acute_intestinal": 96.1,
+    "water_share": 11.7,
+    "sewage_share": 32.7,
+    "gas_share": 46.8,
+    "hot_water_share": 30.2,
+    "heating_share": 86.8,
+    "pm25_exposure_population_weighted": 92.6,
+    "vegetation_fraction_sentinel": 10.8,
+    "vegetation_change": 56.2
+   }
+  },
+  "1735401": {
+   "score": 69.59,
+   "rank": 15,
+   "n": 206,
+   "domains": {
+    "economy_work": 81.66,
+    "health": 60.68,
+    "housing_utilities": 79.71,
+    "environment": 56.32
+   },
+   "rank_range": [
+    11,
+    32
+   ],
+   "components_present": 18,
+   "component_pct": {
+    "wage": 90.7,
+    "unemployment": 69.8,
+    "retail_pc": 78.5,
+    "services_pc": 87.3,
+    "enterprises_rate": 82.0,
+    "doctors_rate": 91.7,
+    "beds_rate": 91.7,
+    "vaccination_measles": 42.0,
+    "incidence_viral_hepatitis": 75.1,
+    "incidence_acute_intestinal": 2.9,
+    "water_share": 88.5,
+    "sewage_share": 76.1,
+    "gas_share": 88.8,
+    "hot_water_share": 66.8,
+    "heating_share": 78.3,
+    "pm25_exposure_population_weighted": 81.3,
+    "vegetation_fraction_sentinel": 13.3,
+    "vegetation_change": 74.4
+   }
+  }
+ },
+ "top10": [
+  {
+   "soato_code": "1733401",
+   "name": "Urganch shahri",
+   "score": 79.8,
+   "rank": 1
+  },
+  {
+   "soato_code": "1726294",
+   "name": "Chilonzor tumani",
+   "score": 77.81,
+   "rank": 2
+  },
+  {
+   "soato_code": "1730401",
+   "name": "Farg‘ona shahri",
+   "score": 74.1,
+   "rank": 3
+  },
+  {
+   "soato_code": "1733217",
+   "name": "Urganch tumani",
+   "score": 72.8,
+   "rank": 4
+  },
+  {
+   "soato_code": "1726269",
+   "name": "Mirzo Ulug‘bek tumani",
+   "score": 72.72,
+   "rank": 5
+  },
+  {
+   "soato_code": "1706401",
+   "name": "Buxoro shahri",
+   "score": 72.64,
+   "rank": 6
+  },
+  {
+   "soato_code": "1726266",
+   "name": "Yunusobod tumani",
+   "score": 72.39,
+   "rank": 7
+  },
+  {
+   "soato_code": "1726287",
+   "name": "Yakkasaroy tumani",
+   "score": 71.85,
+   "rank": 8
+  },
+  {
+   "soato_code": "1726280",
+   "name": "Olmazor tumani",
+   "score": 71.7,
+   "rank": 9
+  },
+  {
+   "soato_code": "1712408",
+   "name": "Zarafshon shahri",
+   "score": 70.91,
+   "rank": 10
+  }
+ ],
+ "bottom10": [
+  {
+   "soato_code": "1722212",
+   "name": "Jarqo‘rg‘on tumani",
+   "score": 31.4,
+   "rank": 197
+  },
+  {
+   "soato_code": "1722204",
+   "name": "Boysun tumani",
+   "score": 30.99,
+   "rank": 198
+  },
+  {
+   "soato_code": "1722201",
+   "name": "Oltinsoy tumani",
+   "score": 30.77,
+   "rank": 199
+  },
+  {
+   "soato_code": "1710229",
+   "name": "Koson tumani",
+   "score": 28.58,
+   "rank": 200
+  },
+  {
+   "soato_code": "1710250",
+   "name": "Yakkabog‘ tumani",
+   "score": 27.98,
+   "rank": 201
+  },
+  {
+   "soato_code": "1710212",
+   "name": "Dehqonobod tumani",
+   "score": 26.29,
+   "rank": 202
+  },
+  {
+   "soato_code": "1710240",
+   "name": "Ko‘kdala tumani",
+   "score": 26.27,
+   "rank": 203
+  },
+  {
+   "soato_code": "1722221",
+   "name": "Uzun tumani",
+   "score": 25.37,
+   "rank": 204
+  },
+  {
+   "soato_code": "1710242",
+   "name": "Chiroqchi tumani",
+   "score": 24.71,
+   "rank": 205
+  },
+  {
+   "soato_code": "1710220",
+   "name": "Qamashi tumani",
+   "score": 21.53,
+   "rank": 206
+  }
+ ]
+}

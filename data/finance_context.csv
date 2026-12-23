@@ -1,0 +1,189 @@
+indicator_id,geography_code,year,value,unit,spatial_support,source_url
+budget_education_expenditure_national,1700,2016,1393.3,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2017,4551.3,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2018,4227.6,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2019,4625.3,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2020,24325.0,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2021,45131.0,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2022,49344.5,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2023,58030.2,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2024,64443.5,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_education_expenditure_national,1700,2025,79807.9,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4774/
+budget_health_expenditure_national,1700,2016,379.5,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2017,503.8,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2018,668.9,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2019,937.5,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2020,2114.3,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2021,5597.9,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2022,5186.3,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2023,3921.8,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2024,5202.6,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+budget_health_expenditure_national,1700,2025,6898.3,"billion UZS, current prices, executed (budgetary central government)",national_context,https://siat.stat.uz/data/4771/
+local_budget_expenditure_pc_regional,1703,2018,972.912,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1703,2023,2448.3334,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1706,2018,1181.9643,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1706,2023,2983.6274,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1708,2018,1445.0715,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1708,2023,3248.0404,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1710,2018,959.9519,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1710,2023,3050.2186,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1712,2018,1518.5089,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1712,2023,3587.2563,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1714,2018,980.448,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1714,2023,2746.8181,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1718,2018,937.0947,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1718,2023,2124.2604,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1722,2018,1043.5658,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1722,2023,2863.5271,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1724,2018,1440.9865,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1724,2023,3482.2995,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1726,2018,1402.8974,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1726,2023,3391.3841,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1727,2018,934.0672,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1727,2023,2198.1008,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1730,2018,915.7816,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1730,2023,2480.0981,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1733,2018,985.4732,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1733,2023,2771.3266,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_pc_regional,1735,2018,1389.0723,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_pc_regional,1735,2023,3290.4501,"thousand UZS per capita, current prices, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1703,2018,2925.06,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1703,2023,8137.2809,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1706,2018,2186.634,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1706,2023,5968.4483,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1708,2018,1849.258,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1708,2023,4645.6722,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1710,2018,2994.858,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1710,2023,10519.2889,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1712,2018,1571.353,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1712,2023,4046.0664,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1714,2018,2602.011,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1714,2023,8113.5513,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1718,2018,3500.236,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1718,2023,8778.506,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1722,2018,2590.652,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1722,2023,7943.9969,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1724,2018,1184.635,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1724,2023,3147.6505,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1726,2018,3770.427,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1726,2023,10364.0699,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1727,2018,3023.202,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1727,2023,7770.2862,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1730,2018,3319.983,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1730,2023,9889.8871,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1733,2018,1835.838,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1733,2023,5609.9964,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_expenditure_regional,1735,2018,2681.604,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_expenditure_regional,1735,2023,6805.9669,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1703,2018,58.4258,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1703,2023,48.3114,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1706,2018,63.2492,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1706,2023,64.9508,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1708,2018,51.2811,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1708,2023,47.9568,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1710,2018,78.171,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1710,2023,43.8008,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1712,2018,77.4578,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1712,2023,75.1194,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1714,2018,52.2678,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1714,2023,43.3451,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1718,2018,56.3045,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1718,2023,58.0977,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1722,2018,53.204,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1722,2023,38.3057,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1724,2018,59.9527,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1724,2023,44.1701,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1726,2018,74.1672,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1726,2023,79.2957,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1727,2018,64.4783,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1727,2023,77.5279,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1730,2018,55.217,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1730,2023,52.2689,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1733,2018,60.2591,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1733,2023,48.8531,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_own_coverage_regional,1735,2018,83.5748,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_own_coverage_regional,1735,2023,41.782,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1703,2018,1708.991,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1703,2023,3931.2373,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1706,2018,1383.028,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1706,2023,3876.5539,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1708,2018,948.32,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1708,2023,2227.9141,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1710,2018,2341.111,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1710,2023,4607.5303,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1712,2018,1217.136,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1712,2023,3039.3795,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1714,2018,1360.014,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1714,2023,3516.8247,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1718,2018,1970.792,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1718,2023,5100.1061,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1722,2018,1378.33,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1722,2023,3043.0012,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1724,2018,710.221,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1724,2023,1390.321,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1726,2018,2796.42,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1726,2023,8218.2633,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1727,2018,1949.31,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1727,2023,6024.1372,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1730,2018,1833.194,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1730,2023,5169.3314,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1733,2018,1106.259,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1733,2023,2740.6595,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_revenue_regional,1735,2018,2241.144,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_revenue_regional,1735,2023,2843.6687,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1703,2018,41.5742,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1703,2023,51.6886,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1706,2018,36.7509,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1706,2023,35.0492,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1708,2018,48.7189,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1708,2023,52.0432,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1710,2018,21.829,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1710,2023,56.1992,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1712,2018,22.5422,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1712,2023,24.8806,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1714,2018,47.7322,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1714,2023,56.6549,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1718,2018,43.6954,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1718,2023,41.9023,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1722,2018,46.796,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1722,2023,61.6943,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1724,2018,40.0473,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1724,2023,55.8299,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1726,2018,25.8328,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1726,2023,20.7043,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1727,2018,35.5217,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1727,2023,22.4721,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1730,2018,44.783,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1730,2023,47.7311,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1733,2018,39.7409,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1733,2023,51.1469,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfer_share_regional,1735,2018,16.4253,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfer_share_regional,1735,2023,58.218,"% of expenditure, derived",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1703,2018,1216.0691,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1703,2023,4206.0436,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1706,2018,803.6067,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1706,2023,2091.8943,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1708,2018,900.9382,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1708,2023,2417.7581,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1710,2018,653.7468,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1710,2023,5911.7586,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1712,2018,354.217,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1712,2023,1006.6869,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1714,2018,1241.9975,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1714,2023,4596.7266,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1718,2018,1529.4432,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1718,2023,3678.3999,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1722,2018,1212.3213,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1722,2023,4900.9957,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1724,2018,474.4138,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1724,2023,1757.3295,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1726,2018,974.0071,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1726,2023,2145.8066,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1727,2018,1073.8919,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1727,2023,1746.149,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1730,2018,1486.7885,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1730,2023,4720.5557,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1733,2018,729.579,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1733,2023,2869.337,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
+local_budget_transfers_regional,1735,2018,440.4604,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73017
+local_budget_transfers_regional,1735,2023,3962.2982,"billion UZS, current prices, executed",regional_context,https://gov.uz/en/imv/sections/view/73009
