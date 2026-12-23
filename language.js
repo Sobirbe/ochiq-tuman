@@ -201,7 +201,10 @@ window.OTAralSvg=function(proj,op){
   const A=window.OT_ARAL;if(!A||!proj)return"";
   const t=k=>window.OT?.t(k)??k;
   const path=rings=>rings.map(r=>r.map((pt,i)=>{const[x,y]=proj(pt);return(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}).join("")+"Z").join("");
+  /* Inline style, not presentation attributes: page CSS like
+     #landingmap path{fill:...} overrides fill= attributes and made water
+     and bed the same colour (Sobir 2026-12-23). */
   return '<g class="aral-context" pointer-events="none">'
-    +'<path d="'+path(A.dry)+'" fill="#e9dcbc" fill-opacity="'+(0.92*op)+'" stroke="#c3ad7d" stroke-width="0.7" stroke-dasharray="3 2"><title>'+t("Aral Sea: exposed bed since the late 1950s")+"</title></path>"
-    +'<path d="'+path(A.water)+'" fill="#7fb6d9" fill-opacity="'+(0.95*op)+'" stroke="#4f87ad" stroke-width="0.8"><title>'+t("Aral Sea: remaining water")+"</title></path></g>";
+    +'<path class="aral-dry-path" d="'+path(A.dry)+'" style="fill:#e3c98f;fill-opacity:'+(0.98*op)+';stroke:#a8894f;stroke-width:1;stroke-dasharray:4 2.5"><title>'+t("Aral Sea: exposed bed since the late 1950s")+"</title></path>"
+    +'<path class="aral-water-path" d="'+path(A.water)+'" style="fill:#5b9bd5;fill-opacity:'+(0.98*op)+';stroke:#2f6da3;stroke-width:1"><title>'+t("Aral Sea: remaining water")+"</title></path></g>";
 };

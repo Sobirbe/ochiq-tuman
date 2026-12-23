@@ -50,7 +50,7 @@ CENTRES = {"net_migration": 0, "vegetation_change": 0,
 def palette(n):
     """Deterministic distinct 5-step ramp per indicator (golden-angle hue)."""
     hue = (n * 137.508) % 360 / 360
-    steps = [(0.92, 0.18), (0.78, 0.38), (0.62, 0.58), (0.45, 0.78), (0.30, 0.92)]
+    steps = [(0.80, 0.42), (0.68, 0.52), (0.55, 0.64), (0.42, 0.80), (0.28, 0.92)]  # lightest step definite, never near-white (Sobir 2026-12-23)
     out = []
     for light, sat in steps:
         r, g, b = colorsys.hls_to_rgb(hue, light, sat)
