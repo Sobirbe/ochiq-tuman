@@ -316,10 +316,11 @@ function paintMiniMaps(){
     const vals=[...seen.values()].filter(v=>v!=null).sort((a,b)=>a-b);
     let br=[.2,.4,.6,.8].map(q=>vals.length?vals[Math.min(vals.length-1,Math.floor(q*vals.length))]:null);if(id==="vegetation_change"&&vals.length){const abs=vals.map(v=>Math.abs(v)).sort((a,b)=>a-b);const m=abs[Math.min(abs.length-1,Math.floor(.8*abs.length))]||1;br=[-m,-m/3,m/3,m];}
     const pal=INDICATOR_PALETTES[id]??INDICATOR_PALETTES.sewage_share;
-    const buckets=new Map();let overlay="";
+    const buckets=new Map();let overlay="";let missingMini=0;
     for(const p of paths){
       const v=miniValue(id,p.group);
-      let colour="#d9dee3";
+      if(v==null)missingMini++;
+      let colour="#aeb9c4";
       if(v!=null){let i=0;while(i<br.length&&v>br[i])i++;colour=pal[i];}
       buckets.set(colour,(buckets.get(colour)??"")+p.d);
       const selected=meta.support==="regional_context"||meta.support==="national_context"
@@ -327,14 +328,23 @@ function paintMiniMaps(){
         :p.group.split("+").includes(code);
       if(selected)overlay+=p.d;
     }
-    let html="";
+    let html='<defs><pattern id="nodata-hatch-'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#aeb9c4"/><rect width="2.4" height="7" fill="#71808f"/></pattern></defs>';
     for(const[colour,d]of buckets)
-      html+='<path d="'+d+'" fill="'+colour+'" stroke="'+(meta.support==="regional_context"?colour:"#5b7488")+'" stroke-width="0.4"/>';
+      html+='<path d="'+d+'" fill="'+(colour==="#aeb9c4"?"url(#nodata-hatch-"+id+")":colour)+'" stroke="'+(meta.support==="regional_context"&&colour!=="#aeb9c4"?colour:"#5b7488")+'" stroke-width="0.4">'+
+        (colour==="#aeb9c4"?'<title>'+otT("No data")+" ("+missingMini+") — "+
+          otT(id==="summer_lst_population_weighted"?"Satellite coverage too thin to publish for this district"
+            :meta.support==="national_context"?"National figure — no district value"
+            :meta.support==="regional_context"?"Not published for this district in this year"
+            :"Not published for this district in this year")+"</title>":"")+"</path>";
     if(overlay)html+='<path d="'+overlay+'" fill="none" stroke="#d97706" stroke-width="2.2"/>';
     svg.innerHTML=html;
     const legend=link?.querySelector("[data-legend]");
-    if(legend)legend.style.background="linear-gradient(90deg,"+pal.join(",")+")";
-    if(link&&vals.length)link.title=fmt.format(vals[0])+" – "+fmt.format(vals.at(-1))+" "+meta.unit;
+    if(legend)legend.style.background=missingMini
+      ?"repeating-linear-gradient(45deg,#71808f 0 2px,#aeb9c4 2px 6px) right/20px 100% no-repeat,linear-gradient(90deg,"+pal.join(",")+")"
+      :"linear-gradient(90deg,"+pal.join(",")+")";
+    if(link&&vals.length)link.title=fmt.format(vals[0])+" – "+fmt.format(vals.at(-1))+" "+meta.unit+
+      (meta.year?" · "+otT("Latest available year: {year}").replace("{year}",meta.year):"")+
+      (missingMini?" · "+otT("No data")+" ("+missingMini+")":"");
   }
 }
 

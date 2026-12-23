@@ -346,6 +346,29 @@ check("flex-wrap:nowrap" in _html and "flex-wrap:nowrap" in _map_html
       and "overflow-x:auto" in _html and "overflow-x:auto" in _map_html,
       "sector bar must stay one row (nowrap + horizontal scroll on mobile)")
 
+# --- No-data map presentation + latest-available default (2026-12-23) ---
+check("nodata-hatch" in _map_html and "url(#nodata-hatch)" in _map_html
+      and "sw nodata" in _map_html and "missingCount" in _map_html,
+      "map.html: grey-hatched no-data fill / legend count missing")
+check("nodata-hatch-" in _html and "missingMini" in _html,
+      "index.html: mini-map grey-hatched no-data fill missing")
+check("#d9dee3" not in _map_html and "#d9dee3" not in _html,
+      "near-white no-data fill #d9dee3 must stay deleted")
+check("function defaultYear(ind)" in _map_html
+      and "0.9*max" in _map_html and "defaultYear(indicator())" not in _map_html
+      and "sel.value=ind.years.includes(+preferred)?preferred:defaultYear(ind)" in _map_html,
+      "map.html: coverage-aware latest-available default year missing")
+check("function noDataReason(ind,group,year)" in _map_html
+      and "FORMATION_YEAR" in _map_html
+      and "Satellite coverage too thin" in _map_html,
+      "map.html: no-data reason derivation missing")
+_lang_js = (root / "language.js").read_text(encoding="utf-8")
+for _key in ("No data published for this year",
+             "District not yet in the statistics in {year} (from {formed})",
+             "Latest available year: {year}",
+             "Grey hatched areas have no published data"):
+    check(_key in _lang_js, f"language.js: no-data translation row missing: {_key}")
+
 
 # --- Phase 8.0 historical context + crosswalk ---
 _hist = json.loads((root / "data/historical_context.json").read_text(encoding="utf-8"))

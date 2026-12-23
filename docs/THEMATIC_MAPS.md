@@ -38,6 +38,33 @@ measured values show the polygon as no-data (both values ranked);
 aggregated-grid values are the combined group, never split. Grey means
 missing, never zero — including not-yet-formed districts in early years.
 
+## No-data presentation and latest-available default (2026-12-23)
+
+Missing polygons are grey-hatched (`#aeb9c4` with `#71808f` diagonal
+hatch) on the Leaflet choropleth, Tashkent inset, small multiples,
+profile mini-maps and PNG export — never near-white, so they cannot be
+confused with the lightest data class or the background (including
+colourblind palettes and the grey built-up ramp, where the hatch is the
+distinguisher). The legend shows a hatched "No data (n)" entry only when
+polygons are actually missing (n = missing map polygons; missing regions
+for regional context). Hover/tap tooltips give the reason where
+determinable from metadata, in five languages: district not yet in the
+statistics (crosswalk formation effect year), series start/end (registry
+years), LST satellite-coverage gate, Namangan combined polygon,
+regional/national context; otherwise "Not published for this district in
+this year". No reason is invented beyond that metadata.
+
+Maps open on the current condition: the default year is the latest year
+whose coverage is at least 90% of the indicator's fullest year
+(`defaultYear()`), so a sparse/placeholder latest year never becomes the
+first view; the badge reads "Latest available year: YYYY". Profile
+mini-maps and small multiples likewise show the latest available
+condition labelled with its year/period. Historical years remain
+selectable and animatable, with grey hatch + legend + reason there.
+Where the latest itself has genuine missing (LST gate, housing stock
+ended 2018, Namangan combined polygon), the hatch and reason stay and
+the year label makes clear it is latest available, not current.
+
 ## Classification, animation, export, inset
 
 - Classification: quantile (default, equal count), equal interval,
