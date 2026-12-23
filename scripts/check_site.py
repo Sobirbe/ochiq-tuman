@@ -211,12 +211,7 @@ check('id="landstats"' in _html and 'id="heatstats"' in _html and "vegetation_fr
 # --- Phase 7.3 environmental dashboard ---
 _dash = _json.loads((root / "data/environment_dashboard.json").read_text(encoding="utf-8"))
 _map_html = (root / "map.html").read_text(encoding="utf-8")
-_m = re.search(r"/\*ENV_DASH_START\*/const ENV_DASH=(.*);/\*ENV_DASH_END\*/", _map_html, re.S)
-check(_m is not None, "ENV_DASH embedded block missing from map.html")
-if _m:
-    check(_json.loads(_m.group(1)) == _dash,
-          "embedded ENV_DASH differs from data/environment_dashboard.json; "
-          "rerun scripts/build_environment_dashboard.py")
+check("/*ENV_DASH_START*/let ENV_DASH;/*ENV_DASH_END*/" in _map_html and "data/environment_dashboard.json" in _map_html, "ENV_DASH not lazy-loaded from data/environment_dashboard.json")
 _env_ids = {i["indicator_id"] for i in reg["indicators"] if i["theme"] == "environment"}
 check({i["id"] for i in _dash["indicators"]} == _env_ids,
       "dashboard indicators differ from registry environment theme")
@@ -602,11 +597,7 @@ for _iid, _meta in _ctx["indicators"].items():
 check("grp_regional" in _ctx["indicators"]
       and "grp_per_capita" not in ids,
       "regional GRP context missing or GRP per capita re-added")
-_me = re.search(r"/\*ECONCTX_START\*/const ECONCTX=(.*);/\*ECONCTX_END\*/", _html, re.S)
-check(_me is not None, "embedded ECONCTX missing from index.html")
-if _me:
-    check(json.loads(_me.group(1)) == _ctx,
-          "embedded ECONCTX differs from data/economy_context.json")
+check("/*ECONCTX_START*/let ECONCTX;/*ECONCTX_END*/" in _html and "data/economy_context.json" in _html, "ECONCTX not lazy-loaded from data/economy_context.json")
 check('id="econregstats"' in _html and "drawEconContext" in _html,
       "regional economic context table missing from Region sector")
 check("Bandlik" in _html and "Iqtisodiyot" in _html,
@@ -667,11 +658,7 @@ for _iid, _meta in _sctx["indicators"].items():
 check("preschool_coverage_regional" in _sctx["indicators"]
       and "schools_regional" in _sctx["indicators"],
       "regional education context missing (schools/preschool are regional-only)")
-_msoc = re.search(r"/\*SOCCTX_START\*/const SOCCTX=(.*);/\*SOCCTX_END\*/", _html, re.S)
-check(_msoc is not None, "embedded SOCCTX missing from index.html")
-if _msoc:
-    check(json.loads(_msoc.group(1)) == _sctx,
-          "embedded SOCCTX differs from data/social_context.json")
+check("/*SOCCTX_START*/let SOCCTX;/*SOCCTX_END*/" in _html and "data/social_context.json" in _html, "SOCCTX not lazy-loaded from data/social_context.json")
 check('id="socregstats"' in _html and "drawSocContext" in _html,
       "regional social context table missing from Region sector")
 check("Ta’lim" in _html and "Uy-joy va kommunal" in _html,
@@ -723,11 +710,7 @@ for _code in region_codes:
 check("local_budget_revenue_regional" in _fin["indicators"]
       and not any("district" in i and "budget" in i for i in ids),
       "district budget series must stay a documented gap, not invented")
-_mfin = re.search(r"/\*FINCTX_START\*/const FINCTX=(.*);/\*FINCTX_END\*/", _html, re.S)
-check(_mfin is not None, "embedded FINCTX missing from index.html")
-if _mfin:
-    check(json.loads(_mfin.group(1)) == _fin,
-          "embedded FINCTX differs from data/finance_context.json")
+check("/*FINCTX_START*/let FINCTX;/*FINCTX_END*/" in _html and "data/finance_context.json" in _html, "FINCTX not lazy-loaded from data/finance_context.json")
 check('id="finregstats"' in _html and 'id="finnatstats"' in _html
       and "drawFinContext" in _html,
       "finance context tables missing (Region sector + Overview)")
@@ -779,11 +762,7 @@ check(not any("openbudget" in i and "district" in i for i in ids),
 check("allocated not executed" in
       _ob["indicators"]["openbudget_winning_value_national"]["unit"],
       "winning value must stay labelled allocation, not execution")
-_mob = re.search(r"/\*OBCTX_START\*/const OBCTX=(.*);/\*OBCTX_END\*/", _html, re.S)
-check(_mob is not None, "embedded OBCTX missing from index.html")
-if _mob:
-    check(json.loads(_mob.group(1)) == _ob,
-          "embedded OBCTX differs from data/openbudget_context.json")
+check("/*OBCTX_START*/let OBCTX;/*OBCTX_END*/" in _html and "data/openbudget_context.json" in _html, "OBCTX not lazy-loaded from data/openbudget_context.json")
 check('id="obregstats"' in _html and 'id="obnatstats"' in _html
       and "drawOpenBudget" in _html,
       "Open Budget context tables missing (Region sector + Overview)")
@@ -863,11 +842,7 @@ _bt = {(b["train_base_year"], b["target_year"]): b for b in _proj["backtests"]}
 check((2021, 2026) in _bt and _bt[(2021, 2026)]["mape_pct"] < 3
       and _bt[(2021, 2026)]["band_coverage_pct"] > 50,
       "backtest 2021->2026 missing or implausible")
-_mproj = re.search(r"/\*PROJ_START\*/const PROJ=(.*);/\*PROJ_END\*/", _html, re.S)
-check(_mproj is not None, "embedded PROJ missing from index.html")
-if _mproj:
-    check(json.loads(_mproj.group(1)) == _proj,
-          "embedded PROJ differs from data/population_projections.json")
+check("/*PROJ_START*/let PROJ;/*PROJ_END*/" in _html and "data/population_projections.json" in _html, "PROJ not lazy-loaded from data/population_projections.json")
 check('id="projstats"' in _html and "drawProjections" in _html
       and 'stroke-dasharray","6 4"' in _html and "fill-opacity" in _html,
       "projection table/dashed line/band missing from Overview")
@@ -968,12 +943,7 @@ for _iid in ("inequality_gini_weighted", "inequality_cv_weighted",
               f"{_iid}: registry coverage stale")
         check("not household" in _reg_by_id[_iid]["source"],
               f"{_iid}: source must state district != household")
-_mineq = re.search(r"/\*INEQ_START\*/const INEQ=(.*);/\*INEQ_END\*/",
-                   _html, re.S)
-check(_mineq is not None, "embedded INEQ missing from index.html")
-if _mineq:
-    check(json.loads(_mineq.group(1)) == _ineq,
-          "embedded INEQ differs from data/inequality.json")
+check("/*INEQ_START*/let INEQ;/*INEQ_END*/" in _html and "data/inequality.json" in _html, "INEQ not lazy-loaded from data/inequality.json")
 check('id="ineqstats"' in _html and 'id="ineqchart"' in _html
       and "drawInequality" in _html,
       "inequality table/chart missing from Region sector")
@@ -1068,18 +1038,7 @@ for _iid in ("benchmark_rank", "benchmark_percentile",
               f"{_iid}: must stay flagged derived")
         check(_reg_by_id[_iid]["coverage"]["observations"] == len(_brows),
               f"{_iid}: registry coverage stale")
-_mbench = re.search(r"/\*BENCH_START\*/const BENCH=(.*)/\*BENCH_END\*/",
-                    _html, re.S)
-check(_mbench is not None, "embedded BENCH missing from index.html")
-if _mbench:
-    _emb = json.loads(_mbench.group(1))
-    check(_emb["peer"] == _peer_of, "embedded BENCH peer map mismatch")
-    check(_emb["weight"] == {k: v["weight_method"]
-                             for k, v in _bench["indicators"].items()},
-          "embedded BENCH weight map mismatch")
-    check(_emb["polarity"] == {k: v["polarity"]
-                               for k, v in _bench["indicators"].items()},
-          "embedded BENCH polarity map mismatch")
+check("/*BENCH_START*/let BENCH;/*BENCH_END*/" in _html and "data/benchmarking.json" in _html and "peer_groups" in _html, "BENCH not lazy-loaded from data/benchmarking.json")
 check('id="benchnote"' in _html and "benchLine" in _html
       and 'className="bench"' in _html,
       "benchmark context line/note missing from Overview")
@@ -1245,12 +1204,7 @@ for _iid in ("composite_development_score", "composite_development_rank",
               f"{_iid}: registry must flag derived/equal-weights/not welfare")
         check(_reg_by_id[_iid]["coverage"]["observations"] ==
               _comp["n_scored"], f"{_iid}: registry coverage stale")
-_mcomp = re.search(r"/\*COMP_START\*/const COMP=(.*)/\*COMP_END\*/",
-                   _html, re.S)
-check(_mcomp is not None, "embedded COMP missing from index.html")
-if _mcomp:
-    check(json.loads(_mcomp.group(1)) == _comp,
-          "embedded COMP differs from data/composite.json")
+check("/*COMP_START*/let COMP;/*COMP_END*/" in _html and "data/composite.json" in _html, "COMP not lazy-loaded from data/composite.json")
 check('id="compblock"' in _html and "drawComposite" in _html
       and 'id="compnote"' in _html,
       "composite block/note missing from Overview")
@@ -1262,12 +1216,7 @@ check((root / "docs/COMPOSITE.md").exists(), "docs/COMPOSITE.md missing")
 
 # --- Phase 11.0 thematic maps catalogue ---
 _them = json.loads((root / "data/thematic_maps.json").read_text(encoding="utf-8"))
-_mthem = re.search(r"/\*THEMATIC_START\*/const THEMATIC=(.*);/\*THEMATIC_END\*/",
-                   _map_html, re.S)
-check(_mthem is not None, "embedded THEMATIC missing from map.html")
-if _mthem:
-    check(json.loads(_mthem.group(1)) == _them,
-          "embedded THEMATIC differs from data/thematic_maps.json")
+check("/*THEMATIC_START*/let THEMATIC;/*THEMATIC_END*/" in _map_html and "data/thematic_maps.json" in _map_html, "THEMATIC not lazy-loaded from data/thematic_maps.json")
 _them_ids = [i["id"] for i in _them["indicators"]]
 check(len(_them_ids) == len(set(_them_ids)), "duplicate thematic indicator")
 check(sorted(_them_ids + _them["environment_indicator_ids"]

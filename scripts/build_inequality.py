@@ -539,8 +539,7 @@ descriptive, not real convergence speeds. Implied speed
     # --- index.html: embed + Region-sector table/chart (idempotent) ---
     index_path = ROOT / "index.html"
     html = index_path.read_text(encoding="utf-8")
-    block = "/*INEQ_START*/const INEQ=" + json.dumps(
-        ctx, ensure_ascii=False, separators=(",", ":")) + ";/*INEQ_END*/"
+    block = "/*INEQ_START*/let INEQ;/*INEQ_END*/"  # lazy-loaded JSON, not embedded (perf)
     if "/*INEQ_START*/" in html:
         html = re.sub(r"/\*INEQ_START\*/.*?/\*INEQ_END\*/",
                       lambda _: block, html, flags=re.S)

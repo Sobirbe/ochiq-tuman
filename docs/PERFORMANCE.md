@@ -20,3 +20,27 @@ pickers work from embedded district names. Data centre, codebook,
 research tools and mahalla index were already lazy. Cache-busting
 build stamp (PR #23) preserved; run `python3 scripts/bump_build.py`
 after site/data changes (`check_site.py` enforces).
+
+## Profile/map pass (2026-12-23)
+
+Embedded context duplicates removed from the HTML; the same data is
+fetched as versioned JSON (`otUrl`) only when a tab needs it:
+composite + benchmarking on Overview, social context + projections on
+People, economy context on Economy, finance + Open Budget on Budget,
+economy/social/inequality on Region. Map catalogue
+(environment_dashboard.json + thematic_maps.json) loads in parallel
+before map init. Builders now write lazy declarations, not embedded
+blobs; `check_site.py` guards the lazy loaders.
+
+| Gzip | Before | After |
+|---|---:|---:|
+| index.html | 131 KB | 73 KB |
+| map.html | 102 KB | 21 KB |
+| Landing initial (index+language+geojson+area) | ~407 KB | ~349 KB |
+| Profile Overview context fetched | embedded | composite 22 KB + benchmarking 2 KB |
+| Deferred until tab opened | — | projections 17 KB, inequality 12 KB, contexts ~4 KB |
+| Map catalogue fetched | embedded | environment 42 KB + thematic 39 KB (parallel, cacheable) |
+
+Total bytes for a full profile/map session are similar; the win is
+HTML parse time, landing weight, per-tab deferral and separate
+caching of the JSON files.

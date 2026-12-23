@@ -319,10 +319,7 @@ def main():
 
     # embedded copy for the profile (checker-verified equal to file)
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    block = ("/*COMP_START*/const COMP="
-             + json.dumps(summary, ensure_ascii=False,
-                          separators=(",", ":"))
-             + "/*COMP_END*/")
+    block = "/*COMP_START*/let COMP;/*COMP_END*/"  # lazy-loaded JSON, not embedded (perf)
     if "/*COMP_START*/" in html:
         html = re.sub(r"/\*COMP_START\*/.*?/\*COMP_END\*/",
                       lambda _: block, html, flags=re.S)

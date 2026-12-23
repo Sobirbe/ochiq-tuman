@@ -226,8 +226,7 @@ def main():
     # --- index.html: embed + tables + draw function (idempotent) ---
     index_path = ROOT / "index.html"
     html = index_path.read_text(encoding="utf-8")
-    block = "/*OBCTX_START*/const OBCTX=" + json.dumps(
-        ctx, ensure_ascii=False, separators=(",", ":")) + ";/*OBCTX_END*/"
+    block = "/*OBCTX_START*/let OBCTX;/*OBCTX_END*/"  # lazy-loaded JSON, not embedded (perf)
     if "/*OBCTX_START*/" in html:
         html = re.sub(r"/\*OBCTX_START\*/.*?/\*OBCTX_END\*/", block,
                       html, flags=re.S)
