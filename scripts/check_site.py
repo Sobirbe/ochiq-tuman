@@ -422,6 +422,8 @@ check("ot-aral-ready" in _lang_js and "dispatchEvent" in _lang_js,
 check('addEventListener("ot-aral-ready"' in _html
       and "drawLandingMap()" in _html.split('ot-aral-ready',1)[1][:220],
       "index.html: must redraw maps on ot-aral-ready (Aral race)")
+check("locator-context" in _html and "locator-context-label" in _html,
+      "index.html: locator enclave context fill/label missing")
 
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher
