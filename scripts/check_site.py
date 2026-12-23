@@ -313,7 +313,7 @@ if len(_sectors) == 2:
           "sector definitions differ between profile and dashboard")
     _secs = _sectors["map.html"]
     _sec_ids = [x["id"] for x in _secs]
-    check(_sec_ids == ["overview", "air", "land", "heat-water", "housing", "regional"], f"sector ids {_sec_ids}")
+    check(_sec_ids == ["overview", "people", "economy", "housing-services", "environment", "budget", "region"], f"sector ids {_sec_ids}")
     _assigned = [iid for x in _secs for iid in x["indicators"]]
     check(len(_assigned) == len(set(_assigned)),
           "an environmental indicator is assigned to more than one sector")
@@ -336,8 +336,8 @@ check("selectSector" in _html and 'searchParams.set("sector"' in _html,
 check("IntersectionObserver" not in _html and "scrollIntoView" not in _html,
       "stacked-sector scroll-spy must stay deleted (cleaner layout)")
 check("applySector" in _html and "p.hidden=p.dataset.sectorPanel!==id" in _html
-      and _html.count('data-sector-panel=') == 6
-      and _html.count('hidden><h2 data-sector-heading=') == 5,
+      and _html.count('data-sector-panel=') == 7
+      and _html.count('hidden><h2 data-sector-heading=') == 6,
       "exactly one sector panel visible logic missing")
 check('id="langslot"' in _html and 'id="langslot"' in _map_html
       and 'id="search"' in _html.split("</header>")[0],
@@ -459,7 +459,7 @@ if _me:
           "embedded ECONCTX differs from data/economy_context.json")
 check('id="econregstats"' in _html and "drawEconContext" in _html,
       "regional economic context table missing from Region sector")
-check("Aholi va bandlik" in _html and "Iqtisodiyot" in _html,
+check("Bandlik" in _html and "Iqtisodiyot" in _html,
       "grouped latest-statistics headers missing")
 check((root / "docs/SIAT_ECON_INVENTORY.md").exists(),
       "docs/SIAT_ECON_INVENTORY.md missing")
@@ -1395,13 +1395,34 @@ _idx = (root / "index.html").read_text(encoding="utf-8")
 check(".topbar{flex-wrap:wrap}" in _idx, "index: mobile topbar wrap fix missing")
 check("[hidden]{display:block!important}" in _idx,
       "index: print must show all sector panels")
-# Sector taxonomy must stay as-is until Sobir decides (proposal-first rule)
-for _sid in ("overview", "air", "land", "heat-water", "housing", "regional"):
+# Option D taxonomy + landing (approved by Sobir 2026-12-23, implemented)
+for _sid in ("overview", "people", "economy", "housing-services",
+             "environment", "budget", "region"):
     check(f'data-sector-panel="{_sid}"' in _idx,
-          f"index: sector panel {_sid} changed without Sobir decision")
+          f"index: Option D sector panel {_sid} missing")
+for _tok in ('id="landing"', 'id="landingmap"', 'id="task-district"',
+             'id="task-data"', "SECTOR_ALIASES", 'air:"environment"',
+             'housing:"housing-services"', 'regional:"region"',
+             "showProfile", "showLanding", "ot-district"):
+    check(_tok in _idx, f"index: landing/alias token missing {_tok!r}")
+_map = (root / "map.html").read_text(encoding="utf-8")
+for _tok in ("SECTOR_ALIASES", "sectorCatalogue", "sectorOfIndicator"):
+    check(_tok in _map, f"map: Option D token missing {_tok!r}")
+# Every panel indicator appears exactly once across the profile stat tables
+_sg = re.search(r"const STAT_GROUPS=(\{.*?\});\n", _idx, re.S)
+check(_sg is not None, "STAT_GROUPS missing from index.html")
+if _sg:
+    _groups = json.loads(_sg.group(1).replace("peoplestats:", '"peoplestats":')
+                         .replace("economystats:", '"economystats":')
+                         .replace("housingstats:", '"housingstats":'))
+    _keys = [k for _tb in _groups.values() for _g, _ks in _tb for k in _ks]
+    check(len(_keys) == len(set(_keys)) == 54,
+          f"profile stat tables must cover 54 panel indicators once, got {len(_keys)}/{len(set(_keys))}")
+    check(set(_keys) == set(expected_panel[4:]),
+          f"profile stat keys differ from panel: {sorted(set(_keys) ^ set(expected_panel[4:]))}")
 _prop = (root / "docs/UI_REDESIGN_PROPOSAL.md").read_text(encoding="utf-8")
 for _tok in ("Option D", "849", "1052", "Migration mapping",
-             "Decision needed from Sobir", "NOT changed"):
+             "Implemented 2026-12-23"):
     check(_tok in _prop, f"UI_REDESIGN_PROPOSAL.md missing {_tok!r}")
 _lang_js = (root / "language.js").read_text(encoding="utf-8")
 check(_fresh in _lang_js and "Data as of 23 December 2026" in _lang_js,
