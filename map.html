@@ -1063,6 +1063,7 @@ fetch("data/district_maps.geojson")
          const ringLL=r=>r.map(([x,y])=>[y,x]);
          L.polygon(window.OT_ARAL.dry.map(ringLL),{color:"#a8894f",weight:1.5,dashArray:"5 3",fillColor:"#e3c98f",fillOpacity:0.72,interactive:false}).addTo(map);
          L.polygon(window.OT_ARAL.water.map(ringLL),{color:"#2f6da3",weight:1.5,fillColor:"#5b9bd5",fillOpacity:0.92,interactive:false}).addTo(map);
+          if(window.OT_RIVERS){for(const lines of [window.OT_RIVERS.amu,window.OT_RIVERS.syr])for(const line of lines)L.polyline(line.map(([x,y])=>[y,x]),{color:"#5b9bd5",weight:2,opacity:.85,interactive:false}).addTo(map);}
        }
       if(districts.has(params.get("soato")))selectDistrict(selectedDistrict);
       else{const b=countryBounds;if(window.OT_ARAL)for(const ring of window.OT_ARAL.dry)for(const[x,y]of ring)b.extend([y,x]);map.fitBounds(b,{padding:[12,12]});render();}

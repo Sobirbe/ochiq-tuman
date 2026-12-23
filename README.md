@@ -117,8 +117,10 @@ Karakalpak pending); context/derived files `historical_context`,
 `population_projections`, `inequality`, `benchmarking`, `composite`,
 `mahalla_index`, `admin_crosswalk`. Boundaries
 (`data/district_maps.geojson`) and area (`data/district_area.json`) are
-generated in deployment from pdlpad/SOATO contours (CC BY 4.0): 205 research
-groups (Namangan city + district combined), **not official boundaries**.
+generated in deployment from `data/boundary_source.geojson` — an
+OpenStreetMap/HDX/pdlpad planar partition (`docs/BOUNDARIES.md`): 205
+research groups (Namangan city + district combined), **not official
+boundaries**.
 
 Gaps — district GRP, district budgets/Open Budget projects, district
 schools/teachers/preschool, pre-2010 district data, household inequality,
@@ -133,9 +135,9 @@ gap is documented, never filled by invention.
 | Ministry of Economy and Finance (gov.uz/imv) | Regional local-budget execution 2018, 2023 | Official published execution data, reused with attribution |
 | Murtozaeva 2026 (AJSHR), compilation of openbudget.uz statistics | Open Budget seasons 2023-1–2025-2; regional allocations 2026-1 | CC BY 4.0; flagged `secondary`. Portal blocks automated access; nothing scraped |
 | Ochiq Mahalla layers | ACAG V6.GL.03 PM2.5, Sentinel-2 vegetation, Landsat LST, GHSL built-up/population, TerraClimate deficit, mahalla index | CC BY 4.0, provider terms apply; modelled, not measured; ACAG DOI unverified, stated |
-| pdlpad/SOATO contours | Research boundaries and area | CC BY 4.0, revision pinned; not official boundaries |
+| OpenStreetMap contributors; HDX COD-AB (OCHA); pdlpad/SOATO | Research boundaries and area (`docs/BOUNDARIES.md`) | ODbL (boundary GeoJSON derivative) + CC BY-IGO + CC BY 4.0; not official boundaries |
 | Open-Meteo (incl. CAMS) | Current temperature/PM2.5 at reference coordinates | Open-Meteo terms; attribution in UI; modelled point values |
-| OpenStreetMap contributors | Map tiles | ODbL; attribution on map |
+| OpenStreetMap contributors | Map tiles; district boundary relations | ODbL; attribution on map and in `docs/BOUNDARIES.md` |
 | lex.uz / president.uz, SIAT notes, secondary reports | Administrative crosswalk (20 events) | Confidence labelled per event |
 | UN WPP 2024 | National projection context | Context only; gap vs SIAT base stated |
 | Derived by Ochiq Tuman | Benchmarking, inequality, composite, projections, codebook, manifest, workbook | Cite Ochiq Tuman **and** the underlying source; methods in `docs/BENCHMARKING.md`, `docs/INEQUALITY.md`, `docs/COMPOSITE.md`, `docs/PROJECTIONS.md` |

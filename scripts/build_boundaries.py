@@ -1,46 +1,37 @@
-"""Build candidate district geometries; never publish without administrative review."""
-import io
+"""Build district boundary geometries from the committed source partition.
+
+Source (docs/BOUNDARIES.md): OpenStreetMap admin_level=6 relations
+(ODbL, Geofabrik Uzbekistan extract 2026-12-22) planar-partitioned so
+districts tile without gaps/overlaps; HDX COD-AB (CC BY-IGO) polygons
+inserted for units OSM lacks and used to assign gap faces; pdlpad/SOATO
+mahalla union (CC BY 4.0) for Shirin city. 205 groups / 206 SOATO codes
+(Namangan city + district combined). Candidate research boundaries,
+not official administrative boundaries.
+"""
 import json
-import urllib.request
-import zipfile
 from pathlib import Path
-from shapely.geometry import shape, mapping
+from shapely.geometry import shape
 from shapely.ops import unary_union
 
-REV = "57b7cf0b79360e37fc6e34567146b7955b1263f9"
-URL = f"https://codeload.github.com/pdlpad/SOATO/zip/{REV}"
-
 def main():
-    groups = {}
-    with urllib.request.urlopen(URL, timeout=120) as response:
-        archive = zipfile.ZipFile(io.BytesIO(response.read()))
-    seen = set()
-    for path in archive.namelist():
-        if "/data/polygons/" not in path or not path.endswith(".geojson"):
-            continue
-        for feature in json.loads(archive.read(path))["features"]:
-            props = feature["properties"]
-            code = str(props["district_soato"])
-            mid = str(props["mahalla_id"])
-            if mid in seen:
-                raise ValueError(f"Duplicate mahalla: {mid}")
-            seen.add(mid)
-            geom = shape(feature["geometry"])
-            if geom.is_empty or not geom.is_valid or geom.geom_type not in ("Polygon", "MultiPolygon"):
-                raise ValueError(f"Invalid polygon: {mid}")
-            groups.setdefault(code, []).append(geom)
-    if not groups:
-        raise ValueError("No district groups found")
-    features = []
-    for code, geoms in sorted(groups.items()):
-        geom = unary_union(geoms)
-        if not geom.is_valid or geom.geom_type not in ("Polygon", "MultiPolygon"):
-            raise ValueError(f"Invalid district union: {code}")
-        features.append({"type":"Feature","properties":{"map_group":code,"soato_candidates":code.split("+"),"mahalla_count":len(geoms),"status":"candidate_not_official","source_revision":REV},"geometry":mapping(geom)})
-    out = Path("build")
-    out.mkdir(exist_ok=True)
-    (out / "district_candidates.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features}, ensure_ascii=False), encoding="utf-8")
-    print(f"{len(features)} candidate groups; {len(seen)} mahallas. Official crosswalk and licence review required.")
+    src = json.loads(Path("data/boundary_source.geojson").read_text())
+    features = src["features"]
+    codes = [c for f in features for c in f["properties"]["soato_candidates"]]
+    assert len(features) == 205, len(features)
+    assert len(codes) == 206 and len(set(codes)) == 206
+    geoms = []
+    for f in features:
+        g = shape(f["geometry"])
+        assert g.is_valid and not g.is_empty and g.geom_type in ("Polygon", "MultiPolygon"), f["properties"]["map_group"]
+        geoms.append(g)
+    union = unary_union(geoms)
+    total = sum(g.area for g in geoms)
+    # Partition must tile: overlaps/gaps inside the union are negligible.
+    assert abs(total - union.area) / union.area < 0.001, (total, union.area)
+    out = Path("build"); out.mkdir(exist_ok=True)
+    (out / "district_candidates.geojson").write_text(
+        json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(features)} boundary groups; {len(codes)} SOATO codes; tiling overlap ratio {abs(total-union.area)/union.area:.2e}")
 
 if __name__ == "__main__":
     main()
