@@ -390,15 +390,29 @@ for _src, _name in ((_html, "index.html"), (_map_html, "map.html")):
 check("OT_ARAL" in _lang_js and "OTAralSvg" in _lang_js
       and "Natural Earth" in _lang_js,
       "language.js: Aral Sea geometry/helper missing")
-check("OTAralSvg" in _html and "aral-note" in _html
-      and "#landingmap{" in _html and "border:1px solid #8aa0b2" in _html,
-      "index.html: Aral overlay / landing frame missing")
+check("OTAralSvg" in _html and "aral-note" not in _html
+      and "#landingmap{" in _html and "background:#ede9df" in _html,
+      "index.html: Aral overlay / basemap missing or legend returned")
 check("aralForFeatures" in _map_html and "OT_ARAL" in _map_html
-      and "aral-water" in _map_html,
-      "map.html: Aral overlay / legend missing")
+      and "background:#ede9df" in _map_html,
+      "map.html: Aral overlay / basemap missing")
 for _key in ("Aral Sea: remaining water",
              "Aral Sea: exposed bed since the late 1950s"):
     check(_key in _lang_js, f"language.js: Aral translation row missing: {_key}")
+# Aral colours must survive page CSS: inline style in OTAralSvg (fill=
+# attributes lose to #landingmap path{fill:...} and water/bed rendered the
+# same colour), legend swatches matching map fills exactly.
+check('style="fill:#5b9bd5' in _lang_js and 'style="fill:#e3c98f' in _lang_js
+      and 'fill="#7fb6d9"' not in _lang_js and 'fill="#e9dcbc"' not in _lang_js,
+      "language.js: Aral water/bed need strong inline-style fills")
+check("#landingmap path{fill:" not in _html
+      and ".aral-water-path{fill:#5b9bd5!important}" in _html
+      and ".aral-dry-path{fill:#e3c98f!important}" in _html,
+      "index.html: landing CSS must not override Aral fills")
+check('fillColor:"#5b9bd5",fillOpacity:0.92' in _map_html
+      and 'fillColor:"#e3c98f",fillOpacity:0.72' in _map_html
+      and '"aral-water","Aral Sea' not in _map_html,
+      "map.html: Leaflet Aral fills must match SVG; no Aral legend")
 
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher

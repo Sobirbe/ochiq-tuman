@@ -32,7 +32,7 @@
      "path": "data/SIAT_panel.csv",
      "rows": 3502,
      "sha256": "10467843866620a3648b022c7d77c10afaac7c0f4fb762510fd7087a214992b1",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "district_measured",
@@ -64,7 +64,7 @@
      "path": "data/SIAT_dictionary.csv",
      "rows": 54,
      "sha256": "342769970e64408712cf18f1f65698c7951c4525ea946199daaf8a5ca971f80a",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "district_measured",
@@ -93,7 +93,7 @@
      "path": "data/codebook.csv",
      "rows": 129,
      "sha256": "7f77036987190c7d44101611cfa4ddc4498cb9f3472b35857b890cc1d9328639",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 689069,
@@ -102,7 +102,7 @@
      "generated_in_ci": false,
      "path": "data/codebook.json",
      "sha256": "f43c93952b020befdb515dba114326156d5265c476b2674a624d33ae94662572",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 696402,
@@ -111,7 +111,7 @@
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
      "sha256": "f154026152615e52e5b4d500d05b840c034deb2673900940b01689749a4dcdf0",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "mixed — see spatial_support per indicator",
@@ -139,7 +139,7 @@
      "generated_in_ci": false,
      "path": "data/district_names.json",
      "sha256": "5281394069d68759a869a13b32df50e090d93a303227fe222f2acdb9a6a2558b",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "district_measured",
@@ -278,7 +278,7 @@
      "path": "data/social_context.csv",
      "rows": 2506,
      "sha256": "8bfe324bf9d2eac47b388bfa5e06c43d30f799777d1d433d8be42420991b069f",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 5204,
@@ -287,7 +287,7 @@
      "generated_in_ci": false,
      "path": "data/social_context.json",
      "sha256": "067c9402825ddae77541312294e41272ec20fd5889e4e2c4d60e02eca29b7064",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "regional_context",
@@ -319,7 +319,7 @@
      "path": "data/finance_context.csv",
      "rows": 188,
      "sha256": "1283f91b5587bdf73b4496ab38152d40d7120627e885c904d32c503868bab0ba",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 3860,
@@ -328,7 +328,7 @@
      "generated_in_ci": false,
      "path": "data/finance_context.json",
      "sha256": "a89ce12c87bef93bd3e1713983da5ea988946887c648f54fa5b8b389049c5e27",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "regional_context + national_context",
@@ -360,7 +360,7 @@
      "path": "data/openbudget_context.csv",
      "rows": 64,
      "sha256": "701af66ff6158f2038a93461c2f7cd75e9aed8e5937aeaf4d097e11fa227906b",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 3115,
@@ -369,7 +369,7 @@
      "generated_in_ci": false,
      "path": "data/openbudget_context.json",
      "sha256": "2125be8e8c3fadcc6a5b60f932363a857a0c88d4c295739505cb9ff846018494",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "national_context + regional_context",
@@ -517,7 +517,7 @@
      "generated_in_ci": false,
      "path": "data/environment_dashboard.json",
      "sha256": "56ab6d9bbead33e40c3f9bee9e6a73d5bb8c0fadbfc35cdce6cdffbf1abf6ad2",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "mixed — spatial support per indicator",
@@ -539,13 +539,13 @@
    "documentation": "docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 155475,
+     "bytes": 155476,
      "deployed_as_file": false,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/thematic_maps.json",
-     "sha256": "61ad8cadb60551396013e97cc278d12d3fa6fe6c656efef3368e9b4265c2084a",
-     "updated": "2026-12-22"
+     "sha256": "dddd09441f1cfa1c8447fa9b72ebe56ef2a3657cf87b0015ca911b71655bc8b5",
+     "updated": "2026-12-23"
     }
    ],
    "geography": "mixed — spatial support per indicator",
@@ -574,7 +574,7 @@
      "path": "data/population_projections.csv",
      "rows": 5562,
      "sha256": "72de09cfa377df9ed85d7df5f94825e7ec257de670b02bc66c7714a2900ca3f8",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 61069,
@@ -583,7 +583,7 @@
      "generated_in_ci": false,
      "path": "data/population_projections.json",
      "sha256": "56ac3f009ee7a644466321158f8329a2c7e7cb47c8e229a5dac1c0d876db259b",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "district_measured (modelled projection)",
@@ -615,7 +615,7 @@
      "path": "data/inequality.csv",
      "rows": 2805,
      "sha256": "5b7ab4baacce36e3160176c8467c2a736b0efce7727c8ee914c07eaafed0a7ea",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 67255,
@@ -624,7 +624,7 @@
      "generated_in_ci": false,
      "path": "data/inequality.json",
      "sha256": "5cd1cd01e8858ff9cd732795781185448803ba65ef0f5934c5ee9acf6c24515a",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "derived from district_measured",
@@ -656,7 +656,7 @@
      "path": "data/benchmarking.csv",
      "rows": 11101,
      "sha256": "1a5a0a82d0916fd3eeaf918a37e2181afd5b99a28541106d79465554bc20dfe0",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 11104,
@@ -665,7 +665,7 @@
      "generated_in_ci": false,
      "path": "data/benchmarking.json",
      "sha256": "8ba0eaaf0382047318addccdd567369f5aa545e8c50565254cdf029b90fd16be",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "derived from district_measured",
@@ -697,7 +697,7 @@
      "path": "data/composite.csv",
      "rows": 206,
      "sha256": "fbbe89675120b89e45b0c3410c4913a20b98da893d718526ed8b2c6f2cfe1391",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 178699,
@@ -706,7 +706,7 @@
      "generated_in_ci": false,
      "path": "data/composite.json",
      "sha256": "9e2c5d3cca1dcb61cb6b1fb90656dd2358762da2e4a98617c8c1cd7aa123c573",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "derived from district_measured + district_aggregated_grid",
@@ -735,7 +735,7 @@
      "path": "data/mahalla_index.csv",
      "rows": 9471,
      "sha256": "8b30d92cfeb5f58db8667467398db5852d9ec65d509e53165db43820ad93c9d4",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     },
     {
      "bytes": 244345,
@@ -744,7 +744,7 @@
      "generated_in_ci": false,
      "path": "data/mahalla_index.json",
      "sha256": "55329d8aabbd6fa7cea983a69069a86cdd74840412ab33874b4d5e066d8e5aa6",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "point/profile index (205 groups, Namangan combined)",
@@ -830,7 +830,7 @@
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
      "sha256": "bc180bfdde0bd85c3e06dd741334b15551d273b8a9ab1dc85c9b8f60a6358d5c",
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "mixed — see sheets",
@@ -858,7 +858,7 @@
      "generated_in_ci": false,
      "path": "data/data_manifest.json",
      "sha256": null,
-     "updated": "2026-12-22"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "metadata",
