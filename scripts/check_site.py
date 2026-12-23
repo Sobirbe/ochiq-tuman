@@ -460,6 +460,21 @@ check("neighbour-label" in _html and "neighbour-region-label" in _html
 check('class="locator"' not in _html,
       "index.html: old locator layout must stay replaced")
 
+# On-demand district/region reports (Sobir 2026-12-23): chosen district /
+# chosen region, current language, print-isolated A4, no pre-generated PDFs.
+check('id="district-report-btn"' in _html and 'id="region-report-btn"' in _html
+      and 'id="report-overlay"' in _html and "function districtReport(year)" in _html
+      and "function regionReport(year)" in _html
+      and "function sectorReport(level,sector,year)" in _html
+      and "function nationalReport(year)" in _html
+      and 'id="report-level"' in _html and 'id="district-report-sector"' in _html
+      and 'id="district-report-year"' in _html and 'id="region-report-year"' in _html and "body.reporting" in _html
+      and "@page{size:A4" in _html and 'report=district' in _html,
+      "index.html: district/region report feature missing")
+for _key in ("District report (PDF)", "Region report (PDF)",
+             "District barometer", "Region barometer", "Report methods note"):
+    check(_key in _lang_js, f"language.js: report translation row missing: {_key}")
+
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher
 # references (exports, data centre, codebook) may keep SOATO.
