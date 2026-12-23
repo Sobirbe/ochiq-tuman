@@ -447,6 +447,23 @@ check('addEventListener("ot-aral-ready"' in _html
       "index.html: must redraw maps on ot-aral-ready (Aral race)")
 check("locator-context" in _html and "locator-context-label" in _html,
       "index.html: locator enclave context fill/label missing")
+# Locator v5 (Sobir approved 2026-12-23): nation box top-left, region box
+# top-right, names centred between, district enlarged below, no caption
+# under the district panel, neighbour labels with collision dropping.
+check('class="locator-v5"' in _html and 'id="districtmap"' in _html
+      and 'class="loc-nation"' in _html and 'class="loc-region"' in _html
+      and 'class="loc-names"' in _html and 'class="loc-district"' in _html,
+      "index.html: locator v5 structure missing")
+_v5=_html.split('class="locator-v5"',1)[1].split('id="maplink"',1)[0]
+check(_v5.index('id="inset"')<_v5.index('id="name"')<_v5.index('id="locator"')<_v5.index('id="districtmap"'),
+      "index.html: locator v5 order must be nation, names, region, district")
+check("<figcaption" not in _v5.split('id="districtmap"',1)[1],
+      "index.html: no caption under enlarged district panel (name is on top)")
+check("neighbour-label" in _html and "neighbour-region-label" in _html
+      and "candidates.sort" in _html and "placed.push" in _html,
+      "index.html: neighbour labels / collision dropping missing")
+check('class="locator"' not in _html,
+      "index.html: old locator layout must stay replaced")
 
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher
