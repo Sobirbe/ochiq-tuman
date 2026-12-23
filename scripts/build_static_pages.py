@@ -24,6 +24,7 @@ L = {
    births="Tug‘ilish koeffitsiyenti (‰)", doctors="Shifokorlar (10 ming aholiga)",
    water="Suv ta’minoti ulushi (%)", retail="Chakana savdo, aholi jon boshiga (so‘m)",
    km2="km²", perkm2="kishi/km²", combined="Namangan shahri va tumani birgalikda",
+   report="Tuman hisoboti (PDF)",
    note="Har bir raqam yili va manbasi bilan ko‘rsatilgan. Batafsil ma’lumot interaktiv profilda."),
  "uzc": dict(pop="Аҳоли", area="Ҳудуд", dens="Зичлик", comp="Композит индекс",
    rank="ўрин", key="Асосий кўрсаткичлар", ind="Кўрсаткич", val="Қиймат",
@@ -32,6 +33,7 @@ L = {
    births="Туғилиш коэффициенти (‰)", doctors="Шифокорлар (10 минг аҳолига)",
    water="Сув таъминоти улуши (%)", retail="Чакана савдо, аҳоли жон бошига (сўм)",
    km2="км²", perkm2="киши/км²", combined="Наманган шаҳри ва тумани биргаликда",
+   report="Туман ҳисоботи (PDF)",
    note="Ҳар бир рақам йили ва манбаси билан кўрсатилган. Батафсил маълумот интерактив профилда."),
  "kaa": dict(pop="Xalıq", area="Aymaq", dens="Tıǵızlıq", comp="Kompozit indeks",
    rank="orın", key="Tiykarǵı kórsetkishler", ind="Kórsetkish", val="Mánis",
@@ -40,6 +42,7 @@ L = {
    births="Tuwılıw koeffitsienti (‰)", doctors="Shıpakerler (10 mıń xalıqqa)",
    water="Suw támiyinleniwi úlesi (%)", retail="Bólshek sawda, jan basına (som)",
    km2="km²", perkm2="adam/km²", combined="Namangan qalası hám rayonı birgelikte",
+   report="Rayon esabatı (PDF)",
    note="Hár bir san jılı hám deregi menen kórsetilgen. Tolıq maǵlıwmat interaktiv profilde."),
  "ru": dict(pop="Население", area="Территория", dens="Плотность", comp="Композитный индекс",
    rank="место", key="Ключевые показатели", ind="Показатель", val="Значение",
@@ -48,6 +51,7 @@ L = {
    births="Коэффициент рождаемости (‰)", doctors="Врачи (на 10 тыс. населения)",
    water="Доля водоснабжения (%)", retail="Розничная торговля на душу населения (сум)",
    km2="км²", perkm2="чел./км²", combined="Город и район Наманган вместе",
+   report="Отчёт по району (PDF)",
    note="Каждая цифра показана с годом и источником. Подробнее — в интерактивном профиле."),
  "en": dict(pop="Population", area="Area", dens="Density", comp="Composite index",
    rank="rank", key="Key indicators", ind="Indicator", val="Value",
@@ -56,6 +60,7 @@ L = {
    births="Birth rate (‰)", doctors="Doctors (per 10,000 population)",
    water="Water supply share (%)", retail="Retail trade per capita (UZS)",
    km2="km²", perkm2="people/km²", combined="Namangan city and district combined",
+   report="District report (PDF)",
    note="Every figure shows its year and source. See the interactive profile for detail."),
 }
 KEYS = [("wage", "wage"), ("unemployment", "unemp"), ("births_rate", "births"),
@@ -186,6 +191,7 @@ td,th{{border:1px solid #d9dee3;padding:8px;text-align:left}} a{{color:#1d5fa8}}
 <table><tr><th>{t['ind']}</th><th>{t['val']}</th><th>{t['year']}</th><th>{t['src']}</th></tr>{trs}</table>
 <p>{html.escape(t['note'])}</p>
 <p><a href="{BASE}/?soato={code}&amp;lang={lang}">{html.escape(t['full'])} →</a></p>
+<p><a href="{BASE}/?soato={code}&amp;lang={lang}&amp;report=district">{html.escape(t['report'])} →</a></p>
 <h2>{html.escape(t['cite'])}</h2>
 <p>Ochiq Tuman project (2026). {html.escape(name)} — {html.escape(rname)}. {url} · Data: CC BY 4.0; boundaries ODbL, candidate research geometry.</p>
 </body></html>"""
