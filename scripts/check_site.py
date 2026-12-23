@@ -412,6 +412,12 @@ for _phrase in ("Search district or SOATO", "or its SOATO code",
 check('"Search district"' in _lang_js
       and "Type a district name (in any script) — or pick it on the map." in _lang_js,
       "language.js: plain search translation rows missing")
+# Search placeholder carries the instruction; no duplicated hint line below
+# the search (Sobir 2026-12-23). Landing long placeholder, profile concise.
+check("landhint" not in _html
+      and "syncSearchPlaceholder" in _html
+      and 'placeholder="Type a district name (in any script)' in _html,
+      "index.html: search placeholder / duplicated hint regression")
 
 # Primary UI must not display SOATO codes at all (Sobir 2026-12-23 "gone!"):
 # header subtitle is region name only, picker options are district + region.
