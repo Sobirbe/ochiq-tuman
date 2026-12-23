@@ -1815,6 +1815,29 @@ _idx = (root / "index.html").read_text(encoding="utf-8")
 check("window.otLoadPanel" in _idx and _idx.count('fetch(otUrl("data/SIAT_panel.csv"))') == 1,
       "panel must lazy-load via otLoadPanel only (landing performance)")
 
+# --- Static district pages guard (2026-12-23) ---
+import tempfile as _tf
+_spec2 = _ilu.spec_from_file_location("build_static_pages", root / "scripts/build_static_pages.py")
+_bsp = _ilu.module_from_spec(_spec2); _spec2.loader.exec_module(_bsp)
+with _tf.TemporaryDirectory() as _td:
+    _slugs, _urls = _bsp.main(_td)
+    _files = list(Path(_td).glob("*.html"))
+    check(len(_slugs) == 206 and len(set(_slugs.values())) == 206,
+          "static pages: need 206 unique district slugs")
+    check(len(_urls) == 1030, f"static pages: expected 1030 language urls, got {len(_urls)}")
+    check(len(_files) >= 1030, f"static pages: only {len(_files)} html files generated")
+    _nukus = (Path(_td) / "nukus-city.en.html").read_text(encoding="utf-8")
+    check("356" in _nukus and "100" in _nukus and "?soato=1735401" in _nukus
+          and 'hreflang="kaa"' in _nukus and "Ochiq Tuman project (2026)" in _nukus,
+          "static pages: Nukus spot-check (population/link/hreflang/citation) failed")
+    check((Path(_td) / "toytepa.html").exists(),
+          "static pages: former-name alias page missing")
+check("build_static_pages" in (root / "scripts/build_area.py").read_text(encoding="utf-8"),
+      "static pages must generate in CI build step (build_area.py), no workflow paste")
+check(_sitemap.count("/district/") >= 206,
+      "sitemap.xml must list 206 static district pages")
+
+
 if failures:
     print("FAIL")
     for msg in failures:

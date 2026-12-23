@@ -17,3 +17,10 @@ for f in json.loads(Path("data/boundary_source.geojson").read_text())["features"
         out[code] = {"area_km2":round(area, 4) if len(codes)==1 else None,"latitude":round(point.y,5),"longitude":round(point.x,5),"combined":len(codes)>1,"source":"research boundary partition, WGS84"}
 Path("build/district_area.json").write_text(json.dumps(out))
 assert len(out)==206
+
+# Static district pages: generated here because this script already runs in
+# the Pages workflow build step, so no workflow copy-line change is needed.
+# Writes _site/district/*.html; the staging step only adds files afterwards.
+import subprocess, sys
+subprocess.run([sys.executable, "scripts/build_static_pages.py",
+                "--out", "_site/district"], check=True)
