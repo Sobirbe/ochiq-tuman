@@ -379,6 +379,12 @@ check("function regionBorderOverlay" in _map_html
       and "drawLeafletRegionBorders" in _map_html
       and _map_html.count("regionBorderOverlay(") >= 5,
       "map.html: regional border overlay missing")
+# Borders must be unmistakable in rendered pixels (Sobir 2026-12-23 could not
+# see them): inline style stroke-width, because page CSS such as
+# "#landingmap path{stroke-width:.5}" overrides the presentation attribute.
+for _src, _name in ((_html, "index.html"), (_map_html, "map.html")):
+    check('style="stroke:#10283d;stroke-width:' in _src,
+          f"{_name}: region borders need inline-style dark thick stroke")
 
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher
@@ -392,6 +398,18 @@ for _phrase in ("Search district or SOATO", "or its SOATO code",
 check('"Search district"' in _lang_js
       and "Type a district name (in any script) — or pick it on the map." in _lang_js,
       "language.js: plain search translation rows missing")
+
+# Primary UI must not display SOATO codes at all (Sobir 2026-12-23 "gone!"):
+# header subtitle is region name only, picker options are district + region.
+# Silent code search, ?soato= URLs and researcher contexts stay allowed.
+for _pat in ('" · SOATO "', 'districtName(o.value)+" · "+o.value',
+             'district_name_uz_lat+" · "+code',
+             'd.name_uz_lat+" · "+d.soato_code'):
+    check(_pat not in _html and _pat not in _map_html,
+          f"SOATO code must stay out of primary UI: {_pat}")
+check('regionName($("district").value.slice(0,4))+' in _html
+      and 'districtName(o.value)+" · "+regionName(o.value.slice(0,4))' in _html,
+      "index.html: region-only header / district+region picker labels missing")
 
 
 # --- Phase 8.0 historical context + crosswalk ---
