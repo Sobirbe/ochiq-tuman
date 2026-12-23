@@ -369,6 +369,30 @@ for _key in ("No data published for this year",
              "Grey hatched areas have no published data"):
     check(_key in _lang_js, f"language.js: no-data translation row missing: {_key}")
 
+# Regional borders overlay (2026-12-23): dissolved by SOATO prefix via
+# even-odd exterior clip, on landing/locator/inset/mini-maps + map page.
+check("function regionBorderOverlay" in _html
+      and _html.count("regionBorderOverlay(") >= 5
+      and "region-border" in _html,
+      "index.html: regional border overlay missing")
+check("function regionBorderOverlay" in _map_html
+      and "drawLeafletRegionBorders" in _map_html
+      and _map_html.count("regionBorderOverlay(") >= 5,
+      "map.html: regional border overlay missing")
+
+# Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
+# know the district code; search still accepts codes silently). Researcher
+# references (exports, data centre, codebook) may keep SOATO.
+for _phrase in ("Search district or SOATO", "or its SOATO code",
+                "yoki SOATO kod", "ёки SOATO код",
+                "или код SOATO", "или кода SOATO", "yamasa SOATO kod"):
+    check(_phrase not in _html and _phrase not in _map_html
+          and _phrase not in _lang_js,
+          f"SOATO search phrase must stay removed: {_phrase}")
+check('"Search district"' in _lang_js
+      and "Type a district name (in any script) — or pick it on the map." in _lang_js,
+      "language.js: plain search translation rows missing")
+
 
 # --- Phase 8.0 historical context + crosswalk ---
 _hist = json.loads((root / "data/historical_context.json").read_text(encoding="utf-8"))

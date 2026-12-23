@@ -87,6 +87,14 @@ the year label makes clear it is latest available, not current.
 - Export PNG: 1400×920 choropleth rendered from the boundary GeoJSON
   (not a screenshot of tiles) with title, unit/support/classification,
   legend, Tashkent inset, source line and boundary attribution.
+- Regional borders: the 14 region outlines are drawn stronger (dark,
+  thicker) over district borders on the choropleth, small multiples,
+  Tashkent inset, PNG export, landing map, profile locator/inset and
+  mini-maps. No new data: district polygons are dissolved visually by
+  SOATO region prefix — each region's district outlines are stroked and
+  clipped to the region's exterior (SVG even-odd clip), so only the
+  regional perimeter shows; internal district borders are clipped away.
+  Boundaries remain approximate research boundaries, not official ones.
 - Tashkent city inset on the map (12 districts, same classification,
   click to select) and in the PNG export. A full cartogram is deferred:
   the inset solves the legibility problem without distorting every
