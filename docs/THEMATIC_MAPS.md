@@ -1,0 +1,95 @@
+# Phase 11.0 — Advanced thematic maps
+
+Implemented locally 2026-12-23, stacked on Phase 10.3, not merged/live.
+Generator: `scripts/build_thematic_maps.py` (idempotent) →
+`data/thematic_maps.json`, embedded in `map.html` as `THEMATIC`
+(checker-verified equal).
+
+## Catalogue (114 indicators, grouped by theme in the picker)
+
+- **54 district panel indicators** (demography, labour, economy, education,
+  health, housing): metadata embedded; values lazy-loaded in the browser
+  from the already-deployed `data/SIAT_panel.csv` on first statistical
+  selection, so the panel (~0.94 MB locally) is not embedded in the page.
+- **19 environmental indicators** from Phase 7.3 (`ENV_DASH`, unchanged
+  sector row and small multiples).
+- **35 regional/national context series** (economy, social, public finance,
+  Open Budget seasons, national population/births/deaths from 1991): full
+  series embedded compactly because the context files do not deploy as
+  files yet (workflow copy line, Sobir-side). Open Budget periods are
+  seasons (`2023-1` … `2025-2`), kept as seasons, never relabelled years.
+- **Composite score + 4 domain scores** (snapshot, components 2024–2025).
+- **Central population projection 2027–2035**, badged
+  "Projection — not observed"; low/high scenarios stay on the profile.
+
+Excluded registry entries (14, listed in the JSON): inequality and
+benchmarking meta-indicators (they describe other indicators, not a
+geography series), composite rank and sensitivity range, low/high
+projection scenarios.
+
+## Honest geography (unchanged rules)
+
+District colours only for `district_measured` and
+`district_aggregated_grid`; `regional_context` colours region areas and
+ranks 14 regions; `national_context` is never coloured by district and
+ranks one national row; `point_station` (current temperature/PM2.5) has
+no choropleth. Namangan city + district share one polygon: district-
+measured values show the polygon as no-data (both values ranked);
+aggregated-grid values are the combined group, never split. Grey means
+missing, never zero — including not-yet-formed districts in early years.
+
+## Classification, animation, export, inset
+
+- Classification: quantile (default, equal count), equal interval,
+  natural breaks (Jenks, exact dynamic programming, 5 classes),
+  standard deviation (mean ± 0.5/1.5 SD), diverging centred on a stated
+  neutral point (net migration and vegetation change 0; growth indices
+  100; otherwise median). Vegetation change keeps its diverging default.
+- **Fixed breaks across years** (default on): breaks are computed from
+  all years pooled, so colours are comparable while animating. Off =
+  each year classified on its own distribution. The note under the
+  toolbar states this in five languages.
+- Colourblind-safe toggle replaces per-indicator ramps with ColorBrewer
+  YlGnBu (sequential) / RdBu (diverging); distinct per-indicator colours
+  are the default and are suspended only under this toggle.
+- Year slider + play/pause (0.9 s/year, stops at the last year).
+- Export CSV: current indicator/year rows with a `#` metadata header
+  (unit, spatial support and its meaning, quality, classification and
+  breaks, source and URLs, boundary attribution, export date). Missing
+  values are empty, never zero.
+- Export PNG: 1400×920 choropleth rendered from the boundary GeoJSON
+  (not a screenshot of tiles) with title, unit/support/classification,
+  legend, Tashkent inset, source line and boundary attribution.
+- Tashkent city inset on the map (12 districts, same classification,
+  click to select) and in the PNG export. A full cartogram is deferred:
+  the inset solves the legibility problem without distorting every
+  district's shape; revisit only if users ask.
+- URL state: `indicator`, `soato`, `year`, `class`, `cb`, `fixed`,
+  `sector` (environmental indicators only), `lang`.
+- GeoJSON now loads independently of the Leaflet CDN, so small
+  multiples, inset and PNG export still work if the CDN is unreachable
+  (found in headless QA; the Leaflet layer itself still needs the CDN).
+
+## Page weight
+
+`map.html` 171,369 → ~341,700 bytes (embedded catalogue 155,444 B:
+context/composite/projection values + five-language metadata for 95
+statistical indicators). Panel values are not embedded. If Sobir adds
+`data/thematic_maps.json` to the Pages workflow copy line, the catalogue
+can be lazy-fetched later and the embedding dropped; until then the
+embedded copy is what makes the page work live.
+
+## QA
+
+`check_site.py` extended: embedded == file, catalogue + environmental +
+excluded = registry exactly, panel years/coverage vs panel, context
+values vs context CSVs, composite/projection values vs source files,
+palettes distinct, toolbar/inset/export/animation code present.
+Headless Chromium (CDP) desktop en/uz + mobile ru/kaa: picker
+114 options in 11 theme groups, Jenks/equal legend switch, colourblind
+swatch, animation 2017→2019 with slider sync, CSV+PNG downloads
+generated and inspected, regional ranking 14 rows, national 1 row with
+empty legend, inset 12 paths, mobile overflow 0. Spot-checks exact vs
+panel (Nukus wage 2019 = 2,361,569; max wage 2025 Uchquduq 11,424,134).
+Leaflet tiles/CDN and Open-Meteo remain unverifiable headless — Sobir's
+phone glance still applies. Comprehensive browser/mobile QA pending.

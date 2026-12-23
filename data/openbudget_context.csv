@@ -1,0 +1,65 @@
+indicator_id,geography_code,period,value,unit,spatial_support,source_url
+openbudget_fund_utilisation_national,1700,2023-1,96.72,"% of funds formed, derived",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_fund_utilisation_national,1700,2023-2,92.61,"% of funds formed, derived",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_fund_utilisation_national,1700,2024-1,96.61,"% of funds formed, derived",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_fund_utilisation_national,1700,2024-2,102.59,"% of funds formed, derived",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_fund_utilisation_national,1700,2025-1,89.04,"% of funds formed, derived",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_fund_utilisation_national,1700,2025-2,98.64,"% of funds formed, derived",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_formed_national,1700,2023-1,2882.9,"billion UZS, current prices, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_formed_national,1700,2023-2,1424.4,"billion UZS, current prices, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_formed_national,1700,2024-1,3373.3,"billion UZS, current prices, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_formed_national,1700,2024-2,2271.7,"billion UZS, current prices, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_formed_national,1700,2025-1,3359.8,"billion UZS, current prices, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_formed_national,1700,2025-2,3337.8,"billion UZS, current prices, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1703,2026-1,83181,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1706,2026-1,83382,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1708,2026-1,77246,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1710,2026-1,76225,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1712,2026-1,108621,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1714,2026-1,84797,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1718,2026-1,84195,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1722,2026-1,75082,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1724,2026-1,120031,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1726,2026-1,73801,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1727,2026-1,114494,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1730,2026-1,84419,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1733,2026-1,83910,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_pc_regional,1735,2026-1,100829,"UZS per capita, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1703,2026-1,290.1,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1706,2026-1,174.2,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1708,2026-1,119.9,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1710,2026-1,280.0,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1712,2026-1,119.8,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1714,2026-1,267.8,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1718,2026-1,365.0,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1722,2026-1,223.3,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1724,2026-1,112.6,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1726,2026-1,232.1,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1727,2026-1,358.8,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1730,2026-1,353.0,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1733,2026-1,171.7,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_funds_regional,1735,2026-1,205.8,"billion UZS, current prices, allocated, 2026 season 1",regional_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_proposals_national,1700,2023-1,55970,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_proposals_national,1700,2023-2,49464,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_proposals_national,1700,2024-1,35575,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_proposals_national,1700,2024-2,27474,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_proposals_national,1700,2025-1,28399,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_proposals_national,1700,2025-2,22263,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_rejected_national,1700,2023-1,22289,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_rejected_national,1700,2023-2,15975,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_rejected_national,1700,2024-1,6560,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_rejected_national,1700,2024-2,4228,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_rejected_national,1700,2025-1,4942,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_rejected_national,1700,2025-2,3529,proposals per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winners_national,1700,2023-1,2985,projects per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winners_national,1700,2023-2,1192,projects per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winners_national,1700,2024-1,2824,projects per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winners_national,1700,2024-2,1950,projects per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winners_national,1700,2025-1,2419,projects per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winners_national,1700,2025-2,2367,projects per season,national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winning_value_national,1700,2023-1,2788.3,"billion UZS, current prices, allocated not executed, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winning_value_national,1700,2023-2,1319.2,"billion UZS, current prices, allocated not executed, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winning_value_national,1700,2024-1,3259.0,"billion UZS, current prices, allocated not executed, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winning_value_national,1700,2024-2,2330.5,"billion UZS, current prices, allocated not executed, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winning_value_national,1700,2025-1,2991.7,"billion UZS, current prices, allocated not executed, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129
+openbudget_winning_value_national,1700,2025-2,3292.4,"billion UZS, current prices, allocated not executed, per season",national_context,https://www.globalresearchnetwork.us/index.php/ajshr/article/download/5720/5129

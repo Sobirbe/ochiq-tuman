@@ -68,7 +68,7 @@ social infrastructure scope).
 | 3748 | 3.01.01.0054 | Removed in a year, solid household waste | regional | 2010–2025 | "at the end of the year,  thousand cubic meters." | published: solid_waste_removed (regional_context) |
 | 3749 | 3.01.01.0055 | Liquid household waste was removed during the year | regional | 2010–2025 | "at the end of the year,  thousand cubic meters" | catalogued: regional only, not published |
 | 3750 | 3.01.01.0056 | Construction waste removed in a year | regional | 2015–2025 | "at the end of the year,  thousand cubic meters" | catalogued: regional only, not published |
-| 3751 | 3.01.01.0057 | Snow removed in a year | national | 2010–2025 | "at the end of the year,  tonnе" | catalogued: national only, not published |
+| 3751 | 3.01.01.0057 | Snow removed in a year | national | 2010–2025 | "at the end of the year,  tonne" | catalogued: national only, not published |
 | 3752 | 3.01.01.0058 | Other waste was removed during the year (garbage, formed as a result of landscaping and tree pruning) | national | 2019–2025 | at the end of the year, tonne | catalogued: national only, not published |
 | 3753 | 3.01.01.0059 | Number of waste collection points | regional | 2015–2025 | at the end of the year, units | published: waste_collection_points (regional_context) |
 | 3754 | 3.01.01.0060 | Module count | national | 2015–2024 | at the end of the year, units | catalogued: national only, not published |
