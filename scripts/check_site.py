@@ -309,11 +309,15 @@ for _page, _text in (("index.html", _html), ("map.html", _map_html)):
     check('id="sectorbar"' in _text and "sectorbar" in _text,
           f"{_page}: sector bar missing")
 if len(_sectors) == 2:
-    check(_sectors["index.html"] == _sectors["map.html"],
+    # Profile has an eighth tab (Research data centre, after Region);
+    # the map page keeps the seven theme tabs for catalogue filtering.
+    check(_sectors["index.html"][:7] == _sectors["map.html"]
+          and len(_sectors["index.html"]) == 8
+          and _sectors["index.html"][7]["id"] == "datacentre",
           "sector definitions differ between profile and dashboard")
-    _secs = _sectors["map.html"]
+    _secs = _sectors["index.html"]
     _sec_ids = [x["id"] for x in _secs]
-    check(_sec_ids == ["overview", "people", "economy", "housing-services", "environment", "budget", "region"], f"sector ids {_sec_ids}")
+    check(_sec_ids == ["overview", "people", "economy", "housing-services", "environment", "budget", "region", "datacentre"], f"sector ids {_sec_ids}")
     _assigned = [iid for x in _secs for iid in x["indicators"]]
     check(len(_assigned) == len(set(_assigned)),
           "an environmental indicator is assigned to more than one sector")
@@ -324,19 +328,38 @@ if len(_sectors) == 2:
         for _lang in ("uz-Latn", "uz-Cyrl", "kaa", "ru", "en"):
             check(bool(_sec["labels"].get(_lang)),
                   f"sector {_sec['id']}: missing {_lang} label")
-        check(f'id="sector-{_sec["id"]}" data-sector-panel="{_sec["id"]}"' in _html,
-              f"profile sector panel missing: {_sec['id']}")
-        check(f'data-sector-heading="{_sec["id"]}"' in _html,
-              f"profile sector heading missing: {_sec['id']}")
+        if _sec["id"] == "datacentre":
+            # Panel keeps id="datacentre" (legacy #datacentre alias);
+            # full heading inside, short tab label in ENV_SECTORS.
+            check('id="datacentre" data-sector-panel="datacentre" hidden' in _html
+                  and "<h2>Research data centre</h2>" in _html,
+                  "profile data-centre panel/heading missing")
+        else:
+            check(f'id="sector-{_sec["id"]}" data-sector-panel="{_sec["id"]}"' in _html,
+                  f"profile sector panel missing: {_sec['id']}")
+            check(f'data-sector-heading="{_sec["id"]}"' in _html,
+                  f"profile sector heading missing: {_sec['id']}")
 check("sectorIndicators()" in _map_html and "selectSector" in _map_html
       and 'searchParams.set("sector"' in _map_html,
       "dashboard sector filtering / URL state missing")
 check("selectSector" in _html and 'searchParams.set("sector"' in _html,
       "profile sector navigation / URL state missing")
+# Data-centre tab (Sobir 2026-12-23): after Region panel, entry points and
+# deep links open it, lazy loaders fire only on tab open (PR #24 guard:
+# hidden data centre must not preload catalogue/research tools on landing).
+check(_html.index('id="sector-region"') < _html.index('id="datacentre" data-sector-panel'),
+      "data-centre panel must follow Region panel")
+check('href="?sector=datacentre"' in _html and "openDataCentre" in _html
+      and 'q.get("sector")==="datacentre"||location.hash==="#datacentre"' in _html,
+      "data-centre entry points / deep link / legacy alias missing")
+check("ot-datacentre-open" in _html
+      and _html.count('addEventListener("ot-datacentre-open",load)') == 2
+      and 'if(dc.hidden)return' in _html,
+      "data-centre lazy loaders must fire on tab open only")
 check("IntersectionObserver" not in _html and "scrollIntoView" not in _html,
       "stacked-sector scroll-spy must stay deleted (cleaner layout)")
 check("applySector" in _html and "p.hidden=p.dataset.sectorPanel!==id" in _html
-      and _html.count('data-sector-panel=') == 7
+      and _html.count('data-sector-panel=') == 8
       and _html.count('hidden><h2 data-sector-heading=') == 6,
       "exactly one sector panel visible logic missing")
 check('id="langslot"' in _html and 'id="langslot"' in _map_html

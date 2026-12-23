@@ -2,10 +2,12 @@
 
 Live since PR #14 (2026-12-23); all catalogue files deploy under `/data/` (pending-deploy marks cleared in 1.0.0).
 
-The data centre is a section at the foot of `index.html` (top-row
-"Research data centre" link, `#datacentre`), not a new page: a new HTML
-page would not deploy until the Pages workflow copies it, and the cleaner
-sector layout stays untouched. The catalogue lazy-loads
+The data centre is the eighth profile tab in `index.html`, after Region
+(short tab label "Data" / "Ma’lumotlar" / "Данные", full "Research data
+centre" heading inside; top-row link and landing download task open it,
+deep link `?sector=datacentre`, legacy `#datacentre` alias kept), not a
+new page: a new HTML page would not deploy until the Pages workflow
+copies it. The catalogue lazy-loads only when the tab is opened
 `data/data_manifest.json`, with search and format filter in five languages.
 
 ## What is published
