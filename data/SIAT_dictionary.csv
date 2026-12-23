@@ -28,3 +28,28 @@ export_pc,Exports per capita,USD,2362,https://siat.stat.uz/data/2362/
 import_volume,Imports,million USD,2361,https://siat.stat.uz/data/2361/
 small_businesses_operating,Operating small businesses,"units, at 1 January",261,https://siat.stat.uz/data/261/
 small_businesses_new,Newly created small businesses,units per year,264,https://siat.stat.uz/data/264/
+pupils_total,General-education pupils,people,sum of 2898+2899+2900+2901+2902+2903+2904+2905+2906+2907+2908+2909,https://siat.stat.uz/data/2898/ https://siat.stat.uz/data/2899/ https://siat.stat.uz/data/2900/ https://siat.stat.uz/data/2901/ https://siat.stat.uz/data/2902/ https://siat.stat.uz/data/2903/ https://siat.stat.uz/data/2904/ https://siat.stat.uz/data/2905/ https://siat.stat.uz/data/2906/ https://siat.stat.uz/data/2907/ https://siat.stat.uz/data/2908/ https://siat.stat.uz/data/2909/
+hospitals,Number of hospitals,units,1418,https://siat.stat.uz/data/1418/
+doctors_count,Number of doctors,people,2846,https://siat.stat.uz/data/2846/
+hospital_beds,Hospital beds,thousand units,1432,https://siat.stat.uz/data/1432/
+vaccination_tetanus,Vaccination of children under 1 against tetanus,% of children under 1,1346,https://siat.stat.uz/data/1346/
+vaccination_measles,Vaccination of children under 1 against measles,% of children under 1,2856,https://siat.stat.uz/data/2856/
+incidence_acute_intestinal,Acute intestinal infections,"per 100,000 population",758,https://siat.stat.uz/data/758/
+incidence_viral_hepatitis,Viral hepatitis,"per 100,000 population",1878,https://siat.stat.uz/data/1878/
+incidence_measles,Measles,"per 100,000 population",1948,https://siat.stat.uz/data/1948/
+incidence_brucellosis,Brucellosis,"per 100,000 population",1370,https://siat.stat.uz/data/1370/
+housing_stock_area,Total housing-stock area,"sq m, at year end",1244,https://siat.stat.uz/data/1244/
+dwellings_total,Number of dwellings,"units, at year end",1245,https://siat.stat.uz/data/1245/
+dwellings_apartment_buildings,Apartments in apartment buildings,"units, at year end",2629,https://siat.stat.uz/data/2629/
+dwellings_individual_houses,Individual houses,"units, at year end",2630,https://siat.stat.uz/data/2630/
+dwellings_1_room,1-room dwellings,"units, at year end",1247,https://siat.stat.uz/data/1247/
+dwellings_2_rooms,2-room dwellings,"units, at year end",1248,https://siat.stat.uz/data/1248/
+dwellings_3_rooms,3-room dwellings,"units, at year end",1249,https://siat.stat.uz/data/1249/
+dwellings_4_rooms,4-room dwellings,"units, at year end",1250,https://siat.stat.uz/data/1250/
+dwellings_5_rooms,5-room dwellings,"units, at year end",1251,https://siat.stat.uz/data/1251/
+dwellings_6plus_rooms,6+-room dwellings,"units, at year end",1252,https://siat.stat.uz/data/1252/
+commissioned_school_places,Commissioned school pupil places,thousand pupil places per year,1907,https://siat.stat.uz/data/1907/
+commissioned_hospital_beds,Commissioned hospital beds,beds per year,1910,https://siat.stat.uz/data/1910/
+commissioned_polyclinic_visits,Commissioned polyclinic capacity,visits per shift per year,1913,https://siat.stat.uz/data/1913/
+commissioned_water_networks,Commissioned water-supply networks,km per year,1954,https://siat.stat.uz/data/1954/
+commissioned_gas_networks,Commissioned gas networks,km per year,1957,https://siat.stat.uz/data/1957/

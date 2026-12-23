@@ -1,0 +1,224 @@
+# Changelog — Ochiq Tuman
+
+All notable changes by development phase. Dates are Asia/Samarkand.
+Phases 7.0–8.2 are merged and were verified live at
+https://sobirbe.github.io/ochiq-tuman/ . Phases 8.3–15.0 were implemented
+and checked locally overnight on 2026-12-22/23 on a stacked branch
+(`phase-8-3-social` → `phase-15-0-release`) and are **not merged or live
+yet** — GitHub approval cards timed out while the maintainer slept. Nothing
+below marked "local" should be read as published until the merge, deploy
+and live verification in `docs/RELEASE_CHECKLIST.md` are done.
+
+## Unreleased — 1.0.0-rc.1 (prepared locally 2026-12-23)
+
+### Phase 15.0 — Public release preparation (local)
+- README rewritten: honest-geography principles, source/attribution/licence
+  table, citation, build-script order, QA, gaps, corrections channel
+  placeholder for the maintainer.
+- This changelog (7.0–15.0), `docs/MAINTENANCE.md` (update calendar, SIAT
+  refresh, annual tasks, versioning, deploy/rollback),
+  `docs/RELEASE_CHECKLIST.md` (merge stack, workflow paste, live
+  verification, pending decisions, announcement drafts in Uzbek, Russian,
+  English and Karakalpak — drafts only, not published).
+- `CITATION.cff` (project-name author pending maintainer decision),
+  `version.json` (`1.0.0-rc.1`), meta description / Open Graph / Twitter /
+  canonical / theme-color tags on all three pages, `sitemap.xml`,
+  `robots.txt`, `og-image.svg` (deployment of the new root files needs the
+  workflow copy-line addition documented in the checklist).
+- Roadmap/progress statuses made honest for 8.3–15.0 (implemented locally,
+  pending merge/live).
+
+### Phase 14.0 — Final quality assurance (local)
+- Full audit in `docs/QA_REPORT.md`: statistical recomputation, coverage,
+  placeholder-zero and regional-leakage scans; geographical checks
+  (206/14, SOATO, names, Namangan combined, density); functional headless
+  tests (deep links, multi-script search, back/forward, exports, CDN /
+  Open-Meteo / panel-404 error states); accessibility; performance;
+  five-language render matrix.
+- Fixed: 13 mixed-script homoglyphs in district names (checker now rejects
+  them), an untranslated boundary note, nine build scripts wiping Phase
+  13.1 definitions on regeneration, and destructive regexes in three
+  builders that deleted later phases' code on re-run. Offline builders
+  verified idempotent.
+
+### Phase 13.2 — Mobile optimization (local)
+- 83-combination headless matrix (pages × languages × 320–768px): page
+  horizontal overflow 0 everywhere after fixes. Russian sector tables,
+  history pickers, topbar wrapping, 44px tap targets, chart axis text,
+  sticky data-centre table columns, iOS zoom guard. Evidence:
+  `docs/MOBILE_QA.md`. Boundary GeoJSON slow-connection cost documented;
+  simplification is a maintainer decision.
+
+### Phase 13.1 — Language quality (local, native review pending)
+- Formal definitions for all 129 indicators in five languages (645 texts),
+  generated from registry fields only; official series state that the source
+  methodological definition is not yet reproduced. Status flagged
+  native-review-pending, Karakalpak first.
+- Proofread of 377 translation rows and 129 labels: duplicate row removed,
+  mistranslations fixed, Uzbek budget spelling standardised to *byudjet*
+  in code, registry and build scripts. `docs/GLOSSARY.md` (38 concepts × 5
+  languages), `docs/LANGUAGE_QA.md` uncertain-strings list. Karakalpak
+  district names remain 0/206, never invented.
+
+### Phase 13.0 — UI/UX polish + taxonomy proposal (local)
+- Within the existing layout only: typography, focus states, 44px touch
+  targets, mobile topbar fix, table styling, WCAG AA contrast, print
+  stylesheet (all sectors print), five-language freshness line.
+- Sector-taxonomy redesign **proposed, not implemented**
+  (`docs/UI_REDESIGN_PROPOSAL.md`): four options measured in five
+  languages, all fit one desktop line; recommendation Option D
+  (Overview · People · Economy & work · Housing & services · Environment ·
+  Budget · Region). Maintainer decision pending.
+
+### Phase 12.1 — Research tools (local)
+- Client-side descriptive statistics, correlation explorer (Pearson/
+  Spearman, scatter, log toggle, five-language caveats), panel export
+  builder (long/wide CSV + codebook subset) and 2–4 district comparison
+  export, inside the data centre. District panel indicators only —
+  correlating regional/national context across districts would fake
+  district precision.
+
+### Phase 12.0 — Research data centre (local)
+- Catalogue of 24 datasets (`data/data_manifest.json`: five-language names,
+  geography, years, rows, formats, sizes, SHA-256, sources, licences),
+  codebook for 129 indicators, Excel workbook (10 sheets, byte-identical
+  regeneration), citation block, static-file API patterns. Internal
+  `SIAT_long.csv` excluded with documented reason. Pending-deploy files
+  marked and linked via raw GitHub until the workflow copy line is added.
+
+### Phase 11.1 — Ochiq Mahalla integration (local)
+- District profile lists its mahallas (9,471 in 205 groups, Namangan
+  combined 168) with search, modelled PM2.5/vegetation ranges, and verified
+  deep links to Ochiq Mahalla passports in the visitor's language.
+  Reverse-link specification documented; that repository was not edited.
+
+### Phase 11.0 — Advanced thematic maps (local)
+- Map catalogue of 114 indicators in 11 theme groups (statistical,
+  environmental, context, composite, projection badged not-observed);
+  quantile/equal-interval/Jenks/std-dev/diverging classification, fixed
+  breaks across years, colourblind-safe toggle, year animation, Tashkent
+  inset, CSV/PNG export with attribution. Cartogram deferred with reasons.
+
+### Phase 10.3 — Composite development indicators (local)
+- 18 components, 4 domains, equal 25% domain weights **provisional pending
+  maintainer decision**, percentile normalisation, no imputation, all 206
+  scored, per-district sensitivity rank ranges (median width 46). Top:
+  Urganch city, Chilonzor, Farg‘ona city. Explicitly relative position,
+  not welfare; components shown alongside.
+
+### Phase 10.2 — District benchmarking (local)
+- Every profile indicator carries rank among observed districts,
+  percentile, region/national averages (population-weighted for
+  rates/shares/per-capita, employment-weighted wage, simple mean for
+  counts), index (national = 100) and peer-group median (cities, Tashkent
+  districts, size bands; membership published). "Higher = worse" flagged.
+
+### Phase 10.1 — Regional inequality analysis (local)
+- Population-weighted/unweighted Gini, CV, p90/p10, concentration and
+  Theil between/within-region decomposition for 13 indicators, sigma/beta
+  convergence. Industry per capita most unequal (Gini 0.620); wage Gini
+  diverging 0.136 → 0.185 (2017–2025). Five-language note: inter-district
+  inequality is not household inequality.
+
+### Phase 10.0 — Demographic projections (local)
+- Trend projection 2027–2035 from the 2026 base (39,023,600): shrinkage
+  growth (0.5 district + 0.3 region + 0.2 national), ±0.5pp scenarios,
+  post-break estimation windows, dashed line and band, backtest MAPE 1.67%
+  at five years with disclosed under-prediction bias. Not cohort-component
+  (no district age–sex data); UN WPP context gap stated.
+
+### Phase 9.1 — Open Budget integration (local)
+- openbudget.uz blocks automated access (403, no documented API); nothing
+  scraped or bypassed. National season aggregates 2023-1–2025-2 and
+  regional allocated funds 2026-1 published from a CC BY 4.0 compilation,
+  flagged secondary; allocated ≠ executed. District/mahalla projects,
+  votes and execution remain documented gaps with a draft MEF data request.
+
+### Phase 9.0 — Public finance (local)
+- No district budget series passes admission in structured open sources
+  (SIAT has no finance section; OpenBudget blocked; kengash decisions are
+  plans/documents). Regional local-budget execution (2018, 2023, no
+  interpolation) and national education/health expenditure (2016–2025)
+  published as labelled context. Registry reached 100 indicators.
+
+### Phase 8.3 — Social infrastructure (local)
+- SIAT section 2 inventoried: 873 annual datasets geography-verified (43
+  district, 220 regional, 602 national). 25 district series published
+  (pupils, hospitals/doctors/beds, vaccination, disease incidence, housing
+  stock and rooms, commissioned facilities/networks); schools, teachers
+  and preschool are regional-only and published as regional context.
+  Placeholder all-zero years dropped. Registry 92 indicators.
+
+## Released to the live site (through Phase 8.2)
+
+### Phase 8.2 — Additional economic indicators (PR #13, live 2026-12-22)
+- SIAT section 1 inventoried (507 annual datasets geography-verified); 12
+  district series (industry, investment, construction, commissioned
+  housing, market services, exports/imports, small business), nominal
+  labelled; GRP/agriculture regional context only; district agriculture
+  output excluded as all-zero placeholder. Registry 55 indicators.
+  `economy_context` files still await the workflow copy line (embedded
+  copies used).
+
+### Phase 8.1 — Administrative history (PR #12, live 2026-12-22)
+- 20 events (12 formations, 5 boundary transfers, 2 renames, 1 merger)
+  with legal-act/effect/break years distinct and confidence labelled;
+  13/14 series breaks explained; profile timeline, chart break markers,
+  former-name search (To‘ytepa → Nurafshon, Bo‘z → Bo‘ston).
+
+### Phase 8.0 — Historical data expansion (PR #11, live 2026-12-22)
+- Honest district data stops at 2010 (verified at source); national-context
+  population/births/deaths published from 1991, labelled not-a-district
+  value; pre-2010 district sources catalogued as gaps (1989 census
+  academic-only, yearbooks print/paywalled); crosswalk seed with 14 flagged
+  breaks.
+
+### Cleaner layout (PR #10, live 2026-12-22)
+- Deleted homepage tiles, stacked sector sections, scroll-spy and duplicate
+  navigation after maintainer feedback. One top row, district header with
+  locator/inset/headlines, one sector row with a single visible panel;
+  same row on the map page; `?sector=` deep links; no scroll jump.
+
+### Sector-row navigation (PR #9, live 2026-12-22)
+- Single-row sectors (Air · Land · Heat & water · Housing · Region) covering
+  all 19 environmental indicators exactly once, fitting one line on desktop
+  in five languages, swipeable on mobile.
+
+### Map improvements (PR #8, live 2026-12-22)
+- Small multiples, profile mini-maps, distinct semantic colour ramp per
+  environmental indicator, smooth district zoom with neighbours muted and
+  no page scroll/layout change, reset-to-country. (Homepage tiles from this
+  phase were deleted in PR #10.)
+
+### Phase 7.3 — Environmental dashboard (PR #7, live 2026-12-22)
+- `map.html` dashboard over 19 environmental indicators: choropleth,
+  ranking, distribution, trend vs median, spatial-support and
+  official/modelled badges, five languages, honest geography enforced
+  (regional = 14 regions, national uncoloured, point = no choropleth).
+
+### Phase 7.2 — Satellite environmental indicators (PR #6, live 2026-12-22)
+- Vegetation cover/change (Sentinel-2), summer land-surface temperature
+  (Landsat, population-weighted, coverage-gated 177/205), built-up share
+  (GHSL), climatic water deficit (TerraClimate), from Ochiq Mahalla layers;
+  spread/coverage published; redundant/uncertain layers held back.
+
+### Phase 7.1 — Official environmental statistics (PR #5, live 2026-12-22)
+- SIAT section 3 inventoried (74 datasets: 16 district, 38 regional, 20
+  national). District sewage/gas/hot-water/heating published; emissions,
+  protected areas, forest and waste regional context; water withdrawal
+  national context. Placeholder years dropped.
+
+### Phase 7.0 — Historical air pollution (PR #4, live 2026-12-22)
+- Population-weighted PM2.5 exposure 2015–2024 (ACAG V6.GL.03 via Ochiq
+  Mahalla, GHSL 2025 weights), 204 districts + Namangan combined, modelled
+  and kept separate from current Open-Meteo PM2.5.
+
+### Foundations (PRs #1–#3, live 2026-12-22)
+- Indicator registry and gaps register, five-language fixes and localised
+  numbers, GRP per capita removed from headlines, official district names
+  in four languages (Karakalpak null), multi-script search,
+  region→district picker, regional locator with national inset, headline
+  variables. Earlier phases 1.0–6.8.1 (database, SIAT collection, SOATO
+  classification, boundaries, Pages infrastructure, maps, weather/PM2.5,
+  historical explorer, automated SIAT pipeline) predate this changelog's
+  detail; see `PROJECT_PROGRESS.md` and `docs/ROADMAP.md`.

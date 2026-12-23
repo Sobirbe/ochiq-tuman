@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: >-
+  If you use Ochiq Tuman data, please cite it as below and also cite the
+  underlying source of each figure (SIAT/stat.uz, Ministry of Economy and
+  Finance, Ochiq Mahalla, etc.) with the indicator year, unit and
+  spatial-support class from the codebook.
+title: "Ochiq Tuman — Open District Data for Uzbekistan"
+abstract: >-
+  District-level data observatory for Uzbekistan: 206 districts and
+  district-level cities in 14 regions, 129 registered indicators with
+  sources, honest-geography spatial-support classes, interactive thematic
+  maps, historical data, research data centre and downloads, in five
+  languages (Uzbek Latin, Uzbek Cyrillic, Karakalpak, Russian, English).
+  District series verified from 2010 (population to 2026, most series to
+  2025); national context from 1991. Missing values stay missing; regional
+  and national values are never presented as district values.
+# Author decision pending (Phase 15.0): the site carries no author credit
+# per the maintainer's preference, so the project name is used here until
+# the maintainer confirms personal attribution for citation purposes.
+authors:
+  - name: "Ochiq Tuman project"
+version: "1.0.0-rc.1"
+date-released: "2026-12-23"
+url: "https://sobirbe.github.io/ochiq-tuman/"
+repository-code: "https://github.com/Sobirbe/ochiq-tuman"
+keywords:
+  - Uzbekistan
+  - districts
+  - open data
+  - regional statistics
+  - SIAT
+  - Karakalpak
+license: >-
+  Mixed sources: official aggregate SIAT/stat.uz statistics reusable with
+  attribution; CC BY 4.0 components as documented in README.md and
+  docs/DATA_POLICY.md. Project-level licence decision pending.
