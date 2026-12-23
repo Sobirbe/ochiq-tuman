@@ -413,6 +413,17 @@ check('fillColor:"#5b9bd5",fillOpacity:0.92' in _map_html
       and 'fillColor:"#e3c98f",fillOpacity:0.72' in _map_html
       and '"aral-water","Aral Sea' not in _map_html,
       "map.html: Leaflet Aral fills must match SVG; no Aral legend")
+# Race guard (Sobir 2026-12-23): language.js loads after index inline
+# scripts, so a fast/cached geojson can draw before OT_ARAL exists and
+# the Aral/rivers vanish. language.js must announce readiness and
+# index must redraw landing/locator/mini-maps on that event.
+check("ot-aral-ready" in _lang_js and "dispatchEvent" in _lang_js,
+      "language.js: must dispatch ot-aral-ready after defining Aral geometry")
+check('addEventListener("ot-aral-ready"' in _html
+      and "drawLandingMap()" in _html.split('ot-aral-ready',1)[1][:220],
+      "index.html: must redraw maps on ot-aral-ready (Aral race)")
+check("locator-context" in _html and "locator-context-label" in _html,
+      "index.html: locator enclave context fill/label missing")
 
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher
