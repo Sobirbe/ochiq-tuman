@@ -6,7 +6,7 @@ from shapely.geometry.polygon import orient
 from math import isfinite
 g = Geod(ellps="WGS84")
 out = {}
-for f in json.loads(Path("build/district_candidates.geojson").read_text())["features"]:
+for f in json.loads(Path("data/boundary_source.geojson").read_text())["features"]:
     geom = shape(f["geometry"])
     parts = [geom] if geom.geom_type == "Polygon" else geom.geoms
     area = sum(abs(g.geometry_area_perimeter(orient(p, sign=1))[0]) for p in parts)/1e6

@@ -63,3 +63,15 @@ so the bed/water read at national scale like the Uzbek eco-atlas.
 Amu Darya and Syr Darya centre-lines (Natural Earth 10m rivers,
 public domain) are drawn the same way, soft blue, cross-border,
 small italic labels, no legend.
+
+## Display simplification (performance, 2026-12-23)
+
+The deployed `data/district_maps.geojson` is coverage-simplified in CI
+(`scripts/build_boundaries.py`, tolerance 0.002°, ~200 m) from the
+committed full source `data/boundary_source.geojson`.
+Coverage simplification preserves shared borders, so districts still
+tile without slivers/gaps; coordinates are rounded to 5 dp and repeated
+source/status properties are stripped. Area/density are computed from
+the full source (`scripts/build_area.py`), not the display geometry,
+so headline area/density are unchanged. The full-precision source
+remains in the repository for download/reuse (ODbL attribution above).
