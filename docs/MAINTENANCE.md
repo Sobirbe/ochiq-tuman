@@ -67,13 +67,19 @@ pass, report each merge; batch GitHub writes to minimise approval cards).
 5. Rebuild affected context/derived/presentation data in README build
    order, ending with `build_definitions.py` (if labels changed) and
    `build_data_centre.py`.
-6. Checks: `python3 scripts/check_site.py`, `node --check language.js`,
+6. Cache-busting: run `python3 scripts/bump_build.py` after any site/data
+   change — it stamps a content-hash build id into the pages,
+   `language.js?v=…` and `version.json`, and every data fetch carries
+   `?v=<build>`, so deploys show immediately without hard-refresh.
+   `check_site.py` fails if the stamp is stale. Data-centre download
+   links stay clean URLs.
+7. Checks: `python3 scripts/check_site.py`, `node --check language.js`,
    headless desktop/mobile screenshots in English/Uzbek/Russian/Karakalpak,
    independent spot-checks of changed values against SIAT, local serving.
-7. Update freshness line date (five languages), `version.json`,
+8. Update freshness line date (five languages), `version.json`,
    `CHANGELOG.md`, `PROJECT_PROGRESS.md`, registry coverage/years, gaps
    register if a gap closes or opens.
-8. Ship: one PR per refresh where possible (batch GitHub writes), merge
+9. Ship: one PR per refresh where possible (batch GitHub writes), merge
    under standing authorisation when checks pass, then deploy + live
    verification below. Report merged-but-not-live plainly if the deploy
    fails (transient GitHub artifact errors happened three times on

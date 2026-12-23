@@ -1735,6 +1735,23 @@ else:
     print("note: node not found, inline script syntax check skipped")
 
 
+# --- Cache-busting build stamp must match content hash ---
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("bump_build", root / "scripts/bump_build.py")
+_bump = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_bump)
+_build = _bump.compute()
+for _page, _found in _bump.stamps().items():
+    check(_found == [_build],
+          f"{_page} build stamp {_found} != content hash {_build}; "
+          "run python3 scripts/bump_build.py")
+    _html = (root / _page).read_text(encoding="utf-8")
+    check(f'language.js?v={_build}' in _html,
+          f"{_page} language.js not cache-busted with build {_build}")
+    check('fetch("data/' not in _html,
+          f"{_page} has an unversioned data fetch; wrap in otUrl()")
+check(json.loads((root / "version.json").read_text(encoding="utf-8")).get("build") == _build,
+      "version.json build != content hash; run python3 scripts/bump_build.py")
+
 if failures:
     print("FAIL")
     for msg in failures:
