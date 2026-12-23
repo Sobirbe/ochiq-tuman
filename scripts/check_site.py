@@ -1522,8 +1522,9 @@ for _page in ("index.html", "map.html", "history.html"):
     check(":focus-visible" in _t, f"{_page}: focus-visible style missing")
     check("min-height:44px" in _t, f"{_page}: 44px touch targets missing")
     check("@media print" in _t, f"{_page}: print stylesheet missing")
-    check('id="freshness"' in _t and _fresh in _t,
-          f"{_page}: freshness line missing")
+    check('id="freshness"' not in _t and _fresh not in _t
+          and "Data as of" not in _t,
+          f"{_page}: freshness line must stay removed (Sobir 2026-12-23)")
 _idx = (root / "index.html").read_text(encoding="utf-8")
 check(".topbar{flex-wrap:wrap}" in _idx, "index: mobile topbar wrap fix missing")
 check("[hidden]{display:block!important}" in _idx,
@@ -1558,8 +1559,8 @@ for _tok in ("Option D", "849", "1052", "Migration mapping",
              "Implemented 2026-12-23"):
     check(_tok in _prop, f"UI_REDESIGN_PROPOSAL.md missing {_tok!r}")
 _lang_js = (root / "language.js").read_text(encoding="utf-8")
-check(_fresh in _lang_js and "Data as of 23 December 2026" in _lang_js,
-      "language.js: freshness translation row missing")
+check(_fresh not in _lang_js and "Data as of 23 December 2026" not in _lang_js,
+      "language.js: freshness translation row must stay removed")
 
 # --- Phase 13.1 language quality: definitions, glossary, translation hygiene ---
 _def_langs = {"uz-Latn": "definition_uz", "uz-Cyrl": "definition_cy",
