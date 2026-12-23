@@ -1752,6 +1752,17 @@ for _page, _found in _bump.stamps().items():
 check(json.loads((root / "version.json").read_text(encoding="utf-8")).get("build") == _build,
       "version.json build != content hash; run python3 scripts/bump_build.py")
 
+# --- Performance guards (2026-12-23) ---
+_bb = (root / "scripts/build_boundaries.py").read_text(encoding="utf-8")
+check("coverage_simplify" in _bb and "DISPLAY_TOLERANCE = 0.002" in _bb,
+      "display boundaries must stay coverage-simplified (performance)")
+_ba = (root / "scripts/build_area.py").read_text(encoding="utf-8")
+check("data/boundary_source.geojson" in _ba,
+      "area/density must come from full boundary source, not display geometry")
+_idx = (root / "index.html").read_text(encoding="utf-8")
+check("window.otLoadPanel" in _idx and _idx.count('fetch(otUrl("data/SIAT_panel.csv"))') == 1,
+      "panel must lazy-load via otLoadPanel only (landing performance)")
+
 if failures:
     print("FAIL")
     for msg in failures:

@@ -10,8 +10,14 @@ not official administrative boundaries.
 """
 import json
 from pathlib import Path
-from shapely.geometry import shape
+from shapely import coverage_simplify
+from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
+
+DISPLAY_TOLERANCE = 0.002  # degrees (~200 m); coverage simplification
+# preserves shared borders, so districts still tile without slivers.
+# Full-precision source stays in data/boundary_source.geojson (repo);
+# area/density are computed from that source, not this display geometry.
 
 def main():
     src = json.loads(Path("data/boundary_source.geojson").read_text())
@@ -28,9 +34,28 @@ def main():
     total = sum(g.area for g in geoms)
     # Partition must tile: overlaps/gaps inside the union are negligible.
     assert abs(total - union.area) / union.area < 0.001, (total, union.area)
+    simplified = coverage_simplify(geoms, tolerance=DISPLAY_TOLERANCE)
+    def rounded(obj):
+        if isinstance(obj, float):
+            return round(obj, 5)
+        if isinstance(obj, (list, tuple)):
+            return [rounded(v) for v in obj]
+        return obj
+    display = []
+    for f, g in zip(features, simplified):
+        assert g.is_valid and not g.is_empty, f["properties"]["map_group"]
+        m = mapping(g)
+        display.append({
+            "type": "Feature",
+            "properties": {k: f["properties"][k]
+                           for k in ("map_group", "soato_candidates")},
+            "geometry": {"type": m["type"],
+                         "coordinates": rounded(m["coordinates"])},
+        })
     out = Path("build"); out.mkdir(exist_ok=True)
     (out / "district_candidates.geojson").write_text(
-        json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False), encoding="utf-8")
+        json.dumps({"type": "FeatureCollection", "features": display},
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(features)} boundary groups; {len(codes)} SOATO codes; tiling overlap ratio {abs(total-union.area)/union.area:.2e}")
 
 if __name__ == "__main__":
