@@ -239,10 +239,7 @@ def main():
              "weight": {k: WEIGHT[k] for k in indicators},
              "polarity": {k: polarity[k] for k in indicators}}
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    block = ("/*BENCH_START*/const BENCH="
-             + json.dumps(bench, ensure_ascii=False,
-                          separators=(",", ":"))
-             + "/*BENCH_END*/")
+    block = "/*BENCH_START*/let BENCH;/*BENCH_END*/"  # lazy-loaded JSON, not embedded (perf)
     if "/*BENCH_START*/" in html:
         html = re.sub(r"/\*BENCH_START\*/.*?/\*BENCH_END\*/",
                       lambda _: block, html, flags=re.S)

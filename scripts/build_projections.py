@@ -369,8 +369,7 @@ district-level forecast was found in structured open sources.
     # --- index.html: embed + chart extension + table (idempotent) ---
     index_path = ROOT / "index.html"
     html = index_path.read_text(encoding="utf-8")
-    block = "/*PROJ_START*/const PROJ=" + json.dumps(
-        ctx, ensure_ascii=False, separators=(",", ":")) + ";/*PROJ_END*/"
+    block = "/*PROJ_START*/let PROJ;/*PROJ_END*/"  # lazy-loaded JSON, not embedded (perf)
     if "/*PROJ_START*/" in html:
         html = re.sub(r"/\*PROJ_START\*/.*?/\*PROJ_END\*/", block,
                       html, flags=re.S)

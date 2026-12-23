@@ -145,8 +145,7 @@ out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n
 
 html_path = root / "map.html"
 html = html_path.read_text(encoding="utf-8")
-block = "/*THEMATIC_START*/const THEMATIC=" + json.dumps(
-    data, ensure_ascii=False, separators=(",", ":")) + ";/*THEMATIC_END*/"
+block = "/*THEMATIC_START*/let THEMATIC;/*THEMATIC_END*/"  # lazy-loaded JSON, not embedded (perf)
 if "/*THEMATIC_START*/" in html:
     html = re.sub(r"/\*THEMATIC_START\*/const THEMATIC=.*;/\*THEMATIC_END\*/",
                   lambda _: block, html, flags=re.S)

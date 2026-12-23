@@ -103,9 +103,7 @@ out.write_text(json.dumps(dash, ensure_ascii=False, separators=(",", ":")) + "\n
 
 html_path = root / "map.html"
 html = html_path.read_text(encoding="utf-8")
-embedded = ("/*ENV_DASH_START*/const ENV_DASH=" +
-            json.dumps(dash, ensure_ascii=False, separators=(",", ":")) +
-            ";/*ENV_DASH_END*/")
+embedded = "/*ENV_DASH_START*/let ENV_DASH;/*ENV_DASH_END*/"  # lazy-loaded JSON, not embedded (perf)
 new_html, n = re.subn(r"/\*ENV_DASH_START\*/.*?/\*ENV_DASH_END\*/",
                       lambda _: embedded, html, flags=re.S)
 if n != 1:

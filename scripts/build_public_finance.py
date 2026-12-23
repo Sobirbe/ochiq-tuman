@@ -248,8 +248,7 @@ def main():
 
     index_path = ROOT / "index.html"
     html = index_path.read_text(encoding="utf-8")
-    block = "/*FINCTX_START*/const FINCTX=" + json.dumps(
-        ctx, ensure_ascii=False, separators=(",", ":")) + ";/*FINCTX_END*/"
+    block = "/*FINCTX_START*/let FINCTX;/*FINCTX_END*/"  # lazy-loaded JSON, not embedded (perf)
     if "/*FINCTX_START*/" in html:
         html = re.sub(r"/\*FINCTX_START\*/.*?/\*FINCTX_END\*/", block,
                       html, flags=re.S)
