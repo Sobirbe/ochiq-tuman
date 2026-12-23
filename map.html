@@ -54,7 +54,7 @@ a{color:#185c91}
 .mapwrap{position:relative}
 #tashkent-inset{position:absolute;left:10px;bottom:26px;width:168px;background:#fffffff2;border:1px solid #aab8c5;border-radius:8px;padding:5px;z-index:600;text-align:center}
 #tashkent-inset svg{width:100%;height:auto;display:block}
-#tashkent-inset small{font-size:11px;color:#42586c}.region-border{fill:none!important;stroke:#263f55;pointer-events:none}
+#tashkent-inset small{font-size:11px;color:#42586c}.region-border{fill:none!important;stroke:#10283d;pointer-events:none}
 @media(max-width:640px){#tashkent-inset{width:112px}.maptools input[type=range]{width:120px}}
 /* Phase 13.0 polish (layout unchanged): type, focus, touch, tables, print */
 body{line-height:1.55}h2{line-height:1.3}p{margin:.65em 0}
@@ -382,7 +382,7 @@ function regionBorderOverlay(paths,x,y,w,h,uid,sw){
   for(const[r,d]of byRegion){
     const id=uid+"-reg-"+r;
     defs+='<clipPath id="'+id+'"><path clip-rule="evenodd" d="M'+(x-60)+' '+(y-60)+'H'+(x+w+60)+'V'+(y+h+60)+'H'+(x-60)+'Z'+d+'"/></clipPath>';
-    overlay+='<path class="region-border" d="'+d+'" fill="none" stroke="#263f55" stroke-width="'+sw+'" clip-path="url(#'+id+')" pointer-events="none"/>';
+    overlay+='<path class="region-border" d="'+d+'" fill="none" stroke="#10283d" style="stroke:#10283d;stroke-width:'+sw+'px" stroke-linejoin="round" clip-path="url(#'+id+')" pointer-events="none"/>';
   }
   return "<defs>"+defs+"</defs>"+overlay;
 }
@@ -400,7 +400,7 @@ function drawLeafletRegionBorders(selGroup){
     if(d)paths.push({group,d});
   }
   if(!paths.length)return;
-  const html=regionBorderOverlay(paths,-100000,-100000,200000,200000,"leaflet",2.6)
+  const html=regionBorderOverlay(paths,-100000,-100000,200000,200000,"leaflet",3.4)
     .replace("<defs>",'<defs id="region-border-defs">');
   svg.insertAdjacentHTML("beforeend",'<g id="region-borders" data-view="'+viewKey+'">'+html+"</g>");
   const sel=layers.get(selGroup);
@@ -821,14 +821,14 @@ $("exportpng").addEventListener("click",()=>{
   for(const p of paths){const v=valFor(p.group);
     if(v==null){pngMissing++;if(ind.spatial_support==="regional_context")pngMissingRegions.add(p.group.slice(0,4));}
     svg+='<path d="'+p.d+'" fill="'+(v==null?"url(#nodata-hatch)":colour(ind,v,br))+'" stroke="#5b7488" stroke-width="0.7"/>';}
-  svg+=regionBorderOverlay(paths,0,0,W,H,"png",3.2);
+  svg+=regionBorderOverlay(paths,0,0,W,H,"png",4.2);
   const tash=smallFeatures.filter(f=>f.properties.map_group.startsWith("1726"));
   if(tash.length){
     const ip=projectPaths(tash,W-330,H-430,290,210);
     svg+='<rect x="'+(W-345)+'" y="'+(H-455)+'" width="320" height="265" fill="#ffffff" stroke="#aab8c5"/>';
     for(const p of ip){const v=valFor(p.group);
       svg+='<path d="'+p.d+'" fill="'+(v==null?"url(#nodata-hatch)":colour(ind,v,br))+'" stroke="#5b7488" stroke-width="0.8"/>';}
-    svg+=regionBorderOverlay(ip,W-345,H-455,320,265,"png-inset",2.6);
+    svg+=regionBorderOverlay(ip,W-345,H-455,320,265,"png-inset",3.4);
     svg+='<text x="'+(W-185)+'" y="'+(H-205)+'" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#42586c">'+escHtml(t("Tashkent city"))+"</text>";
   }
   const edges=[null,...br,null];let lx=60;
@@ -883,7 +883,7 @@ function renderInset(ind,allRows,br){
       '" stroke-width="'+(p.group===selectedDistrict?3:0.8)+'" style="cursor:pointer"><title>'+
       escHtml(districtName(p.group)+(v==null?" · "+t("No data")+" — "+noDataReason(ind,p.group,yearNow)
         :" · "+fmt(v)+" "+ind.unit))+"</title></path>";}
-  inner+=regionBorderOverlay(paths,0,0,300,198,"inset",2.4);
+  inner+=regionBorderOverlay(paths,0,0,300,198,"inset",3.4);
   box.innerHTML='<svg viewBox="0 0 300 198" role="img" aria-label="'+escHtml(t("Tashkent city"))+'">'+inner+"</svg><small>"+escHtml(t("Tashkent city"))+"</small>";
   box.querySelectorAll("path").forEach(el=>el.onclick=()=>selectDistrict(el.dataset.code));
 }
@@ -961,7 +961,7 @@ function renderSmallMultiples(){
       for(const[c,d]of buckets)
         inner+='<path d="'+d+'" fill="'+(c===NODATA_FILL?"url(#nodata-hatch)":c)+'" stroke="'+
           (ind.spatial_support==="regional_context"&&c!==NODATA_FILL?c:"#5b7488")+'" stroke-width="0.4"/>';
-      inner+=regionBorderOverlay(paths,0,0,300,190,"small-"+ind.id,2.8);
+      inner+=regionBorderOverlay(paths,0,0,300,190,"small-"+ind.id,3.8);
       svg='<svg viewBox="0 0 300 190" role="img" aria-label="'+escHtml(label)+'">'+inner+"</svg>";
     }
     const seenCount=paths?new Set(paths.map(p=>ind.spatial_support==="regional_context"?p.group.slice(0,4):p.group)).size:0;
