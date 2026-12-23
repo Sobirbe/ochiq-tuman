@@ -128,3 +128,25 @@ empty legend, inset 12 paths, mobile overflow 0. Spot-checks exact vs
 panel (Nukus wage 2019 = 2,361,569; max wage 2025 Uchquduq 11,424,134).
 Leaflet tiles/CDN and Open-Meteo remain unverifiable headless — Sobir's
 phone glance still applies. Comprehensive browser/mobile QA pending.
+
+## Regional borders, Aral Sea context and map frame (2026-12-23)
+
+Regional borders are a softened slate overlay (roughly half the thickness
+first shipped in PR #18, after Sobir judged them too dark and thick), still
+clearly above district lines on the landing map, locator/inset, mini-maps,
+thematic map, small multiples and PNG export.
+
+The Aral Sea is shown atlas-style as basemap context only: remaining water
+in soft blue and the bed exposed since the late 1950s in pale sandy tone
+(dashed shoreline), on national maps with a five-language legend/note.
+Geometry is Natural Earth 10m lakes + historic lakes (public domain,
+generalised outlines, simplified for the web; dry bed = historic late-1950s
+polygon minus remaining-water polygons), embedded in `language.js`
+(`OT_ARAL`) so no extra deployed file is needed. It is not a surveyed or
+current-year shoreline and never a data value; on choropleths it is
+translucent so district colours stay readable. A future upgrade could use
+JRC Global Surface Water for a dated satellite extent.
+
+Maps carry a subtle clean frame (1px slate border, slight rounding) —
+landing, locator/inset, mini-maps, small multiples, Leaflet container and
+PNG export — not an ornate atlas frame.
