@@ -84,7 +84,7 @@ DATASETS = [
   "Rank, percentile, region/national averages, index and peer-group median for 54 panel indicators at latest observed year.",
   "derived from district_measured", ["benchmarking.csv","benchmarking.json"], "Derived from published panel", DERIVED, "docs/BENCHMARKING.md"),
  ("composite", ["Kompozit rivojlanish indeksi","Композит ривожланиш индекси","Composite development index","Композитный индекс развития","Kompozit rawajlanıw indeksi"],
-  "18 components, 4 equal-weight domains (weights provisional pending Sobir's decision), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
+  "18 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
   "derived from district_measured + district_aggregated_grid", ["composite.csv","composite.json"],
   "Derived from published district data", DERIVED, "docs/COMPOSITE.md"),
  ("mahalla_index", ["Mahallalar indeksi","Маҳаллалар индекси","Mahalla index","Индекс махаллей","Máhálleler indeksi"],
@@ -110,14 +110,14 @@ DEPLOYED = {"SIAT_panel.csv","SIAT_dictionary.csv","district_area.json","distric
  "indicator_registry.json","district_names.json","environment_dashboard.json",
  "environment_official.csv","environment_official.json","environment_satellite.csv",
  "environment_satellite.json","pm25_district_2015_2024.csv","pm25_district_2015_2024.json",
- "historical_context.csv","historical_context.json","admin_crosswalk.json"}
-PENDING = ["data/economy_context.csv","data/economy_context.json","data/social_context.csv",
- "data/social_context.json","data/finance_context.csv","data/finance_context.json",
- "data/openbudget_context.csv","data/openbudget_context.json","data/population_projections.csv",
- "data/population_projections.json","data/inequality.csv","data/inequality.json",
- "data/benchmarking.csv","data/benchmarking.json","data/composite.csv","data/composite.json",
- "data/thematic_maps.json","data/mahalla_index.json","data/mahalla_index.csv",
- "data/codebook.csv","data/codebook.json","data/data_manifest.json","data/ochiq_tuman.xlsx"]
+ "historical_context.csv","historical_context.json","admin_crosswalk.json",
+ "economy_context.csv","economy_context.json","social_context.csv","social_context.json",
+ "finance_context.csv","finance_context.json","openbudget_context.csv","openbudget_context.json",
+ "population_projections.csv","population_projections.json","inequality.csv","inequality.json",
+ "benchmarking.csv","benchmarking.json","composite.csv","composite.json","thematic_maps.json",
+ "mahalla_index.json","mahalla_index.csv","codebook.csv","codebook.json","data_manifest.json",
+ "ochiq_tuman.xlsx"}
+PENDING = []
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def git_date(rel):
@@ -190,9 +190,9 @@ def build_workbook():
     lines = ["Ochiq Tuman — district-level data for Uzbekistan",
       "Live site: https://sobirbe.github.io/ochiq-tuman/  Repository: https://github.com/Sobirbe/ochiq-tuman",
       f"Workbook generated {GENERATED} by scripts/build_data_centre.py (Phase 12.0).",
-      "Cite: Ochiq Tuman (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ — and cite the underlying source named in the codebook for every indicator used.",
-      "Rules: missing stays missing, never zero. Regional/national context is never a district value. Nominal values are current prices. Projections are not observed data. Composite weights are provisional.",
-      "Licences: SIAT official aggregates reusable with attribution (docs/DATA_POLICY.md); satellite/mahalla/boundary layers CC BY 4.0 with attribution; see codebook sheet per indicator.",
+      "Cite: Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ — and cite the underlying source named in the codebook for every indicator used.",
+      "Rules: missing stays missing, never zero. Regional/national context is never a district value. Nominal values are current prices. Projections are not observed data. Composite domains carry equal 25% weights.",
+      "Licences: data compilation CC BY 4.0 (LICENSE-DATA.md), code MIT (LICENSE), boundary GeoJSON ODbL; SIAT official aggregates reusable with attribution (docs/DATA_POLICY.md); see codebook sheet per indicator.",
       "Sheets: codebook (129 indicators), panel (district-year), dictionary, economy/social/finance/openbudget/historical context, composite. Full catalogue: data/data_manifest.json."]
     for i,t in enumerate(lines,1): ws.cell(row=i,column=1,value=t)
     ws.column_dimensions["A"].width=150
@@ -247,13 +247,15 @@ def main():
       "title":"Ochiq Tuman research data centre manifest",
       "site":"https://sobirbe.github.io/ochiq-tuman/","repository":"https://github.com/Sobirbe/ochiq-tuman",
       "district_universe":206,"indicators":len(codebook),"datasets":datasets,
+      "licence":"Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
+      "version":"1.0.0",
       "excluded":[{"path":"data/SIAT_long.csv","reason":"Internal long-format working file (6.1 MB), not a published table; publish only explicitly approved tables (docs/DATA_POLICY.md)."}],
-      "citation":"Ochiq Tuman (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
+      "citation":"Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
       "api":{"kind":"static files (no server API)","patterns":[
         "https://sobirbe.github.io/ochiq-tuman/data/<file> — every deployed catalogue file",
         "https://sobirbe.github.io/ochiq-tuman/?soato=<SOATO>&lang=<uz|cy|en|ru|kaa> — district profile deep link",
         "https://sobirbe.github.io/ochiq-tuman/map.html?indicator=<id>&soato=<SOATO>&year=<YYYY>&lang=<lang> — thematic map deep link",
-        "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/<file> — repository copy (all catalogue files, incl. pending-deploy)"]},
+        "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/<file> — repository copy (all catalogue files)"]},
       "changelog_summary":[
         "7.0-7.3 environmental programme (PM2.5 2015-2024, official amenities, satellite layers, dashboard)",
         "8.0-8.3 historical context from 1991, administrative history, economic and social indicators (registry 92)",
@@ -264,7 +266,7 @@ def main():
         "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)"],
       "workbook_generated":workbook_ok,
       "workflow_pending_cp":PENDING,
-      "workflow_note":"Files with deployed_as_file=false exist in the repository and work via embedded copies / raw GitHub links, but 404 under /data/ until Sobir adds them to the Pages workflow copy line (Muse cannot edit workflow files). See docs/DATA_CENTRE.md for the paste-ready line."}
+      "workflow_note":"All catalogue files deploy as files under /data/ (Pages workflow copy list complete, verified live 2026-12-23)."}
     (DATA/"data_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=1,sort_keys=True)+"\n",encoding="utf-8")
     print(f"codebook {len(codebook)} indicators; workbook {'ok' if workbook_ok else 'SKIPPED (no openpyxl)'}; "
           f"manifest {len(datasets)} datasets, {len(PENDING)} pending workflow cp files")

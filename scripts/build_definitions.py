@@ -130,7 +130,7 @@ CAVEATS = {
   "kaa": "Esabat dáwiri kalendar jıl emes, qatnasıwshı byudjet máwsimidur; usınıslar, dawıslar, jeńimpazlar hám ajıratpalar bólek basqıshlardur.",
   "ru": "Отчётный период — сезон инициативного бюджетирования, а не календарный год; предложения, голоса, победители и выделения являются разными стадиями."},
  "composite": {
-  "en": "The score expresses relative position among districts, not welfare; equal domain weights are provisional pending Sobir’s decision, sensitivity rank ranges are published, and the component indicators must be read alongside the index, which does not replace them.",
+  "en": "The score expresses relative position among districts, not welfare; equal domain weights (25% each), sensitivity rank ranges are published, and the component indicators must be read alongside the index, which does not replace them.",
   "uz-Latn": "Ball farovonlikni emas, tumanlar orasidagi nisbiy o‘rinni ifodalaydi; teng domen vaznlari Sobir qarorigacha vaqtinchalik, sezgirlik reyting oraliqlari e’lon qilingan va tarkibiy ko‘rsatkichlar indeks bilan birga o‘qilishi kerak, indeks ularni almashtirmaydi.",
   "uz-Cyrl": "Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",
   "kaa": "Ball abadanlıqtı emes, rayonlar arasındaǵı salıstırmalı orındı bildiredi; teń domen salmaqları Sobir qararına shekem waqıtsha, sezgirlik reyting aralıqları járiyalanǵan hám quramlıq kórsetkishler indeks penen birge oqılıwı kerek, indeks olardı almastırmaydı.",

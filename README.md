@@ -144,21 +144,28 @@ gap is documented, never filled by invention.
 
 No licence is claimed over official/third-party data beyond these terms.
 Supplementary mixed-source data stay unpublished until terms are verified.
-A project-level code/data licence decision is pending
-(`docs/RELEASE_CHECKLIST.md`).
+
+**Project licences (confirmed 2026-12-23):** the Ochiq Tuman data
+compilation — registry, codebook, derived tables and documentation — is
+**CC BY 4.0** (`LICENSE-DATA.md`); cite "Ochiq Tuman project" and the
+underlying source of each figure. Site and build **code is MIT**
+(`LICENSE`). The boundary GeoJSON remains an **ODbL** derivative of
+OpenStreetMap (with CC BY-IGO HDX and CC BY 4.0 components), labelled in
+the data-centre manifest; third-party source terms above still apply to
+their data.
 
 ## How to cite
 
-> Ochiq Tuman — Open District Data for Uzbekistan. District-level data
-> observatory: 206 districts, 129 registered indicators. Version
-> 1.0.0-rc.1, data as of 23 December 2026.
+> Ochiq Tuman project (2026). Ochiq Tuman — Open District Data for
+> Uzbekistan. District-level data observatory: 206 districts, 129
+> registered indicators. Version 1.0.0, data as of 23 December 2026.
 > https://sobirbe.github.io/ochiq-tuman/ (repository:
 > https://github.com/Sobirbe/ochiq-tuman)
 
 Also cite the underlying source of each figure, with year, unit and
 spatial-support class from the codebook. `CITATION.cff` is the
-machine-readable form; its author field uses the project name pending the
-maintainer's attribution decision (the site carries no author credit).
+machine-readable form; its author is the project name (the site carries
+no personal author credit).
 
 ## Run locally
 
@@ -169,10 +176,8 @@ python3 -m http.server 8000   # open http://localhost:8000/
 `data/district_area.json` / `data/district_maps.geojson` are deployment
 build outputs (`scripts/build_boundaries.py`,
 `scripts/validate_map_crosswalk.py`, `scripts/build_area.py`; needs
-`shapely`, `pyproj`), so locator/area/map layers need them locally. Several
-data files are embedded or lazy-fetched with a raw-GitHub fallback pending
-the workflow copy-line addition (`docs/DATA_CENTRE.md`,
-`docs/RELEASE_CHECKLIST.md`).
+`shapely`, `pyproj`), so locator/area/map layers need them locally. All catalogue data files deploy under `/data/`; some are embedded or
+lazy-fetched for performance (`docs/PERFORMANCE.md`).
 
 ## Build scripts (order)
 
@@ -231,7 +236,5 @@ official act text for a secondary-report crosswalk event, or a new district
 series passing the admission test in `docs/GAPS.md`. Include indicator,
 district (SOATO), year, published and expected values, source URL.
 
-Contact: <!-- TODO(Sobir): confirm corrections channel before announcement -->
-GitHub issues at https://github.com/Sobirbe/ochiq-tuman are the default until
-the maintainer confirms otherwise; no personal contact details are
-published without that confirmation.
+Contact: GitHub issues at https://github.com/Sobirbe/ochiq-tuman/issues
+— no personal contact details are published.

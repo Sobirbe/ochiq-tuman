@@ -1,7 +1,9 @@
 # Release checklist — Ochiq Tuman 1.0.0 (Phase 15.0)
 
-Prepared overnight 2026-12-23, local only. **Nothing here has been pushed,
-merged, deployed or announced.** Phases 8.3–15.0 sit on a stacked local
+**1.0.0 cut 2026-12-23, quiet release — no announcement.** Decisions
+confirmed: equal 25% composite weights, CC BY 4.0 data / MIT code /
+ODbL boundaries, project-name citation, GitHub-issues corrections.
+Historical checklist below retained as record. Phases 8.3–15.0 sit on a stacked local
 branch (`phase-8-3-social` → … → `phase-15-0-release`, on top of live
 Phase 8.2 / PR #13). Sobir: the morning sequence is approve → merge →
 workflow paste → verify live → decide → (only then) announce.

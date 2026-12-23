@@ -14,12 +14,11 @@ abstract: >-
   District series verified from 2010 (population to 2026, most series to
   2025); national context from 1991. Missing values stay missing; regional
   and national values are never presented as district values.
-# Author decision pending (Phase 15.0): the site carries no author credit
-# per the maintainer's preference, so the project name is used here until
-# the maintainer confirms personal attribution for citation purposes.
+# Author is the project name (confirmed 2026-12-23); the site carries
+# no personal author credit.
 authors:
   - name: "Ochiq Tuman project"
-version: "1.0.0-rc.1"
+version: "1.0.0"
 date-released: "2026-12-23"
 url: "https://sobirbe.github.io/ochiq-tuman/"
 repository-code: "https://github.com/Sobirbe/ochiq-tuman"
@@ -31,6 +30,7 @@ keywords:
   - SIAT
   - Karakalpak
 license: >-
-  Mixed sources: official aggregate SIAT/stat.uz statistics reusable with
-  attribution; CC BY 4.0 components as documented in README.md and
-  docs/DATA_POLICY.md. Project-level licence decision pending.
+  Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE);
+  boundary GeoJSON ODbL derivative. Mixed underlying sources: official
+  aggregate SIAT/stat.uz statistics reusable with attribution; CC BY 4.0
+  components as documented in README.md and docs/DATA_POLICY.md.

@@ -1,13 +1,12 @@
 # Research data centre (Phase 12.0)
 
-Implemented locally 2026-12-23, stacked on 11.1, not merged/live.
+Live since PR #14 (2026-12-23); all catalogue files deploy under `/data/` (pending-deploy marks cleared in 1.0.0).
 
 The data centre is a section at the foot of `index.html` (top-row
 "Research data centre" link, `#datacentre`), not a new page: a new HTML
 page would not deploy until the Pages workflow copies it, and the cleaner
 sector layout stays untouched. The catalogue lazy-loads
-`data/data_manifest.json` (falling back to the raw GitHub copy while the
-file is pending deploy), with search and format filter in five languages.
+`data/data_manifest.json`, with search and format filter in five languages.
 
 ## What is published
 
@@ -15,8 +14,7 @@ file is pending deploy), with search and format filter in five languages.
   languages, description, geography/spatial support, years, row counts,
   every file with format, size, SHA-256 checksum (except the manifest
   itself), updated date, source, licence/attribution and documentation
-  link. Download links are relative `data/…` paths for deployed files and
-  raw-GitHub links, marked "pending deploy", for the rest.
+  link. Download links are relative `data/…` paths; every catalogue file is deployed.
 - **Codebook**: `data/codebook.csv` / `data/codebook.json` for all 129
   registry indicators — five-language labels, unit, polarity, spatial
   support, quality flag, calculation, coverage, source URLs, licence.

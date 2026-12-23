@@ -1,7 +1,7 @@
 {
  "phase": "10.3",
- "note": "Relative position among districts (percentile-based), not welfare; never replaces the underlying indicators. Equal domain weights are provisional pending Sobir's decision. Missing components are never imputed.",
- "weights_provisional": true,
+ "note": "Relative position among districts (percentile-based), not welfare; never replaces the underlying indicators. Equal domain weights (25% each, confirmed 2026-12-23). Missing components are never imputed.",
+ "weights_provisional": false,
  "base_weights": {
   "economy_work": 0.25,
   "health": 0.25,

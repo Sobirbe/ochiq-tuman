@@ -1034,11 +1034,11 @@ check('id="benchnote"' in _html and "benchLine" in _html
       "benchmark context line/note missing from Overview")
 check((root / "docs/BENCHMARKING.md").exists(), "docs/BENCHMARKING.md missing")
 
-# --- Phase 10.3 composite (relative percentile index, provisional weights) ---
+# --- Phase 10.3 composite (relative percentile index, confirmed equal weights) ---
 _comp = json.loads((root / "data/composite.json").read_text(encoding="utf-8"))
 _crows = list(csv.DictReader(open(root / "data/composite.csv", encoding="utf-8")))
-check(_comp["phase"] == "10.3" and _comp["weights_provisional"] is True,
-      "composite weights must stay flagged provisional")
+check(_comp["phase"] == "10.3" and _comp["weights_provisional"] is False,
+      "composite weights confirmed 2026-12-23: provisional flag must be off")
 check("not welfare" in _comp["note"] and "never imputed" in _comp["note"]
       and "never replaces" in _comp["note"],
       "composite note must state relative/not welfare/no imputation")
@@ -1189,9 +1189,9 @@ for _iid in ("composite_development_score", "composite_development_rank",
     check(_iid in _reg_by_id, f"{_iid} missing from registry")
     if _iid in _reg_by_id:
         check(_reg_by_id[_iid]["quality_flag"] == "derived"
-              and "provisional" in _reg_by_id[_iid]["source"]
+              and "equal domain weights" in _reg_by_id[_iid]["source"]
               and "not welfare" in _reg_by_id[_iid]["source"],
-              f"{_iid}: registry must flag derived/provisional/not welfare")
+              f"{_iid}: registry must flag derived/equal-weights/not welfare")
         check(_reg_by_id[_iid]["coverage"]["observations"] ==
               _comp["n_scored"], f"{_iid}: registry coverage stale")
 _mcomp = re.search(r"/\*COMP_START\*/const COMP=(.*)/\*COMP_END\*/",
@@ -1383,7 +1383,7 @@ for _ds in _man["datasets"]:
               f"{_f['path']} pending-deploy flag inconsistent with workflow list")
 check(any(e["path"] == "data/SIAT_long.csv" for e in _man["excluded"]),
       "SIAT_long.csv exclusion must stay documented in manifest")
-check("Ochiq Tuman (2026)" in _man["citation"], "manifest citation missing")
+check("Ochiq Tuman project (2026)" in _man["citation"], "manifest citation missing")
 _cb = json.loads((root / "data/codebook.json").read_text(encoding="utf-8"))
 check([c["indicator_id"] for c in _cb["codebook"]] == ids,
       "codebook indicator order/set != registry")
@@ -1633,26 +1633,26 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.0-rc.1", "version.json: version must be 1.0.0-rc.1")
+check(_ver.get("version") == "1.0.0", "version.json: version must be 1.0.0")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("not merged or live" in _ver.get("status", ""),
-      "version.json: status must state not merged or live")
+check("1.0.0 released" in _ver.get("status", ""),
+      "version.json: status must state 1.0.0 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
-             "1.0.0-rc.1", "not merged or live yet", "docs/GAPS.md",
+             "1.0.0", "CC BY 4.0", "docs/GAPS.md",
              "docs/MAINTENANCE.md", "docs/RELEASE_CHECKLIST.md",
              "Karakalpak district names are not invented",
-             "TODO(Sobir)"):
+             "github.com/Sobirbe/ochiq-tuman/issues"):
     check(_tok in _readme, f"README.md missing {_tok!r} (Phase 15.0)")
 _chg = (root / "CHANGELOG.md").read_text(encoding="utf-8")
 for _ph in ("7.0", "7.1", "7.2", "7.3", "8.0", "8.1", "8.2", "8.3", "9.0",
             "9.1", "10.0", "10.1", "10.2", "10.3", "11.0", "11.1", "12.0",
             "12.1", "13.0", "13.1", "13.2", "14.0", "15.0"):
     check(f"Phase {_ph}" in _chg, f"CHANGELOG.md missing Phase {_ph}")
-check("not merged or live" in _chg, "CHANGELOG.md must state stack not merged/live")
+check("## 1.0.0" in _chg and "Known limitations" in _chg, "CHANGELOG.md must carry 1.0.0 + limitations")
 _maint = (root / "docs/MAINTENANCE.md").read_text(encoding="utf-8")
 for _tok in ("Update calendar", "SIAT refresh procedure", "Annual tasks",
              "Versioning", "Deploy checklist", "Rollback",
@@ -1671,8 +1671,8 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.0-rc.1"',
-             "Ochiq Tuman project", "Author decision pending"):
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.0"',
+             "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
 for _u in ("https://sobirbe.github.io/ochiq-tuman/",
