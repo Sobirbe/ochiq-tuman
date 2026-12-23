@@ -5,7 +5,7 @@
    "https://sobirbe.github.io/ochiq-tuman/data/<file> — every deployed catalogue file",
    "https://sobirbe.github.io/ochiq-tuman/?soato=<SOATO>&lang=<uz|cy|en|ru|kaa> — district profile deep link",
    "https://sobirbe.github.io/ochiq-tuman/map.html?indicator=<id>&soato=<SOATO>&year=<YYYY>&lang=<lang> — thematic map deep link",
-   "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/<file> — repository copy (all catalogue files, incl. pending-deploy)"
+   "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/<file> — repository copy (all catalogue files)"
   ]
  },
  "changelog_summary": [
@@ -17,7 +17,7 @@
   "12.0 research data centre: catalogue, codebook, Excel workbook, manifest with checksums",
   "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)"
  ],
- "citation": "Ochiq Tuman (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
+ "citation": "Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
  "datasets": [
   {
    "dataset_id": "panel",
@@ -86,31 +86,31 @@
    "documentation": "docs/ROADMAP.md",
    "files": [
     {
-     "bytes": 616222,
-     "deployed_as_file": false,
+     "bytes": 615816,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/codebook.csv",
      "rows": 129,
-     "sha256": "7f77036987190c7d44101611cfa4ddc4498cb9f3472b35857b890cc1d9328639",
+     "sha256": "4fd3de69e927f921c38dffb4d32e067e223053974c01412d0aa8ec913025ca15",
      "updated": "2026-12-23"
     },
     {
-     "bytes": 689069,
-     "deployed_as_file": false,
+     "bytes": 688663,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/codebook.json",
-     "sha256": "f43c93952b020befdb515dba114326156d5265c476b2674a624d33ae94662572",
+     "sha256": "7fb53b3ca6459633ecba058a34963a2b8abf2f67383289aba1d5e8d30f090c89",
      "updated": "2026-12-23"
     },
     {
-     "bytes": 696402,
+     "bytes": 695996,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
-     "sha256": "f154026152615e52e5b4d500d05b840c034deb2673900940b01689749a4dcdf0",
+     "sha256": "dbe1b16c950dd31eaabf4732c134a88c008ef438bb78b2dde88f3cc5245d0f62",
      "updated": "2026-12-23"
     }
    ],
@@ -231,7 +231,7 @@
    "files": [
     {
      "bytes": 100383,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/economy_context.csv",
@@ -241,7 +241,7 @@
     },
     {
      "bytes": 1802,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/economy_context.json",
@@ -272,7 +272,7 @@
    "files": [
     {
      "bytes": 261341,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/social_context.csv",
@@ -282,7 +282,7 @@
     },
     {
      "bytes": 5204,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/social_context.json",
@@ -313,7 +313,7 @@
    "files": [
     {
      "bytes": 28924,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/finance_context.csv",
@@ -323,7 +323,7 @@
     },
     {
      "bytes": 3860,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/finance_context.json",
@@ -354,7 +354,7 @@
    "files": [
     {
      "bytes": 12225,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/openbudget_context.csv",
@@ -364,7 +364,7 @@
     },
     {
      "bytes": 3115,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/openbudget_context.json",
@@ -539,12 +539,12 @@
    "documentation": "docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 155476,
-     "deployed_as_file": false,
+     "bytes": 155346,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/thematic_maps.json",
-     "sha256": "dddd09441f1cfa1c8447fa9b72ebe56ef2a3657cf87b0015ca911b71655bc8b5",
+     "sha256": "0464861c5b9beec8128f93cb8cf3669c51b0d8b67a7761f51816b06f97d22d57",
      "updated": "2026-12-23"
     }
    ],
@@ -568,7 +568,7 @@
    "files": [
     {
      "bytes": 815218,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/population_projections.csv",
@@ -578,7 +578,7 @@
     },
     {
      "bytes": 61069,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/population_projections.json",
@@ -609,7 +609,7 @@
    "files": [
     {
      "bytes": 629289,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/inequality.csv",
@@ -619,7 +619,7 @@
     },
     {
      "bytes": 67255,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/inequality.json",
@@ -650,7 +650,7 @@
    "files": [
     {
      "bytes": 1609785,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/benchmarking.csv",
@@ -660,7 +660,7 @@
     },
     {
      "bytes": 11104,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/benchmarking.json",
@@ -686,12 +686,12 @@
   },
   {
    "dataset_id": "composite",
-   "description_en": "18 components, 4 equal-weight domains (weights provisional pending Sobir's decision), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
+   "description_en": "18 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
    "documentation": "docs/COMPOSITE.md",
    "files": [
     {
      "bytes": 75381,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/composite.csv",
@@ -700,12 +700,12 @@
      "updated": "2026-12-23"
     },
     {
-     "bytes": 178699,
-     "deployed_as_file": false,
+     "bytes": 178692,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/composite.json",
-     "sha256": "9e2c5d3cca1dcb61cb6b1fb90656dd2358762da2e4a98617c8c1cd7aa123c573",
+     "sha256": "966d6bf348cca8a3f8b7042334fb298e315ff223bae1d72c7af695301091be21",
      "updated": "2026-12-23"
     }
    ],
@@ -729,7 +729,7 @@
    "files": [
     {
      "bytes": 802841,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/mahalla_index.csv",
@@ -739,7 +739,7 @@
     },
     {
      "bytes": 244345,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/mahalla_index.json",
@@ -824,12 +824,12 @@
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 1283465,
-     "deployed_as_file": false,
+     "bytes": 1283483,
+     "deployed_as_file": true,
      "format": "xlsx",
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
-     "sha256": "bc180bfdde0bd85c3e06dd741334b15551d273b8a9ab1dc85c9b8f60a6358d5c",
+     "sha256": "a442bd253ac9a214bf8603fe7dd3c572ea75756effd618748957e06318afbac9",
      "updated": "2026-12-23"
     }
    ],
@@ -852,8 +852,8 @@
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 32488,
-     "deployed_as_file": false,
+     "bytes": 31801,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/data_manifest.json",
@@ -884,36 +884,14 @@
  ],
  "generated": "2026-12-23",
  "indicators": 129,
+ "licence": "Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
  "phase": "12.0",
  "repository": "https://github.com/Sobirbe/ochiq-tuman",
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
+ "version": "1.0.0",
  "workbook_generated": true,
- "workflow_note": "Files with deployed_as_file=false exist in the repository and work via embedded copies / raw GitHub links, but 404 under /data/ until Sobir adds them to the Pages workflow copy line (Muse cannot edit workflow files). See docs/DATA_CENTRE.md for the paste-ready line.",
- "workflow_pending_cp": [
-  "data/economy_context.csv",
-  "data/economy_context.json",
-  "data/social_context.csv",
-  "data/social_context.json",
-  "data/finance_context.csv",
-  "data/finance_context.json",
-  "data/openbudget_context.csv",
-  "data/openbudget_context.json",
-  "data/population_projections.csv",
-  "data/population_projections.json",
-  "data/inequality.csv",
-  "data/inequality.json",
-  "data/benchmarking.csv",
-  "data/benchmarking.json",
-  "data/composite.csv",
-  "data/composite.json",
-  "data/thematic_maps.json",
-  "data/mahalla_index.json",
-  "data/mahalla_index.csv",
-  "data/codebook.csv",
-  "data/codebook.json",
-  "data/data_manifest.json",
-  "data/ochiq_tuman.xlsx"
- ]
+ "workflow_note": "All catalogue files deploy as files under /data/ (Pages workflow copy list complete, verified live 2026-12-23).",
+ "workflow_pending_cp": []
 }

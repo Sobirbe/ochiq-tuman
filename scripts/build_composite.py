@@ -1,7 +1,6 @@
 """Phase 10.3: transparent composite development index.
 
-Four domains, equal domain weights by default (PROVISIONAL pending
-Sobir's decision): Economy & work, Health, Housing & utilities,
+Four domains, equal domain weights (25% each, confirmed 2026-12-23): Economy & work, Health, Housing & utilities,
 Environment. 18 components, all published district data only, latest
 common years stated per component (2025 panel/official; PM2.5 2024;
 vegetation summer 2025 / change 2019-20 vs 2024-26).
@@ -277,9 +276,9 @@ def main():
         "phase": "10.3",
         "note": "Relative position among districts (percentile-based), "
                 "not welfare; never replaces the underlying indicators. "
-                "Equal domain weights are provisional pending Sobir's "
-                "decision. Missing components are never imputed.",
-        "weights_provisional": True,
+                "Equal domain weights (25% each, confirmed 2026-12-23). "
+                "Missing components are never imputed.",
+        "weights_provisional": False,
         "base_weights": BASE_WEIGHTS,
         "domains": {d: {"labels": DOMAIN_LABELS[d],
                         "components": [c[0] for c in comps]}
@@ -372,8 +371,7 @@ def main():
             "source": "Ochiq Tuman Phase 10.3 derivation from published "
                       "district data only (SIAT panel/official 2025, "
                       "PM2.5 2024, vegetation 2025); relative position, "
-                      "not welfare; equal domain weights provisional "
-                      "pending Sobir's decision; method in "
+                      "not welfare; equal domain weights (25% each); method in "
                       "docs/COMPOSITE.md",
             "source_urls": ["https://siat.stat.uz/"],
             "calculation": "18 components in 4 domains (economy & work, "
@@ -445,7 +443,7 @@ def main():
               for r in scored]
     doc = f"""# Composite development index (Phase 10.3)
 
-Implemented locally 2026-12-23, stacked on 10.2, **not merged/live**.
+Live since PR #14 (2026-12-23).
 Reproducible: `python3 scripts/build_composite.py` →
 `data/composite.csv` (206 districts, component values + percentiles,
 domain scores, scenario ranks) and `data/composite.json` (embedded in
@@ -460,8 +458,8 @@ value is on the district profile (Overview grouped stats and the
 environmental sectors), and the profile composite block lists each
 component's percentile alongside the score.
 
-**Weights are provisional.** Equal domain weights (25% each) are the
-default pending Sobir's decision; the sensitivity table below shows
+**Weights are confirmed.** Equal domain weights (25% each),
+confirmed 2026-12-23; the sensitivity table below shows
 how much that choice matters.
 
 ## Components (18, published district data only)

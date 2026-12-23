@@ -1,15 +1,32 @@
 # Changelog — Ochiq Tuman
 
 All notable changes by development phase. Dates are Asia/Samarkand.
-Phases 7.0–8.2 are merged and were verified live at
-https://sobirbe.github.io/ochiq-tuman/ . Phases 8.3–15.0 were implemented
-and checked locally overnight on 2026-12-22/23 on a stacked branch
-(`phase-8-3-social` → `phase-15-0-release`) and are **not merged or live
-yet** — GitHub approval cards timed out while the maintainer slept. Nothing
-below marked "local" should be read as published until the merge, deploy
-and live verification in `docs/RELEASE_CHECKLIST.md` are done.
+All phases below are merged and verified live at
+https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
+Entries marked "local" record how they were built overnight on
+2026-12-22/23 before shipping in PR #14.
 
-## Unreleased — 1.0.0-rc.1 (prepared locally 2026-12-23)
+## 1.0.0 — 2026-12-23 (quiet release)
+
+All 23 roadmap phases live and verified (PRs #1–#24). 206 districts in
+14 regions, 129 registered indicators, five languages (Uzbek Latin,
+Uzbek Cyrillic, Karakalpak, Russian, English), research data centre with
+codebook and downloads, thematic maps, honest-geography labelling.
+
+Decisions confirmed for 1.0.0: composite domains carry equal 25%
+weights (provisional flags removed); data compilation CC BY 4.0, code
+MIT, boundary GeoJSON ODbL, citation author "Ochiq Tuman project",
+corrections via GitHub issues; data-centre pending-deploy marks cleared
+(all catalogue files deploy under `/data/`).
+
+Known limitations: Karakalpak translation native review pending and
+Karakalpak district names not yet sourced (interface falls back to Uzbek
+Latin names, never invented); boundaries are candidate research
+geometry, not official; district budgets remain a documented gap (no
+district revenue/expenditure series passes admission — regional/national
+finance context only). No announcement made.
+
+## 1.0.0-rc.1 (prepared locally 2026-12-23, superseded by 1.0.0 above)
 
 ### Phase 15.0 — Public release preparation (local)
 - README rewritten: honest-geography principles, source/attribution/licence

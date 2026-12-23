@@ -1,6 +1,6 @@
 # Composite development index (Phase 10.3)
 
-Implemented locally 2026-12-23, stacked on 10.2, **not merged/live**.
+Live since PR #14 (2026-12-23).
 Reproducible: `python3 scripts/build_composite.py` →
 `data/composite.csv` (206 districts, component values + percentiles,
 domain scores, scenario ranks) and `data/composite.json` (embedded in
@@ -15,8 +15,8 @@ value is on the district profile (Overview grouped stats and the
 environmental sectors), and the profile composite block lists each
 component's percentile alongside the score.
 
-**Weights are provisional.** Equal domain weights (25% each) are the
-default pending Sobir's decision; the sensitivity table below shows
+**Weights are confirmed.** Equal domain weights (25% each),
+confirmed 2026-12-23; the sensitivity table below shows
 how much that choice matters.
 
 ## Components (18, published district data only)
