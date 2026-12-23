@@ -1,8 +1,16 @@
-# Phase 13.0 — UI/UX: polish done, sector taxonomy proposal (decision needed)
+# Phase 13.0 — UI/UX: polish + Option D taxonomy (Implemented 2026-12-23)
 
-Status: **polish implemented locally 2026-12-23** (branch `phase-13-0-ui`, stacked on
-12.1, not merged/live). **Sector taxonomy NOT changed** — layout changes are
-proposal-first per Sobir's rule. This document is the proposal for his decision.
+Status: **Implemented 2026-12-23.** Sobir approved the recommendation
+(calm landing + Option D tabs) on 2026-12-23 after the 8.3–15.0 stack shipped
+live (PR #14). The landing shows on first visit / `?home=1`; deep links and
+returning visitors go straight to the profile. Regional rows stay in Region;
+old `?sector=` values are aliases (air/land/heat-water → environment,
+housing → housing-services, regional → region); the map page uses the same
+seven tabs filtering the whole catalogue by theme. People holds education and
+health; Housing & services holds utilities, housing stock/rooms and
+commissioned facilities/networks; Budget holds national and regional finance /
+Open Budget context. Karakalpak labels for the new strings are drafted,
+native review pending. The proposal text below is kept as the decision record.
 
 ## 1. Polish implemented within the current layout
 

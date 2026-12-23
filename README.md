@@ -61,18 +61,23 @@ Further rules enforced in code and in `scripts/check_site.py`:
 
 ## What is on the site
 
-- `index.html` — district profile. Reach a district by multi-script search
-  (Uzbek Latin/Cyrillic, Karakalpak, Russian, English, SOATO code, former
-  names), region→district picker, or map click. Header: the district among
-  its region siblings, national inset, five headline variables (population,
-  area, density, current PM2.5, current temperature — no GRP per capita).
-  One sector row — Overview · Air · Land · Heat & water · Housing · Region —
-  only the chosen sector visible. Overview: population trend with break
-  markers and dashed projection to 2035, composite index, grouped latest
-  statistics with benchmarking context (rank, percentile, region/national
-  averages, peer-group median), national/regional context, administrative
-  timeline, the district's mahallas with Ochiq Mahalla deep links, and the
-  research data centre with research tools.
+- `index.html` — calm landing for first-time visitors (one sentence, search,
+  national map, three entry tasks: look at a district / explore an indicator /
+  download the data); deep links and returning visitors go straight to the
+  district profile. Reach a district by multi-script search (Uzbek
+  Latin/Cyrillic, Karakalpak, Russian, English, SOATO code, former names),
+  region→district picker, or map click. Header: the district among its region
+  siblings, national inset, five headline variables (population, area,
+  density, current PM2.5, current temperature — no GRP per capita). One tab
+  row (Option D, approved 2026-12-23) — Overview · People · Economy & work ·
+  Housing & services · Environment · Budget · Region — only the chosen tab
+  visible; old `?sector=` values (air/land/heat-water/housing/regional) are
+  kept as aliases. Overview is cut down to the composite index and highlights
+  with benchmarking context; People holds population trend/projection,
+  education, health, mahallas and administrative history; Budget holds public
+  finance and Open Budget context (regional/national, labelled — no invented
+  district budgets); regional-context rows stay together in Region. The
+  research data centre with research tools sits below the profile.
 - `map.html` — thematic maps for 114 catalogue indicators: quantile /
   equal-interval / Jenks / standard-deviation / diverging classification,
   fixed breaks across years, colourblind-safe toggle, year slider and
@@ -81,7 +86,7 @@ Further rules enforced in code and in `scripts/check_site.py`:
   data honestly exist.
 - `history.html` — historical explorer: indicator, two districts, year
   range, chart, table, CSV download.
-- `language.js` — five-language interface (377 translation rows).
+- `language.js` — five-language interface (405 translation rows).
   Definitions for all 129 indicators are drafted in five languages and
   flagged native-review-pending (Karakalpak first); see
   `docs/LANGUAGE_QA.md`, `docs/GLOSSARY.md`.

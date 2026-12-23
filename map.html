@@ -109,7 +109,7 @@ section,[id]{scroll-margin-top:78px}
 <body>
 <header><div class="topbar"><strong><a href="./">OCHIQ TUMAN</a></strong><span class="spacer"></span><a href="history.html" data-i18n="Historical Explorer">Historical Explorer</a><span id="langslot"></span></div></header>
 <main>
-<nav class="sectorbar" id="sectorbar" aria-label="Environmental sectors"></nav>
+<nav class="sectorbar" id="sectorbar" aria-label="Map sections"></nav>
 <p id="freshness" data-i18n="Ma’lumotlar 2026-yil 23-dekabr holatiga · tuman paneli 2010–2026 (aholi 2026, ko‘p qatorlar 2025 gacha) · har bir ko‘rsatkichda yil va manba ko‘rsatilgan">Ma’lumotlar 2026-yil 23-dekabr holatiga · tuman paneli 2010–2026 (aholi 2026, ko‘p qatorlar 2025 gacha) · har bir ko‘rsatkichda yil va manba ko‘rsatilgan</p>
 <section>
 <h2 id="smalltitle">Environmental maps</h2>
@@ -207,9 +207,15 @@ const indicators=new Map(ENV_DASH.indicators.map(i=>[i.id,{...i,theme:"environme
 for(const i of THEMATIC.indicators)indicators.set(i.id,{...i,values:i.values??{}});
 let classification="quantile",colourblind=false,fixedBreaks=true,animTimer=null,panelPromise=null,panelLoaded=false;
 let selectedDistrict="1735401";
-let activeSector="air";
+let activeSector="environment";
 const sectorOf=id=>ENV_SECTORS.find(x=>x.indicators.includes(id));
-const sectorIndicators=()=>ENV_SECTORS.find(x=>x.id===activeSector)?.indicators??[];
+const sectorOfIndicator=ind=>{const env=sectorOf(ind.id);if(env)return env.id;
+  if(ind.theme==="public_finance")return "budget";
+  if(ind.spatial_support==="regional_context")return "region";
+  return ENV_SECTORS.find(x=>x.themes.includes(ind.theme))?.id??"environment"};
+const sectorCatalogue=()=>[...indicators.values()].filter(i=>sectorOfIndicator(i)===activeSector).map(i=>i.id);
+const sectorIndicators=()=>{const env=ENV_SECTORS.find(x=>x.id===activeSector)?.indicators??[];
+  return env.length?env:sectorCatalogue().slice(0,8)};
 let areas=null,currentSeq=0,mapZoomed=false,countryBounds=null;
 const currentCache=new Map();
 const hasLeaflet=typeof L!=="undefined";
@@ -267,7 +273,9 @@ function quantile(sorted,q){
   return sorted[lo]+(sorted[hi]-sorted[lo])*(p-lo);
 }
 const INDICATOR_PALETTES={"temperature_current":["#fff5eb","#fdd0a2","#fdae6b","#e6550d","#a63603"],"pm25_current":["#fcfbfd","#dadaeb","#9e9ac8","#6a51a3","#3f007d"],"pm25_exposure_population_weighted":["#fff7fb","#d0d1e6","#74a9cf","#0570b0","#023858"],"sewage_share":["#f7fbff","#c6dbef","#6baed6","#2171b5","#08306b"],"gas_share":["#f7fcfd","#ccece6","#66c2a4","#238b45","#00441b"],"hot_water_share":["#edf8fb","#b2e2e2","#66c2a4","#2ca25f","#006d2c"],"heating_share":["#fff5f0","#fcbba1","#fb6a4a","#cb181d","#67000d"],"air_pollutant_emissions":["#ffffe5","#fee391","#fe9929","#cc4c02","#662506"],"protected_areas":["#f7fcf5","#c7e9c0","#74c476","#238b45","#00441b"],"forest_area":["#ffffe5","#d9f0a3","#78c679","#238443","#004529"],"solid_waste_removed":["#fff7ec","#fee8c8","#fdbb84","#e34a33","#7f0000"],"waste_to_recycling":["#f7fcf0","#e0f3db","#a8ddb5","#43a2ca","#084081"],"waste_collection_points":["#fcfbfd","#efedf5","#bcbddc","#756bb1","#3f007d"],"water_withdrawal_total":["#f7fbff","#deebf7","#9ecae1","#3182bd","#08519c"],"vegetation_fraction_sentinel":["#ffffe5","#d9f0a3","#addd8e","#31a354","#006837"],"vegetation_change":["#8c510a","#d8b365","#f6e8c3","#5ab4ac","#01665e"],"summer_lst_population_weighted":["#ffffcc","#fed976","#fd8d3c","#e31a1c","#800026"],"built_up_share_ghsl":["#f7f7f7","#cccccc","#969696","#636363","#252525"],"climatic_water_deficit":["#ffffd4","#fee391","#fec44f","#d95f0e","#993404"]};
-const ENV_SECTORS=[{"id":"overview","labels":{"uz-Latn":"Umumiy","uz-Cyrl":"Умумий","kaa":"Ulıwma","ru":"Обзор","en":"Overview"},"indicators":[]},{"id":"air","labels":{"uz-Latn":"Havo","uz-Cyrl":"Ҳаво","kaa":"Hawa","ru":"Воздух","en":"Air"},"indicators":["pm25_exposure_population_weighted","pm25_current"]},{"id":"land","labels":{"uz-Latn":"Yer","uz-Cyrl":"Ер","kaa":"Jer","ru":"Земля","en":"Land"},"indicators":["vegetation_fraction_sentinel","vegetation_change","built_up_share_ghsl"]},{"id":"heat-water","labels":{"uz-Latn":"Issiqlik–suv","uz-Cyrl":"Иссиқлик–сув","kaa":"Íssılıq–suw","ru":"Тепло и вода","en":"Heat & water"},"indicators":["summer_lst_population_weighted","climatic_water_deficit","water_withdrawal_total","temperature_current"]},{"id":"housing","labels":{"uz-Latn":"Uy-joy","uz-Cyrl":"Уй-жой","kaa":"Úy-jay","ru":"Жильё","en":"Housing"},"indicators":["sewage_share","gas_share","hot_water_share","heating_share"]},{"id":"regional","labels":{"uz-Latn":"Hudud","uz-Cyrl":"Ҳудуд","kaa":"Aymaq","ru":"Регион","en":"Region"},"indicators":["air_pollutant_emissions","protected_areas","forest_area","solid_waste_removed","waste_to_recycling","waste_collection_points"]}];
+const ENV_SECTORS=[{"id":"overview","labels":{"uz-Latn":"Umumiy","uz-Cyrl":"Умумий","kaa":"Ulıwma","ru":"Обзор","en":"Overview"},"indicators":[],"themes":["composite"]},{"id":"people","labels":{"uz-Latn":"Aholi","uz-Cyrl":"Аҳоли","kaa":"Xalıq","ru":"Население","en":"People"},"indicators":[],"themes":["demography","education","health","social"]},{"id":"economy","labels":{"uz-Latn":"Iqtisodiyot va ish","uz-Cyrl":"Иқтисодиёт ва иш","kaa":"Ekonomika hám jumıs","ru":"Экономика и работа","en":"Economy & work"},"indicators":[],"themes":["labour","economy"]},{"id":"housing-services","labels":{"uz-Latn":"Uy-joy va xizmatlar","uz-Cyrl":"Уй-жой ва хизматлар","kaa":"Úy-jay hám xızmetler","ru":"Жильё и услуги","en":"Housing & services"},"indicators":["sewage_share","gas_share","hot_water_share","heating_share"],"themes":["housing","infrastructure"]},{"id":"environment","labels":{"uz-Latn":"Atrof-muhit","uz-Cyrl":"Атроф-муҳит","kaa":"Qorshaǵan ortalıq","ru":"Окружающая среда","en":"Environment"},"indicators":["pm25_exposure_population_weighted","pm25_current","vegetation_fraction_sentinel","vegetation_change","built_up_share_ghsl","summer_lst_population_weighted","climatic_water_deficit","water_withdrawal_total","temperature_current"],"themes":["environment"]},{"id":"budget","labels":{"uz-Latn":"Byudjet","uz-Cyrl":"Бюджет","kaa":"Byudjet","ru":"Бюджет","en":"Budget"},"indicators":[],"themes":["public_finance"]},{"id":"region","labels":{"uz-Latn":"Hudud","uz-Cyrl":"Ҳудуд","kaa":"Aymaq","ru":"Регион","en":"Region"},"indicators":["air_pollutant_emissions","protected_areas","forest_area","solid_waste_removed","waste_to_recycling","waste_collection_points"],"themes":[]}];
+const SECTOR_ALIASES={air:"environment",land:"environment","heat-water":"environment",heat:"environment",housing:"housing-services",regional:"region"};
+const resolveSector=id=>SECTOR_ALIASES[id]??id;
 const CB_SEQ=["#ffffcc","#a1dab4","#41b6c4","#2c7fb8","#253494"];
 const CB_DIV=["#b2182b","#ef8a62","#f7f7f7","#67a9cf","#2166ac"];
 const DIV_PAL=["#8c510a","#d8b365","#f5f5f5","#5ab4ac","#01665e"];
@@ -569,8 +577,7 @@ function syncUrl(){
   try{
     const u=new URL(location.href);
     u.searchParams.set("indicator",$("indicator").value);
-    if(sectorOf(indicator().id))u.searchParams.set("sector",activeSector);
-    else u.searchParams.delete("sector");
+    u.searchParams.set("sector",activeSector);
     u.searchParams.set("soato",selectedDistrict);
     if(indicator().years.length)u.searchParams.set("year",$("year").value);
     else u.searchParams.delete("year");
@@ -584,7 +591,7 @@ function render(){
   const ind=indicator();if(!ind)return;
   if(ind.kind==="panel"&&!panelLoaded){loadPanel();
     $("status").textContent=t("Loading statistical data…");}
-  activeSector=sectorOf(ind.id)?.id??activeSector;drawSectorBar();
+  activeSector=sectorOfIndicator(ind);drawSectorBar();
   const slider=$("yearslider");
   slider.max=Math.max(0,ind.years.length-1);slider.value=Math.max(0,yearIndex(ind));
   slider.disabled=ind.years.length<2;$("play").disabled=ind.years.length<2;
@@ -616,7 +623,7 @@ function fillControls(){
   for(const theme of THEMATIC.theme_order){
     const group=document.createElement("optgroup");
     group.label=THEMATIC.themes[theme][langKey()]??THEMATIC.themes[theme].en;
-    for(const ind of [...indicators.values()].filter(i=>i.theme===theme)){
+    for(const ind of [...indicators.values()].filter(i=>i.theme===theme&&sectorOfIndicator(i)===activeSector)){
       const o=document.createElement("option");o.value=ind.id;
       o.textContent=ind.labels[langKey()]??ind.labels.en;
       group.append(o);
@@ -624,7 +631,7 @@ function fillControls(){
     if(group.children.length)indSel.append(group);
   }
   if(indicators.has(current))indSel.value=current;
-  else if(sectorIndicators().length)indSel.value=sectorIndicators()[0];
+  else if(sectorCatalogue().length)indSel.value=sectorCatalogue()[0];
   const distSel=$("district");distSel.replaceChildren();
   for(const d of [...ENV_DASH.districts].sort((a,b)=>districtName(a[0]).localeCompare(districtName(b[0])))){
     const o=document.createElement("option");o.value=d[0];o.textContent=districtName(d[0]);distSel.append(o);
@@ -858,7 +865,7 @@ function renderSmallMultiples(){
   }
 }
 
-/* Sector-row navigation: one row, five sectors, dashboard filtered per sector. */
+/* Sector-row navigation: Option D tabs, dashboard filtered per tab. */
 function drawSectorBar(){
   const bar=$("sectorbar");if(!bar)return;
   const lk=langKey();
@@ -866,36 +873,37 @@ function drawSectorBar(){
   for(const sector of ENV_SECTORS){
     const b=document.createElement("button");b.type="button";
     b.dataset.sector=sector.id;b.textContent=sector.labels[lk]??sector.labels.en;
-    b.style.borderTopColor=sector.indicators.length?INDICATOR_PALETTES[sector.indicators[0]].at(-1):"#15344e";b.setAttribute("role","tab");b.setAttribute("aria-selected",sector.id===activeSector?"true":"false");
+    b.style.borderTopColor=sector.indicators.length?INDICATOR_PALETTES[sector.indicators[0]].at(-1):({people:"#287a86",economy:"#b45309",budget:"#7c3aed"}[sector.id]??"#15344e");b.setAttribute("role","tab");b.setAttribute("aria-selected",sector.id===activeSector?"true":"false");
     if(sector.id===activeSector){b.classList.add("active");b.setAttribute("aria-current","true");}
     b.onclick=()=>{if(sector.id==="overview"){const q=new URLSearchParams({sector:"overview",soato:selectedDistrict,lang:window.OT?.lang()??"uz"});location.href="./?"+q.toString();}else selectSector(sector.id,true)};
     bar.append(b);
   }
   const sector=ENV_SECTORS.find(x=>x.id===activeSector);
   const title=$("smalltitle");
-  if(title&&sector)title.textContent=(sector.labels[lk]??sector.labels.en)+" · "+t("Environmental maps");
+  if(title&&sector)title.textContent=sector.labels[lk]??sector.labels.en;
 }
 function selectSector(id,push){
-  const sector=ENV_SECTORS.find(x=>x.id===id);if(!sector||!sector.indicators.length)return;
+  id=resolveSector(id);
+  const sector=ENV_SECTORS.find(x=>x.id===id);if(!sector)return;
   activeSector=id;
   fillControls();
-  $("indicator").value=sector.indicators[0];
+  $("indicator").value=id==="environment"?"pm25_exposure_population_weighted":(sectorCatalogue()[0]??sector.indicators[0]);
   fillYears(indicator());
   render();renderSmallMultiples();
   if(push)try{history.pushState(null,"",location.href)}catch{}
 }
-window.addEventListener("popstate",()=>{const p=new URLSearchParams(location.search);const sec=ENV_SECTORS.find(x=>x.id===p.get("sector")&&x.indicators.length);if(sec&&sec.id!==activeSector)selectSector(sec.id,false);});
+window.addEventListener("popstate",()=>{const p=new URLSearchParams(location.search);const sec=ENV_SECTORS.find(x=>x.id===resolveSector(p.get("sector")));if(sec&&sec.id!=="overview"&&sec.id!==activeSector)selectSector(sec.id,false);});
 const params=new URLSearchParams(location.search);
-if(ENV_SECTORS.some(x=>x.id===params.get("sector")&&x.indicators.length))activeSector=params.get("sector");
+if(ENV_SECTORS.some(x=>x.id===resolveSector(params.get("sector"))&&x.id!=="overview"))activeSector=resolveSector(params.get("sector"));
 if(indicators.has(params.get("indicator")))
-  activeSector=sectorOf(params.get("indicator"))?.id??activeSector;
+  activeSector=indicators.has(params.get("indicator"))?sectorOfIndicator(indicators.get(params.get("indicator"))):activeSector;
 if(["quantile","equal","jenks","stddev","diverging"].includes(params.get("class"))){
   classification=params.get("class");$("classification").value=classification;}
 colourblind=params.get("cb")==="1";$("cb").checked=colourblind;
 fixedBreaks=params.get("fixed")!=="0";$("fixedbreaks").checked=fixedBreaks;
 fillControls();
 if(indicators.has(params.get("indicator")))$("indicator").value=params.get("indicator");
-else $("indicator").value=sectorIndicators()[0]??"pm25_exposure_population_weighted";
+else $("indicator").value=activeSector==="environment"?"pm25_exposure_population_weighted":(sectorCatalogue()[0]??"pm25_exposure_population_weighted");
 if(districts.has(params.get("soato")))selectedDistrict=params.get("soato");
 $("district").value=selectedDistrict;
 fillYears(indicator(),params.get("year"));
