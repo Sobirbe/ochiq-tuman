@@ -26,7 +26,7 @@ section{background:#fff;border:1px solid #dce3ea;border-radius:12px;padding:18px
 #map{height:560px;border-radius:8px;z-index:0}
 .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
-.sw{width:16px;height:16px;border:1px solid #8aa0b2;display:inline-block}
+.sw{width:16px;height:16px;border:1px solid #8aa0b2;display:inline-block}.sw.nodata{background:repeating-linear-gradient(45deg,#71808f 0 2px,#aeb9c4 2px 6px)}.smalllegend i.nodata{flex:0 0 22px;background:repeating-linear-gradient(45deg,#71808f 0 2px,#aeb9c4 2px 6px)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;text-align:center}
 .stat{background:#f0f4f8;border-radius:8px;padding:10px}
 .stat strong{display:block;font-size:19px;margin-top:4px}
@@ -247,7 +247,7 @@ function loadPanel(){
         if(raw!=null&&raw.trim()!=="")ind.values[code][yi2]=+raw;
       }
     }
-    panelLoaded=true;render();renderSmallMultiples();
+    panelLoaded=true;if(!yearTouched&&!new URLSearchParams(location.search).get("year"))fillYears(indicator());render();renderSmallMultiples();
   }).catch(()=>{$("status").textContent=t("Statistical data unavailable.");});
   return panelPromise;
 }
@@ -324,8 +324,56 @@ function breaksFor(ind,sorted,useFixed=false){
   }
   return[0.2,0.4,0.6,0.8].map(q=>quantile(vals,q));
 }
+
+/* No-data presentation: grey hatch, never white/zero. Default view is the
+   latest available condition (coverage-aware), history stays selectable. */
+const NODATA_FILL="#aeb9c4";
+const NODATA_PATTERN='<defs><pattern id="nodata-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#aeb9c4"/><rect width="2.4" height="7" fill="#71808f"/></pattern></defs>';
+const FORMATION_YEAR={"1710405": 2018, "1733406": 2018, "1735228": 2018, "1727265": 2018, "1727415": 2018, "1727424": 2018, "1712412": 2020, "1735209": 2020, "1722203": 2020, "1733221": 2021, "1726292": 2021, "1710240": 2023};
+function coverageByYear(ind){
+  return ind.years.map((_,i)=>Object.values(ind.values??{})
+    .filter(s=>Array.isArray(s)&&s[i]!=null).length);
+}
+function defaultYear(ind){
+  if(!ind.years.length)return null;
+  const cov=coverageByYear(ind),max=Math.max(...cov,0);
+  if(!max)return ind.years.at(-1); /* panel not loaded yet: years already trimmed */
+  for(let i=ind.years.length-1;i>=0;i--)
+    if(cov[i]>=0.9*max&&cov[i]>0)return ind.years[i];
+  return ind.years.at(-1);
+}
+function valueInYear(ind,code,year){
+  const s=ind.values?.[code];if(s==null)return null;
+  if(!Array.isArray(s))return s;
+  const i=year==null?s.length-1:ind.years.indexOf(year);
+  return i<0?null:s[i]??null;
+}
+function noDataReason(ind,group,year){
+  if(ind.spatial_support==="national_context")return t("National figure — no district value");
+  if(ind.spatial_support==="point_station")return t("No data published for this year");
+  if(group===combined&&ind.spatial_support==="district_measured")
+    return t("Namangan city and district share one map polygon; both values are in the ranking");
+  const formed=FORMATION_YEAR[group];
+  if(formed&&year&&year<formed)
+    return t("District not yet in the statistics in {year} (from {formed})")
+      .replace("{year}",year).replace("{formed}",formed);
+  if(ind.id==="summer_lst_population_weighted")
+    return t("Satellite coverage too thin to publish for this district");
+  if(ind.years.length&&year&&year<ind.years[0])
+    return t("Series starts in {year}").replace("{year}",ind.years[0]);
+  if(ind.years.length&&year&&year>ind.years.at(-1))
+    return t("Series ends in {year} — latest available").replace("{year}",ind.years.at(-1));
+  if(ind.spatial_support==="regional_context")
+    return t("Not published for this district in this year");
+  return t("Not published for this district in this year");
+}
+function ensureLeafletHatch(){
+  const svg=map?.getPanes().overlayPane.querySelector("svg");
+  if(!svg||svg.querySelector("#nodata-hatch"))return;
+  svg.insertAdjacentHTML("afterbegin",NODATA_PATTERN);
+}
 function colour(ind,value,br){
-  if(value==null)return "#d9dee3";
+  if(value==null)return NODATA_FILL;
   const pal=paletteFor(ind);
   let i=0;while(i<br.length&&value>br[i])i++;
   return pal[i];
@@ -341,6 +389,9 @@ function renderMap(ind,allRows){
   const br=breaksFor(ind,sorted,true);
   const byCode=new Map(allRows.map(r=>[r.code,r.value]));
   const selGroup=groupOf(selectedDistrict);
+  const yearNow=ind.years.length?+$("year").value:null;
+  let missingPolygons=0;const missingRegions=new Set();
+  ensureLeafletHatch();
   for(const [group,layer] of layers){
     let value=null,selected=group===selGroup;
     if(ind.spatial_support==="district_measured"){
@@ -352,15 +403,18 @@ function renderMap(ind,allRows){
       selected=group.slice(0,4)===selectedDistrict.slice(0,4);
     }
     const regional=ind.spatial_support==="regional_context";
+    const contextOnly=["national_context","point_station"].includes(ind.spatial_support);
+    if(value==null&&!contextOnly){missingPolygons++;if(regional)missingRegions.add(group.slice(0,4));}
     layer.setStyle({
-      color:selected?"#d97706":regional?colour(ind,value,br):"#5b7488",
+      color:selected?"#d97706":regional&&value!=null?colour(ind,value,br):"#5b7488",
       weight:selected?3:regional?0.4:0.7,
-      fillColor:colour(ind,value,br),
-      fillOpacity:value==null?0.35:(mapZoomed&&!selected?0.38:0.88),
-      dashArray:value==null?"4 3":null
+      fillColor:contextOnly?"#eef3f7":value==null?"url(#nodata-hatch)":colour(ind,value,br),
+      fillOpacity:contextOnly?0.25:value==null?0.92:(mapZoomed&&!selected?0.38:0.88),
+      dashArray:value==null&&!contextOnly?"4 3":null
     });
     const label=regional?regionName(group.slice(0,4)):districtName(group);
-    layer.bindTooltip(label+(value==null?" · "+t("No data"):" · "+fmt(value)+" "+ind.unit));
+    layer.bindTooltip(label+(value==null?" · "+t("No data")+" — "+noDataReason(ind,group,yearNow)
+      :" · "+fmt(value)+" "+ind.unit));
   }
   const pal=paletteFor(ind);
   const legend=$("legend");legend.replaceChildren();
@@ -374,17 +428,28 @@ function renderMap(ind,allRows){
         (lo==null?"≤ "+fmt(hi):hi==null?"> "+fmt(lo):fmt(lo)+"–"+fmt(hi))+" "+ind.unit));
       legend.append(span);
     }
-    const span=document.createElement("span");
-    const sw=document.createElement("i");sw.className="sw";sw.style.background="#d9dee3";
-    span.append(sw,document.createTextNode(t("No data")));
-    legend.append(span);
+    let missingCount=ind.spatial_support==="regional_context"?missingRegions.size:missingPolygons;
+    if(!layers.size&&smallFeatures&&!["national_context","point_station"].includes(ind.spatial_support)){
+      const byC=new Map(allRows.map(r=>[r.code,r.value]));const regs=new Set();let mp=0;
+      for(const f of smallFeatures){const g=f.properties.map_group;
+        const v=ind.spatial_support==="regional_context"?byC.get(g.slice(0,4))??null
+          :ind.spatial_support==="district_measured"&&g===combined?null:byC.get(g)??null;
+        if(v==null){mp++;regs.add(g.slice(0,4));}}
+      missingCount=ind.spatial_support==="regional_context"?regs.size:mp;
+    }
+    if(missingCount){
+      const span=document.createElement("span");
+      const sw=document.createElement("i");sw.className="sw nodata";
+      span.append(sw,document.createTextNode(t("No data")+" ("+fmt(missingCount,{maximumFractionDigits:0})+")"));
+      legend.append(span);
+    }
   }
   $("mapnote").textContent=
     ind.spatial_support==="regional_context"?t("Regional values on region areas — district borders inside a region carry no district value."):
     ind.spatial_support==="national_context"?t("National figure only — the map is not coloured by district."):
     ind.spatial_support==="point_station"?t("Current point value for the selected district below — no district choropleth."):
     ind.spatial_support==="district_measured"?t("Namangan city and Namangan district share one map polygon but have separate official values, so the polygon is shown as no data; both values are in the ranking."):
-    t("Namangan city + Namangan district is one combined group for this modelled indicator. Grey means missing, never zero.");
+    t("Namangan city + Namangan district is one combined group for this modelled indicator. Grey means missing, never zero.")+" "+t("Grey hatched areas have no published data — never zero.");
   renderInset(ind,allRows,br);
 }
 function renderDistribution(ind,allRows){
@@ -513,7 +578,7 @@ function renderMeta(ind){
   const badges=$("badges");badges.replaceChildren();
   for(const [text,cls] of [[t(SUPPORT_LABELS[ind.spatial_support]),""],
       [t({official:"Official",modelled:"Modelled",derived:"Derived",secondary:"Secondary",modelled_projection:"Projection — not observed"}[ind.quality_flag]??"Modelled"),ind.quality_flag],
-      [ind.unit,""],[ind.years.length?$("year").value:ind.period,""]]){
+      [ind.unit,""],[ind.years.length?($("year").value===String(defaultYear(ind))?t("Latest available year: {year}").replace("{year}",$("year").value):$("year").value):ind.period,""]]){
     const s=document.createElement("span");s.className="badge "+cls;s.textContent=text;badges.append(s);
   }
   const cov=ind.coverage??{};
@@ -615,7 +680,7 @@ function fillYears(ind,preferred){
   for(const y of ind.years){
     const o=document.createElement("option");o.value=y;o.textContent=y;sel.append(o);
   }
-  sel.value=ind.years.includes(+preferred)?preferred:ind.years.at(-1);
+  sel.value=ind.years.includes(+preferred)?preferred:defaultYear(ind);
 }
 function fillControls(){
   const indSel=$("indicator"),current=indSel.value;
@@ -651,7 +716,7 @@ $("resetmap").addEventListener("click",()=>{
   mapZoomed=false;render();
   if(map&&countryBounds)map.flyToBounds(countryBounds,{padding:[12,12],duration:0.8});
 });
-$("indicator").addEventListener("change",()=>{stopAnim();fillYears(indicator());render();renderSmallMultiples()});
+$("indicator").addEventListener("change",()=>{stopAnim();yearTouched=false;fillYears(indicator());render();renderSmallMultiples()});
 $("classification").addEventListener("change",()=>{classification=$("classification").value;render();renderSmallMultiples()});
 $("cb").addEventListener("change",()=>{colourblind=$("cb").checked;render();renderSmallMultiples()});
 $("fixedbreaks").addEventListener("change",()=>{fixedBreaks=$("fixedbreaks").checked;render()});
@@ -707,18 +772,21 @@ $("exportpng").addEventListener("click",()=>{
   const W=1400,H=920,paths=projectPaths(smallFeatures,40,110,W-80,H-300);
   let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'">';
   svg+='<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  svg+=NODATA_PATTERN;
   const label=ind.labels[langKey()]??ind.labels.en;
   const year=ind.years.length?$("year").value:ind.period;
   svg+='<text x="'+(W/2)+'" y="52" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#172b43">'+escHtml(label)+" · "+escHtml(year)+"</text>";
   svg+='<text x="'+(W/2)+'" y="86" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#42586c">'+escHtml(ind.unit+" · "+t(SUPPORT_LABELS[ind.spatial_support])+" · "+classification)+"</text>";
-  for(const p of paths)
-    svg+='<path d="'+p.d+'" fill="'+colour(ind,valFor(p.group),br)+'" stroke="#5b7488" stroke-width="0.7"/>';
+  let pngMissing=0;const pngMissingRegions=new Set();
+  for(const p of paths){const v=valFor(p.group);
+    if(v==null){pngMissing++;if(ind.spatial_support==="regional_context")pngMissingRegions.add(p.group.slice(0,4));}
+    svg+='<path d="'+p.d+'" fill="'+(v==null?"url(#nodata-hatch)":colour(ind,v,br))+'" stroke="#5b7488" stroke-width="0.7"/>';}
   const tash=smallFeatures.filter(f=>f.properties.map_group.startsWith("1726"));
   if(tash.length){
     const ip=projectPaths(tash,W-330,H-430,290,210);
     svg+='<rect x="'+(W-345)+'" y="'+(H-455)+'" width="320" height="265" fill="#ffffff" stroke="#aab8c5"/>';
-    for(const p of ip)
-      svg+='<path d="'+p.d+'" fill="'+colour(ind,valFor(p.group),br)+'" stroke="#5b7488" stroke-width="0.8"/>';
+    for(const p of ip){const v=valFor(p.group);
+      svg+='<path d="'+p.d+'" fill="'+(v==null?"url(#nodata-hatch)":colour(ind,v,br))+'" stroke="#5b7488" stroke-width="0.8"/>';}
     svg+='<text x="'+(W-185)+'" y="'+(H-205)+'" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#42586c">'+escHtml(t("Tashkent city"))+"</text>";
   }
   const edges=[null,...br,null];let lx=60;
@@ -728,8 +796,11 @@ $("exportpng").addEventListener("click",()=>{
     svg+='<text x="'+(lx+32)+'" y="'+(H-130)+'" font-family="sans-serif" font-size="17" fill="#172b43">'+escHtml(txt)+"</text>";
     lx+=46+txt.length*9.5;
   }
-  svg+='<rect x="60" y="'+(H-108)+'" width="26" height="26" fill="#d9dee3" stroke="#8aa0b2"/>';
-  svg+='<text x="92" y="'+(H-88)+'" font-family="sans-serif" font-size="17" fill="#172b43">'+escHtml(t("No data"))+"</text>";
+  const pngMissingCount=ind.spatial_support==="regional_context"?pngMissingRegions.size:pngMissing;
+  if(pngMissingCount){
+    svg+='<rect x="60" y="'+(H-108)+'" width="26" height="26" fill="url(#nodata-hatch)" stroke="#8aa0b2"/>';
+    svg+='<text x="92" y="'+(H-88)+'" font-family="sans-serif" font-size="17" fill="#172b43">'+escHtml(t("No data")+" ("+pngMissingCount+")")+"</text>";
+  }
   svg+='<text x="60" y="'+(H-48)+'" font-family="sans-serif" font-size="16" fill="#42586c">'+escHtml(t("Source")+": "+ind.source+" · "+(ind.source_urls??[]).join(" "))+"</text>";
   svg+='<text x="60" y="'+(H-20)+'" font-family="sans-serif" font-size="16" fill="#42586c">Ochiq Tuman · '+escHtml(t("Approximate research boundaries, not official administrative boundaries."))+" pdlpad/SOATO CC BY 4.0 · "+new Date().toISOString().slice(0,10)+"</text></svg>";
   const img=new Image();
@@ -762,16 +833,19 @@ function renderInset(ind,allRows,br){
   const valFor=group=>ind.spatial_support==="regional_context"?byCode.get("1726")??null
     :["district_measured","district_aggregated_grid"].includes(ind.spatial_support)?byCode.get(group)??null:null;
   const paths=projectPaths(tash,4,4,292,190);
-  let inner="";
-  for(const p of paths)
-    inner+='<path d="'+p.d+'" data-code="'+p.group+'" fill="'+colour(ind,valFor(p.group),br)+
+  const yearNow=ind.years.length?+$("year").value:null;
+  let inner=NODATA_PATTERN;
+  for(const p of paths){const v=valFor(p.group);
+    inner+='<path d="'+p.d+'" data-code="'+p.group+'" fill="'+(v==null?"url(#nodata-hatch)":colour(ind,v,br))+
       '" stroke="'+(p.group===selectedDistrict?"#d97706":"#5b7488")+
       '" stroke-width="'+(p.group===selectedDistrict?3:0.8)+'" style="cursor:pointer"><title>'+
-      escHtml(districtName(p.group))+"</title></path>";
+      escHtml(districtName(p.group)+(v==null?" · "+t("No data")+" — "+noDataReason(ind,p.group,yearNow)
+        :" · "+fmt(v)+" "+ind.unit))+"</title></path>";}
   box.innerHTML='<svg viewBox="0 0 300 198" role="img" aria-label="'+escHtml(t("Tashkent city"))+'">'+inner+"</svg><small>"+escHtml(t("Tashkent city"))+"</small>";
   box.querySelectorAll("path").forEach(el=>el.onclick=()=>selectDistrict(el.dataset.code));
 }
-$("year").addEventListener("change",render);
+let yearTouched=false;
+$("year").addEventListener("change",()=>{yearTouched=true;render()});
 $("district").addEventListener("change",()=>selectDistrict($("district").value));
 window.addEventListener("ot-language-change",()=>{
   const year=$("year").value;fillControls();fillYears(indicator(),year);render();renderSmallMultiples();
@@ -807,15 +881,11 @@ function buildSmallPaths(){
   });
   return smallPaths;
 }
-function latestValue(ind,code){
-  const series=ind.values[code];
-  if(series==null)return null;
-  return Array.isArray(series)?series.at(-1)??null:series;
-}
 function smallValue(ind,group){
-  if(ind.spatial_support==="regional_context")return latestValue(ind,group.slice(0,4));
+  const year=defaultYear(ind);
+  if(ind.spatial_support==="regional_context")return valueInYear(ind,group.slice(0,4),year);
   if(ind.spatial_support==="district_measured"&&group===combined)return null;
-  return latestValue(ind,group);
+  return valueInYear(ind,group,year);
 }
 function renderSmallMultiples(){
   const box=$("smallmultiples");if(!box)return;
@@ -828,7 +898,7 @@ function renderSmallMultiples(){
     btn.type="button";btn.className="smallmap"+(ind.id===current?" active":"");
     btn.dataset.indicator=ind.id;
     const label=ind.labels[langKey()]??ind.labels.en;
-    const when=ind.years.length?ind.years.at(-1):ind.period;
+    const when=ind.years.length?defaultYear(ind):ind.period;
     let vals=[];
     let svg='<svg viewBox="0 0 300 190" role="img" aria-label="'+escHtml(label)+'"></svg>';
     if(paths){
@@ -844,14 +914,18 @@ function renderSmallMultiples(){
         const c=colour(ind,smallValue(ind,p.group),br);
         buckets.set(c,(buckets.get(c)??"")+p.d);
       }
-      let inner="";
+      let inner=NODATA_PATTERN;
       for(const[c,d]of buckets)
-        inner+='<path d="'+d+'" fill="'+c+'" stroke="'+
-          (ind.spatial_support==="regional_context"?c:"#5b7488")+'" stroke-width="0.4"/>';
+        inner+='<path d="'+d+'" fill="'+(c===NODATA_FILL?"url(#nodata-hatch)":c)+'" stroke="'+
+          (ind.spatial_support==="regional_context"&&c!==NODATA_FILL?c:"#5b7488")+'" stroke-width="0.4"/>';
       svg='<svg viewBox="0 0 300 190" role="img" aria-label="'+escHtml(label)+'">'+inner+"</svg>";
     }
-    const legend='<span class="smalllegend">'+paletteFor(ind).map(c=>'<i style="background:'+c+'"></i>').join("")+"</span>"+
-      "<small>"+(vals.length?escHtml(fmt(vals[0])+" – "+fmt(vals.at(-1))+" "+ind.unit):escHtml(t("No data")))+"</small>";
+    const seenCount=paths?new Set(paths.map(p=>ind.spatial_support==="regional_context"?p.group.slice(0,4):p.group)).size:0;
+    const missingSmall=Math.max(0,seenCount-vals.length);
+    const legend='<span class="smalllegend">'+paletteFor(ind).map(c=>'<i style="background:'+c+'"></i>').join("")+
+      (missingSmall?'<i class="nodata"></i>':"")+"</span>"+
+      "<small>"+(vals.length?escHtml(fmt(vals[0])+" – "+fmt(vals.at(-1))+" "+ind.unit):escHtml(t("No data")))+
+      (missingSmall?" · "+escHtml(t("No data")+" ("+missingSmall+")"):"")+"</small>";
     btn.innerHTML="<strong>"+escHtml(label)+"</strong>"+svg+legend+
       "<small>"+escHtml(t(SUPPORT_LABELS[ind.spatial_support]))+" · "+
       escHtml(when)+" · "+escHtml(ind.unit)+"</small>";
