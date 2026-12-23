@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ochiq Tuman sitemap. Deploys only after the Phase 15.0 workflow
+     copy-line addition (docs/RELEASE_CHECKLIST.md). District profiles are
+     query-string deep links (?soato=) on index.html and are not listed
+     individually. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://sobirbe.github.io/ochiq-tuman/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sobirbe.github.io/ochiq-tuman/map.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sobirbe.github.io/ochiq-tuman/history.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
