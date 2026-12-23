@@ -1,0 +1,919 @@
+{
+ "api": {
+  "kind": "static files (no server API)",
+  "patterns": [
+   "https://sobirbe.github.io/ochiq-tuman/data/<file> — every deployed catalogue file",
+   "https://sobirbe.github.io/ochiq-tuman/?soato=<SOATO>&lang=<uz|cy|en|ru|kaa> — district profile deep link",
+   "https://sobirbe.github.io/ochiq-tuman/map.html?indicator=<id>&soato=<SOATO>&year=<YYYY>&lang=<lang> — thematic map deep link",
+   "https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/<file> — repository copy (all catalogue files, incl. pending-deploy)"
+  ]
+ },
+ "changelog_summary": [
+  "7.0-7.3 environmental programme (PM2.5 2015-2024, official amenities, satellite layers, dashboard)",
+  "8.0-8.3 historical context from 1991, administrative history, economic and social indicators (registry 92)",
+  "9.0-9.1 public finance and Open Budget context, honest-geography (registry 108)",
+  "10.0-10.3 projections, inequality, benchmarking, composite index (registry 128)",
+  "11.0-11.1 thematic maps (114 indicators) and Ochiq Mahalla integration (registry 129)",
+  "12.0 research data centre: catalogue, codebook, Excel workbook, manifest with checksums",
+  "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)"
+ ],
+ "citation": "Ochiq Tuman (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; pdlpad/SOATO for research boundaries).",
+ "datasets": [
+  {
+   "dataset_id": "panel",
+   "description_en": "One row per district-year: 54 SIAT district indicators, 2010-2026. Missing stays missing, never zero.",
+   "documentation": "docs/DATA_POLICY.md",
+   "files": [
+    {
+     "bytes": 943673,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/SIAT_panel.csv",
+     "rows": 3502,
+     "sha256": "10467843866620a3648b022c7d77c10afaac7c0f4fb762510fd7087a214992b1",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_measured",
+   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "names": {
+    "cy": "Туман панели (асосий жадвал)",
+    "en": "District panel (main table)",
+    "kaa": "Rayon paneli (tiykarǵı keste)",
+    "ru": "Районная панель (основная таблица)",
+    "uz": "Tuman paneli (asosiy jadval)"
+   },
+   "rows": 3502,
+   "source": "SIAT — National Statistics Agency",
+   "years": [
+    2010,
+    2026
+   ]
+  },
+  {
+   "dataset_id": "dictionary",
+   "description_en": "Panel column definitions and SIAT dataset codes.",
+   "documentation": "docs/DATA_POLICY.md",
+   "files": [
+    {
+     "bytes": 5863,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/SIAT_dictionary.csv",
+     "rows": 54,
+     "sha256": "342769970e64408712cf18f1f65698c7951c4525ea946199daaf8a5ca971f80a",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_measured",
+   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "names": {
+    "cy": "Панель луғати",
+    "en": "Panel dictionary",
+    "kaa": "Panel sózligi",
+    "ru": "Словарь панели",
+    "uz": "Panel lug‘ati"
+   },
+   "rows": 54,
+   "source": "SIAT",
+   "years": null
+  },
+  {
+   "dataset_id": "codebook",
+   "description_en": "All 129 registry indicators: labels and drafted formal definitions in five languages (Phase 13.1, native review pending), unit, polarity, spatial support, quality flag, calculation, coverage, source.",
+   "documentation": "docs/ROADMAP.md",
+   "files": [
+    {
+     "bytes": 616222,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/codebook.csv",
+     "rows": 129,
+     "sha256": "7f77036987190c7d44101611cfa4ddc4498cb9f3472b35857b890cc1d9328639",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 689069,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/codebook.json",
+     "sha256": "f43c93952b020befdb515dba114326156d5265c476b2674a624d33ae94662572",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 696402,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/indicator_registry.json",
+     "sha256": "f154026152615e52e5b4d500d05b840c034deb2673900940b01689749a4dcdf0",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "mixed — see spatial_support per indicator",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Кўрсаткичлар кодекси",
+    "en": "Indicator codebook",
+    "kaa": "Kórsetkishler kodeksi",
+    "ru": "Кодекс показателей",
+    "uz": "Ko‘rsatkichlar kodeksi"
+   },
+   "rows": 129,
+   "source": "Ochiq Tuman registry",
+   "years": null
+  },
+  {
+   "dataset_id": "district_names",
+   "description_en": "Official names for 206 districts in Uzbek Latin/Cyrillic, Russian, English; Karakalpak 0/206, left null, never invented.",
+   "documentation": "docs/GAPS.md",
+   "files": [
+    {
+     "bytes": 62923,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/district_names.json",
+     "sha256": "5281394069d68759a869a13b32df50e090d93a303227fe222f2acdb9a6a2558b",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_measured",
+   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "names": {
+    "cy": "Туман номлари",
+    "en": "District names",
+    "kaa": "Rayon atları",
+    "ru": "Названия районов",
+    "uz": "Tuman nomlari"
+   },
+   "rows": null,
+   "source": "SIAT classifier 307",
+   "years": null
+  },
+  {
+   "dataset_id": "admin_crosswalk",
+   "description_en": "20 formation/boundary/rename/merger events since 2010 with legal-act date, statistical-effect year and confidence; 14 flagged series breaks.",
+   "documentation": "docs/ADMIN_HISTORY.md",
+   "files": [
+    {
+     "bytes": 20445,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/admin_crosswalk.json",
+     "sha256": "83e93599e6980436ccebd44b9ff5526a85fb56efb15c49d2a5706e11e88cd11d",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_measured",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Маъмурий тарих",
+    "en": "Administrative history crosswalk",
+    "kaa": "Hákimshilik tariyxı",
+    "ru": "Административная история",
+    "uz": "Ma’muriy tarix"
+   },
+   "rows": null,
+   "source": "lex.uz / president.uz acts, SIAT notes, secondary reports (labelled)",
+   "years": null
+  },
+  {
+   "dataset_id": "historical_context",
+   "description_en": "National population, births, deaths from 1991 as published (sparse points, no interpolation). District data honestly stops at 2010.",
+   "documentation": "docs/HISTORICAL_INVENTORY.md",
+   "files": [
+    {
+     "bytes": 4413,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/historical_context.csv",
+     "rows": 45,
+     "sha256": "7ffd7d8a3200ca7f9b6f88500e4cdc3346718cb5b76baf08f82412cf0b930610",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 1701,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/historical_context.json",
+     "sha256": "dbf15a08a28f83e70e2b046c4fa18611060c57de18100e43c60097c5a5316b88",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "national_context",
+   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "names": {
+    "cy": "Тарихий миллий контекст (1991–)",
+    "en": "Historical national context (1991–)",
+    "kaa": "Tariyxıy milliy kontekst (1991–)",
+    "ru": "Исторический национальный контекст (1991–)",
+    "uz": "Tarixiy milliy kontekst (1991–)"
+   },
+   "rows": 45,
+   "source": "SIAT sections 4-5",
+   "years": [
+    1991,
+    2026
+   ]
+  },
+  {
+   "dataset_id": "economy_context",
+   "description_en": "Regional GRP volume/growth and agriculture output per capita/growth 2010-2025. District GRP is not published and is never substituted.",
+   "documentation": "docs/SIAT_ECON_INVENTORY.md",
+   "files": [
+    {
+     "bytes": 100383,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/economy_context.csv",
+     "rows": 880,
+     "sha256": "b47341726546893af82cdcf1af89e6bf2add2a48f4b01bedad71bc74b8a1e203",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 1802,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/economy_context.json",
+     "sha256": "b89559778944b2bd39015cb547a7e44ed6b640002fabceed7b76f7d5f79e5a50",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "regional_context",
+   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "names": {
+    "cy": "Иқтисодий ҳудудий контекст",
+    "en": "Economy regional context",
+    "kaa": "Ekonomikalıq aymaq kontekstı",
+    "ru": "Экономический региональный контекст",
+    "uz": "Iqtisodiy hududiy kontekst"
+   },
+   "rows": 880,
+   "source": "SIAT section 1",
+   "years": [
+    2010,
+    2025
+   ]
+  },
+  {
+   "dataset_id": "social_context",
+   "description_en": "12 regional series (preschool, schools, teachers, libraries, parks, pensions, poverty, income, crimes). Schools/teachers/preschool are regional-only in SIAT.",
+   "documentation": "docs/SIAT_SOCIAL_INVENTORY.md",
+   "files": [
+    {
+     "bytes": 261341,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/social_context.csv",
+     "rows": 2506,
+     "sha256": "8bfe324bf9d2eac47b388bfa5e06c43d30f799777d1d433d8be42420991b069f",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 5204,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/social_context.json",
+     "sha256": "067c9402825ddae77541312294e41272ec20fd5889e4e2c4d60e02eca29b7064",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "regional_context",
+   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "names": {
+    "cy": "Ижтимоий ҳудудий контекст",
+    "en": "Social regional context",
+    "kaa": "Sociallıq aymaq kontekstı",
+    "ru": "Социальный региональный контекст",
+    "uz": "Ijtimoiy hududiy kontekst"
+   },
+   "rows": 2506,
+   "source": "SIAT section 2",
+   "years": [
+    2000,
+    2025
+   ]
+  },
+  {
+   "dataset_id": "finance_context",
+   "description_en": "Regional local-budget execution 2018+2023 (sparse as published) and national education/health expenditure 2016-2025. No district budget series passes admission; execution kept distinct from plans.",
+   "documentation": "docs/PUBLIC_FINANCE_INVENTORY.md",
+   "files": [
+    {
+     "bytes": 28924,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/finance_context.csv",
+     "rows": 188,
+     "sha256": "1283f91b5587bdf73b4496ab38152d40d7120627e885c904d32c503868bab0ba",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 3860,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/finance_context.json",
+     "sha256": "a89ce12c87bef93bd3e1713983da5ea988946887c648f54fa5b8b389049c5e27",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "regional_context + national_context",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Молия контексти",
+    "en": "Public finance context",
+    "kaa": "Finans kontekstı",
+    "ru": "Контекст государственных финансов",
+    "uz": "Moliya konteksti"
+   },
+   "rows": 188,
+   "source": "Ministry of Economy and Finance (gov.uz/imv); SIAT 4774/4771",
+   "years": [
+    2016,
+    2025
+   ]
+  },
+  {
+   "dataset_id": "openbudget_context",
+   "description_en": "National participatory-budgeting season aggregates 2023-1..2025-2 and regional allocated funds 2026-1. Secondary compilation, flagged; allocated is not executed; votes by season unpublished.",
+   "documentation": "docs/OPEN_BUDGET_INVENTORY.md",
+   "files": [
+    {
+     "bytes": 12225,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/openbudget_context.csv",
+     "rows": 64,
+     "sha256": "701af66ff6158f2038a93461c2f7cd75e9aed8e5937aeaf4d097e11fa227906b",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 3115,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/openbudget_context.json",
+     "sha256": "2125be8e8c3fadcc6a5b60f932363a857a0c88d4c295739505cb9ff846018494",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "national_context + regional_context",
+   "licence": "CC BY 4.0 with attribution to the source named",
+   "names": {
+    "cy": "Очиқ бюджет контексти",
+    "en": "Open Budget context",
+    "kaa": "Ashıq byudjet kontekstı",
+    "ru": "Контекст открытого бюджета",
+    "uz": "Ochiq byudjet konteksti"
+   },
+   "rows": 64,
+   "source": "Murtozaeva 2026 (CC BY 4.0) compilation of openbudget.uz portal statistics",
+   "years": null
+  },
+  {
+   "dataset_id": "environment_official",
+   "description_en": "District housing amenities (sewage/gas/hot water/heating) plus regional emissions/protected areas/forest/waste and national water withdrawal, each at honest geography.",
+   "documentation": "docs/SIAT_ENV_INVENTORY.md",
+   "files": [
+    {
+     "bytes": 626330,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/environment_official.csv",
+     "rows": 10682,
+     "sha256": "8d2a9378b3700bcaf30cfe401b14a8a2e2a302fa9aba2e185186dfc30bd9494a",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 45328,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/environment_official.json",
+     "sha256": "d1ca843c7b13d9ce3c3c2ebab21a89505791c14f30974febd84ac39496712abd",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_measured + regional/national context",
+   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "names": {
+    "cy": "Расмий экологик статистика",
+    "en": "Official environmental statistics",
+    "kaa": "Rásmiy ekologiyalıq statistika",
+    "ru": "Официальная экологическая статистика",
+    "uz": "Rasmiy ekologik statistika"
+   },
+   "rows": 10682,
+   "source": "SIAT section 3",
+   "years": [
+    2010,
+    2025
+   ]
+  },
+  {
+   "dataset_id": "environment_satellite",
+   "description_en": "Vegetation cover/change, summer land-surface temperature (177/205 groups), built-up share, climatic water deficit; modelled, with spread and coverage.",
+   "documentation": "docs/ROADMAP.md",
+   "files": [
+    {
+     "bytes": 132883,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/environment_satellite.csv",
+     "rows": 1025,
+     "sha256": "f52af3e8075c53cd8a2927b20a0da8612b29ed8250a9d6e0d24f83ad0e485ece",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 17790,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/environment_satellite.json",
+     "sha256": "28708f8b4f772348bfc9b992445385e13b4dcd014c044eda30c4066749ed2aac",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_aggregated_grid (205 groups, Namangan combined)",
+   "licence": "CC BY 4.0 with attribution to the source named",
+   "names": {
+    "cy": "Сунъий йўлдош экологик кўрсаткичлари",
+    "en": "Satellite environmental indicators",
+    "kaa": "Jasalma joldas ekologiyalıq kórsetkishleri",
+    "ru": "Спутниковые экологические показатели",
+    "uz": "Sun’iy yo‘ldosh ekologik ko‘rsatkichlari"
+   },
+   "rows": 1025,
+   "source": "Sentinel-2 / Landsat / GHSL / TerraClimate via Ochiq Mahalla layers",
+   "years": null
+  },
+  {
+   "dataset_id": "pm25",
+   "description_en": "Population-weighted annual PM2.5 exposure, ACAG V6.GL.03 satellite-derived, modelled. Not comparable with current Open-Meteo/CAMS values; never spliced.",
+   "documentation": "docs/ROADMAP.md",
+   "files": [
+    {
+     "bytes": 105696,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/pm25_district_2015_2024.csv",
+     "rows": 2050,
+     "sha256": "47b6c5f76a2545ea2d01cf8f062505233b570575aea5185a5adbd486396a0c77",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 15363,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/pm25_district_2015_2024.json",
+     "sha256": "b3d86a24a720545ae07e4d3444583eb430c07aa0c28d319ec3ee4676094a9cd9",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_aggregated_grid (205 groups)",
+   "licence": "CC BY 4.0 with attribution to the source named",
+   "names": {
+    "cy": "PM2.5 таъсири 2015–2024",
+    "en": "PM2.5 exposure 2015-2024",
+    "kaa": "PM2.5 tásiri 2015–2024",
+    "ru": "Воздействие PM2.5 2015–2024",
+    "uz": "PM2.5 ta’siri 2015–2024"
+   },
+   "rows": 2050,
+   "source": "ACAG V6.GL.03 via Ochiq Mahalla; GHSL GHS-POP 2025 weights (modelled)",
+   "years": [
+    2015,
+    2024
+   ]
+  },
+  {
+   "dataset_id": "environment_dashboard",
+   "description_en": "Embedded copy of the 19 environmental indicators behind map.html sectors and small multiples.",
+   "documentation": "docs/THEMATIC_MAPS.md",
+   "files": [
+    {
+     "bytes": 134771,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/environment_dashboard.json",
+     "sha256": "56ab6d9bbead33e40c3f9bee9e6a73d5bb8c0fadbfc35cdce6cdffbf1abf6ad2",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "mixed — spatial support per indicator",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Экологик панель маълумотлари",
+    "en": "Environmental dashboard data",
+    "kaa": "Ekologiyalıq panel maǵlıwmatları",
+    "ru": "Данные экологического дашборда",
+    "uz": "Ekologik panel ma’lumotlari"
+   },
+   "rows": null,
+   "source": "See environment_official/satellite/pm25",
+   "years": null
+  },
+  {
+   "dataset_id": "thematic_maps",
+   "description_en": "114-indicator map catalogue: context series, composite, projection; panel series lazy-loaded from SIAT_panel.csv.",
+   "documentation": "docs/THEMATIC_MAPS.md",
+   "files": [
+    {
+     "bytes": 155475,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/thematic_maps.json",
+     "sha256": "61ad8cadb60551396013e97cc278d12d3fa6fe6c656efef3368e9b4265c2084a",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "mixed — spatial support per indicator",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Тематик хариталар каталоги",
+    "en": "Thematic maps catalogue",
+    "kaa": "Tematikalıq kartalar katalogı",
+    "ru": "Каталог тематических карт",
+    "uz": "Tematik xaritalar katalogi"
+   },
+   "rows": null,
+   "source": "See component datasets",
+   "years": null
+  },
+  {
+   "dataset_id": "projections",
+   "description_en": "Trend projection, base 2026, low/central/high. Projection — not observed; assumptions and backtest published.",
+   "documentation": "docs/PROJECTIONS.md",
+   "files": [
+    {
+     "bytes": 815218,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/population_projections.csv",
+     "rows": 5562,
+     "sha256": "72de09cfa377df9ed85d7df5f94825e7ec257de670b02bc66c7714a2900ca3f8",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 61069,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/population_projections.json",
+     "sha256": "56ac3f009ee7a644466321158f8329a2c7e7cb47c8e229a5dac1c0d876db259b",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "district_measured (modelled projection)",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Аҳоли прогнози 2027–2035",
+    "en": "Population projections 2027-2035",
+    "kaa": "Xalıq prognozı 2027–2035",
+    "ru": "Прогноз населения 2027–2035",
+    "uz": "Aholi prognozi 2027–2035"
+   },
+   "rows": 5562,
+   "source": "Derived from SIAT panel; UN WPP 2024 shown as context",
+   "years": [
+    2027,
+    2035
+   ]
+  },
+  {
+   "dataset_id": "inequality",
+   "description_en": "Gini/CV/Theil decomposition and convergence for 13 indicators by year, national and within-region. District inequality is not household inequality.",
+   "documentation": "docs/INEQUALITY.md",
+   "files": [
+    {
+     "bytes": 629289,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/inequality.csv",
+     "rows": 2805,
+     "sha256": "5b7ab4baacce36e3160176c8467c2a736b0efce7727c8ee914c07eaafed0a7ea",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 67255,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/inequality.json",
+     "sha256": "5cd1cd01e8858ff9cd732795781185448803ba65ef0f5934c5ee9acf6c24515a",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "derived from district_measured",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Туманлараро тенгсизлик",
+    "en": "Inter-district inequality",
+    "kaa": "Rayonlar ara teńsizlik",
+    "ru": "Межрайонное неравенство",
+    "uz": "Tumanlararo tengsizlik"
+   },
+   "rows": 2805,
+   "source": "Derived from published panel",
+   "years": [
+    2010,
+    2026
+   ]
+  },
+  {
+   "dataset_id": "benchmarking",
+   "description_en": "Rank, percentile, region/national averages, index and peer-group median for 54 panel indicators at latest observed year.",
+   "documentation": "docs/BENCHMARKING.md",
+   "files": [
+    {
+     "bytes": 1609785,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/benchmarking.csv",
+     "rows": 11101,
+     "sha256": "1a5a0a82d0916fd3eeaf918a37e2181afd5b99a28541106d79465554bc20dfe0",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 11104,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/benchmarking.json",
+     "sha256": "8ba0eaaf0382047318addccdd567369f5aa545e8c50565254cdf029b90fd16be",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "derived from district_measured",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Туман таққослаш кўрсаткичлари",
+    "en": "District benchmarking",
+    "kaa": "Rayon salıstırıw kórsetkishleri",
+    "ru": "Бенчмаркинг районов",
+    "uz": "Tuman taqqoslash ko‘rsatkichlari"
+   },
+   "rows": 11101,
+   "source": "Derived from published panel",
+   "years": [
+    2018,
+    2026
+   ]
+  },
+  {
+   "dataset_id": "composite",
+   "description_en": "18 components, 4 equal-weight domains (weights provisional pending Sobir's decision), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
+   "documentation": "docs/COMPOSITE.md",
+   "files": [
+    {
+     "bytes": 75381,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/composite.csv",
+     "rows": 206,
+     "sha256": "fbbe89675120b89e45b0c3410c4913a20b98da893d718526ed8b2c6f2cfe1391",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 178699,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/composite.json",
+     "sha256": "9e2c5d3cca1dcb61cb6b1fb90656dd2358762da2e4a98617c8c1cd7aa123c573",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "derived from district_measured + district_aggregated_grid",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Композит ривожланиш индекси",
+    "en": "Composite development index",
+    "kaa": "Kompozit rawajlanıw indeksi",
+    "ru": "Композитный индекс развития",
+    "uz": "Kompozit rivojlanish indeksi"
+   },
+   "rows": 206,
+   "source": "Derived from published district data",
+   "years": null
+  },
+  {
+   "dataset_id": "mahalla_index",
+   "description_en": "9,471 mahallas in 205 district groups with Ochiq Mahalla profile URLs and modelled PM2.5/vegetation ranges. Boundaries predate 2025 mergers, not cadastral.",
+   "documentation": "docs/MAHALLA_INTEGRATION.md",
+   "files": [
+    {
+     "bytes": 802841,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/mahalla_index.csv",
+     "rows": 9471,
+     "sha256": "8b30d92cfeb5f58db8667467398db5852d9ec65d509e53165db43820ad93c9d4",
+     "updated": "2026-12-22"
+    },
+    {
+     "bytes": 244345,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/mahalla_index.json",
+     "sha256": "55329d8aabbd6fa7cea983a69069a86cdd74840412ab33874b4d5e066d8e5aa6",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "point/profile index (205 groups, Namangan combined)",
+   "licence": "CC BY 4.0 with attribution to the source named",
+   "names": {
+    "cy": "Маҳаллалар индекси",
+    "en": "Mahalla index",
+    "kaa": "Máhálleler indeksi",
+    "ru": "Индекс махаллей",
+    "uz": "Mahallalar indeksi"
+   },
+   "rows": 9471,
+   "source": "Ochiq Mahalla boundary dataset",
+   "years": null
+  },
+  {
+   "dataset_id": "boundaries",
+   "description_en": "205 research boundary groups generated in CI from mahalla contours, simplified. Candidate, not official administrative boundaries; licence review noted in docs.",
+   "documentation": "README.md",
+   "files": [
+    {
+     "bytes": null,
+     "deployed_as_file": true,
+     "format": "geojson",
+     "generated_in_ci": true,
+     "note": "Generated in CI and deployed as data/district_maps.geojson / district_area.json; not in the repository, so no local checksum.",
+     "path": "data/district_maps.geojson",
+     "sha256": null,
+     "updated": null
+    }
+   ],
+   "geography": "district_aggregated_grid geometry (205 groups)",
+   "licence": "CC BY 4.0 with attribution to the source named",
+   "names": {
+    "cy": "Туман чегаралари (GeoJSON)",
+    "en": "District boundaries (GeoJSON)",
+    "kaa": "Rayon shegaraları (GeoJSON)",
+    "ru": "Границы районов (GeoJSON)",
+    "uz": "Tuman chegaralari (GeoJSON)"
+   },
+   "rows": null,
+   "source": "pdlpad/SOATO mahalla contours merged by district (revision pinned in scripts/build_boundaries.py)",
+   "years": null
+  },
+  {
+   "dataset_id": "district_area",
+   "description_en": "District area derived from the research boundaries, generated in CI.",
+   "documentation": "README.md",
+   "files": [
+    {
+     "bytes": null,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": true,
+     "note": "Generated in CI and deployed as data/district_maps.geojson / district_area.json; not in the repository, so no local checksum.",
+     "path": "data/district_area.json",
+     "sha256": null,
+     "updated": null
+    }
+   ],
+   "geography": "derived from research boundaries",
+   "licence": "CC BY 4.0 with attribution to the source named",
+   "names": {
+    "cy": "Туман майдони",
+    "en": "District area",
+    "kaa": "Rayon maydanı",
+    "ru": "Площадь районов",
+    "uz": "Tuman maydoni"
+   },
+   "rows": null,
+   "source": "Derived from pdlpad/SOATO contours",
+   "years": null
+  },
+  {
+   "dataset_id": "workbook",
+   "description_en": "Panel, dictionary, codebook and context tables as Excel sheets with a README sheet (citation, licences, honest-geography rules).",
+   "documentation": "docs/DATA_CENTRE.md",
+   "files": [
+    {
+     "bytes": 1283465,
+     "deployed_as_file": false,
+     "format": "xlsx",
+     "generated_in_ci": false,
+     "path": "data/ochiq_tuman.xlsx",
+     "sha256": "bc180bfdde0bd85c3e06dd741334b15551d273b8a9ab1dc85c9b8f60a6358d5c",
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "mixed — see sheets",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Excel иш китоби",
+    "en": "Excel workbook",
+    "kaa": "Excel jumıs kitabı",
+    "ru": "Книга Excel",
+    "uz": "Excel ish kitobi"
+   },
+   "rows": null,
+   "source": "See component datasets",
+   "years": null
+  },
+  {
+   "dataset_id": "manifest",
+   "description_en": "This catalogue as machine-readable JSON: files, sizes, sha256 checksums, row counts, licences, citation and static-file API patterns.",
+   "documentation": "docs/DATA_CENTRE.md",
+   "files": [
+    {
+     "bytes": 32479,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/data_manifest.json",
+     "sha256": null,
+     "updated": "2026-12-22"
+    }
+   ],
+   "geography": "metadata",
+   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "names": {
+    "cy": "Маълумотлар манифести",
+    "en": "Data manifest",
+    "kaa": "Maǵlıwmatlar manifesti",
+    "ru": "Манифест данных",
+    "uz": "Ma’lumotlar manifesti"
+   },
+   "rows": null,
+   "source": "Ochiq Tuman",
+   "years": null
+  }
+ ],
+ "district_universe": 206,
+ "excluded": [
+  {
+   "path": "data/SIAT_long.csv",
+   "reason": "Internal long-format working file (6.1 MB), not a published table; publish only explicitly approved tables (docs/DATA_POLICY.md)."
+  }
+ ],
+ "generated": "2026-12-23",
+ "indicators": 129,
+ "phase": "12.0",
+ "repository": "https://github.com/Sobirbe/ochiq-tuman",
+ "schema_version": 1,
+ "site": "https://sobirbe.github.io/ochiq-tuman/",
+ "title": "Ochiq Tuman research data centre manifest",
+ "workbook_generated": true,
+ "workflow_note": "Files with deployed_as_file=false exist in the repository and work via embedded copies / raw GitHub links, but 404 under /data/ until Sobir adds them to the Pages workflow copy line (Muse cannot edit workflow files). See docs/DATA_CENTRE.md for the paste-ready line.",
+ "workflow_pending_cp": [
+  "data/economy_context.csv",
+  "data/economy_context.json",
+  "data/social_context.csv",
+  "data/social_context.json",
+  "data/finance_context.csv",
+  "data/finance_context.json",
+  "data/openbudget_context.csv",
+  "data/openbudget_context.json",
+  "data/population_projections.csv",
+  "data/population_projections.json",
+  "data/inequality.csv",
+  "data/inequality.json",
+  "data/benchmarking.csv",
+  "data/benchmarking.json",
+  "data/composite.csv",
+  "data/composite.json",
+  "data/thematic_maps.json",
+  "data/mahalla_index.json",
+  "data/mahalla_index.csv",
+  "data/codebook.csv",
+  "data/codebook.json",
+  "data/data_manifest.json",
+  "data/ochiq_tuman.xlsx"
+ ]
+}

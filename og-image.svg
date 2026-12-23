@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#15344e"/>
+  <rect y="560" width="1200" height="70" fill="#287a86"/>
+  <text x="80" y="215" font-family="system-ui, 'Noto Sans', sans-serif" font-size="92" font-weight="700" letter-spacing="4" fill="#ffffff">OCHIQ TUMAN</text>
+  <text x="82" y="300" font-family="system-ui, 'Noto Sans', sans-serif" font-size="44" fill="#bfe0f2">Open District Data for Uzbekistan</text>
+  <text x="82" y="395" font-family="system-ui, 'Noto Sans', sans-serif" font-size="36" fill="#ffffff">206 districts · 129 indicators · five languages</text>
+  <text x="82" y="455" font-family="system-ui, 'Noto Sans', sans-serif" font-size="32" fill="#dbe6ee">Every publicly available district indicator, with its source</text>
+  <text x="82" y="608" font-family="system-ui, 'Noto Sans', sans-serif" font-size="30" fill="#ffffff">sobirbe.github.io/ochiq-tuman</text>
+</svg>

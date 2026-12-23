@@ -357,6 +357,16 @@ def main():
                                      for i in reg["indicators"]]
             else:
                 reg["indicators"].append(entry)
+    # Phase 14.0 QA: never wipe Phase 13.1 definitions on regeneration.
+    _old_path = reg_path
+    if _old_path.exists():
+        _old = {i["indicator_id"]: i for i in
+                json.loads(_old_path.read_text(encoding="utf-8"))["indicators"]}
+        for _ind in reg["indicators"]:
+            _prev = _old.get(_ind["indicator_id"])
+            if _prev and _prev.get("definition") and not _ind.get("definition"):
+                _ind["definition"] = _prev["definition"]
+                _ind["definition_status"] = _prev["definition_status"]
     reg_path.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # --- inventory document ---

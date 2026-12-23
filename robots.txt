@@ -1,0 +1,8 @@
+# Ochiq Tuman — Open District Data for Uzbekistan
+# Deploys only after the Phase 15.0 workflow copy-line addition
+# (docs/RELEASE_CHECKLIST.md). Published data files under /data/ are
+# intended for reuse with attribution; see README.md and docs/DATA_POLICY.md.
+User-agent: *
+Allow: /
+
+Sitemap: https://sobirbe.github.io/ochiq-tuman/sitemap.xml

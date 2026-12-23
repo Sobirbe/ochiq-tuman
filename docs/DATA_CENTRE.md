@@ -1,0 +1,68 @@
+# Research data centre (Phase 12.0)
+
+Implemented locally 2026-12-23, stacked on 11.1, not merged/live.
+
+The data centre is a section at the foot of `index.html` (top-row
+"Research data centre" link, `#datacentre`), not a new page: a new HTML
+page would not deploy until the Pages workflow copies it, and the cleaner
+sector layout stays untouched. The catalogue lazy-loads
+`data/data_manifest.json` (falling back to the raw GitHub copy while the
+file is pending deploy), with search and format filter in five languages.
+
+## What is published
+
+- **Catalogue**: 24 datasets in `data/data_manifest.json` — names in five
+  languages, description, geography/spatial support, years, row counts,
+  every file with format, size, SHA-256 checksum (except the manifest
+  itself), updated date, source, licence/attribution and documentation
+  link. Download links are relative `data/…` paths for deployed files and
+  raw-GitHub links, marked "pending deploy", for the rest.
+- **Codebook**: `data/codebook.csv` / `data/codebook.json` for all 129
+  registry indicators — five-language labels, unit, polarity, spatial
+  support, quality flag, calculation, coverage, source URLs, licence.
+  Formal definitions were **drafted in five languages in Phase 13.1**
+  (`definition_uz/cy/en/ru/kaa`, from registry fields only) and are flagged
+  native-review-pending; source methodological definitions for official
+  series are not yet reproduced and none are invented.
+- **Excel**: `data/ochiq_tuman.xlsx` (openpyxl; README, codebook, panel,
+  dictionary, economy/social/finance/openbudget/historical context,
+  composite sheets). Regeneration is byte-identical (fixed zip timestamps
+  and document dates).
+- **GeoJSON boundaries**: `data/district_maps.geojson` is generated in CI
+  from pdlpad/SOATO mahalla contours (CC BY 4.0, revision pinned in
+  `scripts/build_boundaries.py`), simplified, 205 research groups.
+  Candidate boundaries, **not official administrative boundaries**; not in
+  the repository, so the manifest carries no local checksum for it (same
+  for `data/district_area.json`).
+- **Citation**: in the manifest and on the page — cite Ochiq Tuman plus
+  the underlying source named in the codebook for every indicator used.
+- **Static-file API**: no server API. Deployed files live at
+  `/data/<file>`; district profiles deep-link as
+  `?soato=<SOATO>&lang=<uz|cy|en|ru|kaa>`; maps as
+  `map.html?indicator=<id>&soato=<SOATO>&year=<YYYY>&lang=<lang>`; every
+  catalogue file is also at
+  `https://raw.githubusercontent.com/Sobirbe/ochiq-tuman/main/data/<file>`.
+- **Excluded**: `data/SIAT_long.csv` (6.1 MB internal working file) is
+  not a published table — publish only explicitly approved tables
+  (`docs/DATA_POLICY.md`).
+
+Regenerate with `python3 scripts/build_data_centre.py` (idempotent;
+verified byte-identical across runs). `scripts/check_site.py` verifies
+manifest checksums/row counts/sizes against the files, codebook =
+registry, workbook sheets, and the pending-deploy list.
+
+## Workflow copy line — full accumulated list (Sobir)
+
+Muse cannot edit workflow files. Files below exist in the repository and
+work via embedded copies or raw links, but 404 under `/data/` until added
+to the "Stage public files" step of `.github/workflows/pages.yml`.
+Paste-ready line (add alongside the existing `cp` lines, do not replace
+them):
+
+```bash
+cp data/economy_context.csv data/economy_context.json data/social_context.csv data/social_context.json data/finance_context.csv data/finance_context.json data/openbudget_context.csv data/openbudget_context.json data/population_projections.csv data/population_projections.json data/inequality.csv data/inequality.json data/benchmarking.csv data/benchmarking.json data/composite.csv data/composite.json data/thematic_maps.json data/mahalla_index.json data/mahalla_index.csv data/codebook.csv data/codebook.json data/data_manifest.json data/ochiq_tuman.xlsx _site/data/
+```
+
+That is 23 files accumulated over Phases 8.2–12.0. Once deployed, the
+catalogue's pending-deploy marks can be cleared by updating `DEPLOYED`
+in `scripts/build_data_centre.py` and regenerating.

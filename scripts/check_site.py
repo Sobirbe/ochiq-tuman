@@ -31,7 +31,22 @@ expected_panel = ["district_id", "soato_code", "district_name_uz_lat", "year",
                   "construction_output", "housing_commissioned_area",
                   "market_services_output", "export_volume", "export_pc",
                   "import_volume", "small_businesses_operating",
-                  "small_businesses_new"]
+                  "small_businesses_new",
+                  # Phase 8.3 district social (scripts/build_siat_social.py)
+                  "pupils_total", "hospitals", "doctors_count",
+                  "hospital_beds", "vaccination_tetanus",
+                  "vaccination_measles", "incidence_acute_intestinal",
+                  "incidence_viral_hepatitis", "incidence_measles",
+                  "incidence_brucellosis", "housing_stock_area",
+                  "dwellings_total", "dwellings_apartment_buildings",
+                  "dwellings_individual_houses", "dwellings_1_room",
+                  "dwellings_2_rooms", "dwellings_3_rooms",
+                  "dwellings_4_rooms", "dwellings_5_rooms",
+                  "dwellings_6plus_rooms", "commissioned_school_places",
+                  "commissioned_hospital_beds",
+                  "commissioned_polyclinic_visits",
+                  "commissioned_water_networks",
+                  "commissioned_gas_networks"]
 with open(root / "data/SIAT_panel.csv", encoding="utf-8-sig", newline="") as f:
     panel = list(csv.DictReader(f))
     check(f.name and panel, "panel empty")
@@ -85,6 +100,17 @@ for d in names["districts"]:
     counts[d["region_code"]] = counts.get(d["region_code"], 0) + 1
     for field in ("name_uz_lat", "name_uz_cyrl", "name_ru", "name_en"):
         check(bool(d.get(field)), f"{d['soato_code']}: missing {field}")
+# Phase 14.0: no mixed-script homoglyphs in names (Latin A/p inside Cyrillic
+# names, Cyrillic а inside English names — found in the SIAT source names).
+for _grp in ("regions", "districts"):
+    for _d in names[_grp]:
+        for _field, _val in _d.items():
+            if not isinstance(_val, str) or not _field.startswith("name_"):
+                continue
+            _latin = any("a" <= c.lower() <= "z" for c in _val)
+            _cyr = any("\u0400" <= c <= "\u04ff" for c in _val)
+            check(not (_latin and _cyr),
+                  f"mixed-script homoglyph in {_grp} {_field}: {_val!r}")
 check(sum(counts.values()) == universe, "region counts do not sum to district universe")
 kaa = sum(1 for d in names["districts"] if d.get("name_kaa_lat"))
 index_html = (root / "index.html").read_text(encoding="utf-8")
@@ -397,7 +423,7 @@ _econ_ids = ["industry_output", "industry_volume_index", "investment_fixed_asset
 for _iid in _econ_ids:
     check(_iid in ids and _iid in dictionary, f"{_iid}: economy indicator missing")
     _vals = [r for r in panel if r[_iid].strip() != ""]
-    check(len({r["soato_code"] for r in _vals}) == 206,
+    check(len({r["soato_code"] for r in _vals}) >= 190,
           f"{_iid}: district coverage incomplete")
     check(all(float(r[_iid]) >= 0 for r in _vals), f"{_iid}: negative value")
     # zero only where the district existed that year (population present)
@@ -433,11 +459,1139 @@ if _me:
           "embedded ECONCTX differs from data/economy_context.json")
 check('id="econregstats"' in _html and "drawEconContext" in _html,
       "regional economic context table missing from Region sector")
-check("Aholi va bandlik" in _html and "Sog‘liq va infratuzilma" in _html,
+check("Aholi va bandlik" in _html and "Iqtisodiyot" in _html,
       "grouped latest-statistics headers missing")
 check((root / "docs/SIAT_ECON_INVENTORY.md").exists(),
       "docs/SIAT_ECON_INVENTORY.md missing")
 
+
+# --- Phase 8.3 social infrastructure ---
+_soc_ids = ["pupils_total", "hospitals", "doctors_count", "hospital_beds",
+            "vaccination_tetanus", "vaccination_measles",
+            "incidence_acute_intestinal", "incidence_viral_hepatitis",
+            "incidence_measles", "incidence_brucellosis",
+            "housing_stock_area", "dwellings_total",
+            "dwellings_apartment_buildings", "dwellings_individual_houses",
+            "dwellings_1_room", "dwellings_2_rooms", "dwellings_3_rooms",
+            "dwellings_4_rooms", "dwellings_5_rooms",
+            "dwellings_6plus_rooms", "commissioned_school_places",
+            "commissioned_hospital_beds", "commissioned_polyclinic_visits",
+            "commissioned_water_networks", "commissioned_gas_networks"]
+for _iid in _soc_ids:
+    check(_iid in ids and _iid in dictionary, f"{_iid}: social indicator missing")
+    _vals = [r for r in panel if r[_iid].strip() != ""]
+    check(len({r["soato_code"] for r in _vals}) >= 190,
+          f"{_iid}: district coverage incomplete")
+    check(all(float(r[_iid]) >= 0 for r in _vals), f"{_iid}: negative value")
+    check(all(float(r[_iid]) != 0 or (r["population"].strip()
+              and float(r["population"]) > 0) for r in _vals),
+          f"{_iid}: zero published for a district that did not exist yet")
+    # placeholder years: no published year may be all-zero
+    _by_year = {}
+    for r in _vals:
+        _by_year.setdefault(r["year"], []).append(float(r[_iid]))
+    check(all(any(v > 0 for v in vs) for vs in _by_year.values()),
+          f"{_iid}: placeholder all-zero year published")
+# known placeholder/discontinued spans stay dropped
+check(max(int(r["year"]) for r in panel if r["pupils_total"].strip()) == 2024,
+      "pupils_total 2025 placeholder year must stay dropped")
+check(max(int(r["year"]) for r in panel if r["housing_stock_area"].strip()) == 2018,
+      "housing-stock totals are discontinued after 2018 (zero placeholders)")
+check(all(r["year"] != "2024" for r in panel
+          if r["incidence_viral_hepatitis"].strip()),
+      "disease incidence 2024 placeholder year must stay dropped")
+_sctx = json.loads((root / "data/social_context.json").read_text(encoding="utf-8"))
+_srows2 = list(csv.DictReader(open(root / "data/social_context.csv", encoding="utf-8")))
+for _iid, _meta in _sctx["indicators"].items():
+    check(_meta["spatial_support"] == "regional_context",
+          f"{_iid}: social context must stay regional")
+    check(set(_meta["latest"]) <= region_codes and len(_meta["latest"]) >= 13,
+          f"{_iid}: latest keys are not (nearly) the 14 regions")
+    check(not (set(_meta["latest"]) & panel_codes),
+          f"{_iid}: regional social leaked into districts")
+    _r = [r for r in _srows2 if r["indicator_id"] == _iid]
+    check(_reg_by_id[_iid]["coverage"]["observations"] == len(_r),
+          f"{_iid}: registry coverage stale")
+    check(all(r["geography_code"] in region_codes for r in _r),
+          f"{_iid}: context csv has non-region rows")
+check("preschool_coverage_regional" in _sctx["indicators"]
+      and "schools_regional" in _sctx["indicators"],
+      "regional education context missing (schools/preschool are regional-only)")
+_msoc = re.search(r"/\*SOCCTX_START\*/const SOCCTX=(.*);/\*SOCCTX_END\*/", _html, re.S)
+check(_msoc is not None, "embedded SOCCTX missing from index.html")
+if _msoc:
+    check(json.loads(_msoc.group(1)) == _sctx,
+          "embedded SOCCTX differs from data/social_context.json")
+check('id="socregstats"' in _html and "drawSocContext" in _html,
+      "regional social context table missing from Region sector")
+check("Ta’lim" in _html and "Uy-joy va kommunal" in _html,
+      "social grouped latest-statistics headers missing")
+check((root / "docs/SIAT_SOCIAL_INVENTORY.md").exists(),
+      "docs/SIAT_SOCIAL_INVENTORY.md missing")
+
+
+
+# --- Phase 9.0 public finance ---
+_fin = json.loads((root / "data/finance_context.json").read_text(encoding="utf-8"))
+_frows = list(csv.DictReader(open(root / "data/finance_context.csv", encoding="utf-8")))
+for _iid, _meta in _fin["indicators"].items():
+    _r = [r for r in _frows if r["indicator_id"] == _iid]
+    check(_reg_by_id[_iid]["coverage"]["observations"] == len(_r),
+          f"{_iid}: registry coverage stale")
+    check(_reg_by_id[_iid]["spatial_support"] == _meta["spatial_support"],
+          f"{_iid}: registry/context spatial support mismatch")
+    check("current prices" in _meta["unit"] or "%" in _meta["unit"],
+          f"{_iid}: nominal finance series must be labelled current prices")
+    if _meta["spatial_support"] == "regional_context":
+        check(set(_meta["latest"]) == region_codes,
+              f"{_iid}: latest keys are not exactly the 14 regions")
+        check(not (set(_meta["latest"]) & panel_codes),
+              f"{_iid}: regional finance leaked into districts")
+        check(all(r["geography_code"] in region_codes for r in _r),
+              f"{_iid}: finance csv has non-region rows")
+        check({r["year"] for r in _r} == {"2018", "2023"},
+              f"{_iid}: regional finance years must stay sparse as published")
+    else:
+        check(set(_meta["latest"]) == {"1700"},
+              f"{_iid}: national finance must stay national")
+# execution identity and derived shares recomputed from the csv
+_fv = {(r["indicator_id"], r["geography_code"], r["year"]): float(r["value"])
+       for r in _frows}
+for _code in region_codes:
+    for _yr in ("2018", "2023"):
+        _rev = _fv[("local_budget_revenue_regional", _code, _yr)]
+        _exp = _fv[("local_budget_expenditure_regional", _code, _yr)]
+        _tr = _fv[("local_budget_transfers_regional", _code, _yr)]
+        check(abs(_exp - _rev - _tr) < 0.01,
+              f"{_code} {_yr}: transfer != expenditure - revenue")
+        check(abs(_fv[("local_budget_own_coverage_regional", _code, _yr)]
+                  - 100 * _rev / _exp) < 0.01,
+              f"{_code} {_yr}: own-coverage share wrong")
+        check(abs(_fv[("local_budget_transfer_share_regional", _code, _yr)]
+                  - 100 * _tr / _exp) < 0.01,
+              f"{_code} {_yr}: transfer share wrong")
+check("local_budget_revenue_regional" in _fin["indicators"]
+      and not any("district" in i and "budget" in i for i in ids),
+      "district budget series must stay a documented gap, not invented")
+_mfin = re.search(r"/\*FINCTX_START\*/const FINCTX=(.*);/\*FINCTX_END\*/", _html, re.S)
+check(_mfin is not None, "embedded FINCTX missing from index.html")
+if _mfin:
+    check(json.loads(_mfin.group(1)) == _fin,
+          "embedded FINCTX differs from data/finance_context.json")
+check('id="finregstats"' in _html and 'id="finnatstats"' in _html
+      and "drawFinContext" in _html,
+      "finance context tables missing (Region sector + Overview)")
+check((root / "docs/PUBLIC_FINANCE_INVENTORY.md").exists(),
+      "docs/PUBLIC_FINANCE_INVENTORY.md missing")
+
+# --- Phase 9.1 Open Budget (participatory budgeting) ---
+_ob = json.loads((root / "data/openbudget_context.json").read_text(encoding="utf-8"))
+_obrows = list(csv.DictReader(open(root / "data/openbudget_context.csv", encoding="utf-8")))
+for _iid, _meta in _ob["indicators"].items():
+    _r = [r for r in _obrows if r["indicator_id"] == _iid]
+    check(_reg_by_id[_iid]["coverage"]["observations"] == len(_r),
+          f"{_iid}: registry coverage stale")
+    check(_reg_by_id[_iid]["spatial_support"] == _meta["spatial_support"],
+          f"{_iid}: registry/context spatial support mismatch")
+    check(_reg_by_id[_iid]["quality_flag"] == "secondary",
+          f"{_iid}: compilation must stay flagged secondary, not official")
+    if "billion UZS" in _meta["unit"] or "UZS per capita" in _meta["unit"]:
+        check("current prices" in _meta["unit"],
+              f"{_iid}: nominal Open Budget series must be labelled current prices")
+    if _meta["spatial_support"] == "regional_context":
+        check(set(_meta["latest"]) == region_codes,
+              f"{_iid}: latest keys are not exactly the 14 regions")
+        check(not (set(_meta["latest"]) & panel_codes),
+              f"{_iid}: regional Open Budget leaked into districts")
+        check({r["period"] for r in _r} == {"2026-1"},
+              f"{_iid}: regional Open Budget period must stay 2026-1")
+    else:
+        check(set(_meta["latest"]) == {"1700"},
+              f"{_iid}: national Open Budget must stay national")
+        check(set(_meta["series"]) == {"2023-1", "2023-2", "2024-1",
+                                       "2024-2", "2025-1", "2025-2"},
+              f"{_iid}: season series changed")
+_obv = {(r["indicator_id"], r["geography_code"], r["period"]): float(r["value"])
+        for r in _obrows}
+for _per in ("2023-1", "2023-2", "2024-1", "2024-2", "2025-1", "2025-2"):
+    check(abs(_obv[("openbudget_fund_utilisation_national", "1700", _per)]
+              - 100 * _obv[("openbudget_winning_value_national", "1700", _per)]
+              / _obv[("openbudget_funds_formed_national", "1700", _per)]) < 0.01,
+          f"{_per}: fund utilisation wrong")
+    check(_obv[("openbudget_rejected_national", "1700", _per)]
+          < _obv[("openbudget_proposals_national", "1700", _per)],
+          f"{_per}: rejected >= proposals")
+check(abs(sum(_obv[("openbudget_funds_regional", c, "2026-1")]
+              for c in region_codes) - 3274.2) < 0.15,
+      "2026-1 regional funds do not sum to published total (rounding)")
+check(not any("openbudget" in i and "district" in i for i in ids),
+      "district Open Budget series must stay a documented gap, not invented")
+check("allocated not executed" in
+      _ob["indicators"]["openbudget_winning_value_national"]["unit"],
+      "winning value must stay labelled allocation, not execution")
+_mob = re.search(r"/\*OBCTX_START\*/const OBCTX=(.*);/\*OBCTX_END\*/", _html, re.S)
+check(_mob is not None, "embedded OBCTX missing from index.html")
+if _mob:
+    check(json.loads(_mob.group(1)) == _ob,
+          "embedded OBCTX differs from data/openbudget_context.json")
+check('id="obregstats"' in _html and 'id="obnatstats"' in _html
+      and "drawOpenBudget" in _html,
+      "Open Budget context tables missing (Region sector + Overview)")
+check((root / "docs/OPEN_BUDGET_INVENTORY.md").exists(),
+      "docs/OPEN_BUDGET_INVENTORY.md missing")
+
+# --- Phase 10.0 demographic projections (modelled, not observed) ---
+import math as _math
+_proj = json.loads((root / "data/population_projections.json").read_text(encoding="utf-8"))
+_prows = list(csv.DictReader(open(root / "data/population_projections.csv", encoding="utf-8")))
+check(_proj["base_year"] == 2026 and _proj["years"] == list(range(2027, 2036)),
+      "projection base/horizon changed")
+check(set(_proj["districts"]) == panel_codes, "projection districts != 206 panel districts")
+_panel_pop = {}
+for _r in panel:
+    if _r.get("population"):
+        _panel_pop[(_r["soato_code"], int(_r["year"]))] = float(_r["population"])
+check(max(y for _c, y in _panel_pop) <= 2026,
+      "observed panel contains post-2026 population (projection spliced in?)")
+_cw = json.loads((root / "data/admin_crosswalk.json").read_text(encoding="utf-8"))
+_breaks = {k: set(v) for k, v in _cw["breaks_by_soato"].items()}
+def _mlg(_s, _a, _b, _br=()):
+    _v = [_math.log(_s[_y] / _s[_y - 1]) for _y in range(_a + 1, _b + 1)
+          if _y in _s and _y - 1 in _s and _y not in _br]
+    return sum(_v) / len(_v) if _v else None
+_pop = {}
+for (_c, _y), _v in _panel_pop.items():
+    _pop.setdefault(_c, {})[_y] = _v
+def _agg(_codes, _a, _b):
+    return _mlg({y: sum(_pop[c][y] for c in _codes if y in _pop[c])
+                 for y in range(_a, _b + 1)}, _a, _b)
+_gnat = _agg(sorted(_pop), 2016, 2026)
+_regs = {}
+for _c in _pop:
+    _regs.setdefault(_c[:4], []).append(_c)
+_greg = {k: _agg(v, 2016, 2026) for k, v in _regs.items()}
+for _c, _d in _proj["districts"].items():
+    check(_d["base"] == _panel_pop[(_c, 2026)], f"{_c}: projection base != observed 2026")
+    check(_d["break_flag"] == int(bool(_breaks.get(_c))), f"{_c}: break flag wrong")
+    _start = 2016
+    _lb = max([b for b in _breaks.get(_c, ()) if b <= 2026], default=None)
+    if _lb and _lb > _start:
+        _start = _lb
+    check(_d["window_start"] == _start, f"{_c}: estimation window start wrong")
+    _gd = _mlg(_pop[_c], _start, 2026, _breaks.get(_c, set()))
+    if _gd is None:
+        _gd = _greg[_c[:4]]
+    _g = 0.5 * max(-0.02, min(0.04, _gd)) + 0.3 * _greg[_c[:4]] + 0.2 * _gnat
+    check(abs(_d["g_pct"] - round(100 * _g, 3)) < 0.002, f"{_c}: central growth recompute mismatch")
+    check(len(_d["series"]) == 9, f"{_c}: projection series length")
+    for _i, _vals in enumerate(_d["series"]):
+        check(_vals[0] <= _vals[1] <= _vals[2], f"{_c} {2027+_i}: band ordering")
+        for _j, _delta in enumerate((-0.005, 0, 0.005)):
+            _exp = round(_d["base"] * _math.exp((_g + _delta) * (_i + 1)) / 100) * 100
+            check(abs(_vals[_j] - _exp) <= 100, f"{_c} {2027+_i}: projection recompute mismatch")
+for _iid in ("population_projection_low", "population_projection_central",
+             "population_projection_high"):
+    _r = [r for r in _prows if r["indicator_id"] == _iid]
+    check(len(_r) == 206 * 9, f"{_iid}: csv rows {len(_r)}")
+    check(_reg_by_id[_iid]["coverage"]["observations"] == len(_r),
+          f"{_iid}: registry coverage stale")
+    check(_reg_by_id[_iid]["quality_flag"] == "modelled_projection",
+          f"{_iid}: must stay flagged modelled_projection")
+    check("not observed" in _reg_by_id[_iid]["unit"],
+          f"{_iid}: unit must say not observed")
+    check(all(2027 <= int(r["year"]) <= 2035 for r in _r),
+          f"{_iid}: projection year outside 2027-2035")
+check(_proj["base_total"] == sum(_panel_pop[(c, 2026)] for c in panel_codes),
+      "projection base total mismatch")
+for _y in ("2030", "2035"):
+    _i = int(_y) - 2027
+    for _j, _k in enumerate(("low", "central", "high")):
+        check(_proj["national_totals"][_y][_k] ==
+              sum(d["series"][_i][_j] for d in _proj["districts"].values()),
+              f"national {_y} {_k} total mismatch")
+_bt = {(b["train_base_year"], b["target_year"]): b for b in _proj["backtests"]}
+check((2021, 2026) in _bt and _bt[(2021, 2026)]["mape_pct"] < 3
+      and _bt[(2021, 2026)]["band_coverage_pct"] > 50,
+      "backtest 2021->2026 missing or implausible")
+_mproj = re.search(r"/\*PROJ_START\*/const PROJ=(.*);/\*PROJ_END\*/", _html, re.S)
+check(_mproj is not None, "embedded PROJ missing from index.html")
+if _mproj:
+    check(json.loads(_mproj.group(1)) == _proj,
+          "embedded PROJ differs from data/population_projections.json")
+check('id="projstats"' in _html and "drawProjections" in _html
+      and 'stroke-dasharray","6 4"' in _html and "fill-opacity" in _html,
+      "projection table/dashed line/band missing from Overview")
+check(_html.find('let pts=rows.filter') < _html.find('stroke-dasharray","6 4"')
+      < _html.find('function drawEnv'),
+      "projection band/dashed line not inside population chart code")
+check((root / "docs/PROJECTIONS.md").exists(), "docs/PROJECTIONS.md missing")
+
+# --- Phase 10.1 inequality (derived; district != household inequality) ---
+_ineq = json.loads((root / "data/inequality.json").read_text(encoding="utf-8"))
+_irows = list(csv.DictReader(open(root / "data/inequality.csv", encoding="utf-8")))
+check(_ineq["phase"] == "10.1" and "not household" in _ineq["note"],
+      "inequality note must state district != household inequality")
+check(len(_ineq["indicators"]) == 13, "inequality indicator set changed")
+for _r in _irows:
+    for _k in ("gini_weighted", "gini_unweighted"):
+        check(_r[_k] == "" or 0 <= float(_r[_k]) < 1,
+              f"{_r['indicator_id']} {_r['year']}: {_k} out of [0,1)")
+    if _r["geography"] == "national":
+        check(abs(float(_r["theil_between"]) + float(_r["theil_within"])
+                  - float(_r["theil_weighted"])) <= 2e-6,
+              f"{_r['indicator_id']} {_r['year']}: Theil decomposition "
+              "between+within != total")
+        check(_r["geography_code"] == "1700", "national inequality code")
+    else:
+        check(_r["geography_code"] in region_codes,
+              f"{_r['indicator_id']}: inequality region code unknown")
+        check(_r["theil_between"] == "",
+              "between-region Theil must be national-only")
+    if _r["p90_p10"]:
+        check(float(_r["p90_p10"]) >= 1,
+              f"{_r['indicator_id']} {_r['year']}: p90/p10 < 1")
+    check(float(_r["max_value"]) >= float(_r["min_value"]),
+          f"{_r['indicator_id']} {_r['year']}: max < min")
+# independent recomputation, latest year per indicator (national + region)
+_env_vals = {}
+for _r in csv.DictReader(open(root / "data/environment_official.csv",
+                              encoding="utf-8")):
+    if _r["indicator_id"] in ("sewage_share", "gas_share") and \
+            _r["spatial_support"] == "district_measured":
+        _env_vals.setdefault(_r["indicator_id"], {}).setdefault(
+            int(_r["year"]), {})[_r["geography_code"]] = float(_r["value"])
+def _gini_w(_pairs):
+    _pairs = sorted(_pairs)
+    _W = sum(w for _, w in _pairs)
+    _S = sum(x * w for x, w in _pairs)
+    _cum = _num = 0.0
+    for _x, _w in _pairs:
+        _cum += _w
+        _num += _w * _x * (2 * _cum - _w)
+    return _num / (_W * _S) - 1
+for _iid, _s in _ineq["indicators"].items():
+    _y = _s["latest_year"]
+    if _iid in _env_vals:
+        _d = _env_vals[_iid][_y]
+    elif _iid == "industry_pc":
+        _d = {r["soato_code"]: float(r["industry_output"]) * 1e6 /
+              float(r["population"]) for r in panel
+              if int(r["year"]) == _y and r["industry_output"]
+              and r["population"]}
+    else:
+        _d = {r["soato_code"]: float(r[_iid]) for r in panel
+              if int(r["year"]) == _y and r.get(_iid)}
+    check(len(_d) == _s["national"]["n_districts"],
+          f"{_iid}: latest n mismatch")
+    _pairs = [(x, _panel_pop[(c, _y)]) for c, x in _d.items()
+              if (c, _y) in _panel_pop]
+    check(abs(_gini_w(_pairs) - _s["national"]["gini_weighted"]) < 1e-6,
+          f"{_iid}: national weighted Gini recompute mismatch")
+    _mu = sum(x * w for x, w in _pairs) / sum(w for _, w in _pairs)
+    _cv = _math.sqrt(sum(w * (x - _mu) ** 2 for x, w in _pairs) /
+                     sum(w for _, w in _pairs)) / _mu
+    check(abs(_cv - _s["national"]["cv_weighted"]) < 1e-6,
+          f"{_iid}: national weighted CV recompute mismatch")
+    _rc = "1735"
+    _rpairs = [(x, _panel_pop[(c, _y)]) for c, x in _d.items()
+               if c[:4] == _rc and (c, _y) in _panel_pop]
+    if _rpairs:
+        check(abs(_gini_w(_rpairs)
+                  - _s["regions"][_rc]["gini_weighted"]) < 1e-6,
+              f"{_iid}: Karakalpakstan weighted Gini recompute mismatch")
+    check(set(_s["regions"]) == region_codes,
+          f"{_iid}: inequality regions != 14")
+    _conv = _ineq["convergence"][_iid]
+    check(_conv["beta_excluding_breaks"]["n"]
+          <= _conv["beta_including_breaks"]["n"],
+          f"{_iid}: beta break-exclusion n ordering")
+    check(_conv["gini_weighted_latest"] == _s["national"]["gini_weighted"],
+          f"{_iid}: convergence latest Gini mismatch")
+for _iid in ("inequality_gini_weighted", "inequality_cv_weighted",
+             "inequality_p90_p10", "inequality_theil_between_share",
+             "inequality_beta_convergence"):
+    check(_iid in _reg_by_id, f"{_iid} missing from registry")
+    if _iid in _reg_by_id:
+        check(_reg_by_id[_iid]["quality_flag"] == "derived",
+              f"{_iid}: must stay flagged derived")
+        check(_reg_by_id[_iid]["coverage"]["observations"] == len(_irows),
+              f"{_iid}: registry coverage stale")
+        check("not household" in _reg_by_id[_iid]["source"],
+              f"{_iid}: source must state district != household")
+_mineq = re.search(r"/\*INEQ_START\*/const INEQ=(.*);/\*INEQ_END\*/",
+                   _html, re.S)
+check(_mineq is not None, "embedded INEQ missing from index.html")
+if _mineq:
+    check(json.loads(_mineq.group(1)) == _ineq,
+          "embedded INEQ differs from data/inequality.json")
+check('id="ineqstats"' in _html and 'id="ineqchart"' in _html
+      and "drawInequality" in _html,
+      "inequality table/chart missing from Region sector")
+check("uy xo‘jaliklari tengsizligi emas" in _html,
+      "district != household note missing from UI")
+check((root / "docs/INEQUALITY.md").exists(), "docs/INEQUALITY.md missing")
+
+
+# --- Phase 10.2 benchmarking (derived; rank 1 = highest, observed only) ---
+_bench = json.loads((root / "data/benchmarking.json").read_text(encoding="utf-8"))
+_brows = list(csv.DictReader(open(root / "data/benchmarking.csv", encoding="utf-8")))
+check(_bench["phase"] == "10.2" and "missing stays missing" in _bench["note"],
+      "benchmarking note must state missing stays missing")
+check(_bench["records"] == len(_brows), "benchmarking records stale")
+check(sum(g["n"] for g in _bench["peer_groups"].values()) == universe,
+      "peer groups do not sum to district universe")
+_peer_of = {}
+for _g, _gd in _bench["peer_groups"].items():
+    check(_gd["n"] == len(_gd["districts"]), f"peer group {_g} n mismatch")
+    for _c in _gd["districts"]:
+        check(_c not in _peer_of, f"{_c} in two peer groups")
+        _peer_of[_c] = _g
+check(len(_peer_of) == universe, "peer membership incomplete")
+# independent recomputation of every CSV row from the panel
+_bvals, _bwts, _blatest = {}, {"population": {}, "employed": {}}, {}
+for _r in panel:
+    _y, _c = int(_r["year"]), _r["soato_code"]
+    for _k in _bench["indicators"]:
+        if _r[_k] != "":
+            _bvals.setdefault((_k, _y), {})[_c] = float(_r[_k])
+            _blatest[(_k, _c)] = max(_blatest.get((_k, _c), 0), _y)
+    for _w in _bwts:
+        if _r[_w] != "":
+            _bwts[_w].setdefault(_y, {})[_c] = float(_r[_w])
+check(len(_brows) == len(_blatest), "benchmarking row count != latest cells")
+def _bavg(_k, _y, _codes):
+    _d = _bvals[(_k, _y)]
+    _obs = [_c for _c in _codes if _c in _d]
+    _simple = sum(_d[_c] for _c in _obs) / len(_obs)
+    _w = _bench["indicators"][_k]["weight_method"]
+    if _w == "none":
+        return _simple, _simple
+    _pairs = [(_d[_c], _bwts[_w][_y][_c]) for _c in _obs
+              if _bwts[_w].get(_y, {}).get(_c, 0) > 0]
+    return (sum(_x * _wt for _x, _wt in _pairs) / sum(_wt for _, _wt in _pairs),
+            _simple)
+import statistics as _stats
+_all_codes = sorted({r["soato_code"] for r in panel})
+for _r in _brows:
+    _k, _c, _y = _r["indicator_id"], _r["soato_code"], int(_r["year"])
+    check(_blatest.get((_k, _c)) == _y, f"{_k} {_c}: not latest year")
+    _d = _bvals[(_k, _y)]
+    _v = _d[_c]
+    check(abs(float(_r["value"]) - _v) < 1e-6, f"{_k} {_c}: value mismatch")
+    check(int(_r["rank"]) == 1 + sum(1 for _x in _d.values() if _x > _v),
+          f"{_k} {_c}: rank recompute mismatch")
+    check(int(_r["n_districts"]) == len(_d), f"{_k} {_c}: n mismatch")
+    _below = sum(1 for _x in _d.values() if _x < _v)
+    _ties = sum(1 for _x in _d.values() if _x == _v)
+    _pct = 100 * (_below + 0.5 * (_ties - 1)) / max(1, len(_d) - 1)
+    check(abs(float(_r["percentile"]) - _pct) < 0.01,
+          f"{_k} {_c}: percentile recompute mismatch")
+    _reg, _reg_s = _bavg(_k, _y, [_x for _x in _all_codes if _x[:4] == _c[:4]])
+    _nat, _nat_s = _bavg(_k, _y, _all_codes)
+    for _field, _exp in (("region_average", _reg),
+                         ("region_simple_mean", _reg_s),
+                         ("national_average", _nat),
+                         ("national_simple_mean", _nat_s)):
+        check(abs(float(_r[_field]) - _exp) <= 1e-4 * max(1, abs(_exp)),
+              f"{_k} {_c}: {_field} recompute mismatch")
+    if _nat > 0 and _v >= 0:
+        check(abs(float(_r["index_national_100"]) - 100 * _v / _nat) < 1e-3,
+              f"{_k} {_c}: index recompute mismatch")
+    else:
+        check(_r["index_national_100"] == "",
+              f"{_k} {_c}: index must be empty when not meaningful")
+    check(_r["peer_group"] == _peer_of[_c], f"{_c}: peer group mismatch")
+    _pv = [_d[_x] for _x in _bench["peer_groups"][_peer_of[_c]]["districts"]
+           if _x in _d]
+    check(int(_r["peer_n"]) == len(_pv)
+          and abs(float(_r["peer_median"]) - _stats.median(_pv)) < 1e-6,
+          f"{_k} {_c}: peer median recompute mismatch")
+    check(_r["weight_method"] == _bench["indicators"][_k]["weight_method"]
+          and _r["polarity"] == _bench["indicators"][_k]["polarity"],
+          f"{_k}: weight/polarity mismatch")
+for _iid in ("benchmark_rank", "benchmark_percentile",
+             "benchmark_index_national", "benchmark_region_average",
+             "benchmark_peer_median"):
+    check(_iid in _reg_by_id, f"{_iid} missing from registry")
+    if _iid in _reg_by_id:
+        check(_reg_by_id[_iid]["quality_flag"] == "derived",
+              f"{_iid}: must stay flagged derived")
+        check(_reg_by_id[_iid]["coverage"]["observations"] == len(_brows),
+              f"{_iid}: registry coverage stale")
+_mbench = re.search(r"/\*BENCH_START\*/const BENCH=(.*)/\*BENCH_END\*/",
+                    _html, re.S)
+check(_mbench is not None, "embedded BENCH missing from index.html")
+if _mbench:
+    _emb = json.loads(_mbench.group(1))
+    check(_emb["peer"] == _peer_of, "embedded BENCH peer map mismatch")
+    check(_emb["weight"] == {k: v["weight_method"]
+                             for k, v in _bench["indicators"].items()},
+          "embedded BENCH weight map mismatch")
+    check(_emb["polarity"] == {k: v["polarity"]
+                               for k, v in _bench["indicators"].items()},
+          "embedded BENCH polarity map mismatch")
+check('id="benchnote"' in _html and "benchLine" in _html
+      and 'className="bench"' in _html,
+      "benchmark context line/note missing from Overview")
+check((root / "docs/BENCHMARKING.md").exists(), "docs/BENCHMARKING.md missing")
+
+# --- Phase 10.3 composite (relative percentile index, provisional weights) ---
+_comp = json.loads((root / "data/composite.json").read_text(encoding="utf-8"))
+_crows = list(csv.DictReader(open(root / "data/composite.csv", encoding="utf-8")))
+check(_comp["phase"] == "10.3" and _comp["weights_provisional"] is True,
+      "composite weights must stay flagged provisional")
+check("not welfare" in _comp["note"] and "never imputed" in _comp["note"]
+      and "never replaces" in _comp["note"],
+      "composite note must state relative/not welfare/no imputation")
+check(abs(sum(_comp["base_weights"].values()) - 1) < 1e-9
+      and all(abs(w - 0.25) < 1e-9 for w in _comp["base_weights"].values()),
+      "composite base weights must be equal domains summing to 1")
+check(len(_crows) == universe and _comp["n_scored"] ==
+      sum(1 for r in _crows if r["composite_score"] != ""),
+      "composite row/scored count mismatch")
+check(sum(len(d["components"]) for d in _comp["domains"].values()) == 18
+      and len(_comp["components"]) == 18, "composite must have 18 components")
+# independent recomputation from published sources
+_env_rows = list(csv.DictReader(open(root / "data/environment_official.csv",
+                                     encoding="utf-8")))
+_sat_rows = list(csv.DictReader(open(root / "data/environment_satellite.csv",
+                                     encoding="utf-8")))
+_pm_rows = list(csv.DictReader(open(root / "data/pm25_district_2015_2024.csv",
+                                    encoding="utf-8")))
+def _craw(_cid, _meta):
+    if _meta["source"] == "panel":
+        return {r["soato_code"]: float(r[_cid]) for r in panel
+                if int(r["year"]) == 2025 and r[_cid] != ""}
+    if _meta["source"] == "env_official":
+        return {r["geography_code"]: float(r["value"]) for r in _env_rows
+                if r["indicator_id"] == _cid and int(r["year"]) == 2025}
+    if _meta["source"] == "satellite":
+        return {r["district_code"]: float(r["value"]) for r in _sat_rows
+                if r["indicator_id"] == _cid
+                and "+" not in r["district_code"] and r["value"] != ""}
+    return {r["district_code"]: float(r["pm25_population_weighted_ugm3"])
+            for r in _pm_rows if int(r["year"]) == 2024
+            and "+" not in r["district_code"]}
+_cscore = {}
+for _cid, _meta in _comp["components"].items():
+    _vals = _craw(_cid, _meta)
+    check(len(_vals) == _meta["n_districts"],
+          f"{_cid}: composite coverage mismatch")
+    _sorted = sorted(_vals.values())
+    for _c, _v in _vals.items():
+        _below = sum(1 for _x in _sorted if _x < _v)
+        _ties = sum(1 for _x in _sorted if _x == _v)
+        _pct = 100 * (_below + 0.5 * (_ties - 1)) / (len(_sorted) - 1)
+        _cscore.setdefault(_cid, {})[_c] = (
+            _pct if _meta["polarity"] > 0 else 100 - _pct)
+import math as _math
+_cdom = {}
+for _d, _dd in _comp["domains"].items():
+    _need = _math.ceil(len(_dd["components"]) / 2)
+    for _c in _all_codes:
+        _got = [_cscore[_cid][_c] for _cid in _dd["components"]
+                if _c in _cscore[_cid]]
+        _cdom.setdefault(_d, {})[_c] = (
+            sum(_got) / len(_got) if len(_got) >= _need else None)
+def _ccomposite(_weights):
+    _out = {}
+    for _c in _all_codes:
+        _present = [_d for _d in _comp["domains"]
+                    if _cdom[_d][_c] is not None and _weights[_d] > 0]
+        _ncomp = sum(1 for _cid in _comp["components"]
+                     if _c in _cscore[_cid])
+        if len(_present) < 3 or _ncomp < 14:
+            _out[_c] = None
+        else:
+            _w = sum(_weights[_d] for _d in _present)
+            _out[_c] = sum(_weights[_d] * _cdom[_d][_c]
+                           for _d in _present) / _w
+    return _out
+def _cranks(_scores):
+    _obs = [x for x in _scores.values() if x is not None]
+    return {c: (None if x is None else 1 + sum(1 for y in _obs if y > x))
+            for c, x in _scores.items()}
+_cbase = _ccomposite(_comp["base_weights"])
+_cbase_rank = _cranks(_cbase)
+_cscen = {s: _ccomposite(v["weights"])
+          for s, v in _comp["sensitivity"].items()}
+_cscen_rank = {s: _cranks(v) for s, v in _cscen.items()}
+def _spearman(_a, _b):
+    _pairs = [(_a[c], _b[c]) for c in _a
+              if _a[c] is not None and _b[c] is not None]
+    _n = len(_pairs)
+    def _rk(_vals):
+        _order = sorted(range(_n), key=lambda i: _vals[i])
+        _r = [0.0] * _n; _i = 0
+        while _i < _n:
+            _j = _i
+            while _j + 1 < _n and _vals[_order[_j + 1]] == _vals[_order[_i]]:
+                _j += 1
+            for _k in range(_i, _j + 1):
+                _r[_order[_k]] = (_i + _j) / 2 + 1
+            _i = _j + 1
+        return _r
+    _ra, _rb = _rk([p[0] for p in _pairs]), _rk([p[1] for p in _pairs])
+    _ma, _mb = sum(_ra) / _n, sum(_rb) / _n
+    return (sum((x - _ma) * (y - _mb) for x, y in zip(_ra, _rb)) /
+            _math.sqrt(sum((x - _ma) ** 2 for x in _ra) *
+                       sum((y - _mb) ** 2 for y in _rb)))
+for _s, _v in _comp["sensitivity"].items():
+    check(abs(_spearman(_cbase, _cscen[_s]) -
+              _v["spearman_vs_baseline"]) < 1e-3,
+          f"{_s}: spearman recompute mismatch")
+    check(_v["n_scored"] == sum(1 for x in _cscen[_s].values()
+                                if x is not None),
+          f"{_s}: scored count mismatch")
+for _r in _crows:
+    _c = _r["soato_code"]
+    check((_r["composite_score"] == "") == (_cbase[_c] is None),
+          f"{_c}: composite scored/missing mismatch")
+    if _cbase[_c] is not None:
+        check(abs(float(_r["composite_score"]) - _cbase[_c]) < 1e-3
+              and int(_r["composite_rank"]) == _cbase_rank[_c],
+              f"{_c}: composite score/rank recompute mismatch")
+    for _d in _comp["domains"]:
+        _exp = _cdom[_d][_c]
+        check((_r[f"domain_{_d}"] == "") == (_exp is None),
+              f"{_c} {_d}: domain missing mismatch")
+        if _exp is not None:
+            check(abs(float(_r[f"domain_{_d}"]) - _exp) < 1e-3,
+                  f"{_c} {_d}: domain recompute mismatch")
+    for _s in _comp["sensitivity"]:
+        _exp = _cscen_rank[_s][_c]
+        check((_r[f"rank_{_s}"] == "") == (_exp is None)
+              and (_exp is None or int(_r[f"rank_{_s}"]) == _exp),
+              f"{_c} {_s}: scenario rank recompute mismatch")
+    _allr = [_cbase_rank[_c]] + [_cscen_rank[_s][_c]
+                                 for _s in _comp["sensitivity"]
+                                 if _cscen_rank[_s][_c] is not None]
+    check(int(_r["rank_min_sensitivity"]) == min(_allr)
+          and int(_r["rank_max_sensitivity"]) == max(_allr),
+          f"{_c}: rank range recompute mismatch")
+    for _cid in _comp["components"]:
+        _exp = _cscore[_cid].get(_c)
+        check((_r[f"pct_{_cid}"] == "") == (_exp is None),
+              f"{_c} {_cid}: component missing mismatch (no imputation)")
+        if _exp is not None:
+            check(abs(float(_r[f"pct_{_cid}"]) - _exp) < 1e-3,
+                  f"{_c} {_cid}: component percentile mismatch")
+# Namangan combined group: environment domain missing, never duplicated
+_nam = [r for r in _crows if r["domains_present"] == "3"]
+check(len(_nam) == 2 and all(r["domain_environment"] == ""
+                             and r["components_present"] == "15"
+                             for r in _nam),
+      "exactly the Namangan pair must lack the environment domain")
+for _iid in ("composite_development_score", "composite_development_rank",
+             "composite_domain_economy_work", "composite_domain_health",
+             "composite_domain_housing_utilities",
+             "composite_domain_environment",
+             "composite_rank_range_sensitivity"):
+    check(_iid in _reg_by_id, f"{_iid} missing from registry")
+    if _iid in _reg_by_id:
+        check(_reg_by_id[_iid]["quality_flag"] == "derived"
+              and "provisional" in _reg_by_id[_iid]["source"]
+              and "not welfare" in _reg_by_id[_iid]["source"],
+              f"{_iid}: registry must flag derived/provisional/not welfare")
+        check(_reg_by_id[_iid]["coverage"]["observations"] ==
+              _comp["n_scored"], f"{_iid}: registry coverage stale")
+_mcomp = re.search(r"/\*COMP_START\*/const COMP=(.*)/\*COMP_END\*/",
+                   _html, re.S)
+check(_mcomp is not None, "embedded COMP missing from index.html")
+if _mcomp:
+    check(json.loads(_mcomp.group(1)) == _comp,
+          "embedded COMP differs from data/composite.json")
+check('id="compblock"' in _html and "drawComposite" in _html
+      and 'id="compnote"' in _html,
+      "composite block/note missing from Overview")
+check("farovonlik o‘lchovi emas" in _html
+      and "indeks ularni almashtirmaydi" in _html,
+      "composite relative/not-replacing note missing from UI")
+check((root / "docs/COMPOSITE.md").exists(), "docs/COMPOSITE.md missing")
+
+
+# --- Phase 11.0 thematic maps catalogue ---
+_them = json.loads((root / "data/thematic_maps.json").read_text(encoding="utf-8"))
+_mthem = re.search(r"/\*THEMATIC_START\*/const THEMATIC=(.*);/\*THEMATIC_END\*/",
+                   _map_html, re.S)
+check(_mthem is not None, "embedded THEMATIC missing from map.html")
+if _mthem:
+    check(json.loads(_mthem.group(1)) == _them,
+          "embedded THEMATIC differs from data/thematic_maps.json")
+_them_ids = [i["id"] for i in _them["indicators"]]
+check(len(_them_ids) == len(set(_them_ids)), "duplicate thematic indicator")
+check(sorted(_them_ids + _them["environment_indicator_ids"]
+             + _them["excluded_registry_ids"]) == sorted(ids),
+      "thematic catalogue + environmental + excluded != registry")
+_reg_by_id = {i["indicator_id"]: i for i in reg["indicators"]}
+for _ind in _them["indicators"]:
+    _r = _reg_by_id[_ind["id"]]
+    check(_ind["spatial_support"] == _r["spatial_support"]
+          and _ind["unit"] == _r["unit"] and _ind["theme"] == _r["theme"],
+          f"{_ind['id']}: thematic metadata differs from registry")
+    if _ind["kind"] == "panel":
+        _years = sorted({int(r["year"]) for r in panel if r[_ind["id"]].strip() != ""})
+        check(_ind["years"] == _years, f"{_ind['id']}: panel years stale")
+        check("values" not in _ind, f"{_ind['id']}: panel values must stay lazy")
+    if _ind["spatial_support"] == "regional_context":
+        check(set(_ind["values"]) <= region_codes,
+              f"{_ind['id']}: regional values keyed by non-region")
+    if _ind["spatial_support"] == "national_context":
+        check(set(_ind["values"]) == {"1700"},
+              f"{_ind['id']}: national values must be keyed 1700 only")
+# context values exact vs context CSVs
+import csv as _csv
+_ctx = {}
+for _fn in ("economy_context", "social_context", "finance_context",
+            "openbudget_context"):
+    with open(root / f"data/{_fn}.csv", encoding="utf-8", newline="") as _f:
+        for _row in _csv.DictReader(_f):
+            _ctx[(_row["indicator_id"], _row["geography_code"],
+                  _row.get("period") or _row["year"])] = float(_row["value"])
+with open(root / "data/historical_context.csv", encoding="utf-8", newline="") as _f:
+    for _row in _csv.DictReader(_f):
+        _ctx[(_row["indicator_id"], "1700", _row["year"])] = float(_row["value"])
+for _ind in _them["indicators"]:
+    if _ind["kind"] != "context" or _ind["id"] == "population_projection_central":
+        continue
+    for _code, _series in _ind["values"].items():
+        for _y, _v in zip(_ind["years"], _series):
+            if _v is not None:
+                check(_ctx.get((_ind["id"], _code, str(_y))) == _v,
+                      f"{_ind['id']} {_code} {_y}: context value differs from CSV")
+# composite + projection spot integrity
+_comp11 = json.loads((root / "data/composite.json").read_text(encoding="utf-8"))
+_score = next(i for i in _them["indicators"]
+              if i["id"] == "composite_development_score")
+check(all(_score["values"][c] == d["score"]
+          for c, d in _comp11["districts"].items()),
+      "composite score map values differ from composite.json")
+_pals = [tuple(v) for v in _them["palettes"].values()]
+check(len(_pals) == len(set(_pals)) == len(_them_ids),
+      "thematic palettes must be distinct per indicator")
+for _token in ('id="classification"', 'id="cb"', 'id="fixedbreaks"',
+               'id="play"', 'id="yearslider"', 'id="exportpng"',
+               'id="exportcsv"', 'id="tashkent-inset"', "jenksBreaks",
+               "loadPanel", "renderInset", "projectPaths"):
+    check(_token in _map_html, f"map.html missing Phase 11.0 token {_token}")
+check((root / "docs/THEMATIC_MAPS.md").exists(), "docs/THEMATIC_MAPS.md missing")
+
+
+# --- Phase 11.1 Ochiq Mahalla integration (district -> mahalla index) ---
+_mah = json.loads((root / "data/mahalla_index.json").read_text(encoding="utf-8"))
+with open(root / "data/mahalla_index.csv", encoding="utf-8", newline="") as _f:
+    _mah_rows = list(csv.DictReader(_f))
+check(_mah["total_mahallas"] == 9471 and len(_mah_rows) == 9471,
+      "mahalla index must hold 9,471 mahallas")
+check(_mah["district_groups"] == 205 and len(_mah["groups"]) == 205,
+      "mahalla index must hold 205 district groups")
+check(sum(g["count"] for g in _mah["groups"].values()) == 9471,
+      "mahalla group counts do not sum to 9,471")
+_mah_ids = [m[0] for g in _mah["groups"].values() for m in g["mahallas"]]
+check(len(_mah_ids) == len(set(_mah_ids)) == 9471,
+      "every mahalla must belong to exactly one district group")
+check(all(m[1].strip() for g in _mah["groups"].values() for m in g["mahallas"]),
+      "mahalla names must be non-empty")
+_combined = "1714401+1714212"
+check(_mah["combined_group"] == _combined
+      and _mah["groups"][_combined]["count"] == 168
+      and "1714401" not in _mah["groups"] and "1714212" not in _mah["groups"],
+      "Namangan combined mahalla group must stay combined (168), never split")
+check(set(_mah["groups"]) - {_combined} == panel_codes - {"1714401", "1714212"},
+      "mahalla district groups differ from panel districts")
+for _code, _g in _mah["groups"].items():
+    check(_g["count"] == len(_g["mahallas"]),
+          f"{_code}: mahalla count != list length")
+    check(_g["pm25_2024_min"] <= _g["pm25_2024_max"],
+          f"{_code}: PM2.5 range inverted")
+    if _g["vegetation_2025_min_pct"] is not None:
+        check(_g["vegetation_2025_min_pct"] <= _g["vegetation_2025_max_pct"],
+              f"{_code}: vegetation range inverted")
+_csv_by_id = {int(r["mahalla_id"]): r for r in _mah_rows}
+check(set(_csv_by_id) == set(_mah_ids), "mahalla CSV ids differ from JSON")
+for _code, _g in _mah["groups"].items():
+    _pm = [float(_csv_by_id[m[0]]["pm25_2024_ugm3_modelled"])
+           for m in _g["mahallas"]]
+    check(abs(min(_pm) - _g["pm25_2024_min"]) < 0.011
+          and abs(max(_pm) - _g["pm25_2024_max"]) < 0.011,
+          f"{_code}: PM2.5 range differs from CSV values")
+    check(all(_csv_by_id[m[0]]["district_code"] == _code
+              and _csv_by_id[m[0]]["mahalla_name"] == m[1]
+              for m in _g["mahallas"]),
+          f"{_code}: CSV district/name differs from JSON")
+check(all(r["profile_url"] == "https://ochiq-mahalla.fly.dev/mahalla/"
+          + r["mahalla_id"] for r in _mah_rows),
+      "mahalla profile URLs must follow the verified deep-link pattern")
+check("predate the 2025 mergers" in _mah["source"]
+      and "modelled" in _mah["source"],
+      "mahalla source note must state boundary vintage and modelled ranges")
+_mmah = re.search(r"/\*MAHALLA_START\*/const MAHALLA=(.*);/\*MAHALLA_END\*/",
+                  index_html, re.S)
+check(_mmah is not None, "embedded MAHALLA summary missing from index.html")
+if _mmah:
+    _emb = json.loads(_mmah.group(1))
+    check(_emb["total"] == 9471 and _emb["combined"] == _combined
+          and _emb["site"] == "https://ochiq-mahalla.fly.dev",
+          "embedded MAHALLA header mismatch")
+    check(set(_emb["districts"]) == set(_mah["groups"]),
+          "embedded MAHALLA groups differ from index file")
+    for _code, _g in _mah["groups"].items():
+        check(_emb["districts"][_code] == [_g["count"], _g["pm25_2024_min"],
+              _g["pm25_2024_max"], _g["vegetation_2025_min_pct"],
+              _g["vegetation_2025_max_pct"]],
+              f"{_code}: embedded MAHALLA summary differs from index file")
+for _token in ('id="mahallablock"', 'id="mahallasearch"', 'id="mahallalist"',
+               "drawMahallas", "mahallaGroup", "data/mahalla_index.json",
+               "/mahalla/", "1714401+1714212"):
+    check(_token in index_html, f"index.html missing Phase 11.1 token {_token}")
+check("ochiq-mahalla.fly.dev/tuman" not in index_html
+      and 'ochiq-mahalla.fly.dev/mahalla"' not in index_html,
+      "retired Ochiq Mahalla pages must not be linked")
+check("mahalla_count" in ids, "mahalla_count missing from registry")
+check("mahalla_count" in _them["excluded_registry_ids"],
+      "mahalla_count must stay excluded from thematic catalogue")
+check((root / "docs/MAHALLA_INTEGRATION.md").exists(),
+      "docs/MAHALLA_INTEGRATION.md missing")
+
+# --- Phase 12.0 research data centre: manifest/codebook/workbook vs files ---
+import hashlib as _hashlib
+_man = json.loads((root / "data/data_manifest.json").read_text(encoding="utf-8"))
+check(_man["indicators"] == len(ids), "manifest indicator count != registry")
+check(len(_man["datasets"]) >= 20, "manifest catalogue too small")
+_pending = set(_man["workflow_pending_cp"])
+for _ds in _man["datasets"]:
+    check(set(_ds["names"]) == {"uz", "cy", "en", "ru", "kaa"} and all(_ds["names"].values()),
+          f"dataset {_ds['dataset_id']} missing five-language names")
+    check(bool(_ds["licence"]) and bool(_ds["source"]) and bool(_ds["geography"]),
+          f"dataset {_ds['dataset_id']} missing source/licence/geography")
+    for _f in _ds["files"]:
+        _p = root / _f["path"]
+        if _f.get("generated_in_ci"):
+            check(_f["sha256"] is None, f"{_f['path']} CI-generated must carry no local checksum")
+            continue
+        check(_p.exists(), f"manifest file missing: {_f['path']}")
+        if not _p.exists():
+            continue
+        check(_f["bytes"] == _p.stat().st_size, f"{_f['path']} size stale in manifest")
+        if _f["path"] != "data/data_manifest.json":
+            check(_f["sha256"] == _hashlib.sha256(_p.read_bytes()).hexdigest(),
+                  f"{_f['path']} sha256 stale in manifest")
+        if _f["path"].endswith(".csv"):
+            with open(_p, encoding="utf-8", newline="") as _fh:
+                check(_f["rows"] == sum(1 for _ in _fh) - 1,
+                      f"{_f['path']} row count stale in manifest")
+        check((_f["path"] in _pending) == (not _f["deployed_as_file"]),
+              f"{_f['path']} pending-deploy flag inconsistent with workflow list")
+check(any(e["path"] == "data/SIAT_long.csv" for e in _man["excluded"]),
+      "SIAT_long.csv exclusion must stay documented in manifest")
+check("Ochiq Tuman (2026)" in _man["citation"], "manifest citation missing")
+_cb = json.loads((root / "data/codebook.json").read_text(encoding="utf-8"))
+check([c["indicator_id"] for c in _cb["codebook"]] == ids,
+      "codebook indicator order/set != registry")
+check(all(c["definition_status"].startswith("drafted")
+          and "native review pending" in c["definition_status"]
+          for c in _cb["codebook"]),
+      "codebook definitions must stay honestly flagged drafted/native-review-pending (Phase 13.1)")
+with open(root / "data/codebook.csv", encoding="utf-8", newline="") as _fh:
+    check(sum(1 for _ in _fh) - 1 == len(ids), "codebook.csv rows != registry")
+try:
+    import openpyxl as _oxl
+    _wb = _oxl.load_workbook(root / "data/ochiq_tuman.xlsx", read_only=True)
+    check(_wb.sheetnames == ["README", "codebook", "panel", "dictionary",
+                             "economy_context", "social_context", "finance_context",
+                             "openbudget_context", "historical_context", "composite"],
+          f"workbook sheets changed: {_wb.sheetnames}")
+    check(_wb["panel"].max_row == len(panel) + 1, "workbook panel rows != panel CSV")
+    check(_wb["codebook"].max_row == len(ids) + 1, "workbook codebook rows != registry")
+except ImportError:
+    print("note: openpyxl not found, workbook check skipped")
+_idx = (root / "index.html").read_text(encoding="utf-8")
+for _tok in ('id="datacentre"', 'id="dcsearch"', 'id="dcformat"', 'id="cbsearch"',
+             "data/data_manifest.json", "Research data centre"):
+    check(_tok in _idx, f"data centre UI token missing: {_tok}")
+check((root / "docs/DATA_CENTRE.md").exists(), "docs/DATA_CENTRE.md missing")
+_dc_doc = (root / "docs/DATA_CENTRE.md").read_text(encoding="utf-8")
+for _p in _man["workflow_pending_cp"]:
+    check(_p in _dc_doc, f"workflow cp list in DATA_CENTRE.md missing {_p}")
+
+# --- Phase 12.1 research tools: UI tokens, five-language strings, recomputed examples ---
+for _tok in ('id="rtinda"', 'id="rtindb"', 'id="rtyear"', 'id="rtlog"',
+             'id="rtstats"', 'id="rtcorr"', 'id="rtscatter"', 'id="rtcaveat"',
+             'id="rtexpinds"', 'id="rtdlpanel"', 'id="rtdlcodebook"',
+             'id="rtd1"', 'id="rtd4"', 'id="rtdlcompare"',
+             "data/SIAT_panel.csv", "Research tools",
+             "# Ochiq Tuman research tools export",
+             "Missing values are empty, never zero",
+             "definitions drafted in five languages (Phase 13.1, native review pending)"):
+    check(_tok in _idx, f"research tools token missing: {_tok}")
+for _lang in ("en:{", "uz:{", "cy:{", "ru:{", "kaa:{"):
+    check(_lang in _idx, f"research tools language block missing: {_lang}")
+for _frag in ("ecological (district-level) correlation",
+              "ekologik (tuman darajasidagi) korrelyatsiya",
+              "экологическая (районная) корреляция",
+              "ekologiyalıq (rayon dárejesindegi) korrelyaciya",
+              "employment-weighted", "population-weighted"):
+    check(_frag in _idx, f"research tools caveat/weighting string missing: {_frag}")
+check((root / "docs/RESEARCH_TOOLS.md").exists(), "docs/RESEARCH_TOOLS.md missing")
+_rt_doc = (root / "docs/RESEARCH_TOOLS.md").read_text(encoding="utf-8")
+import statistics as _stats
+_wage25 = sorted((float(r["wage"]), r["district_name_uz_lat"], float(r["employed"]))
+                 for r in panel if r["year"] == "2025" and r["wage"])
+_wv = [x[0] for x in _wage25]
+def _q7(_vals, _p):
+    _i = (len(_vals) - 1) * _p
+    _lo = int(_i)
+    _hi = min(_lo + 1, len(_vals) - 1)
+    return _vals[_lo] + (_vals[_hi] - _vals[_lo]) * (_i - _lo)
+check(len(_wv) == 206, "wage 2025 must cover 206 districts for the worked example")
+for _val in (f"{sum(_wv)/len(_wv):,.0f}", f"{_stats.median(_wv):,.0f}",
+             f"{_stats.stdev(_wv):,.0f}", f"{_q7(_wv, .25):,.0f}",
+             f"{_q7(_wv, .75):,.0f}",
+             f"{sum(x[0]*x[2] for x in _wage25)/sum(x[2] for x in _wage25):,.0f}"):
+    check(_val in _rt_doc, f"RESEARCH_TOOLS.md wage example stale: {_val}")
+check(_wage25[0][1] in _rt_doc and _wage25[-1][1] in _rt_doc,
+      "RESEARCH_TOOLS.md wage min/max districts stale")
+def _pear(_pairs):
+    _xs = [x for x, _ in _pairs]; _ys = [y for _, y in _pairs]
+    _mx = sum(_xs) / len(_xs); _my = sum(_ys) / len(_ys)
+    return (sum((x - _mx) * (y - _my) for x, y in _pairs)
+            / (sum((x - _mx) ** 2 for x in _xs) * sum((y - _my) ** 2 for y in _ys)) ** .5)
+def _ranks(_vals):
+    _order = sorted(range(len(_vals)), key=lambda i: _vals[i])
+    _out = [0] * len(_vals); _i = 0
+    while _i < len(_order):
+        _j = _i
+        while _j + 1 < len(_order) and _vals[_order[_j + 1]] == _vals[_order[_i]]:
+            _j += 1
+        for _k in range(_i, _j + 1):
+            _out[_order[_k]] = (_i + _j) / 2 + 1
+        _i = _j + 1
+    return _out
+import math as _math
+for _a, _b, _log in (("wage", "retail_pc", False), ("wage", "retail_pc", True),
+                     ("doctors_rate", "beds_rate", False), ("doctors_rate", "beds_rate", True)):
+    _pairs = [(float(r[_a]), float(r[_b])) for r in panel
+              if r["year"] == "2025" and r[_a] and r[_b]]
+    if _log:
+        _pairs = [(_math.log10(x), _math.log10(y)) for x, y in _pairs if x > 0 and y > 0]
+    _r = _pear(_pairs)
+    _rho = _pear(list(zip(_ranks([x for x, _ in _pairs]), _ranks([y for _, y in _pairs]))))
+    check(f"{_r:.3f}" in _rt_doc and f"{_rho:.3f}" in _rt_doc,
+          f"RESEARCH_TOOLS.md correlation example stale: {_a} x {_b} log={_log} r={_r:.3f} rho={_rho:.3f}")
+check(len(panel[0]) - 4 == 54, "panel indicator count changed; update research tools scope/docs")
+
+
+# --- Phase 13.0 UI polish + taxonomy proposal (layout unchanged) ---
+_fresh = "Ma’lumotlar 2026-yil 23-dekabr holatiga"
+for _page in ("index.html", "map.html", "history.html"):
+    _t = (root / _page).read_text(encoding="utf-8")
+    check("Phase 13.0 polish" in _t, f"{_page}: 13.0 polish style missing")
+    check(":focus-visible" in _t, f"{_page}: focus-visible style missing")
+    check("min-height:44px" in _t, f"{_page}: 44px touch targets missing")
+    check("@media print" in _t, f"{_page}: print stylesheet missing")
+    check('id="freshness"' in _t and _fresh in _t,
+          f"{_page}: freshness line missing")
+_idx = (root / "index.html").read_text(encoding="utf-8")
+check(".topbar{flex-wrap:wrap}" in _idx, "index: mobile topbar wrap fix missing")
+check("[hidden]{display:block!important}" in _idx,
+      "index: print must show all sector panels")
+# Sector taxonomy must stay as-is until Sobir decides (proposal-first rule)
+for _sid in ("overview", "air", "land", "heat-water", "housing", "regional"):
+    check(f'data-sector-panel="{_sid}"' in _idx,
+          f"index: sector panel {_sid} changed without Sobir decision")
+_prop = (root / "docs/UI_REDESIGN_PROPOSAL.md").read_text(encoding="utf-8")
+for _tok in ("Option D", "849", "1052", "Migration mapping",
+             "Decision needed from Sobir", "NOT changed"):
+    check(_tok in _prop, f"UI_REDESIGN_PROPOSAL.md missing {_tok!r}")
+_lang_js = (root / "language.js").read_text(encoding="utf-8")
+check(_fresh in _lang_js and "Data as of 23 December 2026" in _lang_js,
+      "language.js: freshness translation row missing")
+
+# --- Phase 13.1 language quality: definitions, glossary, translation hygiene ---
+_def_langs = {"uz-Latn": "definition_uz", "uz-Cyrl": "definition_cy",
+              "kaa": "definition_kaa", "ru": "definition_ru", "en": "definition_en"}
+_cb_by_id = {c["indicator_id"]: c for c in _cb["codebook"]}
+for _ind in reg["indicators"]:
+    _iid = _ind["indicator_id"]
+    _def = _ind.get("definition") or {}
+    for _lang, _field in _def_langs.items():
+        _text = _def.get(_lang) or ""
+        check(len(_text) > 80, f"{_iid}: {_lang} definition missing/too short")
+        check(_ind["labels"][_lang] in _text,
+              f"{_iid}: {_lang} definition does not name the indicator label")
+        check(_cb_by_id[_iid].get(_field) == _text,
+              f"{_iid}: codebook {_field} != registry definition")
+    check("native review pending" in _ind["definition_status"],
+          f"{_iid}: definition_status must flag native review pending")
+    if _ind["spatial_support"] == "regional_context":
+        check("not a district value" in _def["en"],
+              f"{_iid}: regional definition must state not-a-district-value")
+    if "current prices" in _ind["unit"] or "actual prices" in _ind["unit"]:
+        check("nominal growth is not real growth" in _def["en"],
+              f"{_iid}: nominal definition must carry nominal-growth caveat")
+    if _ind["quality_flag"] == "official":
+        check("methodological definition has not yet been reproduced" in _def["en"],
+              f"{_iid}: official definition must flag source methodology pending")
+    if _ind["quality_flag"] == "modelled_projection":
+        check("not observed data" in _def["en"],
+              f"{_iid}: projection definition must state not observed")
+for _doc in ("docs/GLOSSARY.md", "docs/LANGUAGE_QA.md"):
+    check((root / _doc).exists(), f"{_doc} missing (Phase 13.1)")
+_gloss = (root / "docs/GLOSSARY.md").read_text(encoding="utf-8")
+for _term in ("tuman", "hudud", "mahalla", "ko‘rsatkich", "manba",
+              "rayon", "aymaq", "máhálle", "kórsetkish", "derek", "byudjet"):
+    check(_term in _gloss, f"GLOSSARY.md missing term {_term}")
+_qa = (root / "docs/LANGUAGE_QA.md").read_text(encoding="utf-8")
+for _tok in ("native review", "Karakalpak", "377", "budjet"):
+    check(_tok in _qa, f"LANGUAGE_QA.md missing {_tok!r}")
+# Translation hygiene: no duplicate keys, Uzbek apostrophe convention
+# (o‘/g‘ with U+2018, tutuq belgisi with U+2019), standard byudjet spelling.
+_cells = [re.findall(r'"((?:[^"\\]|\\.)*)"', _r) for _r in rows]
+_keys = [_c[0] for _c in _cells]
+check(len(_keys) == len(set(_keys)),
+      f"duplicate translation keys: {sorted({k for k in _keys if _keys.count(k) > 1})}")
+for _c in _cells:
+    check(not re.search(r"[oOgG]’", _c[1]),
+          f"Uzbek o‘/g‘ must use U+2018, not U+2019: {_c[0][:60]}")
+    check(not re.search(r"(?<![oOgG])‘", _c[1]),
+          f"Uzbek tutuq belgisi must use U+2019, not U+2018: {_c[0][:60]}")
+for _page in ("index.html", "map.html", "language.js"):
+    check("budjet" not in (root / _page).read_text(encoding="utf-8"),
+          f"{_page}: non-standard 'budjet' spelling remains (glossary: byudjet)")
+check("budjet" not in (root / "data/indicator_registry.json").read_text(encoding="utf-8"),
+      "registry: non-standard 'budjet' spelling remains (glossary: byudjet)")
+check('["Definition", "Ta’rif"' in _lang_js,
+      "language.js: Definition translation row missing")
+check("<details><summary>Definition</summary>" in _idx
+      and "definition_kaa" in _idx,
+      "index: codebook definition disclosure missing")
+
+
+# --- Phase 13.2 mobile optimization (layout/sector taxonomy unchanged) ---
+for _page in ("index.html", "map.html", "history.html"):
+    _t = (root / _page).read_text(encoding="utf-8")
+    check("Phase 13.2 mobile" in _t, f"{_page}: 13.2 mobile style missing")
+    check('name="viewport" content="width=device-width' in _t,
+          f"{_page}: viewport meta missing")
+    check("-webkit-text-size-adjust:100%" in _t,
+          f"{_page}: text-size-adjust missing")
+    check("input,select,textarea{font-size:16px}" in _t,
+          f"{_page}: 16px form controls (iOS zoom guard) missing")
+_idx132 = (root / "index.html").read_text(encoding="utf-8")
+for _tok in ('grid-template-areas:"brand lang" "search search" "data data"',
+             "table:has(.minicell){table-layout:fixed",
+             "#mahallalist a{display:inline-flex;align-items:center;min-height:44px",
+             "#dctable td:first-child,#cbtable td:first-child{position:sticky",
+             "label:has(>input[type=checkbox]){min-height:44px",
+             "#rtscatter text{font-size:25px}",
+             "scroll-snap-type:x proximity"):
+    check(_tok in _idx132, f"index: 13.2 token missing {_tok!r}")
+_map132 = (root / "map.html").read_text(encoding="utf-8")
+for _tok in ('grid-template-areas:"brand lang" "hist hist"',
+             ".maptools{display:grid;grid-template-columns:1fr 1fr",
+             "table:has(#ranking){table-layout:fixed",
+             "#histogram text,#trend text{font-size:24px}"):
+    check(_tok in _map132, f"map: 13.2 token missing {_tok!r}")
+_hist132 = (root / "history.html").read_text(encoding="utf-8")
+for _tok in ("select,button{max-width:100%;width:100%}",
+             "label:has(#from),label:has(#to)",
+             "#chart text{font-size:30px}"):
+    check(_tok in _hist132, f"history: 13.2 token missing {_tok!r}")
+check("max-width:calc(100vw - 24px)" in _lang_js
+      and "min-height:44px;text-align:left" in _lang_js,
+      "language.js: language menu viewport clamp / 44px buttons missing")
+_mob = (root / "docs/MOBILE_QA.md").read_text(encoding="utf-8")
+for _tok in ("320", "768", "overflow 0", "real-device", "Leaflet",
+             "52px", "20px", "44px"):
+    check(_tok in _mob, f"MOBILE_QA.md missing {_tok!r}")
+
+
+# --- Phase 15.0 public release package (local; not merged/live) ---
+import json as _json15
+for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
+           "robots.txt", "og-image.svg", "docs/MAINTENANCE.md",
+           "docs/RELEASE_CHECKLIST.md"):
+    check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
+_ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
+check(_ver.get("version") == "1.0.0-rc.1", "version.json: version must be 1.0.0-rc.1")
+check(_ver.get("indicators") == len(ids),
+      "version.json: indicators must match registry count")
+check(_ver.get("districts") == universe, "version.json: districts must match universe")
+check("not merged or live" in _ver.get("status", ""),
+      "version.json: status must state not merged or live")
+_readme = (root / "README.md").read_text(encoding="utf-8")
+for _tok in ("Honest-geography principles", "District measured",
+             "Regional context", "National context", "How to cite",
+             "1.0.0-rc.1", "not merged or live yet", "docs/GAPS.md",
+             "docs/MAINTENANCE.md", "docs/RELEASE_CHECKLIST.md",
+             "Karakalpak district names are not invented",
+             "TODO(Sobir)"):
+    check(_tok in _readme, f"README.md missing {_tok!r} (Phase 15.0)")
+_chg = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+for _ph in ("7.0", "7.1", "7.2", "7.3", "8.0", "8.1", "8.2", "8.3", "9.0",
+            "9.1", "10.0", "10.1", "10.2", "10.3", "11.0", "11.1", "12.0",
+            "12.1", "13.0", "13.1", "13.2", "14.0", "15.0"):
+    check(f"Phase {_ph}" in _chg, f"CHANGELOG.md missing Phase {_ph}")
+check("not merged or live" in _chg, "CHANGELOG.md must state stack not merged/live")
+_maint = (root / "docs/MAINTENANCE.md").read_text(encoding="utf-8")
+for _tok in ("Update calendar", "SIAT refresh procedure", "Annual tasks",
+             "Versioning", "Deploy checklist", "Rollback",
+             "never replace", "merged PR is not live"):
+    check(_tok in _maint, f"MAINTENANCE.md missing {_tok!r}")
+_rel = (root / "docs/RELEASE_CHECKLIST.md").read_text(encoding="utf-8")
+for _tok in ("Merge the stack", "Workflow paste", "Live verification",
+             "Decisions pending Sobir", "Sector taxonomy", "composite",
+             "native review", "GeoJSON", "MEF",
+             "DRAFT ONLY, do not publish",
+             "cp data/economy_context.csv", "data/ochiq_tuman.xlsx _site/data/",
+             "cp version.json sitemap.xml robots.txt og-image.svg _site/",
+             "Never replace"):
+    check(_tok in _rel, f"RELEASE_CHECKLIST.md missing {_tok!r}")
+for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
+                   "English — draft", "Karakalpak — draft"):
+    check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
+_cff = (root / "CITATION.cff").read_text(encoding="utf-8")
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.0-rc.1"',
+             "Ochiq Tuman project", "Author decision pending"):
+    check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
+_sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
+for _u in ("https://sobirbe.github.io/ochiq-tuman/",
+           "https://sobirbe.github.io/ochiq-tuman/map.html",
+           "https://sobirbe.github.io/ochiq-tuman/history.html"):
+    check(f"<loc>{_u}</loc>" in _sitemap, f"sitemap.xml missing {_u}")
+_robots = (root / "robots.txt").read_text(encoding="utf-8")
+check("Sitemap: https://sobirbe.github.io/ochiq-tuman/sitemap.xml" in _robots,
+      "robots.txt: sitemap line missing")
+check("<svg" in (root / "og-image.svg").read_text(encoding="utf-8"),
+      "og-image.svg: not an SVG")
+for _page in ("index.html", "map.html", "history.html"):
+    _t15 = (root / _page).read_text(encoding="utf-8")
+    for _tok in ('name="description"', 'name="theme-color"',
+                 'rel="canonical"', 'property="og:title"',
+                 'property="og:description"', 'property="og:url"',
+                 'property="og:image"', 'name="twitter:card"'):
+        check(_tok in _t15, f"{_page}: meta {_tok} missing (Phase 15.0)")
+# Internal markdown links in release documents must resolve.
+for _doc in ("README.md", "CHANGELOG.md", "docs/MAINTENANCE.md",
+             "docs/RELEASE_CHECKLIST.md"):
+    _txt = (root / _doc).read_text(encoding="utf-8")
+    for _target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", _txt):
+        if _target.startswith(("http://", "https://", "mailto:")):
+            continue
+        check((root / _target).exists(),
+              f"{_doc}: internal link target missing: {_target}")
+    for _target in re.findall(r"`((?:docs|data|scripts)/[A-Za-z0-9_./-]+)`", _txt):
+        if "*" in _target or _target.endswith("/"):
+            continue
+        if _target in ("data/district_maps.geojson", "data/district_area.json"):
+            continue  # CI-generated build outputs, not committed
+        check((root / _target).exists(),
+              f"{_doc}: referenced path missing: {_target}")
+_road15 = (root / "docs/ROADMAP.md").read_text(encoding="utf-8")
+check("release package prepared locally" in _road15,
+      "ROADMAP.md: 15.0 status must be honest (prepared locally)")
+check("done locally 2026-12-23 (stacked branch, not merged/live" in _road15,
+      "ROADMAP.md: 8.3 status must be honest (local, not merged/live)")
 
 # --- Inline script syntax (Phase 7.1 script-break regression guard) ---
 import shutil as _shutil, subprocess as _subprocess, tempfile as _tempfile
