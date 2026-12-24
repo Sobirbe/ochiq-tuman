@@ -105,17 +105,13 @@ section,[id]{scroll-margin-top:78px}
 }
 @media(max-width:360px){.smallmap strong{font-size:12px}h1{font-size:24px}}
 </style>
-</head>
+<link rel="stylesheet" href="theme.css" media="screen"></head>
 <body>
-<header><div class="topbar"><strong><a href="./">OCHIQ TUMAN</a></strong><span class="spacer"></span><a href="history.html" data-i18n="Historical Explorer">Historical Explorer</a><span id="langslot"></span></div></header>
+<header><div class="topbar"><a class="brand" href="./?home=1"><strong>OCHIQ TUMAN</strong></a><nav class="topnav" aria-label="Ochiq Tuman"><a href="map.html" aria-current="page" data-i18n="Map">Map</a><a href="history.html" data-i18n="Historical Explorer">Historical Explorer</a><a href="./#datacentre" data-i18n="Research data centre">Research data centre</a></nav><span id="langslot"></span></div></header>
 <main>
+<div class="band"><p id="bandyear"></p><h1 id="bandtitle"></h1><p id="freshness" data-i18n="Ma’lumotlar 2026-yil 23-dekabr holatiga · tuman paneli 2010–2026 (aholi 2026, ko‘p qatorlar 2025 gacha) · har bir ko‘rsatkichda yil va manba ko‘rsatilgan">Ma’lumotlar 2026-yil 23-dekabr holatiga · tuman paneli 2010–2026 (aholi 2026, ko‘p qatorlar 2025 gacha) · har bir ko‘rsatkichda yil va manba ko‘rsatilgan</p></div>
 <nav class="sectorbar" id="sectorbar" aria-label="Map sections"></nav>
-<p id="freshness" data-i18n="Ma’lumotlar 2026-yil 23-dekabr holatiga · tuman paneli 2010–2026 (aholi 2026, ko‘p qatorlar 2025 gacha) · har bir ko‘rsatkichda yil va manba ko‘rsatilgan">Ma’lumotlar 2026-yil 23-dekabr holatiga · tuman paneli 2010–2026 (aholi 2026, ko‘p qatorlar 2025 gacha) · har bir ko‘rsatkichda yil va manba ko‘rsatilgan</p>
-<section>
-<h2 id="smalltitle">Environmental maps</h2>
-<div class="smallgrid" id="smallmultiples"></div>
-<p class="note" data-i18n="Select a map to open it in the dashboard. Grey means missing, never zero.">Select a map to open it in the dashboard. Grey means missing, never zero.</p>
-</section>
+<div class="toolpanel">
 <div class="controls">
 <label><span data-i18n="Indicator">Indicator</span><select id="indicator"></select></label>
 <label><span data-i18n="District">District</span><select id="district"></select></label>
@@ -136,17 +132,14 @@ section,[id]{scroll-margin-top:78px}
 <button type="button" id="exportpng" data-i18n="Export PNG">Export PNG</button>
 <button type="button" id="exportcsv" data-i18n="Export CSV">Export CSV</button>
 </div>
-<p class="note" id="classnote"></p>
-<p id="profiles" style="text-align:center"></p>
-<div class="badges" id="badges"></div>
-<p class="meta" id="meta"></p>
-<p class="note" id="status" role="status"></p>
+</div>
 <div class="grid">
 <section>
 <h2 data-i18n="Map">Map</h2>
 <div class="mapwrap"><div id="map"></div><div id="tashkent-inset"></div></div>
 <div class="legend" id="legend"></div>
 <p class="note" id="mapnote"></p>
+<p class="note" id="classnote"></p>
 <p style="text-align:center"><button id="resetmap" type="button" data-i18n="Reset map">Reset map</button></p>
 </section>
 <div>
@@ -170,6 +163,17 @@ section,[id]{scroll-margin-top:78px}
 </section>
 </div>
 </div>
+<div class="sourcebox">
+<p id="profiles" style="text-align:center"></p>
+<div class="badges" id="badges"></div>
+<p class="meta" id="meta"></p>
+<p class="note" id="status" role="status"></p>
+</div>
+<section>
+<h2 id="smalltitle">Environmental maps</h2>
+<div class="smallgrid" id="smallmultiples"></div>
+<p class="note" data-i18n="Select a map to open it in the dashboard. Grey means missing, never zero.">Select a map to open it in the dashboard. Grey means missing, never zero.</p>
+</section>
 <section>
 <h2 data-i18n="Ranking">Ranking</h2>
 <div class="tablewrap"><table>
@@ -591,7 +595,7 @@ function renderRanking(ind,allRows){
     const c2=document.createElement("td");c2.textContent=r.name;
     const c3=document.createElement("td");c3.className="num";
     c3.textContent=r.value==null?t("No data"):fmt(r.value)+" "+ind.unit;
-    tr.append(c1,c2,c3);
+    tr.append(c1,c2,c3);if(r.value!=null)tr.dataset.v=r.value;
     tr.onclick=()=>{
       if(ind.spatial_support==="regional_context"){
         const first=ENV_DASH.districts.find(d=>d[0].slice(0,4)===r.code);
@@ -1070,5 +1074,6 @@ fetch("data/district_maps.geojson")
   })
   .catch(()=>{$("status").textContent=t("Map data unavailable.")});
 </script>
+<script src="views.js"></script><script src="chat-config.js"></script><script src="chat.js"></script>
 </body>
 </html>
