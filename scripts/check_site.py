@@ -357,7 +357,7 @@ check("IntersectionObserver" not in _html and "scrollIntoView" not in _html,
       "stacked-sector scroll-spy must stay deleted (cleaner layout)")
 check("applySector" in _html and "p.hidden=p.dataset.sectorPanel!==id" in _html
       and _html.count('data-sector-panel=') == 8
-      and _html.count('hidden><h2 data-sector-heading=') == 6,
+      and _html.count('hidden><h2 class="sr-only" data-sector-heading=') == 6,
       "exactly one sector panel visible logic missing")
 check('id="langslot"' in _html and 'id="langslot"' in _map_html
       and 'id="search"' in _html.split("</header>")[0],
@@ -1676,12 +1676,12 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.4", "version.json: version must be 1.0.4")
+check(_ver.get("version") == "1.0.5", "version.json: version must be 1.0.5")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("1.0.4 released" in _ver.get("status", ""),
-      "version.json: status must state 1.0.4 released")
+check("1.0.5 released" in _ver.get("status", ""),
+      "version.json: status must state 1.0.5 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
@@ -1714,7 +1714,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.4"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.5"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1898,8 +1898,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.4",
-      "version.json must be 1.0.4")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.5",
+      "version.json must be 1.0.5")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -2043,6 +2043,26 @@ check("combined" in (root / "scripts/build_static_pages.py").read_text(
       "static pages: Namangan combined PM2.5 label missing")
 check("Namangan city + district combined" in index_html,
       "report: Namangan combined PM2.5 label missing")
+
+
+# --- UX/SEO/a11y guards (batch 3) ---
+_lang_js = (root / "language.js").read_text(encoding="utf-8")
+check('"uz-cyrl":"cy"' in _lang_js, "language.js: uz-Cyrl alias missing")
+check('path.setAttribute("tabindex","0")' in index_html
+      and 'path.setAttribute("role","button")' in index_html
+      and 'e.key==="Enter"' in index_html,
+      "index.html: keyboard map picking missing")
+check(":focus-visible" in index_html and "#landingmap>path:focus-visible" in index_html,
+      "index.html: map focus style missing")
+check("og-image.png" in index_html and "og-image.svg" not in index_html,
+      "index.html: og:image must be PNG")
+_sm = (root / "sitemap.xml").read_text(encoding="utf-8")
+check(_sm.count("<url>") == 1033, f"sitemap urls {_sm.count('<url>')} != 1033")
+check(_sm.count(".en.html") == 206 and _sm.count(".kaa.html") == 206,
+      "sitemap must list language variants")
+check("2026-12-23</lastmod>" not in _sm, "sitemap lastmod stale")
+check('class="sr-only" data-sector-heading=' in index_html,
+      "sector headings must be sr-only (no duplicated tab labels)")
 
 
 if failures:

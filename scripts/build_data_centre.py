@@ -271,7 +271,7 @@ def main():
       "site":"https://sobirbe.github.io/ochiq-tuman/","repository":"https://github.com/Sobirbe/ochiq-tuman",
       "district_universe":206,"indicators":len(codebook),"datasets":datasets,
       "licence":"Data compilation CC BY 4.0 with carve-outs (LICENSE-DATA.md): SIAT and IMRS/CAREC underlying values attribution-only, not CC BY; code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
-      "version":"1.0.4",
+      "version":"1.0.5",
       "excluded":[],
       "citation":"Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
       "api":{"kind":"static files (no server API)","patterns":[
