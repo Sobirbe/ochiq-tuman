@@ -1388,8 +1388,12 @@ for _ds in _man["datasets"]:
         check(_p.exists(), f"manifest file missing: {_f['path']}")
         if not _p.exists():
             continue
-        check(_f["bytes"] == _p.stat().st_size, f"{_f['path']} size stale in manifest")
-        if _f["path"] != "data/data_manifest.json":
+        if _f["path"] == "data/data_manifest.json":
+            check(_f["bytes"] is None and _f["sha256"] is None
+                  and "Self-reference" in _f.get("note", ""),
+                  "manifest self-entry must null bytes/sha256 with note")
+        else:
+            check(_f["bytes"] == _p.stat().st_size, f"{_f['path']} size stale in manifest")
             check(_f["sha256"] == _hashlib.sha256(_p.read_bytes()).hexdigest(),
                   f"{_f['path']} sha256 stale in manifest")
         if _f["path"].endswith(".csv"):

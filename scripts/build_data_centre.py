@@ -99,7 +99,7 @@ DATASETS = [
   "District area derived from the research boundaries, generated in CI.",
   "derived from research boundaries", ["district_area.json"], "Derived from research boundary partition", "ODbL + CC BY-IGO + CC BY 4.0", "docs/BOUNDARIES.md"),
  ("workbook", ["Excel ish kitobi","Excel иш китоби","Excel workbook","Книга Excel","Excel jumıs kitabı"],
-  "Panel, dictionary, codebook and context tables as Excel sheets with a README sheet (citation, licences, honest-geography rules).",
+  "Panel, dictionary, codebook and context tables as Excel sheets with a README sheet (citation, licences, honest-geography rules). NOTE: the workbook is binary and cannot be pushed through the GitHub App; the deployed copy predates the 1.0.3 corrections until the CI regeneration line in docs/DATA_CENTRE.md is added to the Pages workflow (or the regenerated file is uploaded). The checksum below is the regenerated repository copy.",
   "mixed — see sheets", ["ochiq_tuman.xlsx"], "See component datasets", DERIVED, "docs/DATA_CENTRE.md"),
  ("imrs_rating", ["IMRS/HSE moslashuv reytingi","IMRS/HSE мослашув рейтинги","IMRS/HSE adaptation rating","Рейтинг адаптации IMRS/HSE","IMRS/HSE iyiklesiw reytingi"],
   "IMRS/HSE Atlas (2026) p. 74: 22 units in the top 25% for three or more of five climate risks in at least one SSP scenario, ranks transcribed as printed (195-unit Atlas universe vs 206 districts here; absence does not mean low risk).",
@@ -244,8 +244,15 @@ def main():
               "deployed_as_file":fn in DEPLOYED,
               "generated_in_ci":fn in ("district_maps.geojson","district_area.json")}
             if p.exists():
-                entry["bytes"]=p.stat().st_size
+                # The manifest cannot checksum/size itself verifiably:
+                # both are null with an explicit note, never stale.
+                entry["bytes"]=None if fn=="data_manifest.json" else p.stat().st_size
                 entry["sha256"]=None if fn=="data_manifest.json" else sha(p)
+                if fn=="data_manifest.json":
+                    entry["note"]=("Self-reference: size and sha256 are "
+                      "intentionally null (a file cannot carry its own "
+                      "verifiable checksum); verify other files against "
+                      "their entries.")
                 if fn.endswith(".csv"):
                     r,y,_=csv_info(p); rows=r if rows is None else rows
                     years=y or years; entry["rows"]=r

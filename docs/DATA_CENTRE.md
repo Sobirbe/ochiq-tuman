@@ -17,7 +17,7 @@ copies it. The catalogue lazy-loads only when the tab is opened
   every file with format, size, SHA-256 checksum (except the manifest
   itself), updated date, source, licence/attribution and documentation
   link. Download links are relative `data/…` paths; every catalogue file is deployed.
-- **Codebook**: `data/codebook.csv` / `data/codebook.json` for all 129
+- **Codebook**: `data/codebook.csv` / `data/codebook.json` for all 135
   registry indicators — five-language labels, unit, polarity, spatial
   support, quality flag, calculation, coverage, source URLs, licence.
   Formal definitions were **drafted in five languages in Phase 13.1**
@@ -27,7 +27,16 @@ copies it. The catalogue lazy-loads only when the tab is opened
 - **Excel**: `data/ochiq_tuman.xlsx` (openpyxl; README, codebook, panel,
   dictionary, economy/social/finance/openbudget/historical context,
   composite sheets). Regeneration is byte-identical (fixed zip timestamps
-  and document dates).
+  and document dates). **Pending (1.0.3):** the workbook is binary and
+  the GitHub App cannot push it, so the deployed copy predates the
+  1.0.3 data corrections. Permanent fix — add these two lines to
+  `.github/workflows/pages.yml` (Sobir; Muse cannot edit workflows):
+  change the pip line to
+  `pip install shapely==2.1.2 pyproj==3.7.2 openpyxl`
+  and add before the "Stage public files" step:
+  `- run: python scripts/build_data_centre.py`
+  The staging step then copies the freshly regenerated workbook (and
+  codebook/manifest) instead of the committed copies.
 - **GeoJSON boundaries**: `data/district_maps.geojson` is generated in CI
   from the committed `data/boundary_source.geojson` — an OpenStreetMap
   (ODbL) / HDX COD-AB (CC BY-IGO) / pdlpad (CC BY 4.0) planar partition,

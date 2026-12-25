@@ -33,7 +33,7 @@
      "path": "data/SIAT_panel.csv",
      "rows": 3502,
      "sha256": "bf1c31cd63df00e599952f2382dc995ea9a5a107704ee999a35990f1c7457d4d",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "district_measured",
@@ -94,7 +94,7 @@
      "path": "data/codebook.csv",
      "rows": 135,
      "sha256": "317161ef8bff0bb965f07375c80b5d8f53bec1ff19324dbb889daf8e8876276f",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     },
     {
      "bytes": 707512,
@@ -112,7 +112,7 @@
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
      "sha256": "3cf8546038e32ae65b3893b7796d2234d7b9e1af484b7d9504e83593cd559457",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "mixed — see spatial_support per indicator",
@@ -399,7 +399,7 @@
      "path": "data/environment_official.csv",
      "rows": 10389,
      "sha256": "30560fad46500832125f483f631d75ad45e7c9e639531f75bda2368eb43791fe",
-     "updated": "2026-12-22"
+     "updated": "2026-12-25"
     },
     {
      "bytes": 45510,
@@ -408,7 +408,7 @@
      "generated_in_ci": false,
      "path": "data/environment_official.json",
      "sha256": "a5571227ed1fd05086325c41e6c2266e7998e77790b181504dabc15a1284b923",
-     "updated": "2026-12-22"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "district_measured + regional/national context",
@@ -518,7 +518,7 @@
      "generated_in_ci": false,
      "path": "data/environment_dashboard.json",
      "sha256": "7671e6b2846f5540775aaf2a257deac4a15a74864db7d814e699107b0e656548",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "mixed — spatial support per indicator",
@@ -546,7 +546,7 @@
      "generated_in_ci": false,
      "path": "data/thematic_maps.json",
      "sha256": "f8b5346250f28eb8078de59b96c30e4872817a284cffda42dee3ac4100b44b38",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "mixed — spatial support per indicator",
@@ -616,7 +616,7 @@
      "path": "data/inequality.csv",
      "rows": 2790,
      "sha256": "1299846db0223225c99e066ef960a560f8a09744c91f153eb588cd28a7581642",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     },
     {
      "bytes": 66995,
@@ -625,7 +625,7 @@
      "generated_in_ci": false,
      "path": "data/inequality.json",
      "sha256": "52dec7f7e19976f68c075eab2114935a7568d0e12e3e57c6069aaeccab8edc56",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "derived from district_measured",
@@ -657,7 +657,7 @@
      "path": "data/benchmarking.csv",
      "rows": 11100,
      "sha256": "5b18cbef8a4bac870686f68b948338a697dfd01054caffcf6e492756c8f856a6",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     },
     {
      "bytes": 11104,
@@ -666,7 +666,7 @@
      "generated_in_ci": false,
      "path": "data/benchmarking.json",
      "sha256": "d9f5557adcc54bdceddd32e5cf5f9e6b9fb5215b85b0317f76c9bba0415b8e6f",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "derived from district_measured",
@@ -698,7 +698,7 @@
      "path": "data/composite.csv",
      "rows": 206,
      "sha256": "ae98a47c334a9988073eec5304aea244420064f91abc83f016f140b4324dd49a",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     },
     {
      "bytes": 178712,
@@ -707,7 +707,7 @@
      "generated_in_ci": false,
      "path": "data/composite.json",
      "sha256": "91b408d0fc404e2862789d96362350aac8f46723179709579b1c4508e82af70b",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "derived from district_measured + district_aggregated_grid",
@@ -821,7 +821,7 @@
   },
   {
    "dataset_id": "workbook",
-   "description_en": "Panel, dictionary, codebook and context tables as Excel sheets with a README sheet (citation, licences, honest-geography rules).",
+   "description_en": "Panel, dictionary, codebook and context tables as Excel sheets with a README sheet (citation, licences, honest-geography rules). NOTE: the workbook is binary and cannot be pushed through the GitHub App; the deployed copy predates the 1.0.3 corrections until the CI regeneration line in docs/DATA_CENTRE.md is added to the Pages workflow (or the regenerated file is uploaded). The checksum below is the regenerated repository copy.",
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
@@ -831,7 +831,7 @@
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
      "sha256": "fcd2a5d6f016824b4a219d58d684529260a1ef0254993419c5bfb75a071e3032",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "mixed — see sheets",
@@ -929,10 +929,11 @@
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 35626,
+     "bytes": null,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
+     "note": "Self-reference: size and sha256 are intentionally null (a file cannot carry its own verifiable checksum); verify other files against their entries.",
      "path": "data/data_manifest.json",
      "sha256": null,
      "updated": "2026-12-25"
