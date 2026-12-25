@@ -963,7 +963,7 @@
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
- "version": "1.0.4",
+ "version": "1.0.5",
  "workbook_generated": true,
  "workflow_note": "Every catalogue file deploys as a file under /data/ (IMRS files since a9bb17b, 2026-12-25; local pages.yml reconciled with the live deploy). The internal SIAT_long.csv working file is not published and is not listed as a download. Workbook regeneration in CI is pending the workflow lines in docs/DATA_CENTRE.md.",
  "workflow_pending_cp": []

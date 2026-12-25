@@ -6,6 +6,20 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.0.5 — 2026-12-25
+
+UX/SEO/accessibility (critical review batch 3): `lang=uz-Cyrl`
+(and uzc/uz-Latn) aliases accepted, so Uzbek-Cyrillic readers keep
+their language crossing from Ochiq EcoAtlas; landing and locator
+map districts are keyboard-focusable buttons (Enter/Space, visible
+focus); og:image is now a 1200×630 PNG (`scripts/build_og_image.py`,
+CI staging line pending in `docs/DATA_CENTRE.md`) instead of an SVG
+social platforms do not render; sitemap lists all 1,030 static
+district variants with a fresh lastmod (`scripts/build_sitemap.py`);
+data-centre intro/status chrome translated in five languages;
+sector headings no longer duplicate the tab labels visually
+(screen-reader only).
+
 ## 1.0.4 — 2026-12-25
 
 Licence and staging honesty (critical review batch 2):

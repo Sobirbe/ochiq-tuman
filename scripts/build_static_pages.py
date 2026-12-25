@@ -179,7 +179,7 @@ def main(out_dir):
 <meta property="og:title" content="{html.escape(name)} | Ochiq Tuman">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/og-image.svg">
+<meta property="og:image" content="{BASE}/og-image.png">
 <style>body{{font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#10283d;background:#f7f9fb}}
 h1,h2{{text-align:center}} .sub{{text-align:center;color:#5a7186}} .cards{{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}}
 .card{{background:#fff;border:1px solid #d9dee3;border-radius:8px;padding:10px 14px;text-align:center;min-width:130px}}
