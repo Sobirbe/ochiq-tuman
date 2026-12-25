@@ -6,6 +6,26 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.2.0 — 2026-12-25
+
+Analytical report builder (approved Qumqörğon sample generalised to all
+206 districts): socio-economic analytical report for the chosen district,
+with region/national variants reusing the Territory/Report-year
+selectors, deep link `?soato=<code>&report=analytical`, client-side
+print/PDF. Core argument bullets first (overall / strengths / pressures /
+priorities, each with evidence numbers), then detailed analysis —
+people, economy & work, housing & services, health, budget context
+(regional only, no district budget invented), composite/peers/region
+position with real-boundary locator and region choropleth, trends &
+watchlist, evidence-based priorities, methods and evidence table.
+Environment is headline PM2.5 + summer land-surface temperature only,
+crosslinked to Ochiq EcoAtlas; no ecological analysis section (checker
+guard). Five languages (Uzbek Latin ÖĞŞÇ, Uzbek Cyrillic, Karakalpak
+with Uzbek Latin district-name fallback, Russian, English). Narrative
+guardrails: missing never zero, nominal labelled current prices,
+regional values labelled context, composite caveats and sensitivity,
+sharp jumps flagged not interpreted. See `docs/ANALYTICAL_REPORT.md`.
+
 ## 1.1.0 — 2026-12-25
 
 Uzbek Latin orthography, law ZRU-1184 (21 Oct 2026, effective

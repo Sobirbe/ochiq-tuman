@@ -477,6 +477,44 @@ for _key in ("District report (PDF)", "Region report (PDF)",
              "District barometer", "Region barometer", "Report methods note"):
     check(_key in _lang_js, f"language.js: report translation row missing: {_key}")
 
+# Analytical report (Sobir 2026-12-25, approved sample generalised to all
+# districts): socio-economic only, core argument first, five languages,
+# deep link ?soato=...&report=analytical. Environment is headline PM2.5 +
+# summer land-surface temperature crosslinked to Ochiq EcoAtlas; there
+# must be no ecological analysis section in the analytical block.
+_ana_start = _html.find("/* ===== Analytical report")
+_ana_end = _html.find("let reportTitle=", _ana_start)
+_ana = _html[_ana_start:_ana_end] if _ana_start >= 0 and _ana_end > _ana_start else ""
+check(bool(_ana) and 'id="analytical-report-btn"' in _html
+      and "function analyticalReport(level,year)" in _ana
+      and "function analyticalDistrictReport(year)" in _ana
+      and "function analyticalTerritoryReport(level,year)" in _ana
+      and 'q.get("report")==="analytical"' in _html
+      and "ochiq-ecoatlas" in _ana
+      and "anaChoropleth" in _ana and "anaPriorities" in _ana,
+      "index.html: analytical report feature missing")
+check('"Analytical report"' in _lang_js,
+      "language.js: Analytical report translation row missing")
+# Five-language completeness: every ANA template carries all five keys.
+_ana_counts = {lang: _ana.count(f'"{lang}":') for lang in
+               ("uz-Latn", "uz-Cyrl", "kaa", "ru", "en")}
+check(len(set(_ana_counts.values())) == 1 and _ana_counts["en"] >= 80,
+      f"analytical report templates not five-language complete: {_ana_counts}")
+# Scope guard: no ecological analysis indicators in the analytical block
+# (utilities sewage/gas/hot-water/heating are housing services, allowed).
+for _eco in ("vegetation_fraction", "vegetation_change", "protected_areas",
+             "forest_area", "climatic_water_deficit", "built_up_share",
+             "air_pollutant_emissions", "solid_waste"):
+    check(_eco not in _ana,
+          f"analytical report must stay socio-economic; found {_eco}")
+# Narrative guardrails must stay in the generated text.
+for _phrase in ("never zero", "not a district value",
+                "never called real growth", "not a staffing plan",
+                "candidate geometry", "not cohort-component",
+                "arithmetic gap"):
+    check(_phrase in _ana,
+          f"analytical report guardrail phrase missing: {_phrase}")
+
 # Search copy must not advertise SOATO codes (Sobir 2026-12-23: people don't
 # know the district code; search still accepts codes silently). Researcher
 # references (exports, data centre, codebook) may keep SOATO.
@@ -1671,7 +1709,7 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.1.0", "version.json: version must be 1.1.0")
+check(_ver.get("version") == "1.2.0", "version.json: version must be 1.2.0")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
@@ -1709,7 +1747,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.1.0"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.2.0"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1900,8 +1938,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.1.0",
-      "version.json must be 1.1.0")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.0",
+      "version.json must be 1.2.0")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
