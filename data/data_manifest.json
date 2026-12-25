@@ -93,7 +93,7 @@
      "generated_in_ci": false,
      "path": "data/codebook.csv",
      "rows": 135,
-     "sha256": "317161ef8bff0bb965f07375c80b5d8f53bec1ff19324dbb889daf8e8876276f",
+     "sha256": "0934744b0f083f8c6267e0f981299e771647cb79a19bf7dfce5e9342a9d1ecb9",
      "updated": "2026-12-25"
     },
     {
@@ -102,7 +102,7 @@
      "format": "json",
      "generated_in_ci": false,
      "path": "data/codebook.json",
-     "sha256": "2587747b7e7186f1db850a7553cd93ee66b4f4f66b8683f4c1b6f1805be4912d",
+     "sha256": "3e46bb4d52df67fc9041adef78589fd12c807877753c34852c76b82e1388fc81",
      "updated": "2026-12-25"
     },
     {
@@ -111,7 +111,7 @@
      "format": "json",
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
-     "sha256": "3cf8546038e32ae65b3893b7796d2234d7b9e1af484b7d9504e83593cd559457",
+     "sha256": "6c49e26a3c168974aa63395941ed9bc5ffbc251cb05306167947f540ceaeac8e",
      "updated": "2026-12-25"
     }
    ],
@@ -825,12 +825,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 1290119,
+     "bytes": 1290107,
      "deployed_as_file": true,
      "format": "xlsx",
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
-     "sha256": "fcd2a5d6f016824b4a219d58d684529260a1ef0254993419c5bfb75a071e3032",
+     "sha256": "b291ffa05e9adc00d16a1aad11ba662202bb9fd69f93ba4cfe18e4a70cef342b",
      "updated": "2026-12-23"
     }
    ],
@@ -963,7 +963,7 @@
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
- "version": "1.0.5",
+ "version": "1.0.6",
  "workbook_generated": true,
  "workflow_note": "Every catalogue file deploys as a file under /data/ (IMRS files since a9bb17b, 2026-12-25; local pages.yml reconciled with the live deploy). The internal SIAT_long.csv working file is not published and is not listed as a download. Workbook regeneration in CI is pending the workflow lines in docs/DATA_CENTRE.md.",
  "workflow_pending_cp": []

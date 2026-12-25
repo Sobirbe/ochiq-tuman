@@ -1676,12 +1676,12 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.5", "version.json: version must be 1.0.5")
+check(_ver.get("version") == "1.0.6", "version.json: version must be 1.0.6")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("1.0.5 released" in _ver.get("status", ""),
-      "version.json: status must state 1.0.5 released")
+check("1.0.6 released" in _ver.get("status", ""),
+      "version.json: status must state 1.0.6 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
@@ -1714,7 +1714,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.5"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.6"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1898,8 +1898,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.5",
-      "version.json must be 1.0.5")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.6",
+      "version.json must be 1.0.6")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -2063,6 +2063,42 @@ check(_sm.count(".en.html") == 206 and _sm.count(".kaa.html") == 206,
 check("2026-12-23</lastmod>" not in _sm, "sitemap lastmod stale")
 check('class="sr-only" data-sector-heading=' in index_html,
       "sector headings must be sr-only (no duplicated tab labels)")
+
+
+# --- Reproducibility / stale-count guards (batch 4) ---
+check((root / "docs/REPRODUCIBILITY.md").exists()
+      and (root / "requirements.txt").exists(),
+      "reproducibility doc / requirements missing")
+for _fn in ("docs/GAPS.md", "docs/QA_REPORT.md", "docs/LANGUAGE_QA.md",
+            "docs/RELEASE_CHECKLIST.md", "README.md"):
+    _txt = (root / _fn).read_text(encoding="utf-8")
+    check("129 indicators" not in _txt and "129 registry" not in _txt
+          and "377 translation" not in _txt.replace(
+              "377 at Phase 13.1", "").replace("stayed 377", ""),
+          f"{_fn}: stale indicator/translation count")
+check("provisional pending" not in (root / "docs/GAPS.md").read_text(encoding="utf-8"),
+      "GAPS: composite weights are confirmed, not provisional")
+for _fn in ("docs/BENCHMARKING.md", "docs/COMPOSITE.md"):
+    check("0.5 × (ties" in (root / _fn).read_text(encoding="utf-8"),
+          f"{_fn}: exact percentile formula missing")
+# Percentile formula recompute: lowest=0, highest=100, ties split.
+_bench = list(csv.DictReader(open(root / "data/benchmarking.csv", encoding="utf-8")))
+_seen_ind = set()
+for _r in _bench:
+    _iid = _r["indicator_id"]
+    if _iid in _seen_ind:
+        continue
+    _seen_ind.add(_iid)
+    _vals = [float(x[_iid]) for x in panel
+             if x["year"] == _r["year"] and x[_iid] != ""]
+    _n = len(_vals)
+    _v = next(float(x[_iid]) for x in panel if x["year"] == _r["year"]
+              and x["soato_code"] == _r["soato_code"])
+    _below = sum(1 for x in _vals if x < _v)
+    _ties = sum(1 for x in _vals if x == _v)
+    _pct = 100 * (_below + 0.5 * (_ties - 1)) / max(1, _n - 1) if _n > 1 else 100.0
+    check(abs(float(_r["percentile"]) - round(_pct, 2)) < 0.011,
+          f"benchmarking percentile formula mismatch {_iid} {_r['soato_code']}")
 
 
 if failures:

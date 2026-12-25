@@ -1,0 +1,8 @@
+# Pinned build dependencies (Python 3.12). Everything else is stdlib.
+# Boundaries/area (CI): scripts/build_boundaries.py, build_area.py
+shapely==2.1.2
+pyproj==3.7.2
+# Workbook: scripts/build_data_centre.py
+openpyxl==3.1.5
+# Social preview PNG: scripts/build_og_image.py
+Pillow==10.2.0

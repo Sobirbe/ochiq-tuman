@@ -6,6 +6,21 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.0.6 — 2026-12-25
+
+Reproducibility and documentation honesty (critical review
+batch 4): `docs/REPRODUCIBILITY.md` states the full pipeline order
+and what cannot be rebuilt from this repo alone (PM2.5 weights,
+satellite aggregation upstream, internal SIAT_long coverage,
+binary workbook/og PNG pending CI lines); `requirements.txt` pins
+build dependencies. Percentile documentation now gives the exact
+implemented formula `100 × (below + 0.5 × (ties − 1)) / (n − 1)`
+in benchmarking and composite docs (was described as the simple
+share below). Stale counts fixed in GAPS/QA/LANGUAGE_QA/
+RELEASE_CHECKLIST (135 indicators, 538 translation rows, weights
+confirmed not provisional). Checker guards added for all of the
+above plus the batch 1–3 fixes.
+
 ## 1.0.5 — 2026-12-25
 
 UX/SEO/accessibility (critical review batch 3): `lang=uz-Cyrl`
