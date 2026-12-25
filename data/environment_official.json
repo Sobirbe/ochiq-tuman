@@ -2,7 +2,7 @@
  "source": "SIAT — National Statistics Agency of Uzbekistan (section 3, Environment and ecology statistics)",
  "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
  "retrieved": "2026-12-22",
- "note": "Regional/national context values are published at their native geography and must never be copied into districts.",
+ "note": "Regional/national context values are published at their native geography and must never be copied into districts. Housing-amenity rows before a district legally existed and placeholder zeros are removed (scripts/data_corrections.py, docs/DATA_CORRECTIONS.md); missing stays missing, never zero.",
  "indicators": {
   "sewage_share": {
    "siat_dataset_id": 1242,
@@ -2719,8 +2719,8 @@
      23.6
     ],
     "1710240": [
-     2025,
-     0.0
+     2024,
+     30.6
     ],
     "1710242": [
      2025,
