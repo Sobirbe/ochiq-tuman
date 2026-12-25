@@ -1402,8 +1402,29 @@ for _ds in _man["datasets"]:
                       f"{_f['path']} row count stale in manifest")
         check((_f["path"] in _pending) == (not _f["deployed_as_file"]),
               f"{_f['path']} pending-deploy flag inconsistent with workflow list")
-check(any(e["path"] == "data/SIAT_long.csv" for e in _man["excluded"]),
-      "SIAT_long.csv exclusion must stay documented in manifest")
+check(not any("SIAT_long" in f["path"] for ds in _man["datasets"]
+              for f in ds["files"]),
+      "SIAT_long.csv must not be listed as a manifest download (404)")
+check("SIAT_long" not in json.dumps(_man["excluded"]),
+      "SIAT_long.csv must not appear in manifest excluded downloads")
+check(all(f["deployed_as_file"] for ds in _man["datasets"] for f in ds["files"]),
+      "every manifest file must be deployed (staging reconciled)")
+check(all(ds["documentation"].startswith(
+        "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/")
+      for ds in _man["datasets"]),
+      "manifest documentation must link the repository, not unstaged docs/")
+check("carve-out" in _man["licence"] and "not CC BY" in _man["licence"],
+      "manifest licence must state carve-outs")
+_lic = (root / "LICENSE-DATA.md").read_text(encoding="utf-8")
+for _tok in ("Carve-outs", "not** a CC BY licence", "Attribution is not a licence",
+             "IMRS/HSE Atlas", "SIAT"):
+    check(_tok in _lic, f"LICENSE-DATA.md carve-out missing: {_tok}")
+check("Data: CC BY 4.0;" not in (root / "scripts/build_static_pages.py").read_text(encoding="utf-8"),
+      "static pages must not claim blanket Data CC BY")
+for _fn in ("index.html", "language.js"):
+    _txt = (root / _fn).read_text(encoding="utf-8")
+    check(not re.search(r"(?<![\w/.-])docs/[A-Z_]+\.md", _txt),
+          f"{_fn}: unstaged docs/ citation would 404; use blob URL")
 check("Ochiq Tuman project (2026)" in _man["citation"], "manifest citation missing")
 _cb = json.loads((root / "data/codebook.json").read_text(encoding="utf-8"))
 check([c["indicator_id"] for c in _cb["codebook"]] == ids,
@@ -1655,12 +1676,12 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.3", "version.json: version must be 1.0.3")
+check(_ver.get("version") == "1.0.4", "version.json: version must be 1.0.4")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("1.0.3 released" in _ver.get("status", ""),
-      "version.json: status must state 1.0.3 released")
+check("1.0.4 released" in _ver.get("status", ""),
+      "version.json: status must state 1.0.4 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
@@ -1693,7 +1714,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.3"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.4"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1877,8 +1898,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.3",
-      "version.json must be 1.0.3")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.4",
+      "version.json must be 1.0.4")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -1924,7 +1945,7 @@ for _tok in ('id="imrs-population"', 'id="imrs-flood"', 'id="imrs-urban"',
              "drawImrsContext()", 'location.hash==="#imrs-population"',
              'location.hash==="#imrs-flood"', 'location.hash==="#imrs-urban"',
              "data/imrs_context.json", "data/imrs_context.csv",
-             "docs/IMRS_CONTEXT.md", "districts are not ranked by them",
+             "blob/main/docs/IMRS_CONTEXT.md", "districts are not ranked by them",
              "no regional forecast numbers are shown here"):
     check(_tok in _idx_imrs, f"index.html IMRS context token missing: {_tok}")
 for _key in ("Census and population outlook (national context)",

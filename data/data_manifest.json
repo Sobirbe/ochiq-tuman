@@ -23,7 +23,7 @@
   {
    "dataset_id": "panel",
    "description_en": "One row per district-year: 54 SIAT district indicators, 2010-2026. Missing stays missing, never zero.",
-   "documentation": "docs/DATA_POLICY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_POLICY.md",
    "files": [
     {
      "bytes": 942603,
@@ -37,7 +37,7 @@
     }
    ],
    "geography": "district_measured",
-   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "licence": "Official aggregate statistics reusable with attribution — attribution only, not CC BY (LICENSE-DATA.md carve-outs; docs/DATA_POLICY.md)",
    "names": {
     "cy": "Туман панели (асосий жадвал)",
     "en": "District panel (main table)",
@@ -55,7 +55,7 @@
   {
    "dataset_id": "dictionary",
    "description_en": "Panel column definitions and SIAT dataset codes.",
-   "documentation": "docs/DATA_POLICY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_POLICY.md",
    "files": [
     {
      "bytes": 5863,
@@ -69,7 +69,7 @@
     }
    ],
    "geography": "district_measured",
-   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "licence": "Official aggregate statistics reusable with attribution — attribution only, not CC BY (LICENSE-DATA.md carve-outs; docs/DATA_POLICY.md)",
    "names": {
     "cy": "Панель луғати",
     "en": "Panel dictionary",
@@ -84,7 +84,7 @@
   {
    "dataset_id": "codebook",
    "description_en": "All 135 registry indicators (75 district-measured, 6 grid-aggregated, 34 regional, 18 national, 2 point): labels and drafted formal definitions in five languages (Phase 13.1, native review pending), unit, polarity, spatial support, quality flag, calculation, coverage, source.",
-   "documentation": "docs/ROADMAP.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/ROADMAP.md",
    "files": [
     {
      "bytes": 631267,
@@ -116,7 +116,7 @@
     }
    ],
    "geography": "mixed — see spatial_support per indicator",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Кўрсаткичлар кодекси",
     "en": "Indicator codebook",
@@ -131,7 +131,7 @@
   {
    "dataset_id": "district_names",
    "description_en": "Official names for 206 districts in Uzbek Latin/Cyrillic, Russian, English; Karakalpak 0/206, left null, never invented.",
-   "documentation": "docs/GAPS.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/GAPS.md",
    "files": [
     {
      "bytes": 62923,
@@ -144,7 +144,7 @@
     }
    ],
    "geography": "district_measured",
-   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "licence": "Official aggregate statistics reusable with attribution — attribution only, not CC BY (LICENSE-DATA.md carve-outs; docs/DATA_POLICY.md)",
    "names": {
     "cy": "Туман номлари",
     "en": "District names",
@@ -159,7 +159,7 @@
   {
    "dataset_id": "admin_crosswalk",
    "description_en": "20 formation/boundary/rename/merger events since 2010 with legal-act date, statistical-effect year and confidence; 14 flagged series breaks.",
-   "documentation": "docs/ADMIN_HISTORY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/ADMIN_HISTORY.md",
    "files": [
     {
      "bytes": 20445,
@@ -172,7 +172,7 @@
     }
    ],
    "geography": "district_measured",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Маъмурий тарих",
     "en": "Administrative history crosswalk",
@@ -187,7 +187,7 @@
   {
    "dataset_id": "historical_context",
    "description_en": "National population, births, deaths from 1991 as published (sparse points, no interpolation). District data honestly stops at 2010.",
-   "documentation": "docs/HISTORICAL_INVENTORY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/HISTORICAL_INVENTORY.md",
    "files": [
     {
      "bytes": 4413,
@@ -210,7 +210,7 @@
     }
    ],
    "geography": "national_context",
-   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "licence": "Official aggregate statistics reusable with attribution — attribution only, not CC BY (LICENSE-DATA.md carve-outs; docs/DATA_POLICY.md)",
    "names": {
     "cy": "Тарихий миллий контекст (1991–)",
     "en": "Historical national context (1991–)",
@@ -228,7 +228,7 @@
   {
    "dataset_id": "economy_context",
    "description_en": "Regional GRP volume/growth and agriculture output per capita/growth 2010-2025. District GRP is not published and is never substituted.",
-   "documentation": "docs/SIAT_ECON_INVENTORY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/SIAT_ECON_INVENTORY.md",
    "files": [
     {
      "bytes": 100383,
@@ -251,7 +251,7 @@
     }
    ],
    "geography": "regional_context",
-   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "licence": "Official aggregate statistics reusable with attribution — attribution only, not CC BY (LICENSE-DATA.md carve-outs; docs/DATA_POLICY.md)",
    "names": {
     "cy": "Иқтисодий ҳудудий контекст",
     "en": "Economy regional context",
@@ -269,7 +269,7 @@
   {
    "dataset_id": "social_context",
    "description_en": "12 regional series (preschool, schools, teachers, libraries, parks, pensions, poverty, income, crimes). Schools/teachers/preschool are regional-only in SIAT.",
-   "documentation": "docs/SIAT_SOCIAL_INVENTORY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/SIAT_SOCIAL_INVENTORY.md",
    "files": [
     {
      "bytes": 261341,
@@ -292,7 +292,7 @@
     }
    ],
    "geography": "regional_context",
-   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "licence": "Official aggregate statistics reusable with attribution — attribution only, not CC BY (LICENSE-DATA.md carve-outs; docs/DATA_POLICY.md)",
    "names": {
     "cy": "Ижтимоий ҳудудий контекст",
     "en": "Social regional context",
@@ -310,7 +310,7 @@
   {
    "dataset_id": "finance_context",
    "description_en": "Regional local-budget execution 2018+2023 (sparse as published) and national education/health expenditure 2016-2025. No district budget series passes admission; execution kept distinct from plans.",
-   "documentation": "docs/PUBLIC_FINANCE_INVENTORY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/PUBLIC_FINANCE_INVENTORY.md",
    "files": [
     {
      "bytes": 28924,
@@ -333,7 +333,7 @@
     }
    ],
    "geography": "regional_context + national_context",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Молия контексти",
     "en": "Public finance context",
@@ -351,7 +351,7 @@
   {
    "dataset_id": "openbudget_context",
    "description_en": "National participatory-budgeting season aggregates 2023-1..2025-2 and regional allocated funds 2026-1. Secondary compilation, flagged; allocated is not executed; votes by season unpublished.",
-   "documentation": "docs/OPEN_BUDGET_INVENTORY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/OPEN_BUDGET_INVENTORY.md",
    "files": [
     {
      "bytes": 12225,
@@ -389,7 +389,7 @@
   {
    "dataset_id": "environment_official",
    "description_en": "District housing amenities (sewage/gas/hot water/heating) plus regional emissions/protected areas/forest/waste and national water withdrawal, each at honest geography.",
-   "documentation": "docs/SIAT_ENV_INVENTORY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/SIAT_ENV_INVENTORY.md",
    "files": [
     {
      "bytes": 610096,
@@ -412,7 +412,7 @@
     }
    ],
    "geography": "district_measured + regional/national context",
-   "licence": "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)",
+   "licence": "Official aggregate statistics reusable with attribution — attribution only, not CC BY (LICENSE-DATA.md carve-outs; docs/DATA_POLICY.md)",
    "names": {
     "cy": "Расмий экологик статистика",
     "en": "Official environmental statistics",
@@ -430,7 +430,7 @@
   {
    "dataset_id": "environment_satellite",
    "description_en": "Vegetation cover/change, summer land-surface temperature (177/205 groups), built-up share, climatic water deficit; modelled, with spread and coverage.",
-   "documentation": "docs/ROADMAP.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/ROADMAP.md",
    "files": [
     {
      "bytes": 132883,
@@ -468,7 +468,7 @@
   {
    "dataset_id": "pm25",
    "description_en": "Population-weighted annual PM2.5 exposure, ACAG V6.GL.03 satellite-derived, modelled. Not comparable with current Open-Meteo/CAMS values; never spliced.",
-   "documentation": "docs/ROADMAP.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/ROADMAP.md",
    "files": [
     {
      "bytes": 105696,
@@ -509,7 +509,7 @@
   {
    "dataset_id": "environment_dashboard",
    "description_en": "Embedded copy of the 19 environmental indicators behind map.html sectors and small multiples.",
-   "documentation": "docs/THEMATIC_MAPS.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/THEMATIC_MAPS.md",
    "files": [
     {
      "bytes": 135046,
@@ -522,7 +522,7 @@
     }
    ],
    "geography": "mixed — spatial support per indicator",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Экологик панель маълумотлари",
     "en": "Environmental dashboard data",
@@ -537,7 +537,7 @@
   {
    "dataset_id": "thematic_maps",
    "description_en": "114-indicator map catalogue: context series, composite, projection; panel series lazy-loaded from SIAT_panel.csv.",
-   "documentation": "docs/THEMATIC_MAPS.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/THEMATIC_MAPS.md",
    "files": [
     {
      "bytes": 155495,
@@ -550,7 +550,7 @@
     }
    ],
    "geography": "mixed — spatial support per indicator",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Тематик хариталар каталоги",
     "en": "Thematic maps catalogue",
@@ -565,7 +565,7 @@
   {
    "dataset_id": "projections",
    "description_en": "Trend projection, base 2026, low/central/high. Projection — not observed; assumptions and backtest published.",
-   "documentation": "docs/PROJECTIONS.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/PROJECTIONS.md",
    "files": [
     {
      "bytes": 815218,
@@ -588,7 +588,7 @@
     }
    ],
    "geography": "district_measured (modelled projection)",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Аҳоли прогнози 2027–2035",
     "en": "Population projections 2027-2035",
@@ -606,7 +606,7 @@
   {
    "dataset_id": "inequality",
    "description_en": "Gini/CV/Theil decomposition and convergence for 13 indicators by year, national and within-region. District inequality is not household inequality.",
-   "documentation": "docs/INEQUALITY.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/INEQUALITY.md",
    "files": [
     {
      "bytes": 626078,
@@ -629,7 +629,7 @@
     }
    ],
    "geography": "derived from district_measured",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Туманлараро тенгсизлик",
     "en": "Inter-district inequality",
@@ -647,7 +647,7 @@
   {
    "dataset_id": "benchmarking",
    "description_en": "Rank, percentile, region/national averages, index and peer-group median for 54 panel indicators at latest observed year.",
-   "documentation": "docs/BENCHMARKING.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/BENCHMARKING.md",
    "files": [
     {
      "bytes": 1608507,
@@ -670,7 +670,7 @@
     }
    ],
    "geography": "derived from district_measured",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Туман таққослаш кўрсаткичлари",
     "en": "District benchmarking",
@@ -688,7 +688,7 @@
   {
    "dataset_id": "composite",
    "description_en": "18 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
-   "documentation": "docs/COMPOSITE.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/COMPOSITE.md",
    "files": [
     {
      "bytes": 75375,
@@ -711,7 +711,7 @@
     }
    ],
    "geography": "derived from district_measured + district_aggregated_grid",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Композит ривожланиш индекси",
     "en": "Composite development index",
@@ -726,7 +726,7 @@
   {
    "dataset_id": "mahalla_index",
    "description_en": "9,471 mahallas in 205 district groups with Ochiq Mahalla profile URLs and modelled PM2.5/vegetation ranges. Boundaries predate 2025 mergers, not cadastral.",
-   "documentation": "docs/MAHALLA_INTEGRATION.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/MAHALLA_INTEGRATION.md",
    "files": [
     {
      "bytes": 802841,
@@ -764,7 +764,7 @@
   {
    "dataset_id": "boundaries",
    "description_en": "205 research boundary groups: OpenStreetMap/HDX/pdlpad planar partition (docs/BOUNDARIES.md), simplified. Candidate, not official administrative boundaries.",
-   "documentation": "docs/BOUNDARIES.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/BOUNDARIES.md",
    "files": [
     {
      "bytes": null,
@@ -793,7 +793,7 @@
   {
    "dataset_id": "district_area",
    "description_en": "District area derived from the research boundaries, generated in CI.",
-   "documentation": "docs/BOUNDARIES.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/BOUNDARIES.md",
    "files": [
     {
      "bytes": null,
@@ -822,7 +822,7 @@
   {
    "dataset_id": "workbook",
    "description_en": "Panel, dictionary, codebook and context tables as Excel sheets with a README sheet (citation, licences, honest-geography rules). NOTE: the workbook is binary and cannot be pushed through the GitHub App; the deployed copy predates the 1.0.3 corrections until the CI regeneration line in docs/DATA_CENTRE.md is added to the Pages workflow (or the regenerated file is uploaded). The checksum below is the regenerated repository copy.",
-   "documentation": "docs/DATA_CENTRE.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_CENTRE.md",
    "files": [
     {
      "bytes": 1290119,
@@ -831,11 +831,11 @@
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
      "sha256": "fcd2a5d6f016824b4a219d58d684529260a1ef0254993419c5bfb75a071e3032",
-     "updated": "2026-12-25"
+     "updated": "2026-12-23"
     }
    ],
    "geography": "mixed — see sheets",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Excel иш китоби",
     "en": "Excel workbook",
@@ -850,11 +850,11 @@
   {
    "dataset_id": "imrs_rating",
    "description_en": "IMRS/HSE Atlas (2026) p. 74: 22 units in the top 25% for three or more of five climate risks in at least one SSP scenario, ranks transcribed as printed (195-unit Atlas universe vs 206 districts here; absence does not mean low risk).",
-   "documentation": "docs/IMRS_RATING.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/IMRS_RATING.md",
    "files": [
     {
      "bytes": 12222,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/imrs_rating.json",
@@ -863,7 +863,7 @@
     },
     {
      "bytes": 2499,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/imrs_rating.csv",
@@ -873,7 +873,7 @@
     }
    ],
    "geography": "district/city units of the Atlas (195), matched to SOATO where unambiguous; Tashkent city-wide",
-   "licence": "Transcribed table with attribution to IMRS/HSE Atlas (2026); ranks are the Atlas authors'",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026) — attribution is not a licence; no CC BY claimed (LICENSE-DATA.md)",
    "names": {
     "cy": "IMRS/HSE мослашув рейтинги",
     "en": "IMRS/HSE adaptation rating",
@@ -888,11 +888,11 @@
   {
    "dataset_id": "imrs_context",
    "description_en": "IMRS/HSE Atlas (2026) pp. 28, 52-54: preliminary 2026 census over 39m and IMRS 50m-by-2050 forecast beside this site's projection; expected average annual flood deaths/losses/affected by region (Country Risk Profile: Uzbekistan, CAREC 2022; totals 219 deaths, $398.6m); urban share by region as printed, with the Atlas 54.5% internal inconsistency stated. Regional/national context, never district values.",
-   "documentation": "docs/IMRS_CONTEXT.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/IMRS_CONTEXT.md",
    "files": [
     {
      "bytes": 4793,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/imrs_context.json",
@@ -901,7 +901,7 @@
     },
     {
      "bytes": 579,
-     "deployed_as_file": false,
+     "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/imrs_context.csv",
@@ -911,7 +911,7 @@
     }
    ],
    "geography": "regional_context (flood, urban) + national_context (census/forecast)",
-   "licence": "Transcribed tables with attribution to IMRS/HSE Atlas (2026) and CAREC (2022)",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026) and CAREC (2022) — attribution is not a licence; no CC BY claimed (LICENSE-DATA.md)",
    "names": {
     "cy": "IMRS/HSE контекст: аҳоли рўйхати, тошқин, шаҳар улуши",
     "en": "IMRS/HSE context: census, flood losses, urban share",
@@ -926,7 +926,7 @@
   {
    "dataset_id": "manifest",
    "description_en": "This catalogue as machine-readable JSON: files, sizes, sha256 checksums, row counts, licences, citation and static-file API patterns.",
-   "documentation": "docs/DATA_CENTRE.md",
+   "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_CENTRE.md",
    "files": [
     {
      "bytes": null,
@@ -940,7 +940,7 @@
     }
    ],
    "geography": "metadata",
-   "licence": "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source",
+   "licence": "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived values; underlying source values keep their own terms (SIAT/IMRS attribution-only, not CC BY); cite Ochiq Tuman and the underlying source",
    "names": {
     "cy": "Маълумотлар манифести",
     "en": "Data manifest",
@@ -954,27 +954,17 @@
   }
  ],
  "district_universe": 206,
- "excluded": [
-  {
-   "path": "data/SIAT_long.csv",
-   "reason": "Internal long-format working file (6.1 MB), not a published table; publish only explicitly approved tables (docs/DATA_POLICY.md)."
-  }
- ],
+ "excluded": [],
  "generated": "2026-12-25",
  "indicators": 135,
- "licence": "Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
+ "licence": "Data compilation CC BY 4.0 with carve-outs (LICENSE-DATA.md): SIAT and IMRS/CAREC underlying values attribution-only, not CC BY; code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
  "phase": "12.0",
  "repository": "https://github.com/Sobirbe/ochiq-tuman",
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
- "version": "1.0.3",
+ "version": "1.0.4",
  "workbook_generated": true,
- "workflow_note": "Catalogue files deploy as files under /data/ except workflow_pending_cp (imrs_rating added 1.0.1, imrs_context added 1.0.2; embedded in index.html and linked via raw.githubusercontent until the Pages workflow copy line gains them).",
- "workflow_pending_cp": [
-  "data/imrs_rating.json",
-  "data/imrs_rating.csv",
-  "data/imrs_context.json",
-  "data/imrs_context.csv"
- ]
+ "workflow_note": "Every catalogue file deploys as a file under /data/ (IMRS files since a9bb17b, 2026-12-25; local pages.yml reconciled with the live deploy). The internal SIAT_long.csv working file is not published and is not listed as a download. Workbook regeneration in CI is pending the workflow lines in docs/DATA_CENTRE.md.",
+ "workflow_pending_cp": []
 }

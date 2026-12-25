@@ -1,6 +1,9 @@
 # Research data centre (Phase 12.0)
 
-Live since PR #14 (2026-12-23); catalogue files deploy under `/data/` except the pending-deploy files listed at the end (imrs_rating, added in 1.0.1; imrs_context, added in 1.0.2).
+Live since PR #14 (2026-12-23); every catalogue file deploys under
+`/data/` (IMRS files since a9bb17b, 2026-12-25). The internal
+`SIAT_long.csv` working file is not published and is not listed in
+the manifest as a download.
 
 The data centre is the eighth profile tab in `index.html`, after Region
 (short tab label "Data" / "Ma’lumotlar" / "Данные", full "Research data
@@ -59,21 +62,32 @@ copies it. The catalogue lazy-loads only when the tab is opened
 Regenerate with `python3 scripts/build_data_centre.py` (idempotent;
 verified byte-identical across runs). `scripts/check_site.py` verifies
 manifest checksums/row counts/sizes against the files, codebook =
-registry, workbook sheets, and the pending-deploy list.
+registry, workbook sheets, licence carve-outs and staging honesty.
 
-## Workflow copy line — full accumulated list (Sobir)
+## Pages workflow staging — reconciled (2026-12-25)
 
-Muse cannot edit workflow files. Files below exist in the repository and
-work via embedded copies or raw links, but 404 under `/data/` until added
-to the "Stage public files" step of `.github/workflows/pages.yml`.
-Paste-ready line (add alongside the existing `cp` lines, do not replace
-them):
+The local `.github/workflows/pages.yml` copy list matches the live
+deploy (the IMRS line added via the browser in a9bb17b is in the
+local file; pushing the local workflow would not unpublish
+anything). Current staging lines:
 
 ```bash
-cp data/imrs_rating.json data/imrs_rating.csv data/imrs_context.json data/imrs_context.csv _site/data/
+cp data/SIAT_panel.csv data/SIAT_dictionary.csv build/district_area.json _site/data/
 cp data/economy_context.csv data/economy_context.json data/social_context.csv data/social_context.json data/finance_context.csv data/finance_context.json data/openbudget_context.csv data/openbudget_context.json data/population_projections.csv data/population_projections.json data/inequality.csv data/inequality.json data/benchmarking.csv data/benchmarking.json data/composite.csv data/composite.json data/thematic_maps.json data/mahalla_index.json data/mahalla_index.csv data/codebook.csv data/codebook.json data/data_manifest.json data/ochiq_tuman.xlsx _site/data/
+cp data/imrs_rating.json data/imrs_rating.csv data/imrs_context.json data/imrs_context.csv _site/data/
+cp version.json sitemap.xml robots.txt og-image.svg _site/
+cp data/indicator_registry.json data/district_names.json data/environment_dashboard.json data/environment_official.csv data/environment_official.json data/environment_satellite.csv data/environment_satellite.json data/pm25_district_2015_2024.csv data/pm25_district_2015_2024.json data/historical_context.csv data/historical_context.json data/admin_crosswalk.json _site/data/
 ```
 
-The first line is the only pending one (imrs_rating, 1.0.1; imrs_context, 1.0.2); the second is the 23 files accumulated over Phases 8.2–12.0, already deployed. Once deployed, the
-catalogue's pending-deploy marks can be cleared by updating `DEPLOYED`
-in `scripts/build_data_centre.py` and regenerating.
+Still pending Sobir's workflow edit (Muse cannot edit workflow
+files; exact lines, add/replace as marked):
+
+1. Workbook regeneration in CI (binary cannot be pushed via the
+   GitHub App): **replace** the pip line with
+   `pip install shapely==2.1.2 pyproj==3.7.2 openpyxl`
+   and **add** before "Stage public files":
+   `- run: python scripts/build_data_centre.py`
+2. Social-preview PNG (batch 3): **add** `og-image.png` to the
+   `cp version.json …` line above.
+3. Optional: stage `docs/` (`cp -r docs _site/`) — not required;
+   UI citations now link to the repository instead.

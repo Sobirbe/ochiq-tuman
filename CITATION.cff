@@ -18,7 +18,7 @@ abstract: >-
 # no personal author credit.
 authors:
   - name: "Ochiq Tuman project"
-version: "1.0.3"
+version: "1.0.4"
 date-released: "2026-12-25"
 url: "https://sobirbe.github.io/ochiq-tuman/"
 repository-code: "https://github.com/Sobirbe/ochiq-tuman"
@@ -30,7 +30,6 @@ keywords:
   - SIAT
   - Karakalpak
 license: >-
-  Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE);
-  boundary GeoJSON ODbL derivative. Mixed underlying sources: official
-  aggregate SIAT/stat.uz statistics reusable with attribution; CC BY 4.0
-  components as documented in README.md and docs/DATA_POLICY.md.
+  Data compilation CC BY 4.0 with carve-outs (LICENSE-DATA.md): SIAT
+  and IMRS/CAREC underlying values are attribution-only, not CC BY;
+  code MIT (LICENSE); boundary GeoJSON ODbL derivative.
