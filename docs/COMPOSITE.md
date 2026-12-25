@@ -57,8 +57,11 @@ the coverage gate), built-up share and climatic water deficit
 
 ## Method
 
-1. **Normalisation:** mid-rank percentile 0–100 within each
-   component, polarity-adjusted (100 = best observed position).
+1. **Normalisation:** scaled mid-rank percentile 0–100 within each
+   component, `100 × (below + 0.5 × (ties − 1)) / (n − 1)` among
+   observed districts (lowest observed = 0, highest = 100 before
+   polarity adjustment; 100 = best observed position after it).
+   The same formula as benchmarking (`docs/BENCHMARKING.md`).
    Percentiles, not min–max: retail/services per capita and doctors
    per 10,000 have extreme right tails that would compress every
    other district under min–max; percentiles also need no

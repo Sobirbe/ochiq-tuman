@@ -42,7 +42,7 @@ sector-taxonomy changes.
    `build_inequality`, `build_benchmarking`, `build_composite`,
    `build_mahalla_index`) rewrote registry entries with
    `definition: None`. Each now preserves the on-disk definition and
-   status. Verified: definitions 129/129 after re-running offenders.
+   status. Verified: definitions 135/135 after re-running offenders (129 at Phase 13.1, +6 IMRS in 1.0.3).
 4. **Destructive function-replacement regexes.** `build_projections`,
    `build_inequality` and `build_open_budget` replaced their draw
    function with `.*?` up to `function render`, deleting every later
@@ -58,9 +58,8 @@ sector-taxonomy changes.
 
 ## Statistical
 
-- Registry: 129 indicators (74 district-measured, 6 district-aggregated
-  grid, 2 point, 30 regional context, 17 national context; 81 official,
-  29 derived, 8 modelled, 8 secondary, 3 modelled projection).
+- Registry: 135 indicators (75 district-measured, 6 district-aggregated
+  grid, 2 point, 34 regional context, 18 national context).
 - Panel: 3,502 district-year rows, 206 districts, 2010–2026, no
   duplicate district-year. Registry coverage (observations, years,
   districts) matches the panel exactly for all 54 panel indicators.

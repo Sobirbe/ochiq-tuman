@@ -29,8 +29,11 @@ be below 206 for discontinued or newly formed series.
 ## Rank, percentile, polarity
 
 Rank 1 is always the **highest** value (competition ranking;
-ties share a rank). Percentile is the mid-rank share of
-districts below (0–100). For `higher_worse` indicators
+ties share a rank). Percentile is the scaled mid-rank
+`100 × (below + 0.5 × (ties − 1)) / (n − 1)` among the `n`
+observed districts: the lowest observed value scores 0, the
+highest 100, ties split the middle. It is not the simple
+share of districts below. For `higher_worse` indicators
 (unemployment, disease incidence) the profile line adds
 "higher = worse" in all five languages so rank 1 is not read
 as best.

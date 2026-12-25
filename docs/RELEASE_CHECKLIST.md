@@ -20,7 +20,7 @@ workflow paste → verify live → decide → (only then) announce.
       all fifteen phases. One PR is fewer approval cards; per-phase PRs
       give cleaner history. Either way the content is identical.
 - [ ] Before merging: `python3 scripts/check_site.py` green on the tip
-      (129 registry indicators, 377 translation rows), `node --check
+      (135 registry indicators, 538 translation rows), `node --check
       language.js` green.
 - [ ] Merge under standing authorisation only after Sobir's approval taps;
       if a push is declined at the card, stop and ask — do not retry or
@@ -114,7 +114,7 @@ cp version.json sitemap.xml robots.txt og-image.svg _site/
 ## 5. Announcement drafts — DRAFT ONLY, do not publish without Sobir's approval
 
 Facts used in every draft (verify against the live site before use): 206
-districts, 14 regions, 129 indicators, five languages, district data from
+districts, 14 regions, 135 indicators (81 district-level), five languages, district data from
 2010 (population 2026, most series 2025), national context from 1991,
 honest geography, downloads/codebook/Excel, free with source attribution.
 Karakalpak draft needs native review before any use.
@@ -124,7 +124,7 @@ Karakalpak draft needs native review before any use.
 > **Ochiq Tuman — O‘zbekiston tumanlari bo‘yicha ochiq ma’lumotlar**
 >
 > O‘zbekistonning barcha 206 tumani va tuman darajasidagi shahri bo‘yicha
-> 129 ta ko‘rsatkich bitta saytda: aholi, iqtisodiyot, ish haqi, ta’lim va
+> 135 ta ko‘rsatkich (81 tasi tuman darajasida) bitta saytda: aholi, iqtisodiyot, ish haqi, ta’lim va
 > sog‘liqni saqlash, uy-joy va kommunal xizmatlar, havo sifati va atrof-
 > muhit, byudjet konteksti. Har bir raqamda yil, birlik va manba
 > ko‘rsatilgan; hududiy yoki milliy ma’lumot tuman qiymati sifatida
@@ -140,8 +140,8 @@ Karakalpak draft needs native review before any use.
 
 > **Ochiq Tuman — открытые данные по районам Узбекистана**
 >
-> 129 показателей по всем 206 районам и городам районного уровня
-> Узбекистана на одном сайте: население, экономика, заработная плата,
+> 135 показателей (81 на уровне районов) по всем 206 районам и городам
+> районного уровня Узбекистана на одном сайте: население, экономика, заработная плата,
 > образование и здравоохранение, жильё и коммунальные услуги, качество
 > воздуха и окружающая среда, бюджетный контекст. У каждой цифры указаны
 > год, единица измерения и источник; региональные и национальные данные не
@@ -157,8 +157,8 @@ Karakalpak draft needs native review before any use.
 
 > **Ochiq Tuman — open district data for Uzbekistan**
 >
-> 129 indicators for all 206 districts and district-level cities of
-> Uzbekistan on one site: population, economy, wages, education and
+> 135 indicators (81 district-level) for 206 districts and
+> district-level cities of Uzbekistan on one site: population, economy, wages, education and
 > health, housing and utilities, air quality and environment, budget
 > context. Every figure carries its year, unit and source; regional and
 > national data are never presented as district values, and missing data
@@ -174,7 +174,7 @@ Karakalpak draft needs native review before any use.
 > **Ochiq Tuman — Ózbekstan rayonları boyınsha ashıq maǵlıwmatlar**
 >
 > Ózbekstannıń barlıq 206 rayanı hám rayon dárejesindegi qalası boyınsha
-> 129 kórsetkish bir saytta: xalıq, ekonomika, miynet haqı, bilimlendiriw
+> 135 kórsetkish (81 rayon dárejesinde) bir saytta: xalıq, ekonomika, miynet haqı, bilimlendiriw
 > hám densawlıqtı saqlaw, turaq jay hám kommunal xızmetler, hawa sapası hám
 > átirap-ortalıq, byudjet konteksti. Hár bir sanda jıl, ólshem birligi hám
 > derek kórsetilgen; aymaqlıq yamasa milliy maǵlıwmat rayon mánisi sıpatında
