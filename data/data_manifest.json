@@ -15,7 +15,8 @@
   "10.0-10.3 projections, inequality, benchmarking, composite index (registry 128)",
   "11.0-11.1 thematic maps (114 indicators) and Ochiq Mahalla integration (registry 129)",
   "12.0 research data centre: catalogue, codebook, Excel workbook, manifest with checksums",
-  "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)"
+  "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)",
+  "1.0.3 data corrections (docs/DATA_CORRECTIONS.md); IMRS/HSE Atlas series registered, registry 135 with honest spatial-support breakdown"
  ],
  "citation": "Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
  "datasets": [
@@ -25,13 +26,13 @@
    "documentation": "docs/DATA_POLICY.md",
    "files": [
     {
-     "bytes": 943673,
+     "bytes": 942603,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/SIAT_panel.csv",
      "rows": 3502,
-     "sha256": "10467843866620a3648b022c7d77c10afaac7c0f4fb762510fd7087a214992b1",
+     "sha256": "bf1c31cd63df00e599952f2382dc995ea9a5a107704ee999a35990f1c7457d4d",
      "updated": "2026-12-23"
     }
    ],
@@ -82,35 +83,35 @@
   },
   {
    "dataset_id": "codebook",
-   "description_en": "All 129 registry indicators: labels and drafted formal definitions in five languages (Phase 13.1, native review pending), unit, polarity, spatial support, quality flag, calculation, coverage, source.",
+   "description_en": "All 135 registry indicators (75 district-measured, 6 grid-aggregated, 34 regional, 18 national, 2 point): labels and drafted formal definitions in five languages (Phase 13.1, native review pending), unit, polarity, spatial support, quality flag, calculation, coverage, source.",
    "documentation": "docs/ROADMAP.md",
    "files": [
     {
-     "bytes": 615816,
+     "bytes": 631267,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/codebook.csv",
-     "rows": 129,
-     "sha256": "4fd3de69e927f921c38dffb4d32e067e223053974c01412d0aa8ec913025ca15",
+     "rows": 135,
+     "sha256": "317161ef8bff0bb965f07375c80b5d8f53bec1ff19324dbb889daf8e8876276f",
      "updated": "2026-12-23"
     },
     {
-     "bytes": 688663,
+     "bytes": 707512,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/codebook.json",
-     "sha256": "aa2d7e9510490a7859ecaf7dc2f200a3821bb8df79f24ccba05d650f2863bb77",
+     "sha256": "2587747b7e7186f1db850a7553cd93ee66b4f4f66b8683f4c1b6f1805be4912d",
      "updated": "2026-12-25"
     },
     {
-     "bytes": 695996,
+     "bytes": 714875,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
-     "sha256": "dbe1b16c950dd31eaabf4732c134a88c008ef438bb78b2dde88f3cc5245d0f62",
+     "sha256": "3cf8546038e32ae65b3893b7796d2234d7b9e1af484b7d9504e83593cd559457",
      "updated": "2026-12-23"
     }
    ],
@@ -123,7 +124,7 @@
     "ru": "Кодекс показателей",
     "uz": "Ko‘rsatkichlar kodeksi"
    },
-   "rows": 129,
+   "rows": 135,
    "source": "Ochiq Tuman registry",
    "years": null
   },
@@ -391,22 +392,22 @@
    "documentation": "docs/SIAT_ENV_INVENTORY.md",
    "files": [
     {
-     "bytes": 626330,
+     "bytes": 610096,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/environment_official.csv",
-     "rows": 10682,
-     "sha256": "8d2a9378b3700bcaf30cfe401b14a8a2e2a302fa9aba2e185186dfc30bd9494a",
+     "rows": 10389,
+     "sha256": "30560fad46500832125f483f631d75ad45e7c9e639531f75bda2368eb43791fe",
      "updated": "2026-12-22"
     },
     {
-     "bytes": 45328,
+     "bytes": 45510,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/environment_official.json",
-     "sha256": "d1ca843c7b13d9ce3c3c2ebab21a89505791c14f30974febd84ac39496712abd",
+     "sha256": "a5571227ed1fd05086325c41e6c2266e7998e77790b181504dabc15a1284b923",
      "updated": "2026-12-22"
     }
    ],
@@ -419,7 +420,7 @@
     "ru": "Официальная экологическая статистика",
     "uz": "Rasmiy ekologik statistika"
    },
-   "rows": 10682,
+   "rows": 10389,
    "source": "SIAT section 3",
    "years": [
     2010,
@@ -511,12 +512,12 @@
    "documentation": "docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 134771,
+     "bytes": 135046,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/environment_dashboard.json",
-     "sha256": "56ab6d9bbead33e40c3f9bee9e6a73d5bb8c0fadbfc35cdce6cdffbf1abf6ad2",
+     "sha256": "7671e6b2846f5540775aaf2a257deac4a15a74864db7d814e699107b0e656548",
      "updated": "2026-12-23"
     }
    ],
@@ -539,12 +540,12 @@
    "documentation": "docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 155346,
+     "bytes": 155495,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/thematic_maps.json",
-     "sha256": "0464861c5b9beec8128f93cb8cf3669c51b0d8b67a7761f51816b06f97d22d57",
+     "sha256": "f8b5346250f28eb8078de59b96c30e4872817a284cffda42dee3ac4100b44b38",
      "updated": "2026-12-23"
     }
    ],
@@ -608,22 +609,22 @@
    "documentation": "docs/INEQUALITY.md",
    "files": [
     {
-     "bytes": 629289,
+     "bytes": 626078,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/inequality.csv",
-     "rows": 2805,
-     "sha256": "5b7ab4baacce36e3160176c8467c2a736b0efce7727c8ee914c07eaafed0a7ea",
+     "rows": 2790,
+     "sha256": "1299846db0223225c99e066ef960a560f8a09744c91f153eb588cd28a7581642",
      "updated": "2026-12-23"
     },
     {
-     "bytes": 67255,
+     "bytes": 66995,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/inequality.json",
-     "sha256": "5cd1cd01e8858ff9cd732795781185448803ba65ef0f5934c5ee9acf6c24515a",
+     "sha256": "52dec7f7e19976f68c075eab2114935a7568d0e12e3e57c6069aaeccab8edc56",
      "updated": "2026-12-23"
     }
    ],
@@ -636,7 +637,7 @@
     "ru": "Межрайонное неравенство",
     "uz": "Tumanlararo tengsizlik"
    },
-   "rows": 2805,
+   "rows": 2790,
    "source": "Derived from published panel",
    "years": [
     2010,
@@ -649,13 +650,13 @@
    "documentation": "docs/BENCHMARKING.md",
    "files": [
     {
-     "bytes": 1609785,
+     "bytes": 1608507,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/benchmarking.csv",
-     "rows": 11101,
-     "sha256": "1a5a0a82d0916fd3eeaf918a37e2181afd5b99a28541106d79465554bc20dfe0",
+     "rows": 11100,
+     "sha256": "5b18cbef8a4bac870686f68b948338a697dfd01054caffcf6e492756c8f856a6",
      "updated": "2026-12-23"
     },
     {
@@ -664,7 +665,7 @@
      "format": "json",
      "generated_in_ci": false,
      "path": "data/benchmarking.json",
-     "sha256": "8ba0eaaf0382047318addccdd567369f5aa545e8c50565254cdf029b90fd16be",
+     "sha256": "d9f5557adcc54bdceddd32e5cf5f9e6b9fb5215b85b0317f76c9bba0415b8e6f",
      "updated": "2026-12-23"
     }
    ],
@@ -677,10 +678,10 @@
     "ru": "Бенчмаркинг районов",
     "uz": "Tuman taqqoslash ko‘rsatkichlari"
    },
-   "rows": 11101,
+   "rows": 11100,
    "source": "Derived from published panel",
    "years": [
-    2018,
+    2010,
     2026
    ]
   },
@@ -690,22 +691,22 @@
    "documentation": "docs/COMPOSITE.md",
    "files": [
     {
-     "bytes": 75381,
+     "bytes": 75375,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/composite.csv",
      "rows": 206,
-     "sha256": "fbbe89675120b89e45b0c3410c4913a20b98da893d718526ed8b2c6f2cfe1391",
+     "sha256": "ae98a47c334a9988073eec5304aea244420064f91abc83f016f140b4324dd49a",
      "updated": "2026-12-23"
     },
     {
-     "bytes": 178692,
+     "bytes": 178712,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/composite.json",
-     "sha256": "966d6bf348cca8a3f8b7042334fb298e315ff223bae1d72c7af695301091be21",
+     "sha256": "91b408d0fc404e2862789d96362350aac8f46723179709579b1c4508e82af70b",
      "updated": "2026-12-23"
     }
    ],
@@ -824,12 +825,12 @@
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 1283483,
+     "bytes": 1290119,
      "deployed_as_file": true,
      "format": "xlsx",
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
-     "sha256": "a442bd253ac9a214bf8603fe7dd3c572ea75756effd618748957e06318afbac9",
+     "sha256": "fcd2a5d6f016824b4a219d58d684529260a1ef0254993419c5bfb75a071e3032",
      "updated": "2026-12-23"
     }
    ],
@@ -890,12 +891,12 @@
    "documentation": "docs/IMRS_CONTEXT.md",
    "files": [
     {
-     "bytes": 4765,
+     "bytes": 4793,
      "deployed_as_file": false,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/imrs_context.json",
-     "sha256": "f02ed94883c8f06325fb7b52d4ea9de35c87d815521b1ac00324d7836475813a",
+     "sha256": "1df7a46d9c6ce12e2dd4bb4fd989a61fde4a9761055cd6d4264f55cfd2983817",
      "updated": "2026-12-25"
     },
     {
@@ -928,7 +929,7 @@
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 35408,
+     "bytes": 35626,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
@@ -959,14 +960,14 @@
   }
  ],
  "generated": "2026-12-25",
- "indicators": 129,
+ "indicators": 135,
  "licence": "Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
  "phase": "12.0",
  "repository": "https://github.com/Sobirbe/ochiq-tuman",
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
- "version": "1.0.2",
+ "version": "1.0.3",
  "workbook_generated": true,
  "workflow_note": "Catalogue files deploy as files under /data/ except workflow_pending_cp (imrs_rating added 1.0.1, imrs_context added 1.0.2; embedded in index.html and linked via raw.githubusercontent until the Pages workflow copy line gains them).",
  "workflow_pending_cp": [
