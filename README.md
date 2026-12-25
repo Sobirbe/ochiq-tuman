@@ -8,9 +8,10 @@ centre and downloads — in **five languages**: O‘zbekcha (Latin), Ўзбек�
 
 **Live site:** https://sobirbe.github.io/ochiq-tuman/
 **Repository:** https://github.com/Sobirbe/ochiq-tuman
-**Release status:** version `1.0.1` (1.0.0 released 2026-12-23, quiet
+**Release status:** version `1.0.2` (1.0.0 released 2026-12-23, quiet
 release; 1.0.1 adds the IMRS/HSE Atlas adaptation rating, see
-`docs/IMRS_RATING.md`). See `CHANGELOG.md` and `version.json` for the
+`docs/IMRS_RATING.md`; 1.0.2 adds Atlas census/flood/urban context
+panels, see `docs/IMRS_CONTEXT.md`). See `CHANGELOG.md` and `version.json` for the
 machine-readable version record.
 
 Ambition, honestly qualified: **every publicly available district
@@ -156,7 +157,7 @@ their data.
 
 > Ochiq Tuman project (2026). Ochiq Tuman — Open District Data for
 > Uzbekistan. District-level data observatory: 206 districts, 129
-> registered indicators. Version 1.0.1, data as of 25 December 2026.
+> registered indicators. Version 1.0.2, data as of 25 December 2026.
 > https://sobirbe.github.io/ochiq-tuman/ (repository:
 > https://github.com/Sobirbe/ochiq-tuman)
 

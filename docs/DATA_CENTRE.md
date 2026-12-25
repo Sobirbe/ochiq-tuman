@@ -1,6 +1,6 @@
 # Research data centre (Phase 12.0)
 
-Live since PR #14 (2026-12-23); catalogue files deploy under `/data/` except the pending-deploy files listed at the end (imrs_rating, added in 1.0.1).
+Live since PR #14 (2026-12-23); catalogue files deploy under `/data/` except the pending-deploy files listed at the end (imrs_rating, added in 1.0.1; imrs_context, added in 1.0.2).
 
 The data centre is the eighth profile tab in `index.html`, after Region
 (short tab label "Data" / "Ma’lumotlar" / "Данные", full "Research data
@@ -12,7 +12,7 @@ copies it. The catalogue lazy-loads only when the tab is opened
 
 ## What is published
 
-- **Catalogue**: 25 datasets in `data/data_manifest.json` — names in five
+- **Catalogue**: 26 datasets in `data/data_manifest.json` — names in five
   languages, description, geography/spatial support, years, row counts,
   every file with format, size, SHA-256 checksum (except the manifest
   itself), updated date, source, licence/attribution and documentation
@@ -61,10 +61,10 @@ Paste-ready line (add alongside the existing `cp` lines, do not replace
 them):
 
 ```bash
-cp data/imrs_rating.json data/imrs_rating.csv _site/data/
+cp data/imrs_rating.json data/imrs_rating.csv data/imrs_context.json data/imrs_context.csv _site/data/
 cp data/economy_context.csv data/economy_context.json data/social_context.csv data/social_context.json data/finance_context.csv data/finance_context.json data/openbudget_context.csv data/openbudget_context.json data/population_projections.csv data/population_projections.json data/inequality.csv data/inequality.json data/benchmarking.csv data/benchmarking.json data/composite.csv data/composite.json data/thematic_maps.json data/mahalla_index.json data/mahalla_index.csv data/codebook.csv data/codebook.json data/data_manifest.json data/ochiq_tuman.xlsx _site/data/
 ```
 
-The first line is the only pending one (imrs_rating, 1.0.1); the second is the 23 files accumulated over Phases 8.2–12.0, already deployed. Once deployed, the
+The first line is the only pending one (imrs_rating, 1.0.1; imrs_context, 1.0.2); the second is the 23 files accumulated over Phases 8.2–12.0, already deployed. Once deployed, the
 catalogue's pending-deploy marks can be cleared by updating `DEPLOYED`
 in `scripts/build_data_centre.py` and regenerating.

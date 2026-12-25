@@ -102,7 +102,7 @@
      "generated_in_ci": false,
      "path": "data/codebook.json",
      "sha256": "aa2d7e9510490a7859ecaf7dc2f200a3821bb8df79f24ccba05d650f2863bb77",
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     },
     {
      "bytes": 695996,
@@ -885,18 +885,56 @@
    "years": null
   },
   {
+   "dataset_id": "imrs_context",
+   "description_en": "IMRS/HSE Atlas (2026) pp. 28, 52-54: preliminary 2026 census over 39m and IMRS 50m-by-2050 forecast beside this site's projection; expected average annual flood deaths/losses/affected by region (Country Risk Profile: Uzbekistan, CAREC 2022; totals 219 deaths, $398.6m); urban share by region as printed, with the Atlas 54.5% internal inconsistency stated. Regional/national context, never district values.",
+   "documentation": "docs/IMRS_CONTEXT.md",
+   "files": [
+    {
+     "bytes": 4765,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/imrs_context.json",
+     "sha256": "f02ed94883c8f06325fb7b52d4ea9de35c87d815521b1ac00324d7836475813a",
+     "updated": "2026-12-25"
+    },
+    {
+     "bytes": 579,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/imrs_context.csv",
+     "rows": 14,
+     "sha256": "c90497f7da00fd8810366494a18ee99191e590f2b351d3ba7b0cec39d097a470",
+     "updated": "2026-12-25"
+    }
+   ],
+   "geography": "regional_context (flood, urban) + national_context (census/forecast)",
+   "licence": "Transcribed tables with attribution to IMRS/HSE Atlas (2026) and CAREC (2022)",
+   "names": {
+    "cy": "IMRS/HSE контекст: аҳоли рўйхати, тошқин, шаҳар улуши",
+    "en": "IMRS/HSE context: census, flood losses, urban share",
+    "kaa": "IMRS/HSE kontekst: xalıq dizimi, tasqın, qala úlesi",
+    "ru": "Контекст IMRS/HSE: перепись, ущерб от наводнений, доля городского населения",
+    "uz": "IMRS/HSE kontekst: aholi ro‘yxati, toshqin, shahar ulushi"
+   },
+   "rows": 14,
+   "source": "IMRS/HSE Atlas (2026), pp. 28, 52-54; flood table via Country Risk Profile: Uzbekistan (CAREC, 2022)",
+   "years": null
+  },
+  {
    "dataset_id": "manifest",
    "description_en": "This catalogue as machine-readable JSON: files, sizes, sha256 checksums, row counts, licences, citation and static-file API patterns.",
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 33433,
+     "bytes": 35408,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/data_manifest.json",
      "sha256": null,
-     "updated": "2026-12-23"
+     "updated": "2026-12-25"
     }
    ],
    "geography": "metadata",
@@ -928,11 +966,13 @@
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
- "version": "1.0.1",
+ "version": "1.0.2",
  "workbook_generated": true,
- "workflow_note": "Catalogue files deploy as files under /data/ except workflow_pending_cp (imrs_rating, added 1.0.1; embedded in index.html and linked via raw.githubusercontent until the Pages workflow copy line gains them).",
+ "workflow_note": "Catalogue files deploy as files under /data/ except workflow_pending_cp (imrs_rating added 1.0.1, imrs_context added 1.0.2; embedded in index.html and linked via raw.githubusercontent until the Pages workflow copy line gains them).",
  "workflow_pending_cp": [
   "data/imrs_rating.json",
-  "data/imrs_rating.csv"
+  "data/imrs_rating.csv",
+  "data/imrs_context.json",
+  "data/imrs_context.csv"
  ]
 }
