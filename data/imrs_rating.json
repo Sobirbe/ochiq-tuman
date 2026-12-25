@@ -1,0 +1,851 @@
+{
+ "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), p. 74; method pp. 7-10",
+ "table_title_en": "Units in the top 25% for three or more risk types in at least one scenario",
+ "rank_meaning": "1 = greatest adaptation need; ranks are the Atlas authors', transcribed as printed, not recomputed",
+ "scenarios": [
+  "SSP1-2.6",
+  "SSP2-4.5",
+  "SSP5-8.5"
+ ],
+ "risks": [
+  {
+   "id": "precipitation_agriculture",
+   "places": 166,
+   "top_max": 41
+  },
+  {
+   "id": "glacier_melt",
+   "places": 142,
+   "top_max": 35
+  },
+  {
+   "id": "dust_storms",
+   "places": 195,
+   "top_max": 33
+  },
+  {
+   "id": "floods",
+   "places": 195,
+   "top_max": 48
+  },
+  {
+   "id": "heat_waves",
+   "places": 195,
+   "top_max": 48
+  }
+ ],
+ "atlas_units": 195,
+ "site_districts": 206,
+ "caveats": [
+  "The Atlas ranks 195 cities/districts; this site covers 206 districts, so units do not always match. The Atlas merges Denov city into Denov district, Davlatobod and Yangi Namangan into Namangan city, and Uchquduq city into Uchquduq district; Tashkent is one city-wide unit.",
+  "Only this top table is published: absence from it does not mean low risk.",
+  "Each risk R = (H x E x V)^(1/3): hazard is projected climate change 2040-2059 vs 1981-2010 (five CMIP6 models); exposure and vulnerability use 2024 data and are largely socio-economic, so a high rank is not purely climatic.",
+  "Places per rating: precipitation 166, glacier 142, dust 195 (non-zero risk in 33; rank 34 is the tied zero-risk group), floods 195, heat 195. Null = risk not calculated."
+ ],
+ "units": [
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "unit_en": "Qarshi",
+   "soato_codes": [
+    "1710224"
+   ],
+   "match_note": "district (not Qarshi city)",
+   "ranks": {
+    "precipitation_agriculture": [
+     22,
+     32,
+     43
+    ],
+    "glacier_melt": [
+     34,
+     34,
+     34
+    ],
+    "dust_storms": [
+     25,
+     26,
+     26
+    ],
+    "floods": [
+     3,
+     1,
+     14
+    ],
+    "heat_waves": [
+     44,
+     11,
+     8
+    ]
+   },
+   "top25_risks": 5
+  },
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "unit_en": "G'uzor",
+   "soato_codes": [
+    "1710207"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     8,
+     10,
+     14
+    ],
+    "glacier_melt": [
+     4,
+     4,
+     4
+    ],
+    "dust_storms": [
+     5,
+     3,
+     6
+    ],
+    "floods": [
+     69,
+     51,
+     76
+    ],
+    "heat_waves": [
+     49,
+     13,
+     13
+    ]
+   },
+   "top25_risks": 4
+  },
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "unit_en": "Qamashi",
+   "soato_codes": [
+    "1710220"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     5,
+     5,
+     9
+    ],
+    "glacier_melt": [
+     36,
+     36,
+     36
+    ],
+    "dust_storms": [
+     20,
+     19,
+     21
+    ],
+    "floods": [
+     54,
+     36,
+     56
+    ],
+    "heat_waves": [
+     8,
+     5,
+     5
+    ]
+   },
+   "top25_risks": 4
+  },
+  {
+   "region_code": "1722",
+   "region_en": "Surkhandarya",
+   "unit_en": "Denov",
+   "soato_codes": [
+    "1722210"
+   ],
+   "match_note": "district; Atlas unit also includes Denov city",
+   "ranks": {
+    "precipitation_agriculture": [
+     24,
+     55,
+     60
+    ],
+    "glacier_melt": [
+     51,
+     51,
+     51
+    ],
+    "dust_storms": [
+     1,
+     1,
+     1
+    ],
+    "floods": [
+     37,
+     56,
+     61
+    ],
+    "heat_waves": [
+     3,
+     2,
+     2
+    ]
+   },
+   "top25_risks": 4
+  },
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "unit_en": "Ko'kdala",
+   "soato_codes": [
+    "1710240"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     10,
+     15,
+     25
+    ],
+    "glacier_melt": [
+     136,
+     136,
+     136
+    ],
+    "dust_storms": [
+     11,
+     11,
+     11
+    ],
+    "floods": [
+     18,
+     7,
+     20
+    ],
+    "heat_waves": [
+     73,
+     33,
+     35
+    ]
+   },
+   "top25_risks": 4
+  },
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "unit_en": "Koson",
+   "soato_codes": [
+    "1710229"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     1,
+     1,
+     1
+    ],
+    "glacier_melt": [
+     55,
+     55,
+     55
+    ],
+    "dust_storms": [
+     17,
+     18,
+     18
+    ],
+    "floods": [
+     86,
+     72,
+     96
+    ],
+    "heat_waves": [
+     19,
+     7,
+     7
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "unit_en": "Mirishkor",
+   "soato_codes": [
+    "1710233"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     9,
+     9,
+     8
+    ],
+    "glacier_melt": [
+     100,
+     100,
+     100
+    ],
+    "dust_storms": [
+     23,
+     23,
+     23
+    ],
+    "floods": [
+     5,
+     19,
+     33
+    ],
+    "heat_waves": [
+     98,
+     78,
+     73
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1722",
+   "region_en": "Surkhandarya",
+   "unit_en": "Sariosiyo",
+   "soato_codes": [
+    "1722217"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     98,
+     133,
+     128
+    ],
+    "glacier_melt": [
+     90,
+     90,
+     90
+    ],
+    "dust_storms": [
+     7,
+     7,
+     7
+    ],
+    "floods": [
+     17,
+     24,
+     31
+    ],
+    "heat_waves": [
+     32,
+     21,
+     21
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1722",
+   "region_en": "Surkhandarya",
+   "unit_en": "Sho'rchi",
+   "soato_codes": [
+    "1722226"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     81,
+     110,
+     110
+    ],
+    "glacier_melt": [
+     96,
+     96,
+     96
+    ],
+    "dust_storms": [
+     4,
+     5,
+     4
+    ],
+    "floods": [
+     41,
+     66,
+     70
+    ],
+    "heat_waves": [
+     22,
+     18,
+     20
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1722",
+   "region_en": "Surkhandarya",
+   "unit_en": "Uzun",
+   "soato_codes": [
+    "1722221"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     74,
+     113,
+     108
+    ],
+    "glacier_melt": [
+     109,
+     109,
+     109
+    ],
+    "dust_storms": [
+     3,
+     6,
+     5
+    ],
+    "floods": [
+     15,
+     28,
+     35
+    ],
+    "heat_waves": [
+     51,
+     38,
+     44
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "unit_en": "Kitob",
+   "soato_codes": [
+    "1710232"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     12,
+     19,
+     28
+    ],
+    "glacier_melt": [
+     45,
+     44,
+     45
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     45,
+     25,
+     43
+    ],
+    "heat_waves": [
+     39,
+     16,
+     15
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1722",
+   "region_en": "Surkhandarya",
+   "unit_en": "Sherobod",
+   "soato_codes": [
+    "1722223"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     16,
+     11,
+     30
+    ],
+    "glacier_melt": [
+     141,
+     141,
+     141
+    ],
+    "dust_storms": [
+     15,
+     15,
+     15
+    ],
+    "floods": [
+     99,
+     116,
+     124
+    ],
+    "heat_waves": [
+     30,
+     15,
+     19
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1726",
+   "region_en": "Tashkent city",
+   "unit_en": "Tashkent",
+   "soato_codes": [],
+   "match_note": "city-wide Atlas unit; shown on all 12 Tashkent city district profiles (region 1726)",
+   "ranks": {
+    "precipitation_agriculture": null,
+    "glacier_melt": [
+     2,
+     2,
+     2
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     2,
+     3,
+     1
+    ],
+    "heat_waves": [
+     1,
+     1,
+     1
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1703",
+   "region_en": "Andijan",
+   "unit_en": "Andijon district",
+   "soato_codes": [
+    "1703203"
+   ],
+   "match_note": "district (not Andijan city)",
+   "ranks": {
+    "precipitation_agriculture": [
+     119,
+     112,
+     121
+    ],
+    "glacier_melt": [
+     22,
+     22,
+     21
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     20,
+     16,
+     10
+    ],
+    "heat_waves": [
+     17,
+     23,
+     23
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1730",
+   "region_en": "Fergana",
+   "unit_en": "Qo'shtepa",
+   "soato_codes": [
+    "1730206"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     102,
+     87,
+     98
+    ],
+    "glacier_melt": [
+     26,
+     26,
+     26
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     32,
+     29,
+     25
+    ],
+    "heat_waves": [
+     40,
+     48,
+     48
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1722",
+   "region_en": "Surkhandarya",
+   "unit_en": "Muzrabot",
+   "soato_codes": [
+    "1722207"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     14,
+     8,
+     16
+    ],
+    "glacier_melt": [
+     140,
+     140,
+     140
+    ],
+    "dust_storms": [
+     13,
+     13,
+     13
+    ],
+    "floods": [
+     147,
+     149,
+     149
+    ],
+    "heat_waves": [
+     75,
+     44,
+     60
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1718",
+   "region_en": "Samarkand",
+   "unit_en": "Ishtixon",
+   "soato_codes": [
+    "1718212"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     27,
+     48,
+     72
+    ],
+    "glacier_melt": [
+     116,
+     116,
+     116
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     21,
+     23,
+     30
+    ],
+    "heat_waves": [
+     69,
+     26,
+     27
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1703",
+   "region_en": "Andijan",
+   "unit_en": "Baliqchi",
+   "soato_codes": [
+    "1703206"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     132,
+     114,
+     117
+    ],
+    "glacier_melt": [
+     30,
+     30,
+     30
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     55,
+     42,
+     42
+    ],
+    "heat_waves": [
+     41,
+     60,
+     67
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1714",
+   "region_en": "Namangan",
+   "unit_en": "Pop",
+   "soato_codes": [
+    "1714219"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     66,
+     38,
+     35
+    ],
+    "glacier_melt": [
+     108,
+     108,
+     108
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     28,
+     14,
+     7
+    ],
+    "heat_waves": [
+     28,
+     92,
+     85
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1730",
+   "region_en": "Fergana",
+   "unit_en": "Fergana city",
+   "soato_codes": [
+    "1730401"
+   ],
+   "match_note": "city (not Fergana district)",
+   "ranks": {
+    "precipitation_agriculture": [
+     166,
+     166,
+     166
+    ],
+    "glacier_melt": [
+     32,
+     32,
+     32
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     19,
+     18,
+     16
+    ],
+    "heat_waves": [
+     35,
+     29,
+     28
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1730",
+   "region_en": "Fergana",
+   "unit_en": "Rishton",
+   "soato_codes": [
+    "1730224"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     57,
+     35,
+     54
+    ],
+    "glacier_melt": [
+     102,
+     102,
+     102
+    ],
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     46,
+     50,
+     45
+    ],
+    "heat_waves": [
+     48,
+     62,
+     52
+    ]
+   },
+   "top25_risks": 3
+  },
+  {
+   "region_code": "1718",
+   "region_en": "Samarkand",
+   "unit_en": "Payariq",
+   "soato_codes": [
+    "1718224"
+   ],
+   "match_note": "district",
+   "ranks": {
+    "precipitation_agriculture": [
+     6,
+     13,
+     29
+    ],
+    "glacier_melt": null,
+    "dust_storms": [
+     34,
+     34,
+     34
+    ],
+    "floods": [
+     35,
+     39,
+     49
+    ],
+    "heat_waves": [
+     62,
+     39,
+     37
+    ]
+   },
+   "top25_risks": 3
+  }
+ ]
+}

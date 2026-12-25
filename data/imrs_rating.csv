@@ -1,0 +1,23 @@
+region_code,region_en,unit_en,soato_codes,match_note,top25_risks,precipitation_agriculture_SSP1-2.6,precipitation_agriculture_SSP2-4.5,precipitation_agriculture_SSP5-8.5,glacier_melt_SSP1-2.6,glacier_melt_SSP2-4.5,glacier_melt_SSP5-8.5,dust_storms_SSP1-2.6,dust_storms_SSP2-4.5,dust_storms_SSP5-8.5,floods_SSP1-2.6,floods_SSP2-4.5,floods_SSP5-8.5,heat_waves_SSP1-2.6,heat_waves_SSP2-4.5,heat_waves_SSP5-8.5
+1710,Kashkadarya,Qarshi,1710224,district (not Qarshi city),5,22,32,43,34,34,34,25,26,26,3,1,14,44,11,8
+1710,Kashkadarya,G'uzor,1710207,district,4,8,10,14,4,4,4,5,3,6,69,51,76,49,13,13
+1710,Kashkadarya,Qamashi,1710220,district,4,5,5,9,36,36,36,20,19,21,54,36,56,8,5,5
+1722,Surkhandarya,Denov,1722210,district; Atlas unit also includes Denov city,4,24,55,60,51,51,51,1,1,1,37,56,61,3,2,2
+1710,Kashkadarya,Ko'kdala,1710240,district,4,10,15,25,136,136,136,11,11,11,18,7,20,73,33,35
+1710,Kashkadarya,Koson,1710229,district,3,1,1,1,55,55,55,17,18,18,86,72,96,19,7,7
+1710,Kashkadarya,Mirishkor,1710233,district,3,9,9,8,100,100,100,23,23,23,5,19,33,98,78,73
+1722,Surkhandarya,Sariosiyo,1722217,district,3,98,133,128,90,90,90,7,7,7,17,24,31,32,21,21
+1722,Surkhandarya,Sho'rchi,1722226,district,3,81,110,110,96,96,96,4,5,4,41,66,70,22,18,20
+1722,Surkhandarya,Uzun,1722221,district,3,74,113,108,109,109,109,3,6,5,15,28,35,51,38,44
+1710,Kashkadarya,Kitob,1710232,district,3,12,19,28,45,44,45,34,34,34,45,25,43,39,16,15
+1722,Surkhandarya,Sherobod,1722223,district,3,16,11,30,141,141,141,15,15,15,99,116,124,30,15,19
+1726,Tashkent city,Tashkent,,city-wide Atlas unit; shown on all 12 Tashkent city district profiles (region 1726),3,,,,2,2,2,34,34,34,2,3,1,1,1,1
+1703,Andijan,Andijon district,1703203,district (not Andijan city),3,119,112,121,22,22,21,34,34,34,20,16,10,17,23,23
+1730,Fergana,Qo'shtepa,1730206,district,3,102,87,98,26,26,26,34,34,34,32,29,25,40,48,48
+1722,Surkhandarya,Muzrabot,1722207,district,3,14,8,16,140,140,140,13,13,13,147,149,149,75,44,60
+1718,Samarkand,Ishtixon,1718212,district,3,27,48,72,116,116,116,34,34,34,21,23,30,69,26,27
+1703,Andijan,Baliqchi,1703206,district,3,132,114,117,30,30,30,34,34,34,55,42,42,41,60,67
+1714,Namangan,Pop,1714219,district,3,66,38,35,108,108,108,34,34,34,28,14,7,28,92,85
+1730,Fergana,Fergana city,1730401,city (not Fergana district),3,166,166,166,32,32,32,34,34,34,19,18,16,35,29,28
+1730,Fergana,Rishton,1730224,district,3,57,35,54,102,102,102,34,34,34,46,50,45,48,62,52
+1718,Samarkand,Payariq,1718224,district,3,6,13,29,,,,34,34,34,35,39,49,62,39,37

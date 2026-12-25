@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-GENERATED = "2026-12-23"
+GENERATED = "2026-12-25"
 SIAT_LIC = "Official aggregate statistics reusable with attribution (docs/DATA_POLICY.md)"
 CCBY = "CC BY 4.0 with attribution to the source named"
 DERIVED = "Derived by Ochiq Tuman from the sources named; cite Ochiq Tuman and the underlying source"
@@ -101,6 +101,13 @@ DATASETS = [
  ("workbook", ["Excel ish kitobi","Excel иш китоби","Excel workbook","Книга Excel","Excel jumıs kitabı"],
   "Panel, dictionary, codebook and context tables as Excel sheets with a README sheet (citation, licences, honest-geography rules).",
   "mixed — see sheets", ["ochiq_tuman.xlsx"], "See component datasets", DERIVED, "docs/DATA_CENTRE.md"),
+ ("imrs_rating", ["IMRS/HSE moslashuv reytingi","IMRS/HSE мослашув рейтинги","IMRS/HSE adaptation rating","Рейтинг адаптации IMRS/HSE","IMRS/HSE iyiklesiw reytingi"],
+  "IMRS/HSE Atlas (2026) p. 74: 22 units in the top 25% for three or more of five climate risks in at least one SSP scenario, ranks transcribed as printed (195-unit Atlas universe vs 206 districts here; absence does not mean low risk).",
+  "district/city units of the Atlas (195), matched to SOATO where unambiguous; Tashkent city-wide",
+  ["imrs_rating.json","imrs_rating.csv"],
+  "IMRS/HSE Atlas (2026), p. 74; method pp. 7-10",
+  "Transcribed table with attribution to IMRS/HSE Atlas (2026); ranks are the Atlas authors'",
+  "docs/IMRS_RATING.md"),
  ("manifest", ["Ma’lumotlar manifesti","Маълумотлар манифести","Data manifest","Манифест данных","Maǵlıwmatlar manifesti"],
   "This catalogue as machine-readable JSON: files, sizes, sha256 checksums, row counts, licences, citation and static-file API patterns.",
   "metadata", ["data_manifest.json"], "Ochiq Tuman", DERIVED, "docs/DATA_CENTRE.md"),
@@ -117,7 +124,7 @@ DEPLOYED = {"SIAT_panel.csv","SIAT_dictionary.csv","district_area.json","distric
  "benchmarking.csv","benchmarking.json","composite.csv","composite.json","thematic_maps.json",
  "mahalla_index.json","mahalla_index.csv","codebook.csv","codebook.json","data_manifest.json",
  "ochiq_tuman.xlsx"}
-PENDING = []
+PENDING = ["data/imrs_rating.json", "data/imrs_rating.csv"]
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def git_date(rel):
@@ -248,7 +255,7 @@ def main():
       "site":"https://sobirbe.github.io/ochiq-tuman/","repository":"https://github.com/Sobirbe/ochiq-tuman",
       "district_universe":206,"indicators":len(codebook),"datasets":datasets,
       "licence":"Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
-      "version":"1.0.0",
+      "version":"1.0.1",
       "excluded":[{"path":"data/SIAT_long.csv","reason":"Internal long-format working file (6.1 MB), not a published table; publish only explicitly approved tables (docs/DATA_POLICY.md)."}],
       "citation":"Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
       "api":{"kind":"static files (no server API)","patterns":[
@@ -266,7 +273,7 @@ def main():
         "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)"],
       "workbook_generated":workbook_ok,
       "workflow_pending_cp":PENDING,
-      "workflow_note":"All catalogue files deploy as files under /data/ (Pages workflow copy list complete, verified live 2026-12-23)."}
+      "workflow_note":"Catalogue files deploy as files under /data/ except workflow_pending_cp (imrs_rating, added 1.0.1; embedded in index.html and linked via raw.githubusercontent until the Pages workflow copy line gains them)."}
     (DATA/"data_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=1,sort_keys=True)+"\n",encoding="utf-8")
     print(f"codebook {len(codebook)} indicators; workbook {'ok' if workbook_ok else 'SKIPPED (no openpyxl)'}; "
           f"manifest {len(datasets)} datasets, {len(PENDING)} pending workflow cp files")

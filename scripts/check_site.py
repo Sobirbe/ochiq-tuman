@@ -1649,12 +1649,12 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.0", "version.json: version must be 1.0.0")
+check(_ver.get("version") == "1.0.1", "version.json: version must be 1.0.1")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("1.0.0 released" in _ver.get("status", ""),
-      "version.json: status must state 1.0.0 released")
+check("1.0.1 released" in _ver.get("status", ""),
+      "version.json: status must state 1.0.1 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
@@ -1687,7 +1687,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.0"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.1"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1801,6 +1801,78 @@ check("build_static_pages" in (root / "scripts/build_area.py").read_text(encodin
 check(_sitemap.count("/district/") >= 206,
       "sitemap.xml must list 206 static district pages")
 
+
+
+# --- IMRS/HSE adaptation rating guard (1.0.1, Atlas 2026 p. 74) ---
+_imrs = json.loads((root / "data/imrs_rating.json").read_text(encoding="utf-8"))
+check(len(_imrs["units"]) == 22, "imrs_rating: expected 22 units")
+check([r["places"] for r in _imrs["risks"]] == [166, 142, 195, 195, 195],
+      "imrs_rating: places per rating changed")
+check(_imrs["atlas_units"] == 195 and _imrs["site_districts"] == 206,
+      "imrs_rating: 195 vs 206 universe caveat missing")
+_top = []
+for _u in _imrs["units"]:
+    _n = sum(1 for _r in _imrs["risks"]
+             if _u["ranks"][_r["id"]]
+             and any(_x <= _r["top_max"] for _x in _u["ranks"][_r["id"]]))
+    check(_n == _u["top25_risks"] and _n >= 3,
+          f"imrs_rating {_u['unit_en']}: top25 count {_n} != {_u['top25_risks']}")
+    _top.append(_n)
+    for _r in _imrs["risks"]:
+        _cell = _u["ranks"][_r["id"]]
+        check(_cell is None or (len(_cell) == 3
+              and all(1 <= _x <= _r["places"] for _x in _cell)),
+              f"imrs_rating {_u['unit_en']} {_r['id']}: bad rank triple {_cell}")
+    for _code in _u["soato_codes"]:
+        check(_code in panel_codes, f"imrs_rating {_u['unit_en']}: unknown SOATO {_code}")
+        check(_code[:4] == _u["region_code"],
+              f"imrs_rating {_u['unit_en']}: SOATO {_code} outside region")
+check(sorted(_top) == [3] * 17 + [4] * 4 + [5],
+      f"imrs_rating: top25 distribution {_top} != book (17x3, 4x4, Qarshi 5)")
+_qarshi = next(_u for _u in _imrs["units"] if _u["unit_en"] == "Qarshi")
+check(_qarshi["soato_codes"] == ["1710224"]
+      and _qarshi["ranks"]["floods"] == [3, 1, 14]
+      and _qarshi["ranks"]["heat_waves"] == [44, 11, 8],
+      "imrs_rating: Qarshi must be the district with printed ranks")
+_tash = next(_u for _u in _imrs["units"] if _u["unit_en"] == "Tashkent")
+check(_tash["soato_codes"] == [] and _tash["region_code"] == "1726"
+      and _tash["ranks"]["precipitation_agriculture"] is None
+      and _tash["ranks"]["heat_waves"] == [1, 1, 1],
+      "imrs_rating: Tashkent must stay city-wide (region 1726, no single SOATO)")
+with open(root / "data/imrs_rating.csv", encoding="utf-8", newline="") as _fh:
+    check(sum(1 for _ in _fh) - 1 == 22, "imrs_rating.csv rows != 22")
+_idx_imrs = (root / "index.html").read_text(encoding="utf-8")
+_mi = re.search(r"/\*IMRS_START\*/const IMRS_RATING=(\{.*?\});/\*IMRS_END\*/",
+                _idx_imrs, re.S)
+check(_mi is not None, "index.html: embedded IMRS_RATING block missing")
+if _mi:
+    _emb = json.loads(_mi.group(1))
+    check(len(_emb["units"]) == 22, "embedded IMRS_RATING units != 22")
+    check(_emb["risks"] == [[_r["id"], _r["places"], _r["top_max"]]
+                            for _r in _imrs["risks"]],
+          "embedded IMRS_RATING risks differ from data/imrs_rating.json")
+    for _eu, _u in zip(_emb["units"], _imrs["units"]):
+        check(_eu == [_u["region_code"], _u["soato_codes"], _u["top25_risks"],
+                      [_u["ranks"][_r["id"]] for _r in _imrs["risks"]]],
+              f"embedded IMRS_RATING differs from JSON for {_u['unit_en']}")
+for _tok in ('id="imrs-rating"', 'id="imrs-badge"', "drawImrs()",
+             'location.hash==="#imrs-rating"',
+             "ochiq-ecoatlas/plates.html?lang=", "#plate-9",
+             "data/imrs_rating.json", "data/imrs_rating.csv",
+             "docs/IMRS_RATING.md"):
+    check(_tok in _idx_imrs, f"index.html IMRS token missing: {_tok}")
+_lang_imrs = (root / "language.js").read_text(encoding="utf-8")
+for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
+             "Read with care: the Atlas ranks 195 cities/districts",
+             "absence from it does not mean low risk",
+             "Davlatobod and Yangi Namangan",
+             "Uchquduq city into Uchquduq district",
+             "not recomputed by Ochiq Tuman",
+             "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
+    check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
+check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.1",
+      "version.json must be 1.0.1")
 
 if failures:
     print("FAIL")

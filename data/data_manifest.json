@@ -101,7 +101,7 @@
      "format": "json",
      "generated_in_ci": false,
      "path": "data/codebook.json",
-     "sha256": "7fb53b3ca6459633ecba058a34963a2b8abf2f67383289aba1d5e8d30f090c89",
+     "sha256": "aa2d7e9510490a7859ecaf7dc2f200a3821bb8df79f24ccba05d650f2863bb77",
      "updated": "2026-12-23"
     },
     {
@@ -847,12 +847,50 @@
    "years": null
   },
   {
+   "dataset_id": "imrs_rating",
+   "description_en": "IMRS/HSE Atlas (2026) p. 74: 22 units in the top 25% for three or more of five climate risks in at least one SSP scenario, ranks transcribed as printed (195-unit Atlas universe vs 206 districts here; absence does not mean low risk).",
+   "documentation": "docs/IMRS_RATING.md",
+   "files": [
+    {
+     "bytes": 12222,
+     "deployed_as_file": false,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/imrs_rating.json",
+     "sha256": "9a2e2ca3197f27fbf9df296a8189c8c88547cc7d9f4f5e7c894955527f0d0f48",
+     "updated": "2026-12-25"
+    },
+    {
+     "bytes": 2499,
+     "deployed_as_file": false,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/imrs_rating.csv",
+     "rows": 22,
+     "sha256": "1aa61f427b671ff318edbd4cb16b12cf0b3ee202454627a1692418770fb812eb",
+     "updated": "2026-12-25"
+    }
+   ],
+   "geography": "district/city units of the Atlas (195), matched to SOATO where unambiguous; Tashkent city-wide",
+   "licence": "Transcribed table with attribution to IMRS/HSE Atlas (2026); ranks are the Atlas authors'",
+   "names": {
+    "cy": "IMRS/HSE мослашув рейтинги",
+    "en": "IMRS/HSE adaptation rating",
+    "kaa": "IMRS/HSE iyiklesiw reytingi",
+    "ru": "Рейтинг адаптации IMRS/HSE",
+    "uz": "IMRS/HSE moslashuv reytingi"
+   },
+   "rows": 22,
+   "source": "IMRS/HSE Atlas (2026), p. 74; method pp. 7-10",
+   "years": null
+  },
+  {
    "dataset_id": "manifest",
    "description_en": "This catalogue as machine-readable JSON: files, sizes, sha256 checksums, row counts, licences, citation and static-file API patterns.",
    "documentation": "docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 31801,
+     "bytes": 33433,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
@@ -882,7 +920,7 @@
    "reason": "Internal long-format working file (6.1 MB), not a published table; publish only explicitly approved tables (docs/DATA_POLICY.md)."
   }
  ],
- "generated": "2026-12-23",
+ "generated": "2026-12-25",
  "indicators": 129,
  "licence": "Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
  "phase": "12.0",
@@ -890,8 +928,11 @@
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
- "version": "1.0.0",
+ "version": "1.0.1",
  "workbook_generated": true,
- "workflow_note": "All catalogue files deploy as files under /data/ (Pages workflow copy list complete, verified live 2026-12-23).",
- "workflow_pending_cp": []
+ "workflow_note": "Catalogue files deploy as files under /data/ except workflow_pending_cp (imrs_rating, added 1.0.1; embedded in index.html and linked via raw.githubusercontent until the Pages workflow copy line gains them).",
+ "workflow_pending_cp": [
+  "data/imrs_rating.json",
+  "data/imrs_rating.csv"
+ ]
 }
