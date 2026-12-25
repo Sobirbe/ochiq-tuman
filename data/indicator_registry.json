@@ -15,7 +15,7 @@
   "context",
   "document"
  ],
- "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md. Phase 7.1: SIAT section 3 inventoried in docs/SIAT_ENV_INVENTORY.md; regional/national context never copied into districts. Phase 8.0: national-context demographic series from 1991; district pre-2010 catalogued as gap in docs/HISTORICAL_INVENTORY.md; administrative crosswalk seed in data/admin_crosswalk.json.",
+ "notes": "Coverage computed from data/SIAT_panel.csv. Missing values stay missing, never zero. Regional values are never substituted for district values. See docs/GAPS.md and docs/ROADMAP.md. Registry: 135 indicators = 75 district-measured + 6 district-aggregated grid + 34 regional context + 18 national context + 2 point/current. Only the first two classes are district-level; IMRS/HSE Atlas series registered 2026-12-25 (scripts/register_imrs_indicators.py).",
  "indicators": [
   {
    "indicator_id": "population",
@@ -858,7 +858,7 @@
    "coverage": {
     "districts_with_data": 206,
     "districts_total": 206,
-    "observations": 2060,
+    "observations": 2007,
     "years": [
      2016,
      2025
@@ -899,7 +899,7 @@
    "coverage": {
     "districts_with_data": 206,
     "districts_total": 206,
-    "observations": 3296,
+    "observations": 3157,
     "years": [
      2010,
      2025
@@ -940,7 +940,7 @@
    "coverage": {
     "districts_with_data": 206,
     "districts_total": 206,
-    "observations": 2060,
+    "observations": 1998,
     "years": [
      2016,
      2025
@@ -981,7 +981,7 @@
    "coverage": {
     "districts_with_data": 206,
     "districts_total": 206,
-    "observations": 2060,
+    "observations": 2021,
     "years": [
      2016,
      2025
@@ -1722,7 +1722,7 @@
    "coverage": {
     "districts_with_data": 206,
     "districts_total": 206,
-    "observations": 3191,
+    "observations": 3176,
     "years": [
      2010,
      2025
@@ -1763,7 +1763,7 @@
    "coverage": {
     "districts_with_data": 206,
     "districts_total": 206,
-    "observations": 3190,
+    "observations": 2997,
     "years": [
      2010,
      2025
@@ -2797,9 +2797,9 @@
    "calculation": "2629",
    "licence": "Official aggregate statistics reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
-    "districts_with_data": 201,
+    "districts_with_data": 200,
     "districts_total": 206,
-    "observations": 1759,
+    "observations": 1750,
     "years": [
      2010,
      2018
@@ -4620,7 +4620,7 @@
    "coverage": {
     "districts_with_data": 0,
     "districts_total": 206,
-    "observations": 2805,
+    "observations": 2790,
     "years": [
      2010,
      2026
@@ -4661,7 +4661,7 @@
    "coverage": {
     "districts_with_data": 0,
     "districts_total": 206,
-    "observations": 2805,
+    "observations": 2790,
     "years": [
      2010,
      2026
@@ -4702,7 +4702,7 @@
    "coverage": {
     "districts_with_data": 0,
     "districts_total": 206,
-    "observations": 2805,
+    "observations": 2790,
     "years": [
      2010,
      2026
@@ -4743,7 +4743,7 @@
    "coverage": {
     "districts_with_data": 0,
     "districts_total": 206,
-    "observations": 2805,
+    "observations": 2790,
     "years": [
      2010,
      2026
@@ -4784,7 +4784,7 @@
    "coverage": {
     "districts_with_data": 0,
     "districts_total": 206,
-    "observations": 2805,
+    "observations": 2790,
     "years": [
      2010,
      2026
@@ -4805,211 +4805,6 @@
     "kaa": "«Beta-konvergentsiya qıyalıǵı (log ósiw ~ log baslanǵısh dáreje)» kórsetkishi tek milliy dárejede járiyalanadı; bul milliy kontekst bolıp, rayon yaki aymaq mánisi emes. Ólshew birligi — ólshemsiz. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. Bul úy xojalıqları teńsizligin emes, rayonlar (yaki aymaqlar) arasındaǵı teńsizlikti ólsheydi; rayon ortashaları rayon ishindegi bólistiriwdi jasıradı.",
     "ru": "Показатель «Наклон бета-конвергенции (лог рост ~ лог начальный уровень)» публикуется только на национальном уровне; это национальный контекст, а не районное или региональное значение. Единица измерения — безразмерная величина. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Это измеряет неравенство между районами (или регионами), а не неравенство домохозяйств; районные средние скрывают распределение внутри района.",
     "en": "The indicator “Beta-convergence slope (log growth ~ log initial level)” is published only at national level; it is national context, not a district or regional value. Its unit of measurement is dimensionless. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. This measures inequality between districts (or regions), not household inequality; district averages conceal within-district distribution."
-   },
-   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
-  },
-  {
-   "indicator_id": "benchmark_rank",
-   "theme": "benchmarking",
-   "tier": "extended",
-   "spatial_support": "district_measured",
-   "unit": "rank (1 = highest)",
-   "polarity": "neutral",
-   "quality_flag": "derived",
-   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
-   "source_urls": [
-    "https://siat.stat.uz/"
-   ],
-   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
-   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 11101,
-    "years": [
-     2010,
-     2026
-    ]
-   },
-   "update_frequency": "annual, with panel update",
-   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
-   "labels": {
-    "uz-Latn": "Tuman reytingi (1 = eng yuqori)",
-    "uz-Cyrl": "Туман рейтинги (1 = энг юқори)",
-    "kaa": "Rayon reytingi (1 = eń joqarı)",
-    "ru": "Рейтинг района (1 = самый высокий)",
-    "en": "District rank (1 = highest)"
-   },
-   "definition": {
-    "uz-Latn": "«Tuman reytingi (1 = eng yuqori)» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — reyting (1 = eng yuqori). Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
-    "uz-Cyrl": "«Туман рейтинги (1 = энг юқори)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — рейтинг (1 = энг юқори). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
-    "kaa": "«Rayon reytingi (1 = eń joqarı)» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — reyting (1 = eń joqarı). Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
-    "ru": "Показатель «Рейтинг района (1 = самый высокий)» приводится по каждому району и городу Узбекистана. Единица измерения — ранг (1 = высшее значение). Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
-    "en": "The indicator “District rank (1 = highest)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is rank (1 = highest). The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
-   },
-   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
-  },
-  {
-   "indicator_id": "benchmark_percentile",
-   "theme": "benchmarking",
-   "tier": "extended",
-   "spatial_support": "district_measured",
-   "unit": "percentile 0-100",
-   "polarity": "neutral",
-   "quality_flag": "derived",
-   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
-   "source_urls": [
-    "https://siat.stat.uz/"
-   ],
-   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
-   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 11101,
-    "years": [
-     2010,
-     2026
-    ]
-   },
-   "update_frequency": "annual, with panel update",
-   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
-   "labels": {
-    "uz-Latn": "Tuman foizili",
-    "uz-Cyrl": "Туман фоизили",
-    "kaa": "Rayon procentili",
-    "ru": "Процентиль района",
-    "en": "District percentile"
-   },
-   "definition": {
-    "uz-Latn": "«Tuman foizili» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — foizil 0–100. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
-    "uz-Cyrl": "«Туман фоизили» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — фоизл 0–100. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
-    "kaa": "«Rayon procentili» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — procentil 0–100. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
-    "ru": "Показатель «Процентиль района» приводится по каждому району и городу Узбекистана. Единица измерения — перцентиль 0–100. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
-    "en": "The indicator “District percentile” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is percentile 0-100. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
-   },
-   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
-  },
-  {
-   "indicator_id": "benchmark_index_national",
-   "theme": "benchmarking",
-   "tier": "extended",
-   "spatial_support": "district_measured",
-   "unit": "index, national average = 100",
-   "polarity": "neutral",
-   "quality_flag": "derived",
-   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
-   "source_urls": [
-    "https://siat.stat.uz/"
-   ],
-   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
-   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 11101,
-    "years": [
-     2010,
-     2026
-    ]
-   },
-   "update_frequency": "annual, with panel update",
-   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
-   "labels": {
-    "uz-Latn": "Indeks (mamlakat o‘rtachasi = 100)",
-    "uz-Cyrl": "Индекс (мамлакат ўртачаси = 100)",
-    "kaa": "Indeks (mámleket ortashası = 100)",
-    "ru": "Индекс (среднее по стране = 100)",
-    "en": "Index (national average = 100)"
-   },
-   "definition": {
-    "uz-Latn": "«Indeks (mamlakat o‘rtachasi = 100)» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — indeks, milliy o‘rtacha = 100. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
-    "uz-Cyrl": "«Индекс (мамлакат ўртачаси = 100)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — индекс, миллий ўртача = 100. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
-    "kaa": "«Indeks (mámleket ortashası = 100)» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — indeks, milliy ortasha = 100. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
-    "ru": "Показатель «Индекс (среднее по стране = 100)» приводится по каждому району и городу Узбекистана. Единица измерения — индекс, среднее по стране = 100. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
-    "en": "The indicator “Index (national average = 100)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is index, national average = 100. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
-   },
-   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
-  },
-  {
-   "indicator_id": "benchmark_region_average",
-   "theme": "benchmarking",
-   "tier": "extended",
-   "spatial_support": "district_measured",
-   "unit": "same unit as indicator",
-   "polarity": "neutral",
-   "quality_flag": "derived",
-   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
-   "source_urls": [
-    "https://siat.stat.uz/"
-   ],
-   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
-   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 11101,
-    "years": [
-     2010,
-     2026
-    ]
-   },
-   "update_frequency": "annual, with panel update",
-   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
-   "labels": {
-    "uz-Latn": "Hudud o‘rtachasi (taqqoslash)",
-    "uz-Cyrl": "Ҳудуд ўртачаси (таққослаш)",
-    "kaa": "Aymaq ortashası (salıstırıw)",
-    "ru": "Среднее по региону (бенчмарк)",
-    "en": "Region average (benchmark)"
-   },
-   "definition": {
-    "uz-Latn": "«Hudud o‘rtachasi (taqqoslash)» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — ko‘rsatkich bilan bir xil birlik. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
-    "uz-Cyrl": "«Ҳудуд ўртачаси (таққослаш)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — кўрсаткич билан бир хил бирлик. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
-    "kaa": "«Aymaq ortashası (salıstırıw)» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — kórsetkish penen birdey birlik. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
-    "ru": "Показатель «Среднее по региону (бенчмарк)» приводится по каждому району и городу Узбекистана. Единица измерения — та же единица, что и у показателя. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
-    "en": "The indicator “Region average (benchmark)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is same unit as indicator. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
-   },
-   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
-  },
-  {
-   "indicator_id": "benchmark_peer_median",
-   "theme": "benchmarking",
-   "tier": "extended",
-   "spatial_support": "district_measured",
-   "unit": "same unit as indicator",
-   "polarity": "neutral",
-   "quality_flag": "derived",
-   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
-   "source_urls": [
-    "https://siat.stat.uz/"
-   ],
-   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
-   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
-   "coverage": {
-    "districts_with_data": 206,
-    "districts_total": 206,
-    "observations": 11101,
-    "years": [
-     2010,
-     2026
-    ]
-   },
-   "update_frequency": "annual, with panel update",
-   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
-   "labels": {
-    "uz-Latn": "O‘xshash tumanlar medianasi",
-    "uz-Cyrl": "Ўхшаш туманлар медианаси",
-    "kaa": "Uqsas rayonlar medianası",
-    "ru": "Медиана похожих районов",
-    "en": "Peer-group median"
-   },
-   "definition": {
-    "uz-Latn": "«O‘xshash tumanlar medianasi» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — ko‘rsatkich bilan bir xil birlik. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
-    "uz-Cyrl": "«Ўхшаш туманлар медианаси» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — кўрсаткич билан бир хил бирлик. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
-    "kaa": "«Uqsas rayonlar medianası» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — kórsetkish penen birdey birlik. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
-    "ru": "Показатель «Медиана похожих районов» приводится по каждому району и городу Узбекистана. Единица измерения — та же единица, что и у показателя. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
-    "en": "The indicator “Peer-group median” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is same unit as indicator. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
    },
    "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
   },
@@ -5054,6 +4849,225 @@
     "en": "The indicator “Mahallas in district (Ochiq Mahalla)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is mahallas in Ochiq Mahalla boundary dataset. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. The boundaries predate the 2025 mergers and are not official cadastral boundaries; Namangan city and Namangan district form one combined group of 168 mahallas, and the count is a navigation aid, not an official register count."
    },
    "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "imrs_adaptation_rating",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "district_measured",
+   "unit": "rank (1 = greatest adaptation need)",
+   "polarity": "higher_worse",
+   "quality_flag": "secondary",
+   "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), p. 74; method pp. 7-10",
+   "source_urls": [],
+   "calculation": "Transcribed as printed; not recomputed",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026); attribution is not a licence — no CC BY or other reuse licence is claimed over the Atlas tables (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 22,
+    "districts_total": 206,
+    "observations": 22,
+    "years": null
+   },
+   "labels": {
+    "uz-Latn": "IMRS/HSE moslashuv reytingi (Atlas, 74-bet)",
+    "uz-Cyrl": "IMRS/HSE мослашув рейтинги (Атлас, 74-бет)",
+    "kaa": "IMRS/HSE iyiklesiw reytingi (Atlas, 74-bet)",
+    "ru": "Рейтинг адаптации IMRS/HSE (Атлас, с. 74)",
+    "en": "IMRS/HSE adaptation rating (Atlas p. 74)"
+   },
+   "definition": {
+    "uz-Latn": "«IMRS/HSE moslashuv reytingi (Atlas, 74-bet)». Atlasning 195 shahar/tumani ichida uch yoki undan ko‘p iqlim xavfi bo‘yicha yuqori 25% ga kirgan 22 birlik reytingi, uch SSP ssenariysi bo‘yicha, chop etilganidek ko‘chirilgan. Ro‘yxatda yo‘qlik past xavf degani emas; Atlas birliklari saytning 206 tumani bilan har doim mos kelmaydi.",
+    "uz-Cyrl": "«IMRS/HSE мослашув рейтинги (Атлас, 74-бет)». Атласнинг 195 шаҳар/тумани ичида уч ёки ундан кўп иқлим хавфи бўйича юқори 25% га кирган 22 бирлик рейтинги, уч SSP сценарийси бўйича, чоп этилганидек кўчирилган. Рўйхатда йўқлик паст хавф дегани эмас; Атлас бирликлари сайтнинг 206 тумани билан ҳар доим мос келмайди.",
+    "kaa": "«IMRS/HSE iyiklesiw reytingi (Atlas, 74-bet)». Atlastıń 195 qala/rayonı ishinde úsh yamasa onnan kóp klimat qáwpi boyınsha joqarı 25% ke kirgen 22 birlik reytingi, úsh SSP scenariysi boyınsha, basılǵanınday kóshirilgen. Dizimde joqlıq tómen qáwip degendi bildirmeydi; Atlas birlikleri sayttıń 206 rayonı menen hár dayım sáykes kelmeydi.",
+    "ru": "«Рейтинг адаптации IMRS/HSE (Атлас, с. 74)». Рейтинг 22 единиц из 195 городов/районов Атласа, вошедших в верхние 25% по трём и более климатическим рискам, по трём сценариям SSP, переписан как напечатано. Отсутствие в таблице не означает низкий риск; единицы Атласа не всегда совпадают с 206 районами сайта.",
+    "en": "«IMRS/HSE adaptation rating (Atlas p. 74)». Ranks of the 22 units, among the Atlas's 195 cities/districts, in the top 25% for three or more climate risks under three SSP scenarios, transcribed as printed. Absence from the table does not mean low risk; Atlas units do not always match this site's 206 districts."
+   },
+   "definition_status": "drafted from registry fields; native review pending",
+   "update_frequency": "one-off transcription (Atlas 2026)",
+   "update_path": "scripts/build_imrs_rating.py / scripts/build_imrs_context.py; re-transcribe only from a new Atlas edition"
+  },
+  {
+   "indicator_id": "imrs_flood_deaths",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "expected deaths per year",
+   "polarity": "higher_worse",
+   "quality_flag": "secondary",
+   "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), p. 28 (Country Risk Profile: Uzbekistan, CAREC 2022)",
+   "source_urls": [],
+   "calculation": "Transcribed as printed; modelled expected annual impact",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026); attribution is not a licence — no CC BY or other reuse licence is claimed over the Atlas tables (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 14,
+    "years": null
+   },
+   "labels": {
+    "uz-Latn": "Toshqindan kutilayotgan o‘limlar (hudud, yiliga)",
+    "uz-Cyrl": "Тошқиндан кутилаётган ўлимлар (ҳудуд, йилига)",
+    "kaa": "Tasqınnan kútilip atırǵan ólimler (aymaq, jılına)",
+    "ru": "Ожидаемые смерти от наводнений (регион, в год)",
+    "en": "Expected flood deaths (region, per year)"
+   },
+   "definition": {
+    "uz-Latn": "«Toshqindan kutilayotgan o‘limlar (hudud, yiliga)». Hudud bo‘yicha toshqindan o‘rtacha yillik kutilayotgan o‘limlar, modellashtirilgan; bitta yilning kuzatilgan soni emas va tuman qiymati emas.",
+    "uz-Cyrl": "«Тошқиндан кутилаётган ўлимлар (ҳудуд, йилига)». Ҳудуд бўйича тошқиндан ўртача йиллик кутилаётган ўлимлар, моделлаштирилган; битта йилнинг кузатилган сони эмас ва туман қиймати эмас.",
+    "kaa": "«Tasqınnan kútilip atırǵan ólimler (aymaq, jılına)». Aymaq boyınsha tasqınnan ortasha jıllıq kútilip atırǵan ólimler, modellestirilgen; bir jıldıń baqlanǵan sanı emes hám rayon mánisi emes.",
+    "ru": "«Ожидаемые смерти от наводнений (регион, в год)». Среднегодовые ожидаемые смерти от наводнений по региону, модельная оценка; не наблюдаемое число одного года и не районное значение.",
+    "en": "«Expected flood deaths (region, per year)». Expected average annual flood deaths by region, modelled; not an observed count for a single year and not a district value and must never be copied into districts."
+   },
+   "definition_status": "drafted from registry fields; native review pending",
+   "update_frequency": "one-off transcription (Atlas 2026)",
+   "update_path": "scripts/build_imrs_rating.py / scripts/build_imrs_context.py; re-transcribe only from a new Atlas edition"
+  },
+  {
+   "indicator_id": "imrs_flood_losses",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "USD million per year (expected)",
+   "polarity": "higher_worse",
+   "quality_flag": "secondary",
+   "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), p. 28 (Country Risk Profile: Uzbekistan, CAREC 2022)",
+   "source_urls": [],
+   "calculation": "Transcribed as printed; modelled expected annual impact",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026); attribution is not a licence — no CC BY or other reuse licence is claimed over the Atlas tables (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 14,
+    "years": null
+   },
+   "labels": {
+    "uz-Latn": "Toshqin zarari (hudud, yiliga mln AQSh dollari)",
+    "uz-Cyrl": "Тошқин зарари (ҳудуд, йилига млн АҚШ доллари)",
+    "kaa": "Tasqın zıyanı (aymaq, jılına mln AQSh dolları)",
+    "ru": "Ущерб от наводнений (регион, млн долл. США в год)",
+    "en": "Flood losses (region, USD million per year)"
+   },
+   "definition": {
+    "uz-Latn": "«Toshqin zarari (hudud, yiliga mln AQSh dollari)». Hudud bo‘yicha toshqinning o‘rtacha yillik kutilayotgan zarari, modellashtirilgan; tuman qiymati emas.",
+    "uz-Cyrl": "«Тошқин зарари (ҳудуд, йилига млн АҚШ доллари)». Ҳудуд бўйича тошқиннинг ўртача йиллик кутилаётган зарари, моделлаштирилган; туман қиймати эмас.",
+    "kaa": "«Tasqın zıyanı (aymaq, jılına mln AQSh dolları)». Aymaq boyınsha tasqınnıń ortasha jıllıq kútilip atırǵan zıyanı, modellestirilgen; rayon mánisi emes.",
+    "ru": "«Ущерб от наводнений (регион, млн долл. США в год)». Среднегодовой ожидаемый ущерб от наводнений по региону, модельная оценка; не районное значение.",
+    "en": "«Flood losses (region, USD million per year)». Expected average annual flood losses by region, modelled; not a district value and must never be copied into districts."
+   },
+   "definition_status": "drafted from registry fields; native review pending",
+   "update_frequency": "one-off transcription (Atlas 2026)",
+   "update_path": "scripts/build_imrs_rating.py / scripts/build_imrs_context.py; re-transcribe only from a new Atlas edition"
+  },
+  {
+   "indicator_id": "imrs_flood_affected",
+   "theme": "environment",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "expected people affected per year",
+   "polarity": "higher_worse",
+   "quality_flag": "secondary",
+   "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), p. 28 (Country Risk Profile: Uzbekistan, CAREC 2022)",
+   "source_urls": [],
+   "calculation": "Transcribed as printed; modelled expected annual impact",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026); attribution is not a licence — no CC BY or other reuse licence is claimed over the Atlas tables (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 14,
+    "years": null
+   },
+   "labels": {
+    "uz-Latn": "Toshqindan aziyat chekuvchilar (hudud, yiliga)",
+    "uz-Cyrl": "Тошқиндан азият чекувчилар (ҳудуд, йилига)",
+    "kaa": "Tasqınnan jábirleniwshiler (aymaq, jılına)",
+    "ru": "Пострадавшие от наводнений (регион, в год)",
+    "en": "People affected by floods (region, per year)"
+   },
+   "definition": {
+    "uz-Latn": "«Toshqindan aziyat chekuvchilar (hudud, yiliga)». Hudud bo‘yicha toshqindan o‘rtacha yilda aziyat chekishi kutilayotgan aholi, modellashtirilgan; tuman qiymati emas.",
+    "uz-Cyrl": "«Тошқиндан азият чекувчилар (ҳудуд, йилига)». Ҳудуд бўйича тошқиндан ўртача йилда азият чекиши кутилаётган аҳоли, моделлаштирилган; туман қиймати эмас.",
+    "kaa": "«Tasqınnan jábirleniwshiler (aymaq, jılına)». Aymaq boyınsha tasqınnan ortasha jılda jábirleniwi kútilip atırǵan xalıq, modellestirilgen; rayon mánisi emes.",
+    "ru": "«Пострадавшие от наводнений (регион, в год)». Ожидаемое среднегодовое число пострадавших от наводнений по региону, модельная оценка; не районное значение.",
+    "en": "«People affected by floods (region, per year)». Expected average annual people affected by floods by region, modelled; not a district value and must never be copied into districts."
+   },
+   "definition_status": "drafted from registry fields; native review pending",
+   "update_frequency": "one-off transcription (Atlas 2026)",
+   "update_path": "scripts/build_imrs_rating.py / scripts/build_imrs_context.py; re-transcribe only from a new Atlas edition"
+  },
+  {
+   "indicator_id": "imrs_urban_share",
+   "theme": "demography",
+   "tier": "context",
+   "spatial_support": "regional_context",
+   "unit": "% urban population",
+   "polarity": "neutral",
+   "quality_flag": "secondary",
+   "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), p. 52 (year not stated there)",
+   "source_urls": [],
+   "calculation": "Transcribed as printed; population-weighted mean of the regional shares is 50.1% (45.6% excluding Tashkent city), against 54.5% in the Atlas p. 53 text",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026); attribution is not a licence — no CC BY or other reuse licence is claimed over the Atlas tables (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 14,
+    "years": null
+   },
+   "labels": {
+    "uz-Latn": "Shahar aholisi ulushi (hudud, Atlas 52-bet)",
+    "uz-Cyrl": "Шаҳар аҳолиси улуши (ҳудуд, Атлас 52-бет)",
+    "kaa": "Qala xalqı úlesi (aymaq, Atlas 52-bet)",
+    "ru": "Доля городского населения (регион, Атлас с. 52)",
+    "en": "Urban population share (region, Atlas p. 52)"
+   },
+   "definition": {
+    "uz-Latn": "«Shahar aholisi ulushi (hudud, Atlas 52-bet)». Hududlar bo‘yicha shahar aholisi ulushi Atlasda chop etilganidek (yili ko‘rsatilmagan). Hududiy ulushlarning aholi bilan vaznlangan o‘rtachasi 50,1% (Toshkent shaharisiz 45,6%), Atlas 53-betidagi 54,5% bilan mos kelmaydi; har ikki raqamni keltirishdan oldin SIAT bilan tekshiring. Tuman qiymati emas.",
+    "uz-Cyrl": "«Шаҳар аҳолиси улуши (ҳудуд, Атлас 52-бет)». Ҳудудлар бўйича шаҳар аҳолиси улуши Атласда чоп этилганидек (йили кўрсатилмаган). Ҳудудий улушларнинг аҳоли билан вазнланган ўртачаси 50,1% (Тошкент шаҳарисиз 45,6%), Атлас 53-бетидаги 54,5% билан мос келмайди; ҳар икки рақамни келтиришдан олдин SIAT билан текширинг. Туман қиймати эмас.",
+    "kaa": "«Qala xalqı úlesi (aymaq, Atlas 52-bet)». Aymaqlar boyınsha qala xalqı úlesi Atlasta basılǵanınday (jılı kórsetilmegen). Aymaqlıq úleslerdiń xalıq penen salmaqlanǵan ortashası 50,1% (Tashkent qalasız 45,6%), Atlas 53-betindegi 54,5% penen sáykes kelmeydi; eki sandı da keltiriwden aldın SIAT penen tekseriń. Rayon mánisi emes.",
+    "ru": "«Доля городского населения (регион, Атлас с. 52)». Доля городского населения по регионам, как напечатано в Атласе (год там не указан). Средневзвешенная по населению величина региональных долей — 50,1% (без города Ташкента 45,6%), что не совпадает с 54,5% в тексте Атласа на с. 53; сверьтесь с SIAT, прежде чем цитировать любую цифру. Не районное значение.",
+    "en": "«Urban population share (region, Atlas p. 52)». Urban population share by region as printed in the Atlas (year not stated there). The population-weighted mean of the regional shares is 50.1% (45.6% excluding Tashkent city), against 54.5% in the Atlas p. 53 text; verify against SIAT before citing either figure. Regional context only: not a district value."
+   },
+   "definition_status": "drafted from registry fields; native review pending",
+   "update_frequency": "one-off transcription (Atlas 2026)",
+   "update_path": "scripts/build_imrs_rating.py / scripts/build_imrs_context.py; re-transcribe only from a new Atlas edition"
+  },
+  {
+   "indicator_id": "imrs_census_2026_preliminary",
+   "theme": "demography",
+   "tier": "document",
+   "spatial_support": "national_context",
+   "unit": "people (preliminary, >39 million as printed)",
+   "polarity": "neutral",
+   "quality_flag": "secondary",
+   "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), pp. 53-54",
+   "source_urls": [],
+   "calculation": "Transcribed as printed; no district breakdown in the Atlas",
+   "licence": "Transcribed with attribution to IMRS/HSE Atlas (2026); attribution is not a licence — no CC BY or other reuse licence is claimed over the Atlas tables (see LICENSE-DATA.md)",
+   "coverage": {
+    "districts_with_data": 0,
+    "districts_total": 206,
+    "observations": 1,
+    "years": [
+     2026,
+     2026
+    ]
+   },
+   "labels": {
+    "uz-Latn": "2026 aholini ro‘yxatga olish, dastlabki (Atlas)",
+    "uz-Cyrl": "2026 аҳолини рўйхатга олиш, дастлабки (Атлас)",
+    "kaa": "2026 xalıq dizimi, dáslepki (Atlas)",
+    "ru": "Перепись 2026 года, предварительная (Атлас)",
+    "en": "2026 census, preliminary (Atlas)"
+   },
+   "definition": {
+    "uz-Latn": "«2026 aholini ro‘yxatga olish, dastlabki (Atlas)». Atlasda keltirilgan dastlabki 2026 ro‘yxatga olish natijasi (39 milliondan ortiq) va IMRSning 2050-yilgacha 50 million prognozi; tumanlar kesimi yo‘q, sayt paneli va prognozi o‘rniga ishlatilmaydi.",
+    "uz-Cyrl": "«2026 аҳолини рўйхатга олиш, дастлабки (Атлас)». Атласда келтирилган дастлабки 2026 рўйхатга олиш натижаси (39 миллиондан ортиқ) ва IMRSнинг 2050-йилгача 50 миллион прогнози; туманлар кесими йўқ, сайт панели ва прогнози ўрнига ишлатилмайди.",
+    "kaa": "«2026 xalıq dizimi, dáslepki (Atlas)». Atlasta keltirilgen dáslepki 2026 dizim nátiyjesi (39 millionnan artıq) hám IMRStıń 2050-jılǵa shekem 50 million prognozı; rayonlar kesimi joq, sayt paneli hám prognozı ornına isletilmeydi.",
+    "ru": "«Перепись 2026 года, предварительная (Атлас)». Предварительный результат переписи 2026 года из Атласа (более 39 миллионов) и прогноз IMRS 50 миллионов к 2050 году; районного разреза нет, панель и прогноз сайта не заменяет.",
+    "en": "«2026 census, preliminary (Atlas)». Preliminary 2026 census result as cited in the Atlas (over 39 million) and the IMRS forecast of 50 million by 2050; no district breakdown, and it does not replace this site's panel or projection."
+   },
+   "definition_status": "drafted from registry fields; native review pending",
+   "update_frequency": "one-off transcription (Atlas 2026)",
+   "update_path": "scripts/build_imrs_rating.py / scripts/build_imrs_context.py; re-transcribe only from a new Atlas edition"
   },
   {
    "indicator_id": "composite_development_score",
@@ -5339,6 +5353,211 @@
     "kaa": "«Reyting aralıǵı (salmaq scenariyleri)» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — scenariyler boyınsha reyting aralıǵı. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. Ball abadanlıqtı emes, rayonlar arasındaǵı salıstırmalı orındı bildiredi; teń domen salmaqları Sobir qararına shekem waqıtsha, sezgirlik reyting aralıqları járiyalanǵan hám quramlıq kórsetkishler indeks penen birge oqılıwı kerek, indeks olardı almastırmaydı.",
     "ru": "Показатель «Диапазон рейтинга (сценарии весов)» приводится по каждому району и городу Узбекистана. Единица измерения — диапазон ранга по сценариям. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Балл выражает относительное положение среди районов, а не благосостояние; равные веса доменов являются предварительными до решения Собира, диапазоны рангов при чувствительности опубликованы, а компонентные показатели должны читаться вместе с индексом, который их не заменяет.",
     "en": "The indicator “Rank range (weight scenarios)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is rank range across scenarios. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. The score expresses relative position among districts, not welfare; equal domain weights (25% each), sensitivity rank ranges are published, and the component indicators must be read alongside the index, which does not replace them."
+   },
+   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "benchmark_rank",
+   "theme": "benchmarking",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "rank (1 = highest)",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
+   "source_urls": [
+    "https://siat.stat.uz/"
+   ],
+   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
+   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 11100,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual, with panel update",
+   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
+   "labels": {
+    "uz-Latn": "Tuman reytingi (1 = eng yuqori)",
+    "uz-Cyrl": "Туман рейтинги (1 = энг юқори)",
+    "kaa": "Rayon reytingi (1 = eń joqarı)",
+    "ru": "Рейтинг района (1 = самый высокий)",
+    "en": "District rank (1 = highest)"
+   },
+   "definition": {
+    "uz-Latn": "«Tuman reytingi (1 = eng yuqori)» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — reyting (1 = eng yuqori). Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
+    "uz-Cyrl": "«Туман рейтинги (1 = энг юқори)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — рейтинг (1 = энг юқори). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
+    "kaa": "«Rayon reytingi (1 = eń joqarı)» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — reyting (1 = eń joqarı). Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
+    "ru": "Показатель «Рейтинг района (1 = самый высокий)» приводится по каждому району и городу Узбекистана. Единица измерения — ранг (1 = высшее значение). Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
+    "en": "The indicator “District rank (1 = highest)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is rank (1 = highest). The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
+   },
+   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "benchmark_percentile",
+   "theme": "benchmarking",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "percentile 0-100",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
+   "source_urls": [
+    "https://siat.stat.uz/"
+   ],
+   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
+   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 11100,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual, with panel update",
+   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
+   "labels": {
+    "uz-Latn": "Tuman foizili",
+    "uz-Cyrl": "Туман фоизили",
+    "kaa": "Rayon procentili",
+    "ru": "Процентиль района",
+    "en": "District percentile"
+   },
+   "definition": {
+    "uz-Latn": "«Tuman foizili» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — foizil 0–100. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
+    "uz-Cyrl": "«Туман фоизили» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — фоизл 0–100. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
+    "kaa": "«Rayon procentili» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — procentil 0–100. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
+    "ru": "Показатель «Процентиль района» приводится по каждому району и городу Узбекистана. Единица измерения — перцентиль 0–100. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
+    "en": "The indicator “District percentile” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is percentile 0-100. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
+   },
+   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "benchmark_index_national",
+   "theme": "benchmarking",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "index, national average = 100",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
+   "source_urls": [
+    "https://siat.stat.uz/"
+   ],
+   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
+   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 11100,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual, with panel update",
+   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
+   "labels": {
+    "uz-Latn": "Indeks (mamlakat o‘rtachasi = 100)",
+    "uz-Cyrl": "Индекс (мамлакат ўртачаси = 100)",
+    "kaa": "Indeks (mámleket ortashası = 100)",
+    "ru": "Индекс (среднее по стране = 100)",
+    "en": "Index (national average = 100)"
+   },
+   "definition": {
+    "uz-Latn": "«Indeks (mamlakat o‘rtachasi = 100)» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — indeks, milliy o‘rtacha = 100. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
+    "uz-Cyrl": "«Индекс (мамлакат ўртачаси = 100)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — индекс, миллий ўртача = 100. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
+    "kaa": "«Indeks (mámleket ortashası = 100)» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — indeks, milliy ortasha = 100. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
+    "ru": "Показатель «Индекс (среднее по стране = 100)» приводится по каждому району и городу Узбекистана. Единица измерения — индекс, среднее по стране = 100. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
+    "en": "The indicator “Index (national average = 100)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is index, national average = 100. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
+   },
+   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "benchmark_region_average",
+   "theme": "benchmarking",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "same unit as indicator",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
+   "source_urls": [
+    "https://siat.stat.uz/"
+   ],
+   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
+   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 11100,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual, with panel update",
+   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
+   "labels": {
+    "uz-Latn": "Hudud o‘rtachasi (taqqoslash)",
+    "uz-Cyrl": "Ҳудуд ўртачаси (таққослаш)",
+    "kaa": "Aymaq ortashası (salıstırıw)",
+    "ru": "Среднее по региону (бенчмарк)",
+    "en": "Region average (benchmark)"
+   },
+   "definition": {
+    "uz-Latn": "«Hudud o‘rtachasi (taqqoslash)» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — ko‘rsatkich bilan bir xil birlik. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
+    "uz-Cyrl": "«Ҳудуд ўртачаси (таққослаш)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — кўрсаткич билан бир хил бирлик. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
+    "kaa": "«Aymaq ortashası (salıstırıw)» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — kórsetkish penen birdey birlik. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
+    "ru": "Показатель «Среднее по региону (бенчмарк)» приводится по каждому району и городу Узбекистана. Единица измерения — та же единица, что и у показателя. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
+    "en": "The indicator “Region average (benchmark)” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is same unit as indicator. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
+   },
+   "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
+  },
+  {
+   "indicator_id": "benchmark_peer_median",
+   "theme": "benchmarking",
+   "tier": "extended",
+   "spatial_support": "district_measured",
+   "unit": "same unit as indicator",
+   "polarity": "neutral",
+   "quality_flag": "derived",
+   "source": "Ochiq Tuman Phase 10.2 derivation from the published SIAT panel; rank 1 = highest among districts observed in the same year, missing stays missing; method in docs/BENCHMARKING.md",
+   "source_urls": [
+    "https://siat.stat.uz/"
+   ],
+   "calculation": "per indicator and district at its latest observed year vs same-year districts: competition rank, mid-rank percentile, region/national averages (population-weighted for rates/shares/per-capita, employment-weighted wage, simple means for counts/totals), index national=100, peer-group median (city / Tashkent districts / district size bands)",
+   "licence": "Derived from official aggregate statistics, reusable with attribution (see docs/DATA_POLICY.md)",
+   "coverage": {
+    "districts_with_data": 206,
+    "districts_total": 206,
+    "observations": 11100,
+    "years": [
+     2010,
+     2026
+    ]
+   },
+   "update_frequency": "annual, with panel update",
+   "update_path": "scripts/build_benchmarking.py (Phase 10.2)",
+   "labels": {
+    "uz-Latn": "O‘xshash tumanlar medianasi",
+    "uz-Cyrl": "Ўхшаш туманлар медианаси",
+    "kaa": "Uqsas rayonlar medianası",
+    "ru": "Медиана похожих районов",
+    "en": "Peer-group median"
+   },
+   "definition": {
+    "uz-Latn": "«O‘xshash tumanlar medianasi» ko‘rsatkichi O‘zbekistonning har bir tumani va shahri bo‘yicha beriladi. O‘lchov birligi — ko‘rsatkich bilan bir xil birlik. Qiymatlar Ochiq Tuman tomonidan reyestrda ko‘rsatilgan e’lon qilingan manbalardan hisoblanadi; aniq hisoblash kodeksning hisoblash maydonida yozilgan, yetishmayotgan manba qiymatlari esa nolga aylantirilmasdan yetishmayotgan holda qoladi. 1-reyting xuddi shu yilda kuzatilgan tumanlar orasidagi eng yuqori qiymatdir; yetishmayotgan qiymatlar reytinglanmaydi, yuqori qiymat yomonroq bo‘lgan ko‘rsatkichlarda esa 1-reyting eng yaxshi o‘rin emas.",
+    "uz-Cyrl": "«Ўхшаш туманлар медианаси» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — кўрсаткич билан бир хил бирлик. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. 1-рейтинг худди шу йилда кузатилган туманлар орасидаги энг юқори қийматдир; етишмаётган қийматлар рейтингланмайди, юқори қиймат ёмонроқ бўлган кўрсаткичларда эса 1-рейтинг энг яхши ўрин эмас.",
+    "kaa": "«Uqsas rayonlar medianası» kórsetkishi Ózbekstannıń hár bir rayonı hám qalası boyınsha beriledi. Ólshew birligi — kórsetkish penen birdey birlik. Mánisler Ochiq Tuman tárepinen reestrde kórsetilgen járiyalanǵan dereklerden esaplanadı; anıq esaplaw kodekstiń esaplaw maydanında jazılǵan, jetispeytuǵın derek mánisleri bolsa nolge aylandırılmasdan jetispeytuǵın halda qaladı. 1-reyting sol jılı baqlanǵan rayonlar arasındaǵı eń joqarı mánisdur; jetispeytuǵın mánisler reytinglenbeydi, joqarı mánis jamanıraq bolǵan kórsetkishlerde bolsa 1-reyting eń jaqsı orın emes.",
+    "ru": "Показатель «Медиана похожих районов» приводится по каждому району и городу Узбекистана. Единица измерения — та же единица, что и у показателя. Значения рассчитываются Ochiq Tuman из опубликованных источников, указанных в реестре; точный расчёт записан в поле расчёта кодекса, а отсутствующие исходные значения остаются отсутствующими и никогда не превращаются в ноль. Ранг 1 — самое высокое значение среди районов, наблюдавшихся в том же году; отсутствующие значения не ранжируются, а для показателей, где выше — хуже, ранг 1 не является лучшей позицией.",
+    "en": "The indicator “Peer-group median” is given for each district (tuman) and city of Uzbekistan. Its unit of measurement is same unit as indicator. The values are derived by Ochiq Tuman from the published sources named in the registry; the exact calculation is recorded in the calculation field of the codebook, and missing source values remain missing, never zero. Rank 1 is the highest value among districts observed in the same year; missing values are not ranked, and for higher-is-worse indicators rank 1 is not the best position."
    },
    "definition_status": "drafted 2026-12-23 from registry fields (Phase 13.1); native review pending, Karakalpak especially; source methodological definition not yet reproduced for official series"
   }

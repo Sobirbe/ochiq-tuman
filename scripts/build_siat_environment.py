@@ -147,6 +147,11 @@ def main():
                 })
     records.sort(key=lambda r: (r["indicator_id"], r["geography_code"], r["year"]))
     assert records, "no selected records"
+    # Remove pre-formation amenity rows and placeholder zeros
+    # (docs/DATA_CORRECTIONS.md); missing stays missing, never zero.
+    from data_corrections import clean_amenity_records
+    records, dropped = clean_amenity_records(records)
+    print(f"amenity corrections: dropped {len(dropped)} placeholder rows")
 
     # Coverage guards: district indicators must cover all 206 districts.
     for iid, (_, support, _, _) in SELECTED.items():

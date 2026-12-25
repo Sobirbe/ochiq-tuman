@@ -6,6 +6,24 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.0.3 — 2026-12-25
+
+Data corrections from the 2026-12-25 critical review
+(`docs/DATA_CORRECTIONS.md`): Chilonzor/Yangihayot dwellings code
+swap fixed (2010–2018 apartment dwellings back on Chilonzor);
+293 pre-formation / placeholder-zero housing-amenity rows removed
+(gas 139, sewage 53, hot water 62, heating 39; Tomdi/Norin gas
+zeros kept as possibly genuine); Asaka investment totals (0,
+2011–2025) and the inconsistent 2016 investment per-capita series
+nulled with the identity documented; IMRS urban-share caveat
+corrected to 50.1% (45.6% excluding Tashkent city) in five
+languages; six IMRS/HSE Atlas series registered (registry 135:
+75 district-measured + 6 grid-aggregated + 34 regional + 18
+national + 2 point) and headline count claims made honest;
+Namangan combined PM2.5 labelled on static pages and in reports.
+Composite, benchmarking, thematic maps, environment dashboard and
+inequality rebuilt from the corrected series.
+
 ## 1.0.2 — 2026-12-25
 
 IMRS/HSE Atlas (2026) context panels (pp. 28, 52–54), five languages:
@@ -20,7 +38,9 @@ and $398.6m a year, Karakalpakstan 32 / $65.2m / 32,224), labelled
 regional context and never used to rank districts; urban population
 share by region in the Region tab as printed on p. 52 (Fergana 56.8%
 … Khorezm 33.0%), with the Atlas's internal inconsistency stated
-(regional shares imply ≈45% nationally vs 54.5% in the p. 53 text).
+(regional shares imply 50.1% nationally — corrected in 1.0.3 from
+an earlier ≈45% that excluded Tashkent city — vs 54.5% in the
+p. 53 text).
 Data `data/imrs_context.json`/`.csv` (pending-deploy in the manifest;
 embedded in `index.html` meanwhile), method and caveats in
 `docs/IMRS_CONTEXT.md`.

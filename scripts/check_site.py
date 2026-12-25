@@ -162,7 +162,7 @@ check("pm25chart" in _html and "1714401+1714212" in _html, "pm25 embedded series
 # --- Phase 7.1 official environment series ---
 _env = _json.loads((root / "data/environment_official.json").read_text(encoding="utf-8"))
 _erows = list(_csv.DictReader(open(root / "data/environment_official.csv", encoding="utf-8")))
-check(len(_erows) == 10682, f"environment csv rows {len(_erows)} != 10682")
+check(len(_erows) == 10389, f"environment csv rows {len(_erows)} != 10389 (10682 - 293 corrected)")
 for _iid, _meta in _env["indicators"].items():
     _r = [r for r in _erows if r["indicator_id"] == _iid]
     check(bool(_r), f"{_iid}: no environment rows")
@@ -212,7 +212,9 @@ check('id="landstats"' in _html and 'id="heatstats"' in _html and "vegetation_fr
 _dash = _json.loads((root / "data/environment_dashboard.json").read_text(encoding="utf-8"))
 _map_html = (root / "map.html").read_text(encoding="utf-8")
 check("/*ENV_DASH_START*/let ENV_DASH;/*ENV_DASH_END*/" in _map_html and "data/environment_dashboard.json" in _map_html, "ENV_DASH not lazy-loaded from data/environment_dashboard.json")
-_env_ids = {i["indicator_id"] for i in reg["indicators"] if i["theme"] == "environment"}
+_env_ids = {i["indicator_id"] for i in reg["indicators"]
+            if i["theme"] == "environment"
+            and not i["indicator_id"].startswith("imrs_")}  # IMRS panels, not dashboard series
 check({i["id"] for i in _dash["indicators"]} == _env_ids,
       "dashboard indicators differ from registry environment theme")
 check(len(_dash["districts"]) == 206 and len(_dash["regions"]) == 14,
@@ -1386,8 +1388,12 @@ for _ds in _man["datasets"]:
         check(_p.exists(), f"manifest file missing: {_f['path']}")
         if not _p.exists():
             continue
-        check(_f["bytes"] == _p.stat().st_size, f"{_f['path']} size stale in manifest")
-        if _f["path"] != "data/data_manifest.json":
+        if _f["path"] == "data/data_manifest.json":
+            check(_f["bytes"] is None and _f["sha256"] is None
+                  and "Self-reference" in _f.get("note", ""),
+                  "manifest self-entry must null bytes/sha256 with note")
+        else:
+            check(_f["bytes"] == _p.stat().st_size, f"{_f['path']} size stale in manifest")
             check(_f["sha256"] == _hashlib.sha256(_p.read_bytes()).hexdigest(),
                   f"{_f['path']} sha256 stale in manifest")
         if _f["path"].endswith(".csv"):
@@ -1649,12 +1655,12 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.2", "version.json: version must be 1.0.2")
+check(_ver.get("version") == "1.0.3", "version.json: version must be 1.0.3")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("1.0.2 released" in _ver.get("status", ""),
-      "version.json: status must state 1.0.2 released")
+check("1.0.3 released" in _ver.get("status", ""),
+      "version.json: status must state 1.0.3 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
@@ -1687,7 +1693,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.2"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.3"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1871,8 +1877,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.2",
-      "version.json must be 1.0.2")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.3",
+      "version.json must be 1.0.3")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -1929,6 +1935,94 @@ for _key in ("Census and population outlook (national context)",
              "Country Risk Profile: Uzbekistan (CAREC Program, 2022)"):
     check(_key in _lang_imrs, f"language.js IMRS context caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_CONTEXT.md").exists(), "docs/IMRS_CONTEXT.md missing")
+
+# --- Data corrections guards (2026-12-25 review, docs/DATA_CORRECTIONS.md) ---
+import sys as _sys
+_sys.path.insert(0, str(root / "scripts"))
+from data_corrections import (AMENITIES, KEPT_GAS_ZEROS, clean_amenity_records,
+                              pre_formation)
+# Dwellings identity total = apartment + individual, everywhere.
+for _r in panel:
+    _t, _a, _i = (_r["dwellings_total"], _r["dwellings_apartment_buildings"],
+                  _r["dwellings_individual_houses"])
+    if _t and _a and _i:
+        check(abs(float(_t) - float(_a) - float(_i)) < 1,
+              f"dwellings identity break {_r['soato_code']} {_r['year']}")
+_chil = {r["year"]: r for r in panel if r["soato_code"] == "1726294"}
+check(_chil["2010"]["dwellings_apartment_buildings"] == "60014"
+      and _chil["2018"]["dwellings_apartment_buildings"] == "61198",
+      "Chilonzor apartment dwellings 2010/2018 regressed (code swap)")
+check(all(not r["dwellings_apartment_buildings"] for r in panel
+          if r["soato_code"] == "1726292" and int(r["year"]) < 2019),
+      "Yangihayot pre-formation dwellings reappeared")
+# Amenities: no pre-formation rows, no placeholder zeros beyond allowlist.
+_env_rows = list(csv.DictReader(open(root / "data/environment_official.csv",
+                                     encoding="utf-8")))
+for _r in _env_rows:
+    if _r["indicator_id"] in AMENITIES:
+        check(not pre_formation(_r["geography_code"], int(_r["year"])),
+              f"pre-formation amenity row {_r}")
+        if float(_r["value"]) == 0:
+            check((_r["geography_code"], int(_r["year"])) in KEPT_GAS_ZEROS
+                  and _r["indicator_id"] == "gas_share",
+                  f"placeholder amenity zero {_r}")
+_kept, _dropped = clean_amenity_records(_env_rows)
+check(not _dropped, f"amenity corrections not idempotent: {_dropped[:3]}")
+# Investment identity guards.
+for _r in panel:
+    _t, _pc = _r["investment_fixed_assets"], _r["investment_fixed_assets_pc"]
+    check(not (_t.strip() in ("0", "0.0") and _pc.strip()),
+          f"investment total 0 with positive pc {_r['soato_code']} {_r['year']}")
+    if int(_r["year"]) == 2016:
+        check(not _pc.strip(),
+              f"2016 investment pc must stay nulled {_r['soato_code']}")
+    if int(_r["year"]) >= 2017 and _t and _pc and _r["population"]:
+        _ratio = float(_pc) / (float(_t) * 1e6 / float(_r["population"]))
+        # ~0.99 normally; districts around boundary changes (formation/
+        # split years, docs/ADMIN_HISTORY.md) use a different population
+        # denominator in the per-capita calculation, ratios to ~1.24.
+        _ok = 0.88 <= _ratio <= 1.25 or (_r["soato_code"] == "1727237"
+                and _r["year"] == "2017")  # Zangiota pre-split denominator
+        check(_ok, f"investment identity ratio {_ratio:.3f} "
+                   f"{_r['soato_code']} {_r['year']}")
+# Urban caveat: 50.1% weighted (45.6% excl. Tashkent city), never ~45%.
+from collections import defaultdict as _dd
+_pop26 = _dd(int)
+for _r in panel:
+    if _r["year"] == "2026" and _r["population"]:
+        _pop26[_r["soato_code"][:4]] += int(_r["population"])
+_w = (sum(_pop26[r["region_code"]] * r["urban_share_pct"]
+          for r in _ctx["regions"])
+      / sum(_pop26[r["region_code"]] for r in _ctx["regions"]))
+check(abs(_w - 50.13) < 0.05, f"urban weighted mean {_w:.2f} != 50.13")
+for _fn in ("index.html", "language.js", "docs/IMRS_CONTEXT.md",
+            "data/imrs_context.json"):
+    _txt = (root / _fn).read_text(encoding="utf-8")
+    check("about 45%" not in _txt and "taxminan 45%" not in _txt,
+          f"{_fn}: stale urban ~45% caveat")
+check("50.1%" in _ctx["caveats"][0], "imrs_context caveat must state 50.1%")
+# Registry: IMRS registered, honest breakdown, headline claims.
+from collections import Counter as _Counter
+_counts = _Counter(i["spatial_support"] for i in reg["indicators"])
+check(_counts == {"district_measured": 75, "district_aggregated_grid": 6,
+                  "regional_context": 34, "national_context": 18,
+                  "point_station": 2},
+      f"registry spatial-support breakdown changed: {dict(_counts)}")
+for _iid in ("imrs_adaptation_rating", "imrs_flood_deaths",
+             "imrs_flood_losses", "imrs_flood_affected", "imrs_urban_share",
+             "imrs_census_2026_preliminary"):
+    check(_iid in ids, f"IMRS indicator {_iid} not registered")
+check("135 registered indicators" in index_html and "81 district-level" in index_html,
+      "index.html headline count claim not honest")
+check("129 indicators for all 206" not in index_html,
+      "index.html stale 129-for-all-206 claim")
+# Namangan combined PM2.5 label in static builder + report.
+check("combined" in (root / "scripts/build_static_pages.py").read_text(
+        encoding="utf-8").split("PM2.5 2024")[1][:200],
+      "static pages: Namangan combined PM2.5 label missing")
+check("Namangan city + district combined" in index_html,
+      "report: Namangan combined PM2.5 label missing")
+
 
 if failures:
     print("FAIL")

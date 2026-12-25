@@ -191,7 +191,7 @@
    "year": "2025",
    "polarity": 1,
    "justification": "dwellings with heating",
-   "n_districts": 206
+   "n_districts": 205
   },
   "pm25_exposure_population_weighted": {
    "domain": "environment",
@@ -238,7 +238,7 @@
     "housing_utilities": 0.2,
     "environment": 0.2
    },
-   "spearman_vs_baseline": 0.9801,
+   "spearman_vs_baseline": 0.9802,
    "n_scored": 206
   },
   "environment_heavy": {
@@ -248,7 +248,7 @@
     "housing_utilities": 0.2,
     "environment": 0.4
    },
-   "spearman_vs_baseline": 0.956,
+   "spearman_vs_baseline": 0.9559,
    "n_scored": 206
   },
   "without_economy_work": {
@@ -258,7 +258,7 @@
     "housing_utilities": 0.3333333333333333,
     "environment": 0.3333333333333333
    },
-   "spearman_vs_baseline": 0.9191,
+   "spearman_vs_baseline": 0.9189,
    "n_scored": 204
   },
   "without_health": {
@@ -268,7 +268,7 @@
     "housing_utilities": 0.3333333333333333,
     "environment": 0.3333333333333333
    },
-   "spearman_vs_baseline": 0.9568,
+   "spearman_vs_baseline": 0.9563,
    "n_scored": 204
   },
   "without_housing_utilities": {
@@ -288,24 +288,24 @@
     "housing_utilities": 0.3333333333333333,
     "environment": 0.0
    },
-   "spearman_vs_baseline": 0.9462,
+   "spearman_vs_baseline": 0.9463,
    "n_scored": 206
   }
  },
  "n_scored": 206,
  "districts": {
   "1703202": {
-   "score": 46.48,
+   "score": 46.46,
    "rank": 117,
    "n": 206,
    "domains": {
     "economy_work": 53.32,
     "health": 53.66,
-    "housing_utilities": 35.66,
+    "housing_utilities": 35.61,
     "environment": 43.27
    },
    "rank_range": [
-    100,
+    101,
     137
    ],
    "components_present": 18,
@@ -324,20 +324,20 @@
     "sewage_share": 4.4,
     "gas_share": 54.1,
     "hot_water_share": 36.8,
-    "heating_share": 51.7,
+    "heating_share": 51.5,
     "pm25_exposure_population_weighted": 10.8,
     "vegetation_fraction_sentinel": 89.2,
     "vegetation_change": 29.8
    }
   },
   "1703203": {
-   "score": 33.97,
+   "score": 33.95,
    "rank": 190,
    "n": 206,
    "domains": {
     "economy_work": 39.95,
     "health": 46.1,
-    "housing_utilities": 23.71,
+    "housing_utilities": 23.63,
     "environment": 26.11
    },
    "rank_range": [
@@ -360,25 +360,25 @@
     "sewage_share": 15.6,
     "gas_share": 27.3,
     "hot_water_share": 23.7,
-    "heating_share": 26.1,
+    "heating_share": 25.7,
     "pm25_exposure_population_weighted": 15.8,
     "vegetation_fraction_sentinel": 58.1,
     "vegetation_change": 4.4
    }
   },
   "1703206": {
-   "score": 44.71,
+   "score": 44.69,
    "rank": 129,
    "n": 206,
    "domains": {
     "economy_work": 44.98,
     "health": 59.51,
-    "housing_utilities": 20.73,
+    "housing_utilities": 20.64,
     "environment": 53.61
    },
    "rank_range": [
     87,
-    148
+    149
    ],
    "components_present": 18,
    "component_pct": {
@@ -396,20 +396,20 @@
     "sewage_share": 1.0,
     "gas_share": 29.8,
     "hot_water_share": 11.0,
-    "heating_share": 6.8,
+    "heating_share": 6.4,
     "pm25_exposure_population_weighted": 4.4,
     "vegetation_fraction_sentinel": 98.5,
     "vegetation_change": 57.9
    }
   },
   "1703209": {
-   "score": 44.07,
+   "score": 44.05,
    "rank": 135,
    "n": 206,
    "domains": {
     "economy_work": 37.56,
     "health": 61.17,
-    "housing_utilities": 19.17,
+    "housing_utilities": 19.09,
     "environment": 58.37
    },
    "rank_range": [
@@ -432,20 +432,20 @@
     "sewage_share": 2.4,
     "gas_share": 17.8,
     "hot_water_share": 4.4,
-    "heating_share": 13.7,
+    "heating_share": 13.2,
     "pm25_exposure_population_weighted": 1.5,
     "vegetation_fraction_sentinel": 95.6,
     "vegetation_change": 78.1
    }
   },
   "1703210": {
-   "score": 36.75,
+   "score": 36.72,
    "rank": 177,
    "n": 206,
    "domains": {
     "economy_work": 23.8,
     "health": 66.0,
-    "housing_utilities": 23.02,
+    "housing_utilities": 22.94,
     "environment": 34.15
    },
    "rank_range": [
@@ -468,25 +468,25 @@
     "sewage_share": 4.9,
     "gas_share": 55.1,
     "hot_water_share": 2.4,
-    "heating_share": 12.7,
+    "heating_share": 12.3,
     "pm25_exposure_population_weighted": 21.2,
     "vegetation_fraction_sentinel": 68.0,
     "vegetation_change": 13.3
    }
   },
   "1703211": {
-   "score": 41.17,
+   "score": 41.15,
    "rank": 159,
    "n": 206,
    "domains": {
     "economy_work": 21.27,
     "health": 65.07,
-    "housing_utilities": 26.29,
+    "housing_utilities": 26.2,
     "environment": 52.05
    },
    "rank_range": [
     110,
-    182
+    183
    ],
    "components_present": 18,
    "component_pct": {
@@ -504,20 +504,20 @@
     "sewage_share": 5.9,
     "gas_share": 21.5,
     "hot_water_share": 1.0,
-    "heating_share": 9.8,
+    "heating_share": 9.3,
     "pm25_exposure_population_weighted": 36.9,
     "vegetation_fraction_sentinel": 82.3,
     "vegetation_change": 36.9
    }
   },
   "1703214": {
-   "score": 36.51,
+   "score": 36.49,
    "rank": 178,
    "n": 206,
    "domains": {
     "economy_work": 29.27,
     "health": 67.02,
-    "housing_utilities": 13.22,
+    "housing_utilities": 13.13,
     "environment": 36.54
    },
    "rank_range": [
@@ -540,20 +540,20 @@
     "sewage_share": 1.5,
     "gas_share": 9.3,
     "hot_water_share": 0.5,
-    "heating_share": 8.0,
+    "heating_share": 7.6,
     "pm25_exposure_population_weighted": 3.9,
     "vegetation_fraction_sentinel": 97.5,
     "vegetation_change": 8.1
    }
   },
   "1703217": {
-   "score": 47.31,
+   "score": 47.29,
    "rank": 108,
    "n": 206,
    "domains": {
     "economy_work": 40.78,
     "health": 66.98,
-    "housing_utilities": 21.56,
+    "housing_utilities": 21.46,
     "environment": 59.93
    },
    "rank_range": [
@@ -576,20 +576,20 @@
     "sewage_share": 0.0,
     "gas_share": 45.4,
     "hot_water_share": 0.0,
-    "heating_share": 2.0,
+    "heating_share": 1.5,
     "pm25_exposure_population_weighted": 2.0,
     "vegetation_fraction_sentinel": 90.1,
     "vegetation_change": 87.7
    }
   },
   "1703220": {
-   "score": 53.62,
+   "score": 53.6,
    "rank": 75,
    "n": 206,
    "domains": {
     "economy_work": 38.05,
     "health": 62.15,
-    "housing_utilities": 41.46,
+    "housing_utilities": 41.39,
     "environment": 72.82
    },
    "rank_range": [
@@ -612,20 +612,20 @@
     "sewage_share": 44.9,
     "gas_share": 29.3,
     "hot_water_share": 21.5,
-    "heating_share": 28.0,
+    "heating_share": 27.7,
     "pm25_exposure_population_weighted": 48.3,
     "vegetation_fraction_sentinel": 93.6,
     "vegetation_change": 76.6
    }
   },
   "1703224": {
-   "score": 46.61,
+   "score": 46.59,
    "rank": 116,
    "n": 206,
    "domains": {
     "economy_work": 53.76,
     "health": 59.85,
-    "housing_utilities": 37.85,
+    "housing_utilities": 37.79,
     "environment": 34.98
    },
    "rank_range": [
@@ -648,25 +648,25 @@
     "sewage_share": 21.0,
     "gas_share": 31.2,
     "hot_water_share": 15.1,
-    "heating_share": 32.7,
+    "heating_share": 32.4,
     "pm25_exposure_population_weighted": 8.4,
     "vegetation_fraction_sentinel": 61.1,
     "vegetation_change": 35.5
    }
   },
   "1703227": {
-   "score": 41.42,
+   "score": 41.4,
    "rank": 153,
    "n": 206,
    "domains": {
     "economy_work": 41.27,
     "health": 63.41,
-    "housing_utilities": 22.24,
+    "housing_utilities": 22.17,
     "environment": 38.75
    },
    "rank_range": [
     116,
-    176
+    177
    ],
    "components_present": 18,
    "component_pct": {
@@ -684,20 +684,20 @@
     "sewage_share": 18.0,
     "gas_share": 33.4,
     "hot_water_share": 11.0,
-    "heating_share": 22.0,
+    "heating_share": 21.6,
     "pm25_exposure_population_weighted": 13.3,
     "vegetation_fraction_sentinel": 86.7,
     "vegetation_change": 16.3
    }
   },
   "1703230": {
-   "score": 42.3,
+   "score": 42.28,
    "rank": 147,
    "n": 206,
    "domains": {
     "economy_work": 41.56,
     "health": 53.27,
-    "housing_utilities": 26.93,
+    "housing_utilities": 26.85,
     "environment": 47.45
    },
    "rank_range": [
@@ -720,20 +720,20 @@
     "sewage_share": 31.7,
     "gas_share": 13.7,
     "hot_water_share": 9.0,
-    "heating_share": 17.8,
+    "heating_share": 17.4,
     "pm25_exposure_population_weighted": 10.3,
     "vegetation_fraction_sentinel": 91.1,
     "vegetation_change": 40.9
    }
   },
   "1703232": {
-   "score": 40.07,
+   "score": 40.05,
    "rank": 164,
    "n": 206,
    "domains": {
     "economy_work": 38.15,
     "health": 68.54,
-    "housing_utilities": 21.76,
+    "housing_utilities": 21.68,
     "environment": 31.86
    },
    "rank_range": [
@@ -756,20 +756,20 @@
     "sewage_share": 2.0,
     "gas_share": 24.9,
     "hot_water_share": 30.7,
-    "heating_share": 20.5,
+    "heating_share": 20.1,
     "pm25_exposure_population_weighted": 15.3,
     "vegetation_fraction_sentinel": 80.3,
     "vegetation_change": 0.0
    }
   },
   "1703236": {
-   "score": 50.81,
+   "score": 50.79,
    "rank": 89,
    "n": 206,
    "domains": {
     "economy_work": 62.0,
     "health": 56.83,
-    "housing_utilities": 36.88,
+    "housing_utilities": 36.81,
     "environment": 47.54
    },
    "rank_range": [
@@ -792,20 +792,20 @@
     "sewage_share": 13.2,
     "gas_share": 63.9,
     "hot_water_share": 18.8,
-    "heating_share": 29.3,
+    "heating_share": 28.9,
     "pm25_exposure_population_weighted": 37.4,
     "vegetation_fraction_sentinel": 57.1,
     "vegetation_change": 48.0
    }
   },
   "1703401": {
-   "score": 66.36,
+   "score": 66.35,
    "rank": 27,
    "n": 206,
    "domains": {
     "economy_work": 85.07,
     "health": 72.54,
-    "housing_utilities": 72.2,
+    "housing_utilities": 72.16,
     "environment": 35.63
    },
    "rank_range": [
@@ -828,7 +828,7 @@
     "sewage_share": 87.3,
     "gas_share": 68.3,
     "hot_water_share": 84.4,
-    "heating_share": 66.8,
+    "heating_share": 66.7,
     "pm25_exposure_population_weighted": 29.1,
     "vegetation_fraction_sentinel": 21.2,
     "vegetation_change": 56.7
@@ -841,7 +841,7 @@
    "domains": {
     "economy_work": 63.02,
     "health": 58.63,
-    "housing_utilities": 76.1,
+    "housing_utilities": 76.08,
     "environment": 59.93
    },
    "rank_range": [
@@ -864,20 +864,20 @@
     "sewage_share": 86.8,
     "gas_share": 64.4,
     "hot_water_share": 82.0,
-    "heating_share": 79.0,
+    "heating_share": 78.9,
     "pm25_exposure_population_weighted": 63.5,
     "vegetation_fraction_sentinel": 62.6,
     "vegetation_change": 53.7
    }
   },
   "1706204": {
-   "score": 43.49,
+   "score": 43.47,
    "rank": 138,
    "n": 206,
    "domains": {
     "economy_work": 48.78,
     "health": 51.8,
-    "housing_utilities": 15.76,
+    "housing_utilities": 15.66,
     "environment": 57.64
    },
    "rank_range": [
@@ -900,20 +900,20 @@
     "sewage_share": 19.5,
     "gas_share": 22.0,
     "hot_water_share": 19.8,
-    "heating_share": 5.4,
+    "heating_share": 4.9,
     "pm25_exposure_population_weighted": 86.7,
     "vegetation_fraction_sentinel": 12.3,
     "vegetation_change": 73.9
    }
   },
   "1706207": {
-   "score": 51.99,
+   "score": 51.97,
    "rank": 82,
    "n": 206,
    "domains": {
     "economy_work": 57.46,
     "health": 56.2,
-    "housing_utilities": 25.17,
+    "housing_utilities": 25.08,
     "environment": 69.13
    },
    "rank_range": [
@@ -936,20 +936,20 @@
     "sewage_share": 17.6,
     "gas_share": 56.6,
     "hot_water_share": 16.6,
-    "heating_share": 8.8,
+    "heating_share": 8.3,
     "pm25_exposure_population_weighted": 69.5,
     "vegetation_fraction_sentinel": 78.3,
     "vegetation_change": 59.6
    }
   },
   "1706212": {
-   "score": 45.56,
+   "score": 45.53,
    "rank": 124,
    "n": 206,
    "domains": {
     "economy_work": 49.95,
     "health": 61.37,
-    "housing_utilities": 16.39,
+    "housing_utilities": 16.3,
     "environment": 54.52
    },
    "rank_range": [
@@ -972,20 +972,20 @@
     "sewage_share": 3.9,
     "gas_share": 60.5,
     "hot_water_share": 3.4,
-    "heating_share": 3.9,
+    "heating_share": 3.4,
     "pm25_exposure_population_weighted": 65.5,
     "vegetation_fraction_sentinel": 88.2,
     "vegetation_change": 9.9
    }
   },
   "1706215": {
-   "score": 40.05,
+   "score": 40.03,
    "rank": 165,
    "n": 206,
    "domains": {
     "economy_work": 53.41,
     "health": 40.34,
-    "housing_utilities": 22.78,
+    "housing_utilities": 22.69,
     "environment": 43.68
    },
    "rank_range": [
@@ -1008,20 +1008,20 @@
     "sewage_share": 13.7,
     "gas_share": 66.3,
     "hot_water_share": 3.9,
-    "heating_share": 6.1,
+    "heating_share": 5.6,
     "pm25_exposure_population_weighted": 62.1,
     "vegetation_fraction_sentinel": 7.4,
     "vegetation_change": 61.6
    }
   },
   "1706219": {
-   "score": 52.83,
+   "score": 52.8,
    "rank": 78,
    "n": 206,
    "domains": {
     "economy_work": 68.68,
     "health": 46.93,
-    "housing_utilities": 35.27,
+    "housing_utilities": 35.18,
     "environment": 60.43
    },
    "rank_range": [
@@ -1044,20 +1044,20 @@
     "sewage_share": 41.5,
     "gas_share": 73.2,
     "hot_water_share": 35.9,
-    "heating_share": 4.9,
+    "heating_share": 4.4,
     "pm25_exposure_population_weighted": 60.1,
     "vegetation_fraction_sentinel": 45.3,
     "vegetation_change": 75.9
    }
   },
   "1706230": {
-   "score": 44.5,
+   "score": 44.48,
    "rank": 131,
    "n": 206,
    "domains": {
     "economy_work": 50.73,
     "health": 37.95,
-    "housing_utilities": 24.63,
+    "housing_utilities": 24.54,
     "environment": 64.7
    },
    "rank_range": [
@@ -1080,20 +1080,20 @@
     "sewage_share": 31.2,
     "gas_share": 28.3,
     "hot_water_share": 31.2,
-    "heating_share": 8.0,
+    "heating_share": 7.6,
     "pm25_exposure_population_weighted": 84.7,
     "vegetation_fraction_sentinel": 52.2,
     "vegetation_change": 57.1
    }
   },
   "1706232": {
-   "score": 70.83,
+   "score": 70.82,
    "rank": 11,
    "n": 206,
    "domains": {
     "economy_work": 85.66,
     "health": 66.98,
-    "housing_utilities": 77.32,
+    "housing_utilities": 77.27,
     "environment": 53.37
    },
    "rank_range": [
@@ -1116,20 +1116,20 @@
     "sewage_share": 75.1,
     "gas_share": 89.5,
     "hot_water_share": 72.7,
-    "heating_share": 55.1,
+    "heating_share": 54.9,
     "pm25_exposure_population_weighted": 73.9,
     "vegetation_fraction_sentinel": 11.3,
     "vegetation_change": 74.9
    }
   },
   "1706240": {
-   "score": 41.52,
+   "score": 41.49,
    "rank": 151,
    "n": 206,
    "domains": {
     "economy_work": 53.9,
     "health": 51.46,
-    "housing_utilities": 21.95,
+    "housing_utilities": 21.85,
     "environment": 38.75
    },
    "rank_range": [
@@ -1152,20 +1152,20 @@
     "sewage_share": 28.8,
     "gas_share": 37.1,
     "hot_water_share": 29.3,
-    "heating_share": 0.5,
+    "heating_share": 0.0,
     "pm25_exposure_population_weighted": 71.4,
     "vegetation_fraction_sentinel": 5.4,
     "vegetation_change": 39.4
    }
   },
   "1706242": {
-   "score": 50.94,
+   "score": 50.91,
    "rank": 88,
    "n": 206,
    "domains": {
     "economy_work": 62.54,
     "health": 59.61,
-    "housing_utilities": 33.66,
+    "housing_utilities": 33.56,
     "environment": 47.95
    },
    "rank_range": [
@@ -1188,20 +1188,20 @@
     "sewage_share": 36.1,
     "gas_share": 61.0,
     "hot_water_share": 35.1,
-    "heating_share": 1.0,
+    "heating_share": 0.5,
     "pm25_exposure_population_weighted": 69.0,
     "vegetation_fraction_sentinel": 10.3,
     "vegetation_change": 64.5
    }
   },
   "1706246": {
-   "score": 45.9,
+   "score": 45.88,
    "rank": 121,
    "n": 206,
    "domains": {
     "economy_work": 47.9,
     "health": 54.0,
-    "housing_utilities": 23.17,
+    "housing_utilities": 23.08,
     "environment": 58.54
    },
    "rank_range": [
@@ -1224,20 +1224,20 @@
     "sewage_share": 22.9,
     "gas_share": 47.8,
     "hot_water_share": 20.5,
-    "heating_share": 6.1,
+    "heating_share": 5.6,
     "pm25_exposure_population_weighted": 72.4,
     "vegetation_fraction_sentinel": 35.0,
     "vegetation_change": 68.2
    }
   },
   "1706258": {
-   "score": 41.35,
+   "score": 41.33,
    "rank": 156,
    "n": 206,
    "domains": {
     "economy_work": 34.98,
     "health": 49.41,
-    "housing_utilities": 19.51,
+    "housing_utilities": 19.42,
     "environment": 61.49
    },
    "rank_range": [
@@ -1260,7 +1260,7 @@
     "sewage_share": 22.4,
     "gas_share": 42.4,
     "hot_water_share": 22.0,
-    "heating_share": 3.4,
+    "heating_share": 2.9,
     "pm25_exposure_population_weighted": 68.5,
     "vegetation_fraction_sentinel": 83.0,
     "vegetation_change": 33.0
@@ -1273,7 +1273,7 @@
    "domains": {
     "economy_work": 92.59,
     "health": 53.46,
-    "housing_utilities": 90.83,
+    "housing_utilities": 90.8,
     "environment": 53.69
    },
    "rank_range": [
@@ -1296,20 +1296,20 @@
     "sewage_share": 95.6,
     "gas_share": 96.6,
     "hot_water_share": 88.8,
-    "heating_share": 75.1,
+    "heating_share": 75.0,
     "pm25_exposure_population_weighted": 75.4,
     "vegetation_fraction_sentinel": 42.9,
     "vegetation_change": 42.9
    }
   },
   "1706403": {
-   "score": 68.02,
+   "score": 68.01,
    "rank": 18,
    "n": 206,
    "domains": {
     "economy_work": 85.56,
     "health": 79.37,
-    "housing_utilities": 80.39,
+    "housing_utilities": 80.36,
     "environment": 26.77
    },
    "rank_range": [
@@ -1332,20 +1332,20 @@
     "sewage_share": 90.2,
     "gas_share": 61.7,
     "hot_water_share": 83.2,
-    "heating_share": 68.8,
+    "heating_share": 68.6,
     "pm25_exposure_population_weighted": 51.7,
     "vegetation_fraction_sentinel": 15.8,
     "vegetation_change": 12.8
    }
   },
   "1708201": {
-   "score": 44.37,
+   "score": 44.36,
    "rank": 132,
    "n": 206,
    "domains": {
     "economy_work": 33.02,
     "health": 54.1,
-    "housing_utilities": 36.59,
+    "housing_utilities": 36.53,
     "environment": 53.78
    },
    "rank_range": [
@@ -1368,20 +1368,20 @@
     "sewage_share": 23.4,
     "gas_share": 31.7,
     "hot_water_share": 32.0,
-    "heating_share": 39.0,
+    "heating_share": 38.7,
     "pm25_exposure_population_weighted": 83.7,
     "vegetation_fraction_sentinel": 48.8,
     "vegetation_change": 28.8
    }
   },
   "1708204": {
-   "score": 41.33,
+   "score": 41.31,
    "rank": 157,
    "n": 206,
    "domains": {
     "economy_work": 46.29,
     "health": 48.34,
-    "housing_utilities": 24.29,
+    "housing_utilities": 24.22,
     "environment": 46.39
    },
    "rank_range": [
@@ -1404,20 +1404,20 @@
     "sewage_share": 35.6,
     "gas_share": 14.1,
     "hot_water_share": 45.4,
-    "heating_share": 24.4,
+    "heating_share": 24.0,
     "pm25_exposure_population_weighted": 80.3,
     "vegetation_fraction_sentinel": 31.5,
     "vegetation_change": 27.3
    }
   },
   "1708209": {
-   "score": 41.26,
+   "score": 41.24,
    "rank": 158,
    "n": 206,
    "domains": {
     "economy_work": 55.27,
     "health": 46.29,
-    "housing_utilities": 24.88,
+    "housing_utilities": 24.8,
     "environment": 38.59
    },
    "rank_range": [
@@ -1440,20 +1440,20 @@
     "sewage_share": 17.1,
     "gas_share": 55.6,
     "hot_water_share": 25.6,
-    "heating_share": 16.3,
+    "heating_share": 15.9,
     "pm25_exposure_population_weighted": 72.9,
     "vegetation_fraction_sentinel": 9.4,
     "vegetation_change": 33.5
    }
   },
   "1708212": {
-   "score": 47.2,
+   "score": 47.18,
    "rank": 109,
    "n": 206,
    "domains": {
     "economy_work": 38.05,
     "health": 43.37,
-    "housing_utilities": 60.24,
+    "housing_utilities": 60.2,
     "environment": 47.13
    },
    "rank_range": [
@@ -1476,20 +1476,20 @@
     "sewage_share": 69.8,
     "gas_share": 67.8,
     "hot_water_share": 71.2,
-    "heating_share": 51.2,
+    "heating_share": 51.0,
     "pm25_exposure_population_weighted": 64.5,
     "vegetation_fraction_sentinel": 32.0,
     "vegetation_change": 44.8
    }
   },
   "1708215": {
-   "score": 49.73,
+   "score": 49.71,
    "rank": 95,
    "n": 206,
    "domains": {
     "economy_work": 32.83,
     "health": 68.54,
-    "housing_utilities": 38.34,
+    "housing_utilities": 38.27,
     "environment": 59.2
    },
    "rank_range": [
@@ -1512,20 +1512,20 @@
     "sewage_share": 33.7,
     "gas_share": 41.0,
     "hot_water_share": 33.9,
-    "heating_share": 28.0,
+    "heating_share": 27.7,
     "pm25_exposure_population_weighted": 81.8,
     "vegetation_fraction_sentinel": 67.0,
     "vegetation_change": 28.8
    }
   },
   "1708218": {
-   "score": 47.15,
+   "score": 47.13,
    "rank": 110,
    "n": 206,
    "domains": {
     "economy_work": 45.95,
     "health": 56.2,
-    "housing_utilities": 51.22,
+    "housing_utilities": 51.17,
     "environment": 35.22
    },
    "rank_range": [
@@ -1548,20 +1548,20 @@
     "sewage_share": 68.8,
     "gas_share": 41.5,
     "hot_water_share": 74.9,
-    "heating_share": 45.9,
+    "heating_share": 45.6,
     "pm25_exposure_population_weighted": 56.9,
     "vegetation_fraction_sentinel": 31.0,
     "vegetation_change": 17.7
    }
   },
   "1708220": {
-   "score": 48.99,
+   "score": 48.97,
    "rank": 99,
    "n": 206,
    "domains": {
     "economy_work": 33.46,
     "health": 48.68,
-    "housing_utilities": 48.05,
+    "housing_utilities": 47.99,
     "environment": 65.76
    },
    "rank_range": [
@@ -1584,20 +1584,20 @@
     "sewage_share": 41.0,
     "gas_share": 51.7,
     "hot_water_share": 45.9,
-    "heating_share": 35.1,
+    "heating_share": 34.8,
     "pm25_exposure_population_weighted": 74.4,
     "vegetation_fraction_sentinel": 75.9,
     "vegetation_change": 47.0
    }
   },
   "1708223": {
-   "score": 57.24,
+   "score": 57.22,
    "rank": 60,
    "n": 206,
    "domains": {
     "economy_work": 32.1,
     "health": 69.27,
-    "housing_utilities": 52.39,
+    "housing_utilities": 52.33,
     "environment": 75.21
    },
    "rank_range": [
@@ -1620,20 +1620,20 @@
     "sewage_share": 42.9,
     "gas_share": 53.7,
     "hot_water_share": 46.8,
-    "heating_share": 35.9,
+    "heating_share": 35.5,
     "pm25_exposure_population_weighted": 78.8,
     "vegetation_fraction_sentinel": 54.7,
     "vegetation_change": 92.1
    }
   },
   "1708225": {
-   "score": 53.75,
+   "score": 53.73,
    "rank": 73,
    "n": 206,
    "domains": {
     "economy_work": 41.17,
     "health": 63.32,
-    "housing_utilities": 49.27,
+    "housing_utilities": 49.19,
     "environment": 61.25
    },
    "rank_range": [
@@ -1656,20 +1656,20 @@
     "sewage_share": 56.6,
     "gas_share": 50.2,
     "hot_water_share": 55.1,
-    "heating_share": 22.4,
+    "heating_share": 22.1,
     "pm25_exposure_population_weighted": 84.2,
     "vegetation_fraction_sentinel": 46.8,
     "vegetation_change": 52.7
    }
   },
   "1708228": {
-   "score": 59.43,
+   "score": 59.41,
    "rank": 52,
    "n": 206,
    "domains": {
     "economy_work": 43.51,
     "health": 74.68,
-    "housing_utilities": 38.1,
+    "housing_utilities": 38.01,
     "environment": 81.44
    },
    "rank_range": [
@@ -1692,20 +1692,20 @@
     "sewage_share": 8.3,
     "gas_share": 59.0,
     "hot_water_share": 24.6,
-    "heating_share": 12.2,
+    "heating_share": 11.8,
     "pm25_exposure_population_weighted": 76.4,
     "vegetation_fraction_sentinel": 70.0,
     "vegetation_change": 98.0
    }
   },
   "1708235": {
-   "score": 41.53,
+   "score": 41.51,
    "rank": 150,
    "n": 206,
    "domains": {
     "economy_work": 30.93,
     "health": 62.63,
-    "housing_utilities": 19.02,
+    "housing_utilities": 18.95,
     "environment": 53.53
    },
    "rank_range": [
@@ -1728,25 +1728,25 @@
     "sewage_share": 9.3,
     "gas_share": 42.0,
     "hot_water_share": 5.4,
-    "heating_share": 19.5,
+    "heating_share": 19.1,
     "pm25_exposure_population_weighted": 89.7,
     "vegetation_fraction_sentinel": 5.9,
     "vegetation_change": 65.0
    }
   },
   "1708237": {
-   "score": 41.61,
+   "score": 41.59,
    "rank": 149,
    "n": 206,
    "domains": {
     "economy_work": 28.78,
     "health": 66.39,
-    "housing_utilities": 24.15,
+    "housing_utilities": 24.07,
     "environment": 47.13
    },
    "rank_range": [
     118,
-    180
+    181
    ],
    "components_present": 18,
    "component_pct": {
@@ -1764,20 +1764,20 @@
     "sewage_share": 11.2,
     "gas_share": 49.8,
     "hot_water_share": 11.7,
-    "heating_share": 17.8,
+    "heating_share": 17.4,
     "pm25_exposure_population_weighted": 60.6,
     "vegetation_fraction_sentinel": 7.9,
     "vegetation_change": 72.9
    }
   },
   "1708401": {
-   "score": 67.42,
+   "score": 67.41,
    "rank": 22,
    "n": 206,
    "domains": {
     "economy_work": 89.76,
     "health": 71.71,
-    "housing_utilities": 72.1,
+    "housing_utilities": 72.05,
     "environment": 36.12
    },
    "rank_range": [
@@ -1800,20 +1800,20 @@
     "sewage_share": 79.0,
     "gas_share": 74.1,
     "hot_water_share": 79.0,
-    "heating_share": 53.2,
+    "heating_share": 52.9,
     "pm25_exposure_population_weighted": 68.0,
     "vegetation_fraction_sentinel": 15.3,
     "vegetation_change": 25.1
    }
   },
   "1710207": {
-   "score": 31.99,
+   "score": 31.97,
    "rank": 195,
    "n": 206,
    "domains": {
     "economy_work": 25.32,
     "health": 36.44,
-    "housing_utilities": 24.24,
+    "housing_utilities": 24.18,
     "environment": 41.95
    },
    "rank_range": [
@@ -1836,20 +1836,20 @@
     "sewage_share": 44.4,
     "gas_share": 38.0,
     "hot_water_share": 7.8,
-    "heating_share": 30.5,
+    "heating_share": 30.1,
     "pm25_exposure_population_weighted": 58.6,
     "vegetation_fraction_sentinel": 11.8,
     "vegetation_change": 55.4
    }
   },
   "1710212": {
-   "score": 26.29,
-   "rank": 202,
+   "score": 26.27,
+   "rank": 203,
    "n": 206,
    "domains": {
     "economy_work": 34.15,
     "health": 31.32,
-    "housing_utilities": 5.56,
+    "housing_utilities": 5.47,
     "environment": 34.15
    },
    "rank_range": [
@@ -1872,20 +1872,20 @@
     "sewage_share": 10.2,
     "gas_share": 11.2,
     "hot_water_share": 2.0,
-    "heating_share": 2.9,
+    "heating_share": 2.5,
     "pm25_exposure_population_weighted": 83.3,
     "vegetation_fraction_sentinel": 4.9,
     "vegetation_change": 14.3
    }
   },
   "1710220": {
-   "score": 21.53,
+   "score": 21.51,
    "rank": 206,
    "n": 206,
    "domains": {
     "economy_work": 25.61,
     "health": 20.54,
-    "housing_utilities": 3.02,
+    "housing_utilities": 2.93,
     "environment": 36.95
    },
    "rank_range": [
@@ -1908,20 +1908,20 @@
     "sewage_share": 5.4,
     "gas_share": 2.9,
     "hot_water_share": 1.5,
-    "heating_share": 4.4,
+    "heating_share": 3.9,
     "pm25_exposure_population_weighted": 70.0,
     "vegetation_fraction_sentinel": 26.1,
     "vegetation_change": 14.8
    }
   },
   "1710224": {
-   "score": 38.9,
+   "score": 38.88,
    "rank": 169,
    "n": 206,
    "domains": {
     "economy_work": 26.44,
     "health": 26.63,
-    "housing_utilities": 33.71,
+    "housing_utilities": 33.64,
     "environment": 68.8
    },
    "rank_range": [
@@ -1944,24 +1944,24 @@
     "sewage_share": 63.4,
     "gas_share": 34.1,
     "hot_water_share": 38.8,
-    "heating_share": 27.3,
+    "heating_share": 27.0,
     "pm25_exposure_population_weighted": 49.3,
     "vegetation_fraction_sentinel": 64.0,
     "vegetation_change": 93.1
    }
   },
   "1710229": {
-   "score": 28.58,
+   "score": 28.56,
    "rank": 200,
    "n": 206,
    "domains": {
     "economy_work": 20.93,
     "health": 16.63,
-    "housing_utilities": 14.68,
+    "housing_utilities": 14.6,
     "environment": 62.07
    },
    "rank_range": [
-    185,
+    186,
     204
    ],
    "components_present": 18,
@@ -1980,20 +1980,20 @@
     "sewage_share": 16.6,
     "gas_share": 21.0,
     "hot_water_share": 18.8,
-    "heating_share": 17.1,
+    "heating_share": 16.7,
     "pm25_exposure_population_weighted": 53.2,
     "vegetation_fraction_sentinel": 43.8,
     "vegetation_change": 89.2
    }
   },
   "1710232": {
-   "score": 37.62,
+   "score": 37.6,
    "rank": 175,
    "n": 206,
    "domains": {
     "economy_work": 49.22,
     "health": 50.73,
-    "housing_utilities": 26.24,
+    "housing_utilities": 26.16,
     "environment": 24.3
    },
    "rank_range": [
@@ -2016,20 +2016,20 @@
     "sewage_share": 20.0,
     "gas_share": 2.2,
     "hot_water_share": 13.7,
-    "heating_share": 14.1,
+    "heating_share": 13.7,
     "pm25_exposure_population_weighted": 45.8,
     "vegetation_fraction_sentinel": 26.6,
     "vegetation_change": 0.5
    }
   },
   "1710233": {
-   "score": 35.82,
+   "score": 35.8,
    "rank": 180,
    "n": 206,
    "domains": {
     "economy_work": 38.59,
     "health": 40.93,
-    "housing_utilities": 9.27,
+    "housing_utilities": 9.17,
     "environment": 54.52
    },
    "rank_range": [
@@ -2052,20 +2052,20 @@
     "sewage_share": 21.5,
     "gas_share": 4.9,
     "hot_water_share": 8.3,
-    "heating_share": 2.4,
+    "heating_share": 2.0,
     "pm25_exposure_population_weighted": 65.0,
     "vegetation_fraction_sentinel": 14.3,
     "vegetation_change": 84.2
    }
   },
   "1710234": {
-   "score": 43.32,
+   "score": 43.3,
    "rank": 140,
    "n": 206,
    "domains": {
     "economy_work": 62.34,
     "health": 42.78,
-    "housing_utilities": 26.93,
+    "housing_utilities": 26.84,
     "environment": 41.22
    },
    "rank_range": [
@@ -2088,25 +2088,25 @@
     "sewage_share": 39.5,
     "gas_share": 49.3,
     "hot_water_share": 22.9,
-    "heating_share": 15.1,
+    "heating_share": 14.7,
     "pm25_exposure_population_weighted": 59.6,
     "vegetation_fraction_sentinel": 9.9,
     "vegetation_change": 54.2
    }
   },
   "1710235": {
-   "score": 42.81,
+   "score": 42.79,
    "rank": 144,
    "n": 206,
    "domains": {
     "economy_work": 52.05,
     "health": 40.39,
-    "housing_utilities": 23.61,
+    "housing_utilities": 23.54,
     "environment": 55.17
    },
    "rank_range": [
     106,
-    165
+    166
    ],
    "components_present": 18,
    "component_pct": {
@@ -2124,20 +2124,20 @@
     "sewage_share": 29.8,
     "gas_share": 14.9,
     "hot_water_share": 22.4,
-    "heating_share": 31.5,
+    "heating_share": 31.1,
     "pm25_exposure_population_weighted": 63.1,
     "vegetation_fraction_sentinel": 23.6,
     "vegetation_change": 78.8
    }
   },
   "1710237": {
-   "score": 40.13,
+   "score": 40.11,
    "rank": 162,
    "n": 206,
    "domains": {
     "economy_work": 26.15,
     "health": 48.34,
-    "housing_utilities": 10.34,
+    "housing_utilities": 10.25,
     "environment": 75.7
    },
    "rank_range": [
@@ -2160,27 +2160,27 @@
     "sewage_share": 14.1,
     "gas_share": 12.4,
     "hot_water_share": 12.4,
-    "heating_share": 10.2,
+    "heating_share": 9.8,
     "pm25_exposure_population_weighted": 70.9,
     "vegetation_fraction_sentinel": 65.0,
     "vegetation_change": 91.1
    }
   },
   "1710240": {
-   "score": 26.27,
-   "rank": 203,
+   "score": 27.74,
+   "rank": 202,
    "n": 206,
    "domains": {
     "economy_work": 10.44,
     "health": 8.24,
-    "housing_utilities": 23.51,
+    "housing_utilities": 29.39,
     "environment": 62.89
    },
    "rank_range": [
-    186,
+    173,
     206
    ],
-   "components_present": 18,
+   "components_present": 17,
    "component_pct": {
     "wage": 7.3,
     "unemployment": 24.9,
@@ -2196,20 +2196,20 @@
     "sewage_share": 58.0,
     "gas_share": 3.4,
     "hot_water_share": 41.5,
-    "heating_share": 0.0,
+    "heating_share": null,
     "pm25_exposure_population_weighted": 75.9,
     "vegetation_fraction_sentinel": 20.2,
     "vegetation_change": 92.6
    }
   },
   "1710242": {
-   "score": 24.71,
+   "score": 24.69,
    "rank": 205,
    "n": 206,
    "domains": {
     "economy_work": 18.29,
     "health": 15.17,
-    "housing_utilities": 26.63,
+    "housing_utilities": 26.55,
     "environment": 38.75
    },
    "rank_range": [
@@ -2232,20 +2232,20 @@
     "sewage_share": 26.8,
     "gas_share": 1.0,
     "hot_water_share": 27.3,
-    "heating_share": 11.5,
+    "heating_share": 11.0,
     "pm25_exposure_population_weighted": 64.0,
     "vegetation_fraction_sentinel": 20.7,
     "vegetation_change": 31.5
    }
   },
   "1710245": {
-   "score": 34.14,
+   "score": 34.12,
    "rank": 187,
    "n": 206,
    "domains": {
     "economy_work": 19.22,
     "health": 52.83,
-    "housing_utilities": 26.1,
+    "housing_utilities": 26.02,
     "environment": 38.42
    },
    "rank_range": [
@@ -2268,24 +2268,24 @@
     "sewage_share": 9.8,
     "gas_share": 8.3,
     "hot_water_share": 19.8,
-    "heating_share": 21.5,
+    "heating_share": 21.1,
     "pm25_exposure_population_weighted": 61.1,
     "vegetation_fraction_sentinel": 38.4,
     "vegetation_change": 15.8
    }
   },
   "1710250": {
-   "score": 27.98,
+   "score": 27.96,
    "rank": 201,
    "n": 206,
    "domains": {
     "economy_work": 15.71,
     "health": 33.51,
-    "housing_utilities": 26.83,
+    "housing_utilities": 26.74,
     "environment": 35.88
    },
    "rank_range": [
-    195,
+    196,
     202
    ],
    "components_present": 18,
@@ -2304,20 +2304,20 @@
     "sewage_share": 30.2,
     "gas_share": 3.9,
     "hot_water_share": 16.1,
-    "heating_share": 10.7,
+    "heating_share": 10.3,
     "pm25_exposure_population_weighted": 66.5,
     "vegetation_fraction_sentinel": 33.0,
     "vegetation_change": 8.1
    }
   },
   "1710401": {
-   "score": 60.71,
+   "score": 60.7,
    "rank": 46,
    "n": 206,
    "domains": {
     "economy_work": 87.02,
     "health": 51.46,
-    "housing_utilities": 77.76,
+    "housing_utilities": 77.73,
     "environment": 26.6
    },
    "rank_range": [
@@ -2340,20 +2340,20 @@
     "sewage_share": 82.0,
     "gas_share": 96.6,
     "hot_water_share": 69.3,
-    "heating_share": 70.2,
+    "heating_share": 70.1,
     "pm25_exposure_population_weighted": 30.0,
     "vegetation_fraction_sentinel": 27.6,
     "vegetation_change": 22.2
    }
   },
   "1710405": {
-   "score": 58.9,
+   "score": 58.89,
    "rank": 56,
    "n": 206,
    "domains": {
     "economy_work": 74.2,
     "health": 68.44,
-    "housing_utilities": 61.61,
+    "housing_utilities": 61.56,
     "environment": 31.36
    },
    "rank_range": [
@@ -2376,20 +2376,20 @@
     "sewage_share": 55.1,
     "gas_share": 43.9,
     "hot_water_share": 73.7,
-    "heating_share": 49.0,
+    "heating_share": 48.8,
     "pm25_exposure_population_weighted": 30.5,
     "vegetation_fraction_sentinel": 48.3,
     "vegetation_change": 15.3
    }
   },
   "1712211": {
-   "score": 49.19,
+   "score": 49.17,
    "rank": 97,
    "n": 206,
    "domains": {
     "economy_work": 75.66,
     "health": 44.1,
-    "housing_utilities": 28.73,
+    "housing_utilities": 28.65,
     "environment": 48.28
    },
    "rank_range": [
@@ -2412,20 +2412,20 @@
     "sewage_share": 22.0,
     "gas_share": 54.6,
     "hot_water_share": 18.0,
-    "heating_share": 20.0,
+    "heating_share": 19.6,
     "pm25_exposure_population_weighted": 77.3,
     "vegetation_fraction_sentinel": 1.5,
     "vegetation_change": 66.0
    }
   },
   "1712216": {
-   "score": 48.16,
+   "score": 48.14,
    "rank": 103,
    "n": 206,
    "domains": {
     "economy_work": 58.93,
     "health": 55.07,
-    "housing_utilities": 31.37,
+    "housing_utilities": 31.28,
     "environment": 47.29
    },
    "rank_range": [
@@ -2448,20 +2448,20 @@
     "sewage_share": 11.7,
     "gas_share": 61.7,
     "hot_water_share": 4.9,
-    "heating_share": 14.6,
+    "heating_share": 14.2,
     "pm25_exposure_population_weighted": 56.9,
     "vegetation_fraction_sentinel": 17.7,
     "vegetation_change": 67.2
    }
   },
   "1712230": {
-   "score": 42.7,
+   "score": 42.68,
    "rank": 145,
    "n": 206,
    "domains": {
     "economy_work": 65.56,
     "health": 37.85,
-    "housing_utilities": 27.8,
+    "housing_utilities": 27.72,
     "environment": 39.57
    },
    "rank_range": [
@@ -2484,20 +2484,20 @@
     "sewage_share": 12.7,
     "gas_share": 44.9,
     "hot_water_share": 6.6,
-    "heating_share": 15.6,
+    "heating_share": 15.2,
     "pm25_exposure_population_weighted": 51.2,
     "vegetation_fraction_sentinel": 50.7,
     "vegetation_change": 16.7
    }
   },
   "1712234": {
-   "score": 53.01,
+   "score": 52.99,
    "rank": 77,
    "n": 206,
    "domains": {
     "economy_work": 83.76,
     "health": 52.29,
-    "housing_utilities": 41.17,
+    "housing_utilities": 41.08,
     "environment": 34.81
    },
    "rank_range": [
@@ -2520,20 +2520,20 @@
     "sewage_share": 2.9,
     "gas_share": 96.6,
     "hot_water_share": 7.3,
-    "heating_share": 11.5,
+    "heating_share": 11.0,
     "pm25_exposure_population_weighted": 50.7,
     "vegetation_fraction_sentinel": 32.5,
     "vegetation_change": 21.2
    }
   },
   "1712238": {
-   "score": 45.05,
+   "score": 45.04,
    "rank": 128,
    "n": 206,
    "domains": {
     "economy_work": 49.46,
     "health": 27.66,
-    "housing_utilities": 47.66,
+    "housing_utilities": 47.6,
     "environment": 55.42
    },
    "rank_range": [
@@ -2556,20 +2556,20 @@
     "sewage_share": 56.1,
     "gas_share": 52.7,
     "hot_water_share": 43.9,
-    "heating_share": 42.0,
+    "heating_share": 41.7,
     "pm25_exposure_population_weighted": 93.1,
     "vegetation_fraction_sentinel": 3.9,
     "vegetation_change": 69.2
    }
   },
   "1712244": {
-   "score": 47.13,
+   "score": 47.11,
    "rank": 111,
    "n": 206,
    "domains": {
     "economy_work": 70.59,
     "health": 49.12,
-    "housing_utilities": 11.9,
+    "housing_utilities": 11.83,
     "environment": 56.9
    },
    "rank_range": [
@@ -2592,7 +2592,7 @@
     "sewage_share": 6.8,
     "gas_share": 0.2,
     "hot_water_share": 12.4,
-    "heating_share": 22.9,
+    "heating_share": 22.5,
     "pm25_exposure_population_weighted": 99.5,
     "vegetation_fraction_sentinel": 0.0,
     "vegetation_change": 71.2
@@ -2605,7 +2605,7 @@
    "domains": {
     "economy_work": 85.12,
     "health": 46.24,
-    "housing_utilities": 69.95,
+    "housing_utilities": 69.93,
     "environment": 56.9
    },
    "rank_range": [
@@ -2628,20 +2628,20 @@
     "sewage_share": 91.2,
     "gas_share": 5.4,
     "hot_water_share": 91.7,
-    "heating_share": 81.2,
+    "heating_share": 81.1,
     "pm25_exposure_population_weighted": 99.0,
     "vegetation_fraction_sentinel": 0.5,
     "vegetation_change": 71.2
    }
   },
   "1712251": {
-   "score": 39.9,
+   "score": 39.88,
    "rank": 167,
    "n": 206,
    "domains": {
     "economy_work": 45.9,
     "health": 46.98,
-    "housing_utilities": 27.8,
+    "housing_utilities": 27.73,
     "environment": 38.92
    },
    "rank_range": [
@@ -2664,7 +2664,7 @@
     "sewage_share": 27.3,
     "gas_share": 32.7,
     "hot_water_share": 15.6,
-    "heating_share": 21.0,
+    "heating_share": 20.6,
     "pm25_exposure_population_weighted": 46.3,
     "vegetation_fraction_sentinel": 28.1,
     "vegetation_change": 42.4
@@ -2677,7 +2677,7 @@
    "domains": {
     "economy_work": 95.9,
     "health": 45.95,
-    "housing_utilities": 88.15,
+    "housing_utilities": 88.13,
     "environment": 33.5
    },
    "rank_range": [
@@ -2700,7 +2700,7 @@
     "sewage_share": 90.7,
     "gas_share": 92.2,
     "hot_water_share": 92.9,
-    "heating_share": 82.9,
+    "heating_share": 82.8,
     "pm25_exposure_population_weighted": 49.8,
     "vegetation_fraction_sentinel": 30.5,
     "vegetation_change": 20.2
@@ -2743,13 +2743,13 @@
    }
   },
   "1712412": {
-   "score": 51.19,
+   "score": 51.18,
    "rank": 86,
    "n": 206,
    "domains": {
     "economy_work": 52.78,
     "health": 51.07,
-    "housing_utilities": 46.39,
+    "housing_utilities": 46.35,
     "environment": 54.52
    },
    "rank_range": [
@@ -2772,20 +2772,20 @@
     "sewage_share": 34.1,
     "gas_share": 64.9,
     "hot_water_share": 40.5,
-    "heating_share": 56.1,
+    "heating_share": 55.9,
     "pm25_exposure_population_weighted": 97.0,
     "vegetation_fraction_sentinel": 1.0,
     "vegetation_change": 65.5
    }
   },
   "1714204": {
-   "score": 51.29,
+   "score": 51.28,
    "rank": 85,
    "n": 206,
    "domains": {
     "economy_work": 47.71,
     "health": 49.37,
-    "housing_utilities": 48.83,
+    "housing_utilities": 48.76,
     "environment": 59.28
    },
    "rank_range": [
@@ -2808,20 +2808,20 @@
     "sewage_share": 38.0,
     "gas_share": 40.5,
     "hot_water_share": 47.8,
-    "heating_share": 31.5,
+    "heating_share": 31.1,
     "pm25_exposure_population_weighted": 8.9,
     "vegetation_fraction_sentinel": 80.8,
     "vegetation_change": 88.2
    }
   },
   "1714207": {
-   "score": 35.74,
+   "score": 35.73,
    "rank": 181,
    "n": 206,
    "domains": {
     "economy_work": 25.46,
     "health": 30.24,
-    "housing_utilities": 47.51,
+    "housing_utilities": 47.46,
     "environment": 39.74
    },
    "rank_range": [
@@ -2844,20 +2844,20 @@
     "sewage_share": 52.2,
     "gas_share": 14.9,
     "hot_water_share": 54.4,
-    "heating_share": 43.4,
+    "heating_share": 43.1,
     "pm25_exposure_population_weighted": 6.4,
     "vegetation_fraction_sentinel": 53.7,
     "vegetation_change": 59.1
    }
   },
   "1714212": {
-   "score": 39.95,
+   "score": 39.93,
    "rank": 166,
    "n": 206,
    "domains": {
     "economy_work": 28.54,
     "health": 38.73,
-    "housing_utilities": 52.59,
+    "housing_utilities": 52.53,
     "environment": null
    },
    "rank_range": [
@@ -2880,20 +2880,20 @@
     "sewage_share": 48.3,
     "gas_share": 26.6,
     "hot_water_share": 62.0,
-    "heating_share": 41.5,
+    "heating_share": 41.2,
     "pm25_exposure_population_weighted": null,
     "vegetation_fraction_sentinel": null,
     "vegetation_change": null
    }
   },
   "1714216": {
-   "score": 38.69,
+   "score": 38.67,
    "rank": 170,
    "n": 206,
    "domains": {
     "economy_work": 46.0,
     "health": 30.78,
-    "housing_utilities": 44.15,
+    "housing_utilities": 44.09,
     "environment": 33.83
    },
    "rank_range": [
@@ -2916,20 +2916,20 @@
     "sewage_share": 53.2,
     "gas_share": 0.2,
     "hot_water_share": 53.7,
-    "heating_share": 38.0,
+    "heating_share": 37.7,
     "pm25_exposure_population_weighted": 1.0,
     "vegetation_fraction_sentinel": 96.6,
     "vegetation_change": 3.9
    }
   },
   "1714219": {
-   "score": 49.0,
+   "score": 48.98,
    "rank": 98,
    "n": 206,
    "domains": {
     "economy_work": 43.51,
     "health": 52.0,
-    "housing_utilities": 51.71,
+    "housing_utilities": 51.65,
     "environment": 48.77
    },
    "rank_range": [
@@ -2952,20 +2952,20 @@
     "sewage_share": 50.2,
     "gas_share": 44.4,
     "hot_water_share": 55.6,
-    "heating_share": 44.9,
+    "heating_share": 44.6,
     "pm25_exposure_population_weighted": 24.1,
     "vegetation_fraction_sentinel": 22.7,
     "vegetation_change": 99.5
    }
   },
   "1714224": {
-   "score": 44.29,
+   "score": 44.28,
    "rank": 133,
    "n": 206,
    "domains": {
     "economy_work": 44.68,
     "health": 44.39,
-    "housing_utilities": 54.93,
+    "housing_utilities": 54.88,
     "environment": 33.17
    },
    "rank_range": [
@@ -2988,20 +2988,20 @@
     "sewage_share": 60.5,
     "gas_share": 23.9,
     "hot_water_share": 62.9,
-    "heating_share": 48.3,
+    "heating_share": 48.0,
     "pm25_exposure_population_weighted": 5.9,
     "vegetation_fraction_sentinel": 76.4,
     "vegetation_change": 17.2
    }
   },
   "1714229": {
-   "score": 44.54,
+   "score": 44.53,
    "rank": 130,
    "n": 206,
    "domains": {
     "economy_work": 39.22,
     "health": 40.24,
-    "housing_utilities": 52.49,
+    "housing_utilities": 52.43,
     "environment": 46.22
    },
    "rank_range": [
@@ -3024,25 +3024,25 @@
     "sewage_share": 57.6,
     "gas_share": 22.4,
     "hot_water_share": 64.9,
-    "heating_share": 42.9,
+    "heating_share": 42.6,
     "pm25_exposure_population_weighted": 3.4,
     "vegetation_fraction_sentinel": 83.7,
     "vegetation_change": 51.5
    }
   },
   "1714234": {
-   "score": 45.28,
+   "score": 45.26,
    "rank": 126,
    "n": 206,
    "domains": {
     "economy_work": 35.17,
     "health": 61.8,
-    "housing_utilities": 45.71,
+    "housing_utilities": 45.65,
     "environment": 38.42
    },
    "rank_range": [
     99,
-    149
+    148
    ],
    "components_present": 18,
    "component_pct": {
@@ -3060,20 +3060,20 @@
     "sewage_share": 43.4,
     "gas_share": 30.7,
     "hot_water_share": 52.2,
-    "heating_share": 37.6,
+    "heating_share": 37.3,
     "pm25_exposure_population_weighted": 3.0,
     "vegetation_fraction_sentinel": 90.6,
     "vegetation_change": 21.7
    }
   },
   "1714236": {
-   "score": 42.87,
+   "score": 42.85,
    "rank": 143,
    "n": 206,
    "domains": {
     "economy_work": 38.83,
     "health": 43.9,
-    "housing_utilities": 55.07,
+    "housing_utilities": 55.01,
     "environment": 33.66
    },
    "rank_range": [
@@ -3096,20 +3096,20 @@
     "sewage_share": 59.5,
     "gas_share": 30.2,
     "hot_water_share": 60.0,
-    "heating_share": 40.2,
+    "heating_share": 40.0,
     "pm25_exposure_population_weighted": 5.4,
     "vegetation_fraction_sentinel": 55.7,
     "vegetation_change": 39.9
    }
   },
   "1714237": {
-   "score": 37.79,
+   "score": 37.78,
    "rank": 174,
    "n": 206,
    "domains": {
     "economy_work": 29.85,
     "health": 32.0,
-    "housing_utilities": 45.8,
+    "housing_utilities": 45.75,
     "environment": 43.51
    },
    "rank_range": [
@@ -3132,20 +3132,20 @@
     "sewage_share": 60.0,
     "gas_share": 26.6,
     "hot_water_share": 61.0,
-    "heating_share": 43.9,
+    "heating_share": 43.6,
     "pm25_exposure_population_weighted": 9.4,
     "vegetation_fraction_sentinel": 40.9,
     "vegetation_change": 80.3
    }
   },
   "1714242": {
-   "score": 43.73,
+   "score": 43.72,
    "rank": 136,
    "n": 206,
    "domains": {
     "economy_work": 26.0,
     "health": 47.9,
-    "housing_utilities": 40.93,
+    "housing_utilities": 40.88,
     "environment": 60.1
    },
    "rank_range": [
@@ -3168,7 +3168,7 @@
     "sewage_share": 58.5,
     "gas_share": 23.4,
     "hot_water_share": 60.5,
-    "heating_share": 49.0,
+    "heating_share": 48.8,
     "pm25_exposure_population_weighted": 9.9,
     "vegetation_fraction_sentinel": 84.7,
     "vegetation_change": 85.7
@@ -3181,7 +3181,7 @@
    "domains": {
     "economy_work": 77.07,
     "health": 44.54,
-    "housing_utilities": 86.63,
+    "housing_utilities": 86.61,
     "environment": null
    },
    "rank_range": [
@@ -3204,20 +3204,20 @@
     "sewage_share": 97.1,
     "gas_share": 63.4,
     "hot_water_share": 94.6,
-    "heating_share": 80.0,
+    "heating_share": 79.9,
     "pm25_exposure_population_weighted": null,
     "vegetation_fraction_sentinel": null,
     "vegetation_change": null
    }
   },
   "1718203": {
-   "score": 40.1,
+   "score": 40.09,
    "rank": 163,
    "n": 206,
    "domains": {
     "economy_work": 41.37,
     "health": 48.54,
-    "housing_utilities": 27.8,
+    "housing_utilities": 27.75,
     "environment": 42.69
    },
    "rank_range": [
@@ -3240,20 +3240,20 @@
     "sewage_share": 15.1,
     "gas_share": 39.5,
     "hot_water_share": 23.7,
-    "heating_share": 40.2,
+    "heating_share": 40.0,
     "pm25_exposure_population_weighted": 54.2,
     "vegetation_fraction_sentinel": 68.5,
     "vegetation_change": 5.4
    }
   },
   "1718206": {
-   "score": 41.41,
+   "score": 41.4,
    "rank": 154,
    "n": 206,
    "domains": {
     "economy_work": 35.37,
     "health": 17.61,
-    "housing_utilities": 42.05,
+    "housing_utilities": 42.01,
     "environment": 70.61
    },
    "rank_range": [
@@ -3276,20 +3276,20 @@
     "sewage_share": 35.1,
     "gas_share": 12.4,
     "hot_water_share": 53.2,
-    "heating_share": 60.5,
+    "heating_share": 60.3,
     "pm25_exposure_population_weighted": 61.6,
     "vegetation_fraction_sentinel": 61.6,
     "vegetation_change": 88.7
    }
   },
   "1718209": {
-   "score": 50.11,
+   "score": 50.1,
    "rank": 94,
    "n": 206,
    "domains": {
     "economy_work": 60.15,
     "health": 38.88,
-    "housing_utilities": 36.05,
+    "housing_utilities": 36.0,
     "environment": 65.35
    },
    "rank_range": [
@@ -3312,20 +3312,20 @@
     "sewage_share": 20.5,
     "gas_share": 24.4,
     "hot_water_share": 57.8,
-    "heating_share": 54.1,
+    "heating_share": 53.9,
     "pm25_exposure_population_weighted": 57.6,
     "vegetation_fraction_sentinel": 63.1,
     "vegetation_change": 75.4
    }
   },
   "1718212": {
-   "score": 35.24,
+   "score": 35.23,
    "rank": 182,
    "n": 206,
    "domains": {
     "economy_work": 21.61,
     "health": 34.59,
-    "housing_utilities": 29.85,
+    "housing_utilities": 29.79,
     "environment": 54.93
    },
    "rank_range": [
@@ -3348,20 +3348,20 @@
     "sewage_share": 26.3,
     "gas_share": 17.1,
     "hot_water_share": 51.2,
-    "heating_share": 32.7,
+    "heating_share": 32.4,
     "pm25_exposure_population_weighted": 50.2,
     "vegetation_fraction_sentinel": 56.7,
     "vegetation_change": 57.9
    }
   },
   "1718215": {
-   "score": 33.76,
+   "score": 33.74,
    "rank": 191,
    "n": 206,
    "domains": {
     "economy_work": 21.27,
     "health": 41.51,
-    "housing_utilities": 29.07,
+    "housing_utilities": 29.0,
     "environment": 43.19
    },
    "rank_range": [
@@ -3384,20 +3384,20 @@
     "sewage_share": 28.3,
     "gas_share": 32.2,
     "hot_water_share": 29.8,
-    "heating_share": 23.4,
+    "heating_share": 23.0,
     "pm25_exposure_population_weighted": 47.8,
     "vegetation_fraction_sentinel": 36.5,
     "vegetation_change": 45.3
    }
   },
   "1718216": {
-   "score": 33.5,
+   "score": 33.48,
    "rank": 192,
    "n": 206,
    "domains": {
     "economy_work": 28.29,
     "health": 24.78,
-    "housing_utilities": 24.78,
+    "housing_utilities": 24.71,
     "environment": 56.16
    },
    "rank_range": [
@@ -3420,20 +3420,20 @@
     "sewage_share": 7.3,
     "gas_share": 11.7,
     "hot_water_share": 28.8,
-    "heating_share": 24.9,
+    "heating_share": 24.5,
     "pm25_exposure_population_weighted": 91.1,
     "vegetation_fraction_sentinel": 6.9,
     "vegetation_change": 70.4
    }
   },
   "1718218": {
-   "score": 37.05,
+   "score": 37.04,
    "rank": 176,
    "n": 206,
    "domains": {
     "economy_work": 37.46,
     "health": 29.41,
-    "housing_utilities": 44.54,
+    "housing_utilities": 44.49,
     "environment": 36.78
    },
    "rank_range": [
@@ -3456,20 +3456,20 @@
     "sewage_share": 24.9,
     "gas_share": 16.1,
     "hot_water_share": 65.6,
-    "heating_share": 50.7,
+    "heating_share": 50.5,
     "pm25_exposure_population_weighted": 41.9,
     "vegetation_fraction_sentinel": 67.5,
     "vegetation_change": 1.0
    }
   },
   "1718224": {
-   "score": 32.58,
+   "score": 32.57,
    "rank": 193,
    "n": 206,
    "domains": {
     "economy_work": 17.76,
     "health": 29.95,
-    "housing_utilities": 33.51,
+    "housing_utilities": 33.46,
     "environment": 49.1
    },
    "rank_range": [
@@ -3492,20 +3492,20 @@
     "sewage_share": 24.4,
     "gas_share": 22.9,
     "hot_water_share": 27.8,
-    "heating_share": 44.4,
+    "heating_share": 44.1,
     "pm25_exposure_population_weighted": 62.6,
     "vegetation_fraction_sentinel": 38.9,
     "vegetation_change": 45.8
    }
   },
   "1718227": {
-   "score": 32.46,
+   "score": 32.44,
    "rank": 194,
    "n": 206,
    "domains": {
     "economy_work": 28.24,
     "health": 26.78,
-    "housing_utilities": 25.22,
+    "housing_utilities": 25.14,
     "environment": 49.59
    },
    "rank_range": [
@@ -3528,24 +3528,24 @@
     "sewage_share": 12.2,
     "gas_share": 33.4,
     "hot_water_share": 14.6,
-    "heating_share": 18.5,
+    "heating_share": 18.1,
     "pm25_exposure_population_weighted": 59.1,
     "vegetation_fraction_sentinel": 71.4,
     "vegetation_change": 18.2
    }
   },
   "1718230": {
-   "score": 34.94,
+   "score": 34.92,
    "rank": 185,
    "n": 206,
    "domains": {
     "economy_work": 20.59,
     "health": 27.9,
-    "housing_utilities": 54.98,
+    "housing_utilities": 54.92,
     "environment": 36.29
    },
    "rank_range": [
-    166,
+    165,
     201
    ],
    "components_present": 18,
@@ -3564,20 +3564,20 @@
     "sewage_share": 46.3,
     "gas_share": 37.6,
     "hot_water_share": 68.8,
-    "heating_share": 39.5,
+    "heating_share": 39.2,
     "pm25_exposure_population_weighted": 47.3,
     "vegetation_fraction_sentinel": 17.2,
     "vegetation_change": 44.3
    }
   },
   "1718233": {
-   "score": 52.01,
+   "score": 52.0,
    "rank": 81,
    "n": 206,
    "domains": {
     "economy_work": 72.98,
     "health": 35.46,
-    "housing_utilities": 49.37,
+    "housing_utilities": 49.31,
     "environment": 50.25
    },
    "rank_range": [
@@ -3600,20 +3600,20 @@
     "sewage_share": 64.9,
     "gas_share": 36.1,
     "hot_water_share": 50.7,
-    "heating_share": 45.4,
+    "heating_share": 45.1,
     "pm25_exposure_population_weighted": 70.4,
     "vegetation_fraction_sentinel": 39.9,
     "vegetation_change": 40.4
    }
   },
   "1718235": {
-   "score": 34.92,
+   "score": 34.91,
    "rank": 186,
    "n": 206,
    "domains": {
     "economy_work": 20.39,
     "health": 41.61,
-    "housing_utilities": 32.78,
+    "housing_utilities": 32.71,
     "environment": 44.91
    },
    "rank_range": [
@@ -3636,20 +3636,20 @@
     "sewage_share": 42.0,
     "gas_share": 17.8,
     "hot_water_share": 50.2,
-    "heating_share": 28.8,
+    "heating_share": 28.4,
     "pm25_exposure_population_weighted": 74.9,
     "vegetation_fraction_sentinel": 4.4,
     "vegetation_change": 55.4
    }
   },
   "1718236": {
-   "score": 38.36,
+   "score": 38.34,
    "rank": 171,
    "n": 206,
    "domains": {
     "economy_work": 27.66,
     "health": 34.44,
-    "housing_utilities": 43.56,
+    "housing_utilities": 43.5,
     "environment": 47.78
    },
    "rank_range": [
@@ -3672,20 +3672,20 @@
     "sewage_share": 62.0,
     "gas_share": 6.3,
     "hot_water_share": 58.5,
-    "heating_share": 35.9,
+    "heating_share": 35.5,
     "pm25_exposure_population_weighted": 52.7,
     "vegetation_fraction_sentinel": 47.3,
     "vegetation_change": 43.3
    }
   },
   "1718238": {
-   "score": 47.6,
+   "score": 47.59,
    "rank": 106,
    "n": 206,
    "domains": {
     "economy_work": 49.61,
     "health": 25.37,
-    "housing_utilities": 37.27,
+    "housing_utilities": 37.2,
     "environment": 78.16
    },
    "rank_range": [
@@ -3708,7 +3708,7 @@
     "sewage_share": 27.8,
     "gas_share": 20.0,
     "hot_water_share": 33.9,
-    "heating_share": 34.6,
+    "heating_share": 34.3,
     "pm25_exposure_population_weighted": 48.8,
     "vegetation_fraction_sentinel": 91.6,
     "vegetation_change": 94.1
@@ -3721,7 +3721,7 @@
    "domains": {
     "economy_work": 91.07,
     "health": 57.71,
-    "housing_utilities": 83.56,
+    "housing_utilities": 83.54,
     "environment": 38.26
    },
    "rank_range": [
@@ -3744,20 +3744,20 @@
     "sewage_share": 87.8,
     "gas_share": 81.0,
     "hot_water_share": 83.9,
-    "heating_share": 80.5,
+    "heating_share": 80.4,
     "pm25_exposure_population_weighted": 66.0,
     "vegetation_fraction_sentinel": 18.2,
     "vegetation_change": 30.5
    }
   },
   "1718406": {
-   "score": 63.09,
+   "score": 63.08,
    "rank": 41,
    "n": 206,
    "domains": {
     "economy_work": 73.56,
     "health": 68.15,
-    "housing_utilities": 75.02,
+    "housing_utilities": 75.0,
     "environment": 35.63
    },
    "rank_range": [
@@ -3780,20 +3780,20 @@
     "sewage_share": 81.0,
     "gas_share": 96.6,
     "hot_water_share": 80.5,
-    "heating_share": 71.5,
+    "heating_share": 71.3,
     "pm25_exposure_population_weighted": 54.7,
     "vegetation_fraction_sentinel": 8.4,
     "vegetation_change": 43.8
    }
   },
   "1722201": {
-   "score": 30.77,
+   "score": 30.74,
    "rank": 199,
    "n": 206,
    "domains": {
     "economy_work": 13.66,
     "health": 50.59,
-    "housing_utilities": 21.22,
+    "housing_utilities": 21.13,
     "environment": 37.6
    },
    "rank_range": [
@@ -3816,25 +3816,25 @@
     "sewage_share": 49.8,
     "gas_share": 2.2,
     "hot_water_share": 6.6,
-    "heating_share": 9.3,
+    "heating_share": 8.8,
     "pm25_exposure_population_weighted": 42.4,
     "vegetation_fraction_sentinel": 39.4,
     "vegetation_change": 31.0
    }
   },
   "1722202": {
-   "score": 34.0,
+   "score": 33.98,
    "rank": 189,
    "n": 206,
    "domains": {
     "economy_work": 37.56,
     "health": 51.8,
-    "housing_utilities": 11.41,
+    "housing_utilities": 11.34,
     "environment": 35.22
    },
    "rank_range": [
     157,
-    193
+    194
    ],
    "components_present": 18,
    "component_pct": {
@@ -3852,20 +3852,20 @@
     "sewage_share": 8.8,
     "gas_share": 7.8,
     "hot_water_share": 13.2,
-    "heating_share": 19.0,
+    "heating_share": 18.6,
     "pm25_exposure_population_weighted": 19.0,
     "vegetation_fraction_sentinel": 50.2,
     "vegetation_change": 36.5
    }
   },
   "1722203": {
-   "score": 35.16,
+   "score": 35.13,
    "rank": 184,
    "n": 206,
    "domains": {
     "economy_work": 34.78,
     "health": 39.22,
-    "housing_utilities": 17.61,
+    "housing_utilities": 17.52,
     "environment": 49.01
    },
    "rank_range": [
@@ -3888,20 +3888,20 @@
     "sewage_share": 18.5,
     "gas_share": 10.7,
     "hot_water_share": 39.8,
-    "heating_share": 13.2,
+    "heating_share": 12.7,
     "pm25_exposure_population_weighted": 45.3,
     "vegetation_fraction_sentinel": 34.5,
     "vegetation_change": 67.2
    }
   },
   "1722204": {
-   "score": 30.99,
+   "score": 30.97,
    "rank": 198,
    "n": 206,
    "domains": {
     "economy_work": 26.63,
     "health": 53.66,
-    "housing_utilities": 17.07,
+    "housing_utilities": 16.98,
     "environment": 26.6
    },
    "rank_range": [
@@ -3924,20 +3924,20 @@
     "sewage_share": 33.2,
     "gas_share": 25.9,
     "hot_water_share": 10.2,
-    "heating_share": 7.3,
+    "heating_share": 6.9,
     "pm25_exposure_population_weighted": 67.0,
     "vegetation_fraction_sentinel": 6.4,
     "vegetation_change": 6.4
    }
   },
   "1722207": {
-   "score": 40.83,
+   "score": 40.81,
    "rank": 160,
    "n": 206,
    "domains": {
     "economy_work": 34.88,
     "health": 42.73,
-    "housing_utilities": 28.49,
+    "housing_utilities": 28.42,
     "environment": 57.22
    },
    "rank_range": [
@@ -3960,20 +3960,20 @@
     "sewage_share": 42.4,
     "gas_share": 4.4,
     "hot_water_share": 46.3,
-    "heating_share": 33.7,
+    "heating_share": 33.3,
     "pm25_exposure_population_weighted": 14.5,
     "vegetation_fraction_sentinel": 60.1,
     "vegetation_change": 97.0
    }
   },
   "1722210": {
-   "score": 45.17,
+   "score": 45.16,
    "rank": 127,
    "n": 206,
    "domains": {
     "economy_work": 48.63,
     "health": 54.1,
-    "housing_utilities": 52.98,
+    "housing_utilities": 52.93,
     "environment": 24.96
    },
    "rank_range": [
@@ -3996,24 +3996,24 @@
     "sewage_share": 68.3,
     "gas_share": 35.6,
     "hot_water_share": 72.2,
-    "heating_share": 55.6,
+    "heating_share": 55.4,
     "pm25_exposure_population_weighted": 20.7,
     "vegetation_fraction_sentinel": 43.3,
     "vegetation_change": 10.8
    }
   },
   "1722212": {
-   "score": 31.4,
+   "score": 31.38,
    "rank": 197,
    "n": 206,
    "domains": {
     "economy_work": 39.61,
     "health": 23.85,
-    "housing_utilities": 28.29,
+    "housing_utilities": 28.22,
     "environment": 33.83
    },
    "rank_range": [
-    177,
+    178,
     200
    ],
    "components_present": 18,
@@ -4032,25 +4032,25 @@
     "sewage_share": 25.9,
     "gas_share": 8.8,
     "hot_water_share": 49.8,
-    "heating_share": 29.8,
+    "heating_share": 29.4,
     "pm25_exposure_population_weighted": 39.9,
     "vegetation_fraction_sentinel": 41.9,
     "vegetation_change": 19.7
    }
   },
   "1722214": {
-   "score": 36.48,
+   "score": 36.47,
    "rank": 179,
    "n": 206,
    "domains": {
     "economy_work": 27.17,
     "health": 48.0,
-    "housing_utilities": 32.83,
+    "housing_utilities": 32.76,
     "environment": 37.93
    },
    "rank_range": [
     167,
-    184
+    185
    ],
    "components_present": 18,
    "component_pct": {
@@ -4068,20 +4068,20 @@
     "sewage_share": 34.6,
     "gas_share": 15.6,
     "hot_water_share": 14.1,
-    "heating_share": 30.5,
+    "heating_share": 30.1,
     "pm25_exposure_population_weighted": 36.0,
     "vegetation_fraction_sentinel": 16.7,
     "vegetation_change": 61.1
    }
   },
   "1722215": {
-   "score": 41.85,
+   "score": 41.83,
    "rank": 148,
    "n": 206,
    "domains": {
     "economy_work": 39.56,
     "health": 31.07,
-    "housing_utilities": 28.78,
+    "housing_utilities": 28.72,
     "environment": 67.98
    },
    "rank_range": [
@@ -4104,20 +4104,20 @@
     "sewage_share": 45.4,
     "gas_share": 7.1,
     "hot_water_share": 21.0,
-    "heating_share": 34.1,
+    "heating_share": 33.8,
     "pm25_exposure_population_weighted": 32.0,
     "vegetation_fraction_sentinel": 71.9,
     "vegetation_change": 100.0
    }
   },
   "1722217": {
-   "score": 35.18,
+   "score": 35.17,
    "rank": 183,
    "n": 206,
    "domains": {
     "economy_work": 26.29,
     "health": 54.05,
-    "housing_utilities": 37.07,
+    "housing_utilities": 37.01,
     "environment": 23.32
    },
    "rank_range": [
@@ -4140,20 +4140,20 @@
     "sewage_share": 29.3,
     "gas_share": 28.3,
     "hot_water_share": 61.5,
-    "heating_share": 38.5,
+    "heating_share": 38.2,
     "pm25_exposure_population_weighted": 38.9,
     "vegetation_fraction_sentinel": 28.6,
     "vegetation_change": 2.5
    }
   },
   "1722220": {
-   "score": 42.93,
+   "score": 42.92,
    "rank": 142,
    "n": 206,
    "domains": {
     "economy_work": 49.46,
     "health": 61.32,
-    "housing_utilities": 38.78,
+    "housing_utilities": 38.71,
     "environment": 22.17
    },
    "rank_range": [
@@ -4176,20 +4176,20 @@
     "sewage_share": 50.7,
     "gas_share": 38.5,
     "hot_water_share": 65.6,
-    "heating_share": 32.7,
+    "heating_share": 32.4,
     "pm25_exposure_population_weighted": 0.5,
     "vegetation_fraction_sentinel": 27.1,
     "vegetation_change": 38.9
    }
   },
   "1722221": {
-   "score": 25.37,
+   "score": 25.34,
    "rank": 204,
    "n": 206,
    "domains": {
     "economy_work": 16.44,
     "health": 33.8,
-    "housing_utilities": 11.66,
+    "housing_utilities": 11.56,
     "environment": 39.57
    },
    "rank_range": [
@@ -4212,20 +4212,20 @@
     "sewage_share": 0.5,
     "gas_share": 9.8,
     "hot_water_share": 2.9,
-    "heating_share": 1.5,
+    "heating_share": 1.0,
     "pm25_exposure_population_weighted": 33.0,
     "vegetation_fraction_sentinel": 51.2,
     "vegetation_change": 34.5
    }
   },
   "1722223": {
-   "score": 31.58,
+   "score": 31.57,
    "rank": 196,
    "n": 206,
    "domains": {
     "economy_work": 32.93,
     "health": 47.56,
-    "housing_utilities": 21.46,
+    "housing_utilities": 21.41,
     "environment": 24.38
    },
    "rank_range": [
@@ -4248,20 +4248,20 @@
     "sewage_share": 47.8,
     "gas_share": 7.1,
     "hot_water_share": 5.9,
-    "heating_share": 42.4,
+    "heating_share": 42.2,
     "pm25_exposure_population_weighted": 11.3,
     "vegetation_fraction_sentinel": 13.8,
     "vegetation_change": 48.0
    }
   },
   "1722226": {
-   "score": 38.36,
+   "score": 38.34,
    "rank": 172,
    "n": 206,
    "domains": {
     "economy_work": 27.85,
     "health": 50.68,
-    "housing_utilities": 42.88,
+    "housing_utilities": 42.82,
     "environment": 32.02
    },
    "rank_range": [
@@ -4284,7 +4284,7 @@
     "sewage_share": 32.2,
     "gas_share": 18.5,
     "hot_water_share": 52.7,
-    "heating_share": 41.0,
+    "heating_share": 40.7,
     "pm25_exposure_population_weighted": 22.7,
     "vegetation_fraction_sentinel": 54.2,
     "vegetation_change": 19.2
@@ -4297,7 +4297,7 @@
    "domains": {
     "economy_work": 90.59,
     "health": 56.1,
-    "housing_utilities": 72.0,
+    "housing_utilities": 71.98,
     "environment": 8.37
    },
    "rank_range": [
@@ -4320,7 +4320,7 @@
     "sewage_share": 88.8,
     "gas_share": 75.1,
     "hot_water_share": 87.8,
-    "heating_share": 75.6,
+    "heating_share": 75.5,
     "pm25_exposure_population_weighted": 0.0,
     "vegetation_fraction_sentinel": 21.7,
     "vegetation_change": 3.4
@@ -4333,7 +4333,7 @@
    "domains": {
     "economy_work": 31.46,
     "health": 37.32,
-    "housing_utilities": 72.98,
+    "housing_utilities": 72.94,
     "environment": 77.42
    },
    "rank_range": [
@@ -4356,20 +4356,20 @@
     "sewage_share": 83.4,
     "gas_share": 40.0,
     "hot_water_share": 82.4,
-    "heating_share": 63.4,
+    "heating_share": 63.2,
     "pm25_exposure_population_weighted": 80.8,
     "vegetation_fraction_sentinel": 73.4,
     "vegetation_change": 78.1
    }
   },
   "1724212": {
-   "score": 45.32,
+   "score": 45.31,
    "rank": 125,
    "n": 206,
    "domains": {
     "economy_work": 26.68,
     "health": 31.85,
-    "housing_utilities": 54.93,
+    "housing_utilities": 54.89,
     "environment": 67.82
    },
    "rank_range": [
@@ -4392,20 +4392,20 @@
     "sewage_share": 73.7,
     "gas_share": 43.4,
     "hot_water_share": 48.3,
-    "heating_share": 59.0,
+    "heating_share": 58.8,
     "pm25_exposure_population_weighted": 44.3,
     "vegetation_fraction_sentinel": 77.8,
     "vegetation_change": 81.3
    }
   },
   "1724216": {
-   "score": 43.73,
+   "score": 43.71,
    "rank": 137,
    "n": 206,
    "domains": {
     "economy_work": 27.85,
     "health": 19.46,
-    "housing_utilities": 49.02,
+    "housing_utilities": 48.96,
     "environment": 78.57
    },
    "rank_range": [
@@ -4428,20 +4428,20 @@
     "sewage_share": 53.7,
     "gas_share": 34.9,
     "hot_water_share": 51.7,
-    "heating_share": 37.1,
+    "heating_share": 36.8,
     "pm25_exposure_population_weighted": 67.5,
     "vegetation_fraction_sentinel": 81.3,
     "vegetation_change": 86.9
    }
   },
   "1724220": {
-   "score": 41.36,
+   "score": 41.35,
    "rank": 155,
    "n": 206,
    "domains": {
     "economy_work": 18.93,
     "health": 12.73,
-    "housing_utilities": 56.2,
+    "housing_utilities": 56.15,
     "environment": 77.59
    },
    "rank_range": [
@@ -4464,20 +4464,20 @@
     "sewage_share": 67.3,
     "gas_share": 50.7,
     "hot_water_share": 56.8,
-    "heating_share": 58.0,
+    "heating_share": 57.8,
     "pm25_exposure_population_weighted": 53.7,
     "vegetation_fraction_sentinel": 83.0,
     "vegetation_change": 96.1
    }
   },
   "1724226": {
-   "score": 55.52,
+   "score": 55.51,
    "rank": 67,
    "n": 206,
    "domains": {
     "economy_work": 37.27,
     "health": 31.76,
-    "housing_utilities": 67.66,
+    "housing_utilities": 67.62,
     "environment": 85.39
    },
    "rank_range": [
@@ -4500,20 +4500,20 @@
     "sewage_share": 77.6,
     "gas_share": 65.9,
     "hot_water_share": 74.9,
-    "heating_share": 57.1,
+    "heating_share": 56.9,
     "pm25_exposure_population_weighted": 82.3,
     "vegetation_fraction_sentinel": 74.9,
     "vegetation_change": 99.0
    }
   },
   "1724228": {
-   "score": 46.28,
-   "rank": 119,
+   "score": 46.26,
+   "rank": 120,
    "n": 206,
    "domains": {
     "economy_work": 35.61,
     "health": 23.41,
-    "housing_utilities": 49.41,
+    "housing_utilities": 49.34,
     "environment": 76.68
    },
    "rank_range": [
@@ -4536,20 +4536,20 @@
     "sewage_share": 59.0,
     "gas_share": 58.0,
     "hot_water_share": 35.9,
-    "heating_share": 26.8,
+    "heating_share": 26.5,
     "pm25_exposure_population_weighted": 71.9,
     "vegetation_fraction_sentinel": 60.6,
     "vegetation_change": 97.5
    }
   },
   "1724231": {
-   "score": 59.2,
+   "score": 59.19,
    "rank": 55,
    "n": 206,
    "domains": {
     "economy_work": 58.63,
     "health": 33.76,
-    "housing_utilities": 69.02,
+    "housing_utilities": 68.99,
     "environment": 75.37
    },
    "rank_range": [
@@ -4572,20 +4572,20 @@
     "sewage_share": 67.8,
     "gas_share": 62.9,
     "hot_water_share": 67.3,
-    "heating_share": 69.8,
+    "heating_share": 69.6,
     "pm25_exposure_population_weighted": 52.2,
     "vegetation_fraction_sentinel": 88.7,
     "vegetation_change": 85.2
    }
   },
   "1724235": {
-   "score": 46.76,
-   "rank": 113,
+   "score": 46.74,
+   "rank": 114,
    "n": 206,
    "domains": {
     "economy_work": 21.07,
     "health": 45.37,
-    "housing_utilities": 54.44,
+    "housing_utilities": 54.37,
     "environment": 66.17
    },
    "rank_range": [
@@ -4608,20 +4608,20 @@
     "sewage_share": 47.3,
     "gas_share": 96.6,
     "hot_water_share": 49.3,
-    "heating_share": 25.4,
+    "heating_share": 25.0,
     "pm25_exposure_population_weighted": 43.8,
     "vegetation_fraction_sentinel": 59.6,
     "vegetation_change": 95.1
    }
   },
   "1724401": {
-   "score": 69.98,
+   "score": 69.97,
    "rank": 14,
    "n": 206,
    "domains": {
     "economy_work": 90.15,
     "health": 58.59,
-    "housing_utilities": 84.05,
+    "housing_utilities": 84.03,
     "environment": 47.13
    },
    "rank_range": [
@@ -4644,7 +4644,7 @@
     "sewage_share": 88.3,
     "gas_share": 87.8,
     "hot_water_share": 85.6,
-    "heating_share": 78.3,
+    "heating_share": 78.2,
     "pm25_exposure_population_weighted": 36.5,
     "vegetation_fraction_sentinel": 63.5,
     "vegetation_change": 41.4
@@ -4657,7 +4657,7 @@
    "domains": {
     "economy_work": 69.56,
     "health": 66.2,
-    "housing_utilities": 87.95,
+    "housing_utilities": 87.93,
     "environment": 33.58
    },
    "rank_range": [
@@ -4680,20 +4680,20 @@
     "sewage_share": 91.7,
     "gas_share": 96.6,
     "hot_water_share": 93.7,
-    "heating_share": 76.6,
+    "heating_share": 76.5,
     "pm25_exposure_population_weighted": 31.0,
     "vegetation_fraction_sentinel": 45.8,
     "vegetation_change": 23.9
    }
   },
   "1724413": {
-   "score": 59.4,
+   "score": 59.39,
    "rank": 53,
    "n": 206,
    "domains": {
     "economy_work": 79.66,
     "health": 55.37,
-    "housing_utilities": 74.98,
+    "housing_utilities": 74.96,
     "environment": 27.59
    },
    "rank_range": [
@@ -4716,7 +4716,7 @@
     "sewage_share": 75.6,
     "gas_share": 78.5,
     "hot_water_share": 88.3,
-    "heating_share": 83.4,
+    "heating_share": 83.3,
     "pm25_exposure_population_weighted": 24.6,
     "vegetation_fraction_sentinel": 46.3,
     "vegetation_change": 11.8
@@ -4729,7 +4729,7 @@
    "domains": {
     "economy_work": 89.56,
     "health": 56.88,
-    "housing_utilities": 92.83,
+    "housing_utilities": 92.82,
     "environment": 31.69
    },
    "rank_range": [
@@ -4788,7 +4788,7 @@
     "sewage_share": 98.0,
     "gas_share": 96.6,
     "hot_water_share": 99.5,
-    "heating_share": 97.6,
+    "heating_share": 97.5,
     "pm25_exposure_population_weighted": 23.2,
     "vegetation_fraction_sentinel": 40.4,
     "vegetation_change": 66.5
@@ -4801,7 +4801,7 @@
    "domains": {
     "economy_work": 97.17,
     "health": 70.88,
-    "housing_utilities": 91.8,
+    "housing_utilities": 91.79,
     "environment": 29.72
    },
    "rank_range": [
@@ -4824,20 +4824,20 @@
     "sewage_share": 94.1,
     "gas_share": 90.7,
     "hot_water_share": 96.6,
-    "heating_share": 87.8,
+    "heating_share": 87.7,
     "pm25_exposure_population_weighted": 12.8,
     "vegetation_fraction_sentinel": 37.9,
     "vegetation_change": 38.4
    }
   },
   "1726269": {
-   "score": 72.72,
+   "score": 72.71,
    "rank": 5,
    "n": 206,
    "domains": {
     "economy_work": 96.98,
     "health": 72.63,
-    "housing_utilities": 90.88,
+    "housing_utilities": 90.87,
     "environment": 30.38
    },
    "rank_range": [
@@ -4873,7 +4873,7 @@
    "domains": {
     "economy_work": 97.9,
     "health": 63.95,
-    "housing_utilities": 91.9,
+    "housing_utilities": 91.89,
     "environment": 26.44
    },
    "rank_range": [
@@ -4896,20 +4896,20 @@
     "sewage_share": 99.5,
     "gas_share": 82.0,
     "hot_water_share": 97.1,
-    "heating_share": 88.8,
+    "heating_share": 88.7,
     "pm25_exposure_population_weighted": 12.3,
     "vegetation_fraction_sentinel": 29.6,
     "vegetation_change": 37.4
    }
   },
   "1726277": {
-   "score": 70.05,
+   "score": 70.04,
    "rank": 13,
    "n": 206,
    "domains": {
     "economy_work": 94.2,
     "health": 57.76,
-    "housing_utilities": 92.93,
+    "housing_utilities": 92.92,
     "environment": 35.3
    },
    "rank_range": [
@@ -4932,7 +4932,7 @@
     "sewage_share": 96.6,
     "gas_share": 84.4,
     "hot_water_share": 98.5,
-    "heating_share": 93.7,
+    "heating_share": 93.6,
     "pm25_exposure_population_weighted": 17.7,
     "vegetation_fraction_sentinel": 24.1,
     "vegetation_change": 64.0
@@ -4945,7 +4945,7 @@
    "domains": {
     "economy_work": 90.83,
     "health": 67.95,
-    "housing_utilities": 96.0,
+    "housing_utilities": 95.99,
     "environment": 32.02
    },
    "rank_range": [
@@ -4981,7 +4981,7 @@
    "domains": {
     "economy_work": 92.78,
     "health": 49.95,
-    "housing_utilities": 88.1,
+    "housing_utilities": 88.08,
     "environment": 15.93
    },
    "rank_range": [
@@ -5004,7 +5004,7 @@
     "sewage_share": 93.2,
     "gas_share": 88.3,
     "hot_water_share": 95.1,
-    "heating_share": 85.4,
+    "heating_share": 85.3,
     "pm25_exposure_population_weighted": 19.7,
     "vegetation_fraction_sentinel": 23.2,
     "vegetation_change": 4.9
@@ -5053,7 +5053,7 @@
    "domains": {
     "economy_work": 95.37,
     "health": 72.63,
-    "housing_utilities": 86.44,
+    "housing_utilities": 86.42,
     "environment": 12.64
    },
    "rank_range": [
@@ -5076,7 +5076,7 @@
     "sewage_share": 92.2,
     "gas_share": 83.9,
     "hot_water_share": 94.1,
-    "heating_share": 83.9,
+    "heating_share": 83.8,
     "pm25_exposure_population_weighted": 11.8,
     "vegetation_fraction_sentinel": 18.7,
     "vegetation_change": 7.4
@@ -5112,7 +5112,7 @@
     "sewage_share": 96.1,
     "gas_share": 80.0,
     "hot_water_share": 98.0,
-    "heating_share": 92.7,
+    "heating_share": 92.6,
     "pm25_exposure_population_weighted": 27.1,
     "vegetation_fraction_sentinel": 35.5,
     "vegetation_change": 3.0
@@ -5161,7 +5161,7 @@
    "domains": {
     "economy_work": 46.63,
     "health": 29.71,
-    "housing_utilities": 68.98,
+    "housing_utilities": 68.94,
     "environment": 42.86
    },
    "rank_range": [
@@ -5184,20 +5184,20 @@
     "sewage_share": 54.1,
     "gas_share": 80.5,
     "hot_water_share": 70.7,
-    "heating_share": 67.3,
+    "heating_share": 67.2,
     "pm25_exposure_population_weighted": 58.1,
     "vegetation_fraction_sentinel": 69.0,
     "vegetation_change": 1.5
    }
   },
   "1727212": {
-   "score": 46.39,
+   "score": 46.38,
    "rank": 118,
    "n": 206,
    "domains": {
     "economy_work": 49.41,
     "health": 25.37,
-    "housing_utilities": 67.51,
+    "housing_utilities": 67.47,
     "environment": 43.27
    },
    "rank_range": [
@@ -5220,20 +5220,20 @@
     "sewage_share": 66.3,
     "gas_share": 70.0,
     "hot_water_share": 66.3,
-    "heating_share": 61.0,
+    "heating_share": 60.8,
     "pm25_exposure_population_weighted": 38.4,
     "vegetation_fraction_sentinel": 22.2,
     "vegetation_change": 69.2
    }
   },
   "1727220": {
-   "score": 47.53,
+   "score": 47.52,
    "rank": 107,
    "n": 206,
    "domains": {
     "economy_work": 38.24,
     "health": 26.98,
-    "housing_utilities": 76.29,
+    "housing_utilities": 76.26,
     "environment": 48.6
    },
    "rank_range": [
@@ -5256,20 +5256,20 @@
     "sewage_share": 79.5,
     "gas_share": 87.3,
     "hot_water_share": 78.0,
-    "heating_share": 70.7,
+    "heating_share": 70.6,
     "pm25_exposure_population_weighted": 33.5,
     "vegetation_fraction_sentinel": 74.4,
     "vegetation_change": 37.9
    }
   },
   "1727224": {
-   "score": 66.49,
+   "score": 66.48,
    "rank": 25,
    "n": 206,
    "domains": {
     "economy_work": 76.0,
     "health": 49.95,
-    "housing_utilities": 68.59,
+    "housing_utilities": 68.56,
     "environment": 71.43
    },
    "rank_range": [
@@ -5292,20 +5292,20 @@
     "sewage_share": 80.5,
     "gas_share": 70.0,
     "hot_water_share": 86.3,
-    "heating_share": 72.2,
+    "heating_share": 72.1,
     "pm25_exposure_population_weighted": 55.2,
     "vegetation_fraction_sentinel": 65.5,
     "vegetation_change": 93.6
    }
   },
   "1727228": {
-   "score": 46.73,
+   "score": 46.72,
    "rank": 115,
    "n": 206,
    "domains": {
     "economy_work": 39.56,
     "health": 39.27,
-    "housing_utilities": 56.05,
+    "housing_utilities": 56.01,
     "environment": 52.05
    },
    "rank_range": [
@@ -5328,20 +5328,20 @@
     "sewage_share": 61.0,
     "gas_share": 48.8,
     "hot_water_share": 59.0,
-    "heating_share": 59.5,
+    "heating_share": 59.3,
     "pm25_exposure_population_weighted": 56.2,
     "vegetation_fraction_sentinel": 77.3,
     "vegetation_change": 22.7
    }
   },
   "1727233": {
-   "score": 49.59,
+   "score": 49.58,
    "rank": 96,
    "n": 206,
    "domains": {
     "economy_work": 41.22,
     "health": 19.22,
-    "housing_utilities": 73.95,
+    "housing_utilities": 73.92,
     "environment": 63.96
    },
    "rank_range": [
@@ -5364,20 +5364,20 @@
     "sewage_share": 70.7,
     "gas_share": 96.6,
     "hot_water_share": 77.6,
-    "heating_share": 66.3,
+    "heating_share": 66.2,
     "pm25_exposure_population_weighted": 46.8,
     "vegetation_fraction_sentinel": 72.7,
     "vegetation_change": 72.4
    }
   },
   "1727237": {
-   "score": 63.04,
+   "score": 63.03,
    "rank": 42,
    "n": 206,
    "domains": {
     "economy_work": 77.85,
     "health": 54.63,
-    "housing_utilities": 80.0,
+    "housing_utilities": 79.97,
     "environment": 39.66
    },
    "rank_range": [
@@ -5400,20 +5400,20 @@
     "sewage_share": 81.5,
     "gas_share": 91.5,
     "hot_water_share": 84.9,
-    "heating_share": 68.3,
+    "heating_share": 68.1,
     "pm25_exposure_population_weighted": 28.6,
     "vegetation_fraction_sentinel": 66.5,
     "vegetation_change": 23.9
    }
   },
   "1727239": {
-   "score": 50.44,
+   "score": 50.43,
    "rank": 91,
    "n": 206,
    "domains": {
     "economy_work": 70.15,
     "health": 40.73,
-    "housing_utilities": 57.56,
+    "housing_utilities": 57.53,
     "environment": 33.33
    },
    "rank_range": [
@@ -5436,20 +5436,20 @@
     "sewage_share": 74.6,
     "gas_share": 76.3,
     "hot_water_share": 57.8,
-    "heating_share": 63.9,
+    "heating_share": 63.7,
     "pm25_exposure_population_weighted": 34.5,
     "vegetation_fraction_sentinel": 51.7,
     "vegetation_change": 13.8
    }
   },
   "1727248": {
-   "score": 68.83,
+   "score": 68.82,
    "rank": 17,
    "n": 206,
    "domains": {
     "economy_work": 82.24,
     "health": 55.02,
-    "housing_utilities": 87.46,
+    "housing_utilities": 87.44,
     "environment": 50.57
    },
    "rank_range": [
@@ -5472,7 +5472,7 @@
     "sewage_share": 84.9,
     "gas_share": 92.7,
     "hot_water_share": 86.8,
-    "heating_share": 79.5,
+    "heating_share": 79.4,
     "pm25_exposure_population_weighted": 25.6,
     "vegetation_fraction_sentinel": 66.0,
     "vegetation_change": 60.1
@@ -5480,12 +5480,12 @@
   },
   "1727249": {
    "score": 57.55,
-   "rank": 58,
+   "rank": 59,
    "n": 206,
    "domains": {
     "economy_work": 55.66,
     "health": 61.12,
-    "housing_utilities": 66.05,
+    "housing_utilities": 66.03,
     "environment": 47.37
    },
    "rank_range": [
@@ -5508,20 +5508,20 @@
     "sewage_share": 74.1,
     "gas_share": 75.6,
     "hot_water_share": 73.2,
-    "heating_share": 77.6,
+    "heating_share": 77.5,
     "pm25_exposure_population_weighted": 41.4,
     "vegetation_fraction_sentinel": 70.9,
     "vegetation_change": 29.8
    }
   },
   "1727250": {
-   "score": 46.76,
-   "rank": 114,
+   "score": 46.75,
+   "rank": 113,
    "n": 206,
    "domains": {
     "economy_work": 55.8,
     "health": 30.78,
-    "housing_utilities": 64.15,
+    "housing_utilities": 64.11,
     "environment": 36.29
    },
    "rank_range": [
@@ -5544,20 +5544,20 @@
     "sewage_share": 71.2,
     "gas_share": 72.4,
     "hot_water_share": 79.8,
-    "heating_share": 65.1,
+    "heating_share": 65.0,
     "pm25_exposure_population_weighted": 44.8,
     "vegetation_fraction_sentinel": 62.1,
     "vegetation_change": 2.0
    }
   },
   "1727253": {
-   "score": 48.55,
+   "score": 48.54,
    "rank": 101,
    "n": 206,
    "domains": {
     "economy_work": 54.34,
     "health": 22.29,
-    "housing_utilities": 66.0,
+    "housing_utilities": 65.97,
     "environment": 51.56
    },
    "rank_range": [
@@ -5580,20 +5580,20 @@
     "sewage_share": 72.7,
     "gas_share": 89.5,
     "hot_water_share": 81.0,
-    "heating_share": 74.1,
+    "heating_share": 74.0,
     "pm25_exposure_population_weighted": 37.9,
     "vegetation_fraction_sentinel": 70.4,
     "vegetation_change": 46.3
    }
   },
   "1727256": {
-   "score": 53.97,
+   "score": 53.96,
    "rank": 71,
    "n": 206,
    "domains": {
     "economy_work": 42.63,
     "health": 54.93,
-    "housing_utilities": 70.54,
+    "housing_utilities": 70.5,
     "environment": 47.78
    },
    "rank_range": [
@@ -5616,20 +5616,20 @@
     "sewage_share": 84.4,
     "gas_share": 77.1,
     "hot_water_share": 83.2,
-    "heating_share": 65.1,
+    "heating_share": 65.0,
     "pm25_exposure_population_weighted": 43.3,
     "vegetation_fraction_sentinel": 73.9,
     "vegetation_change": 26.1
    }
   },
   "1727259": {
-   "score": 50.22,
+   "score": 50.21,
    "rank": 92,
    "n": 206,
    "domains": {
     "economy_work": 50.93,
     "health": 32.44,
-    "housing_utilities": 62.83,
+    "housing_utilities": 62.79,
     "environment": 54.68
    },
    "rank_range": [
@@ -5652,20 +5652,20 @@
     "sewage_share": 80.0,
     "gas_share": 85.4,
     "hot_water_share": 75.6,
-    "heating_share": 62.0,
+    "heating_share": 61.8,
     "pm25_exposure_population_weighted": 32.5,
     "vegetation_fraction_sentinel": 81.8,
     "vegetation_change": 49.8
    }
   },
   "1727265": {
-   "score": 47.8,
+   "score": 47.79,
    "rank": 105,
    "n": 206,
    "domains": {
     "economy_work": 57.9,
     "health": 20.34,
-    "housing_utilities": 75.37,
+    "housing_utilities": 75.33,
     "environment": 37.6
    },
    "rank_range": [
@@ -5688,7 +5688,7 @@
     "sewage_share": 85.9,
     "gas_share": 96.6,
     "hot_water_share": 85.6,
-    "heating_share": 64.4,
+    "heating_share": 64.2,
     "pm25_exposure_population_weighted": 27.6,
     "vegetation_fraction_sentinel": 53.2,
     "vegetation_change": 32.0
@@ -5701,7 +5701,7 @@
    "domains": {
     "economy_work": 86.83,
     "health": 62.83,
-    "housing_utilities": 83.56,
+    "housing_utilities": 83.55,
     "environment": 29.39
    },
    "rank_range": [
@@ -5724,7 +5724,7 @@
     "sewage_share": 85.4,
     "gas_share": 77.8,
     "hot_water_share": 89.8,
-    "heating_share": 93.2,
+    "heating_share": 93.1,
     "pm25_exposure_population_weighted": 29.6,
     "vegetation_fraction_sentinel": 52.7,
     "vegetation_change": 5.9
@@ -5737,7 +5737,7 @@
    "domains": {
     "economy_work": 82.24,
     "health": 62.2,
-    "housing_utilities": 87.76,
+    "housing_utilities": 87.75,
     "environment": 27.91
    },
    "rank_range": [
@@ -5773,7 +5773,7 @@
    "domains": {
     "economy_work": 77.71,
     "health": 49.56,
-    "housing_utilities": 82.49,
+    "housing_utilities": 82.46,
     "environment": 27.09
    },
    "rank_range": [
@@ -5796,7 +5796,7 @@
     "sewage_share": 86.3,
     "gas_share": 74.6,
     "hot_water_share": 87.3,
-    "heating_share": 72.7,
+    "heating_share": 72.5,
     "pm25_exposure_population_weighted": 2.5,
     "vegetation_fraction_sentinel": 36.9,
     "vegetation_change": 41.9
@@ -5809,7 +5809,7 @@
    "domains": {
     "economy_work": 79.07,
     "health": 60.44,
-    "housing_utilities": 89.95,
+    "housing_utilities": 89.93,
     "environment": 41.87
    },
    "rank_range": [
@@ -5832,7 +5832,7 @@
     "sewage_share": 89.8,
     "gas_share": 96.6,
     "hot_water_share": 89.3,
-    "heating_share": 76.1,
+    "heating_share": 76.0,
     "pm25_exposure_population_weighted": 23.6,
     "vegetation_fraction_sentinel": 49.8,
     "vegetation_change": 52.2
@@ -5875,13 +5875,13 @@
    }
   },
   "1727419": {
-   "score": 65.58,
+   "score": 65.57,
    "rank": 30,
    "n": 206,
    "domains": {
     "economy_work": 83.76,
     "health": 58.29,
-    "housing_utilities": 87.27,
+    "housing_utilities": 87.24,
     "environment": 33.0
    },
    "rank_range": [
@@ -5904,20 +5904,20 @@
     "sewage_share": 89.3,
     "gas_share": 86.1,
     "hot_water_share": 92.2,
-    "heating_share": 73.7,
+    "heating_share": 73.5,
     "pm25_exposure_population_weighted": 28.1,
     "vegetation_fraction_sentinel": 44.3,
     "vegetation_change": 26.6
    }
   },
   "1727424": {
-   "score": 62.03,
+   "score": 62.02,
    "rank": 43,
    "n": 206,
    "domains": {
     "economy_work": 76.24,
     "health": 64.78,
-    "housing_utilities": 86.73,
+    "housing_utilities": 86.71,
     "environment": 20.36
    },
    "rank_range": [
@@ -5940,20 +5940,20 @@
     "sewage_share": 82.4,
     "gas_share": 90.2,
     "hot_water_share": 91.2,
-    "heating_share": 81.2,
+    "heating_share": 81.1,
     "pm25_exposure_population_weighted": 25.1,
     "vegetation_fraction_sentinel": 25.6,
     "vegetation_change": 10.3
    }
   },
   "1730203": {
-   "score": 52.43,
+   "score": 52.42,
    "rank": 79,
    "n": 206,
    "domains": {
     "economy_work": 32.0,
     "health": 69.61,
-    "housing_utilities": 45.07,
+    "housing_utilities": 45.0,
     "environment": 63.05
    },
    "rank_range": [
@@ -5976,24 +5976,24 @@
     "sewage_share": 30.7,
     "gas_share": 53.2,
     "hot_water_share": 79.8,
-    "heating_share": 26.1,
+    "heating_share": 25.7,
     "pm25_exposure_population_weighted": 7.9,
     "vegetation_fraction_sentinel": 89.7,
     "vegetation_change": 91.6
    }
   },
   "1730206": {
-   "score": 44.23,
+   "score": 44.21,
    "rank": 134,
    "n": 206,
    "domains": {
     "economy_work": 33.76,
     "health": 43.95,
-    "housing_utilities": 26.98,
+    "housing_utilities": 26.9,
     "environment": 72.25
    },
    "rank_range": [
-    101,
+    100,
     171
    ],
    "components_present": 18,
@@ -6012,20 +6012,20 @@
     "sewage_share": 73.2,
     "gas_share": 5.9,
     "hot_water_share": 9.0,
-    "heating_share": 23.9,
+    "heating_share": 23.5,
     "pm25_exposure_population_weighted": 35.5,
     "vegetation_fraction_sentinel": 95.1,
     "vegetation_change": 86.2
    }
   },
   "1730209": {
-   "score": 45.72,
+   "score": 45.71,
    "rank": 123,
    "n": 206,
    "domains": {
     "economy_work": 14.54,
     "health": 63.8,
-    "housing_utilities": 43.61,
+    "housing_utilities": 43.56,
     "environment": 60.92
    },
    "rank_range": [
@@ -6048,20 +6048,20 @@
     "sewage_share": 51.2,
     "gas_share": 10.2,
     "hot_water_share": 42.4,
-    "heating_share": 52.7,
+    "heating_share": 52.5,
     "pm25_exposure_population_weighted": 35.0,
     "vegetation_fraction_sentinel": 94.6,
     "vegetation_change": 53.2
    }
   },
   "1730212": {
-   "score": 48.72,
+   "score": 48.71,
    "rank": 100,
    "n": 206,
    "domains": {
     "economy_work": 46.73,
     "health": 57.22,
-    "housing_utilities": 50.2,
+    "housing_utilities": 50.15,
     "environment": 40.72
    },
    "rank_range": [
@@ -6084,20 +6084,20 @@
     "sewage_share": 64.4,
     "gas_share": 1.5,
     "hot_water_share": 36.8,
-    "heating_share": 53.7,
+    "heating_share": 53.4,
     "pm25_exposure_population_weighted": 17.2,
     "vegetation_fraction_sentinel": 92.6,
     "vegetation_change": 12.3
    }
   },
   "1730215": {
-   "score": 38.23,
+   "score": 38.21,
    "rank": 173,
    "n": 206,
    "domains": {
     "economy_work": 19.51,
     "health": 40.98,
-    "housing_utilities": 33.9,
+    "housing_utilities": 33.82,
     "environment": 58.54
    },
    "rank_range": [
@@ -6120,20 +6120,20 @@
     "sewage_share": 57.1,
     "gas_share": 19.0,
     "hot_water_share": 38.0,
-    "heating_share": 16.3,
+    "heating_share": 15.9,
     "pm25_exposure_population_weighted": 26.6,
     "vegetation_fraction_sentinel": 58.6,
     "vegetation_change": 90.4
    }
   },
   "1730218": {
-   "score": 34.01,
+   "score": 33.99,
    "rank": 188,
    "n": 206,
    "domains": {
     "economy_work": 19.02,
     "health": 45.02,
-    "housing_utilities": 26.49,
+    "housing_utilities": 26.44,
     "environment": 45.48
    },
    "rank_range": [
@@ -6156,20 +6156,20 @@
     "sewage_share": 40.0,
     "gas_share": 13.2,
     "hot_water_share": 26.6,
-    "heating_share": 47.3,
+    "heating_share": 47.1,
     "pm25_exposure_population_weighted": 7.4,
     "vegetation_fraction_sentinel": 79.8,
     "vegetation_change": 49.3
    }
   },
   "1730221": {
-   "score": 59.7,
+   "score": 59.69,
    "rank": 51,
    "n": 206,
    "domains": {
     "economy_work": 58.68,
     "health": 57.27,
-    "housing_utilities": 54.88,
+    "housing_utilities": 54.84,
     "environment": 67.98
    },
    "rank_range": [
@@ -6192,20 +6192,20 @@
     "sewage_share": 70.2,
     "gas_share": 28.3,
     "hot_water_share": 56.1,
-    "heating_share": 62.9,
+    "heating_share": 62.7,
     "pm25_exposure_population_weighted": 40.9,
     "vegetation_fraction_sentinel": 93.1,
     "vegetation_change": 70.0
    }
   },
   "1730224": {
-   "score": 40.22,
+   "score": 40.2,
    "rank": 161,
    "n": 206,
    "domains": {
     "economy_work": 22.73,
     "health": 42.24,
-    "housing_utilities": 37.27,
+    "housing_utilities": 37.22,
     "environment": 58.62
    },
    "rank_range": [
@@ -6228,20 +6228,20 @@
     "sewage_share": 52.7,
     "gas_share": 25.4,
     "hot_water_share": 43.9,
-    "heating_share": 46.8,
+    "heating_share": 46.6,
     "pm25_exposure_population_weighted": 26.1,
     "vegetation_fraction_sentinel": 87.7,
     "vegetation_change": 62.1
    }
   },
   "1730226": {
-   "score": 55.91,
+   "score": 55.9,
    "rank": 66,
    "n": 206,
    "domains": {
     "economy_work": 43.46,
     "health": 60.49,
-    "housing_utilities": 53.85,
+    "housing_utilities": 53.81,
     "environment": 65.85
    },
    "rank_range": [
@@ -6264,20 +6264,20 @@
     "sewage_share": 66.8,
     "gas_share": 60.0,
     "hot_water_share": 63.9,
-    "heating_share": 58.5,
+    "heating_share": 58.3,
     "pm25_exposure_population_weighted": 90.6,
     "vegetation_fraction_sentinel": 33.5,
     "vegetation_change": 73.4
    }
   },
   "1730227": {
-   "score": 43.06,
+   "score": 43.05,
    "rank": 141,
    "n": 206,
    "domains": {
     "economy_work": 35.71,
     "health": 42.49,
-    "housing_utilities": 48.05,
+    "housing_utilities": 48.01,
     "environment": 45.98
    },
    "rank_range": [
@@ -6300,20 +6300,20 @@
     "sewage_share": 76.6,
     "gas_share": 20.5,
     "hot_water_share": 76.6,
-    "heating_share": 62.4,
+    "heating_share": 62.3,
     "pm25_exposure_population_weighted": 18.2,
     "vegetation_fraction_sentinel": 87.2,
     "vegetation_change": 32.5
    }
   },
   "1730230": {
-   "score": 41.49,
+   "score": 41.47,
    "rank": 152,
    "n": 206,
    "domains": {
     "economy_work": 13.32,
     "health": 63.22,
-    "housing_utilities": 36.54,
+    "housing_utilities": 36.47,
     "environment": 52.87
    },
    "rank_range": [
@@ -6336,20 +6336,20 @@
     "sewage_share": 49.3,
     "gas_share": 16.6,
     "hot_water_share": 42.0,
-    "heating_share": 36.6,
+    "heating_share": 36.3,
     "pm25_exposure_population_weighted": 31.5,
     "vegetation_fraction_sentinel": 47.8,
     "vegetation_change": 79.3
    }
   },
   "1730233": {
-   "score": 46.27,
-   "rank": 120,
+   "score": 46.26,
+   "rank": 119,
    "n": 206,
    "domains": {
     "economy_work": 29.46,
     "health": 51.41,
-    "housing_utilities": 51.51,
+    "housing_utilities": 51.47,
     "environment": 52.71
    },
    "rank_range": [
@@ -6372,20 +6372,20 @@
     "sewage_share": 65.4,
     "gas_share": 56.1,
     "hot_water_share": 63.4,
-    "heating_share": 54.6,
+    "heating_share": 54.4,
     "pm25_exposure_population_weighted": 22.2,
     "vegetation_fraction_sentinel": 56.2,
     "vegetation_change": 79.8
    }
   },
   "1730236": {
-   "score": 53.9,
+   "score": 53.88,
    "rank": 72,
    "n": 206,
    "domains": {
     "economy_work": 33.76,
     "health": 60.49,
-    "housing_utilities": 50.73,
+    "housing_utilities": 50.68,
     "environment": 70.61
    },
    "rank_range": [
@@ -6408,20 +6408,20 @@
     "sewage_share": 69.3,
     "gas_share": 45.9,
     "hot_water_share": 43.9,
-    "heating_share": 49.8,
+    "heating_share": 49.5,
     "pm25_exposure_population_weighted": 34.0,
     "vegetation_fraction_sentinel": 96.1,
     "vegetation_change": 81.8
    }
   },
   "1730238": {
-   "score": 60.59,
+   "score": 60.58,
    "rank": 47,
    "n": 206,
    "domains": {
     "economy_work": 28.68,
     "health": 76.2,
-    "housing_utilities": 64.59,
+    "housing_utilities": 64.54,
     "environment": 72.91
    },
    "rank_range": [
@@ -6444,20 +6444,20 @@
     "sewage_share": 72.2,
     "gas_share": 42.9,
     "hot_water_share": 71.7,
-    "heating_share": 56.6,
+    "heating_share": 56.4,
     "pm25_exposure_population_weighted": 39.4,
     "vegetation_fraction_sentinel": 97.0,
     "vegetation_change": 82.3
    }
   },
   "1730242": {
-   "score": 51.8,
+   "score": 51.79,
    "rank": 83,
    "n": 206,
    "domains": {
     "economy_work": 41.02,
     "health": 57.32,
-    "housing_utilities": 45.07,
+    "housing_utilities": 45.03,
     "environment": 63.79
    },
    "rank_range": [
@@ -6480,7 +6480,7 @@
     "sewage_share": 65.9,
     "gas_share": 19.5,
     "hot_water_share": 47.3,
-    "heating_share": 52.2,
+    "heating_share": 52.0,
     "pm25_exposure_population_weighted": 6.9,
     "vegetation_fraction_sentinel": 86.0,
     "vegetation_change": 98.5
@@ -6493,7 +6493,7 @@
    "domains": {
     "economy_work": 86.83,
     "health": 73.51,
-    "housing_utilities": 86.63,
+    "housing_utilities": 86.62,
     "environment": 49.43
    },
    "rank_range": [
@@ -6516,20 +6516,20 @@
     "sewage_share": 98.5,
     "gas_share": 77.8,
     "hot_water_share": 90.2,
-    "heating_share": 90.5,
+    "heating_share": 90.4,
     "pm25_exposure_population_weighted": 40.4,
     "vegetation_fraction_sentinel": 36.0,
     "vegetation_change": 71.9
    }
   },
   "1730405": {
-   "score": 67.19,
+   "score": 67.18,
    "rank": 23,
    "n": 206,
    "domains": {
     "economy_work": 77.46,
     "health": 64.34,
-    "housing_utilities": 86.88,
+    "housing_utilities": 86.86,
     "environment": 40.07
    },
    "rank_range": [
@@ -6559,13 +6559,13 @@
    }
   },
   "1730408": {
-   "score": 63.94,
+   "score": 63.93,
    "rank": 38,
    "n": 206,
    "domains": {
     "economy_work": 65.85,
     "health": 62.2,
-    "housing_utilities": 70.73,
+    "housing_utilities": 70.69,
     "environment": 56.98
    },
    "rank_range": [
@@ -6588,20 +6588,20 @@
     "sewage_share": 77.1,
     "gas_share": 82.4,
     "hot_water_share": 74.1,
-    "heating_share": 60.0,
+    "heating_share": 59.8,
     "pm25_exposure_population_weighted": 4.9,
     "vegetation_fraction_sentinel": 69.5,
     "vegetation_change": 96.6
    }
   },
   "1730412": {
-   "score": 56.73,
+   "score": 56.72,
    "rank": 65,
    "n": 206,
    "domains": {
     "economy_work": 64.83,
     "health": 55.56,
-    "housing_utilities": 75.32,
+    "housing_utilities": 75.29,
     "environment": 31.2
    },
    "rank_range": [
@@ -6624,7 +6624,7 @@
     "sewage_share": 71.7,
     "gas_share": 68.8,
     "hot_water_share": 70.2,
-    "heating_share": 67.8,
+    "heating_share": 67.6,
     "pm25_exposure_population_weighted": 55.7,
     "vegetation_fraction_sentinel": 19.2,
     "vegetation_change": 18.7
@@ -6637,7 +6637,7 @@
    "domains": {
     "economy_work": 36.34,
     "health": 70.15,
-    "housing_utilities": 51.56,
+    "housing_utilities": 51.54,
     "environment": 76.52
    },
    "rank_range": [
@@ -6673,7 +6673,7 @@
    "domains": {
     "economy_work": 44.49,
     "health": 65.9,
-    "housing_utilities": 40.2,
+    "housing_utilities": 40.19,
     "environment": 89.74
    },
    "rank_range": [
@@ -6745,7 +6745,7 @@
    "domains": {
     "economy_work": 59.37,
     "health": 78.05,
-    "housing_utilities": 65.02,
+    "housing_utilities": 65.01,
     "environment": 88.75
    },
    "rank_range": [
@@ -6776,12 +6776,12 @@
   },
   "1733220": {
    "score": 57.55,
-   "rank": 59,
+   "rank": 58,
    "n": 206,
    "domains": {
     "economy_work": 40.73,
     "health": 60.54,
-    "housing_utilities": 49.37,
+    "housing_utilities": 49.36,
     "environment": 79.56
    },
    "rank_range": [
@@ -6883,13 +6883,13 @@
    }
   },
   "1733226": {
-   "score": 50.98,
+   "score": 50.97,
    "rank": 87,
    "n": 206,
    "domains": {
     "economy_work": 32.63,
     "health": 62.49,
-    "housing_utilities": 34.0,
+    "housing_utilities": 33.98,
     "environment": 74.79
    },
    "rank_range": [
@@ -6912,20 +6912,20 @@
     "sewage_share": 3.4,
     "gas_share": 34.9,
     "hot_water_share": 42.9,
-    "heating_share": 82.0,
+    "heating_share": 81.9,
     "pm25_exposure_population_weighted": 78.3,
     "vegetation_fraction_sentinel": 59.1,
     "vegetation_change": 86.9
    }
   },
   "1733230": {
-   "score": 59.76,
+   "score": 59.75,
    "rank": 50,
    "n": 206,
    "domains": {
     "economy_work": 37.85,
     "health": 63.37,
-    "housing_utilities": 48.15,
+    "housing_utilities": 48.14,
     "environment": 89.66
    },
    "rank_range": [
@@ -6961,7 +6961,7 @@
    "domains": {
     "economy_work": 48.0,
     "health": 67.02,
-    "housing_utilities": 58.1,
+    "housing_utilities": 58.09,
     "environment": 79.8
    },
    "rank_range": [
@@ -6991,13 +6991,13 @@
    }
   },
   "1733236": {
-   "score": 66.44,
+   "score": 66.43,
    "rank": 26,
    "n": 206,
    "domains": {
     "economy_work": 45.56,
     "health": 74.29,
-    "housing_utilities": 50.49,
+    "housing_utilities": 50.48,
     "environment": 95.4
    },
    "rank_range": [
@@ -7020,20 +7020,20 @@
     "sewage_share": 23.9,
     "gas_share": 52.2,
     "hot_water_share": 48.8,
-    "heating_share": 90.5,
+    "heating_share": 90.4,
     "pm25_exposure_population_weighted": 91.6,
     "vegetation_fraction_sentinel": 99.0,
     "vegetation_change": 95.6
    }
   },
   "1733401": {
-   "score": 79.8,
+   "score": 79.79,
    "rank": 1,
    "n": 206,
    "domains": {
     "economy_work": 94.05,
     "health": 76.59,
-    "housing_utilities": 90.83,
+    "housing_utilities": 90.82,
     "environment": 57.72
    },
    "rank_range": [
@@ -7063,13 +7063,13 @@
    }
   },
   "1733406": {
-   "score": 61.84,
+   "score": 61.83,
    "rank": 44,
    "n": 206,
    "domains": {
     "economy_work": 74.0,
     "health": 53.32,
-    "housing_utilities": 63.46,
+    "housing_utilities": 63.44,
     "environment": 56.57
    },
    "rank_range": [
@@ -7092,20 +7092,20 @@
     "sewage_share": 63.9,
     "gas_share": 79.0,
     "hot_water_share": 68.3,
-    "heating_share": 77.1,
+    "heating_share": 77.0,
     "pm25_exposure_population_weighted": 73.4,
     "vegetation_fraction_sentinel": 44.8,
     "vegetation_change": 51.5
    }
   },
   "1735204": {
-   "score": 43.32,
+   "score": 43.31,
    "rank": 139,
    "n": 206,
    "domains": {
     "economy_work": 25.17,
     "health": 51.22,
-    "housing_utilities": 33.66,
+    "housing_utilities": 33.64,
     "environment": 63.22
    },
    "rank_range": [
@@ -7128,20 +7128,20 @@
     "sewage_share": 25.4,
     "gas_share": 36.6,
     "hot_water_share": 17.1,
-    "heating_share": 85.9,
+    "heating_share": 85.8,
     "pm25_exposure_population_weighted": 87.7,
     "vegetation_fraction_sentinel": 76.8,
     "vegetation_change": 25.1
    }
   },
   "1735207": {
-   "score": 39.35,
+   "score": 39.34,
    "rank": 168,
    "n": 206,
    "domains": {
     "economy_work": 28.24,
     "health": 40.88,
-    "housing_utilities": 32.29,
+    "housing_utilities": 32.24,
     "environment": 55.99
    },
    "rank_range": [
@@ -7164,20 +7164,20 @@
     "sewage_share": 38.5,
     "gas_share": 39.0,
     "hot_water_share": 33.2,
-    "heating_share": 47.8,
+    "heating_share": 47.5,
     "pm25_exposure_population_weighted": 88.2,
     "vegetation_fraction_sentinel": 16.3,
     "vegetation_change": 63.5
    }
   },
   "1735209": {
-   "score": 51.53,
+   "score": 51.52,
    "rank": 84,
    "n": 206,
    "domains": {
     "economy_work": 38.05,
     "health": 56.2,
-    "housing_utilities": 41.12,
+    "housing_utilities": 41.07,
     "environment": 70.77
    },
    "rank_range": [
@@ -7200,7 +7200,7 @@
     "sewage_share": 19.0,
     "gas_share": 62.4,
     "hot_water_share": 24.6,
-    "heating_share": 46.3,
+    "heating_share": 46.1,
     "pm25_exposure_population_weighted": 98.5,
     "vegetation_fraction_sentinel": 30.0,
     "vegetation_change": 83.7
@@ -7213,7 +7213,7 @@
    "domains": {
     "economy_work": 49.51,
     "health": 52.2,
-    "housing_utilities": 46.83,
+    "housing_utilities": 46.82,
     "environment": 53.86
    },
    "rank_range": [
@@ -7243,13 +7243,13 @@
    }
   },
   "1735212": {
-   "score": 50.16,
+   "score": 50.15,
    "rank": 93,
    "n": 206,
    "domains": {
     "economy_work": 34.98,
     "health": 50.78,
-    "housing_utilities": 49.71,
+    "housing_utilities": 49.67,
     "environment": 65.19
    },
    "rank_range": [
@@ -7272,20 +7272,20 @@
     "sewage_share": 48.8,
     "gas_share": 73.7,
     "hot_water_share": 25.6,
-    "heating_share": 65.9,
+    "heating_share": 65.7,
     "pm25_exposure_population_weighted": 93.6,
     "vegetation_fraction_sentinel": 78.8,
     "vegetation_change": 23.2
    }
   },
   "1735215": {
-   "score": 56.79,
+   "score": 56.78,
    "rank": 63,
    "n": 206,
    "domains": {
     "economy_work": 62.88,
     "health": 45.85,
-    "housing_utilities": 63.17,
+    "housing_utilities": 63.13,
     "environment": 55.25
    },
    "rank_range": [
@@ -7308,20 +7308,20 @@
     "sewage_share": 62.4,
     "gas_share": 71.5,
     "hot_water_share": 67.8,
-    "heating_share": 61.5,
+    "heating_share": 61.3,
     "pm25_exposure_population_weighted": 95.6,
     "vegetation_fraction_sentinel": 2.0,
     "vegetation_change": 68.2
    }
   },
   "1735218": {
-   "score": 54.65,
+   "score": 54.64,
    "rank": 70,
    "n": 206,
    "domains": {
     "economy_work": 43.9,
     "health": 54.73,
-    "housing_utilities": 50.2,
+    "housing_utilities": 50.15,
     "environment": 69.79
    },
    "rank_range": [
@@ -7344,20 +7344,20 @@
     "sewage_share": 43.9,
     "gas_share": 79.5,
     "hot_water_share": 26.6,
-    "heating_share": 50.2,
+    "heating_share": 50.0,
     "pm25_exposure_population_weighted": 96.6,
     "vegetation_fraction_sentinel": 92.1,
     "vegetation_change": 20.7
    }
   },
   "1735222": {
-   "score": 53.69,
+   "score": 53.68,
    "rank": 74,
    "n": 206,
    "domains": {
     "economy_work": 58.1,
     "health": 61.66,
-    "housing_utilities": 52.15,
+    "housing_utilities": 52.12,
     "environment": 42.86
    },
    "rank_range": [
@@ -7380,20 +7380,20 @@
     "sewage_share": 40.5,
     "gas_share": 72.4,
     "hot_water_share": 32.7,
-    "heating_share": 73.2,
+    "heating_share": 73.0,
     "pm25_exposure_population_weighted": 100.0,
     "vegetation_fraction_sentinel": 3.4,
     "vegetation_change": 25.1
    }
   },
   "1735225": {
-   "score": 57.13,
+   "score": 57.12,
    "rank": 62,
    "n": 206,
    "domains": {
     "economy_work": 57.37,
     "health": 53.95,
-    "housing_utilities": 50.93,
+    "housing_utilities": 50.9,
     "environment": 66.26
    },
    "rank_range": [
@@ -7416,7 +7416,7 @@
     "sewage_share": 37.1,
     "gas_share": 67.3,
     "hot_water_share": 39.8,
-    "heating_share": 69.3,
+    "heating_share": 69.1,
     "pm25_exposure_population_weighted": 94.1,
     "vegetation_fraction_sentinel": 57.6,
     "vegetation_change": 47.0
@@ -7429,7 +7429,7 @@
    "domains": {
     "economy_work": 40.83,
     "health": 33.22,
-    "housing_utilities": 72.15,
+    "housing_utilities": 72.14,
     "environment": 66.34
    },
    "rank_range": [
@@ -7465,7 +7465,7 @@
    "domains": {
     "economy_work": 43.95,
     "health": 58.2,
-    "housing_utilities": 52.98,
+    "housing_utilities": 52.96,
     "environment": 53.53
    },
    "rank_range": [
@@ -7488,20 +7488,20 @@
     "sewage_share": 36.6,
     "gas_share": 69.3,
     "hot_water_share": 9.8,
-    "heating_share": 88.3,
+    "heating_share": 88.2,
     "pm25_exposure_population_weighted": 97.5,
     "vegetation_fraction_sentinel": 2.5,
     "vegetation_change": 60.6
    }
   },
   "1735233": {
-   "score": 42.36,
+   "score": 42.35,
    "rank": 146,
    "n": 206,
    "domains": {
     "economy_work": 44.88,
     "health": 31.56,
-    "housing_utilities": 39.46,
+    "housing_utilities": 39.42,
     "environment": 53.53
    },
    "rank_range": [
@@ -7524,7 +7524,7 @@
     "sewage_share": 45.9,
     "gas_share": 51.2,
     "hot_water_share": 32.0,
-    "heating_share": 57.6,
+    "heating_share": 57.4,
     "pm25_exposure_population_weighted": 89.2,
     "vegetation_fraction_sentinel": 8.9,
     "vegetation_change": 62.6
@@ -7537,7 +7537,7 @@
    "domains": {
     "economy_work": 47.56,
     "health": 47.07,
-    "housing_utilities": 65.22,
+    "housing_utilities": 65.19,
     "environment": 59.61
    },
    "rank_range": [
@@ -7560,7 +7560,7 @@
     "sewage_share": 55.6,
     "gas_share": 84.9,
     "hot_water_share": 37.6,
-    "heating_share": 71.5,
+    "heating_share": 71.3,
     "pm25_exposure_population_weighted": 86.0,
     "vegetation_fraction_sentinel": 86.0,
     "vegetation_change": 6.9
@@ -7573,7 +7573,7 @@
    "domains": {
     "economy_work": 34.2,
     "health": 51.85,
-    "housing_utilities": 54.15,
+    "housing_utilities": 54.13,
     "environment": 52.22
    },
    "rank_range": [
@@ -7603,13 +7603,13 @@
    }
   },
   "1735243": {
-   "score": 48.48,
+   "score": 48.47,
    "rank": 102,
    "n": 206,
    "domains": {
     "economy_work": 31.02,
     "health": 42.73,
-    "housing_utilities": 56.29,
+    "housing_utilities": 56.27,
     "environment": 63.88
    },
    "rank_range": [
@@ -7632,7 +7632,7 @@
     "sewage_share": 39.0,
     "gas_share": 70.7,
     "hot_water_share": 41.0,
-    "heating_share": 74.6,
+    "heating_share": 74.5,
     "pm25_exposure_population_weighted": 96.1,
     "vegetation_fraction_sentinel": 84.2,
     "vegetation_change": 11.3
@@ -7645,11 +7645,11 @@
    "domains": {
     "economy_work": 34.93,
     "health": 53.27,
-    "housing_utilities": 41.66,
+    "housing_utilities": 41.65,
     "environment": 53.2
    },
    "rank_range": [
-    103,
+    102,
     133
    ],
    "components_present": 18,
@@ -7681,7 +7681,7 @@
    "domains": {
     "economy_work": 81.66,
     "health": 60.68,
-    "housing_utilities": 79.71,
+    "housing_utilities": 79.69,
     "environment": 56.32
    },
    "rank_range": [
@@ -7704,7 +7704,7 @@
     "sewage_share": 76.1,
     "gas_share": 88.8,
     "hot_water_share": 66.8,
-    "heating_share": 78.3,
+    "heating_share": 78.2,
     "pm25_exposure_population_weighted": 81.3,
     "vegetation_fraction_sentinel": 13.3,
     "vegetation_change": 74.4
@@ -7715,7 +7715,7 @@
   {
    "soato_code": "1733401",
    "name": "Urganch shahri",
-   "score": 79.8,
+   "score": 79.79,
    "rank": 1
   },
   {
@@ -7739,7 +7739,7 @@
   {
    "soato_code": "1726269",
    "name": "Mirzo Ulug‘bek tumani",
-   "score": 72.72,
+   "score": 72.71,
    "rank": 5
   },
   {
@@ -7777,61 +7777,61 @@
   {
    "soato_code": "1722212",
    "name": "Jarqo‘rg‘on tumani",
-   "score": 31.4,
+   "score": 31.38,
    "rank": 197
   },
   {
    "soato_code": "1722204",
    "name": "Boysun tumani",
-   "score": 30.99,
+   "score": 30.97,
    "rank": 198
   },
   {
    "soato_code": "1722201",
    "name": "Oltinsoy tumani",
-   "score": 30.77,
+   "score": 30.74,
    "rank": 199
   },
   {
    "soato_code": "1710229",
    "name": "Koson tumani",
-   "score": 28.58,
+   "score": 28.56,
    "rank": 200
   },
   {
    "soato_code": "1710250",
    "name": "Yakkabog‘ tumani",
-   "score": 27.98,
+   "score": 27.96,
    "rank": 201
-  },
-  {
-   "soato_code": "1710212",
-   "name": "Dehqonobod tumani",
-   "score": 26.29,
-   "rank": 202
   },
   {
    "soato_code": "1710240",
    "name": "Ko‘kdala tumani",
+   "score": 27.74,
+   "rank": 202
+  },
+  {
+   "soato_code": "1710212",
+   "name": "Dehqonobod tumani",
    "score": 26.27,
    "rank": 203
   },
   {
    "soato_code": "1722221",
    "name": "Uzun tumani",
-   "score": 25.37,
+   "score": 25.34,
    "rank": 204
   },
   {
    "soato_code": "1710242",
    "name": "Chiroqchi tumani",
-   "score": 24.71,
+   "score": 24.69,
    "rank": 205
   },
   {
    "soato_code": "1710220",
    "name": "Qamashi tumani",
-   "score": 21.53,
+   "score": 21.51,
    "rank": 206
   }
  ]

@@ -16,7 +16,10 @@ root = Path(__file__).resolve().parent.parent
 COMBINED = "1714401+1714212"
 
 registry = json.loads((root / "data/indicator_registry.json").read_text(encoding="utf-8"))
-env = [i for i in registry["indicators"] if i["theme"] == "environment"]
+# IMRS/HSE Atlas panels (rating, flood) are registered environment
+# context but are not dashboard map series; they render as panels.
+env = [i for i in registry["indicators"] if i["theme"] == "environment"
+       and not i["indicator_id"].startswith("imrs_")]
 names = json.loads((root / "data/district_names.json").read_text(encoding="utf-8"))
 pm25 = json.loads((root / "data/pm25_district_2015_2024.json").read_text(encoding="utf-8"))
 official = json.loads((root / "data/environment_official.json").read_text(encoding="utf-8"))

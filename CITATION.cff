@@ -7,8 +7,8 @@ message: >-
 title: "Ochiq Tuman — Open District Data for Uzbekistan"
 abstract: >-
   District-level data observatory for Uzbekistan: 206 districts and
-  district-level cities in 14 regions, 129 registered indicators with
-  sources, honest-geography spatial-support classes, interactive thematic
+  district-level cities in 14 regions, 135 registered indicators (81 district-level;
+  the rest regional/national context) with sources, honest-geography spatial-support classes, interactive thematic
   maps, historical data, research data centre and downloads, in five
   languages (Uzbek Latin, Uzbek Cyrillic, Karakalpak, Russian, English).
   District series verified from 2010 (population to 2026, most series to
@@ -18,7 +18,7 @@ abstract: >-
 # no personal author credit.
 authors:
   - name: "Ochiq Tuman project"
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-25"
 url: "https://sobirbe.github.io/ochiq-tuman/"
 repository-code: "https://github.com/Sobirbe/ochiq-tuman"

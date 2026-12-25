@@ -3,7 +3,7 @@
  "flood_source": "Country Risk Profile: Uzbekistan (CAREC Program, Manila, 2022), via Atlas p. 28; expected average annual impact, modelled, not observed counts for a single year",
  "spatial_support": "regional_context (flood, urban) and national_context (census/forecast); never district values, never used to rank districts",
  "caveats": [
-  "Urban shares are as printed on Atlas p. 52 (year not stated there). Their population-weighted mean is about 45%, against 54.5% urbanisation in the Atlas p. 53 text: an internal inconsistency in the book (or a different year/definition), stated on the site and to be verified against SIAT before citing either figure.",
+  "Urban shares are as printed on Atlas p. 52 (year not stated there). Their population-weighted mean is 50.1% (45.6% excluding Tashkent city), against 54.5% urbanisation in the Atlas p. 53 text: an internal inconsistency in the book (or a different year/definition), stated on the site and to be verified against SIAT before citing either figure.",
   "Flood losses here (about $398.6m/yr average annual) use the Country Risk Profile framing; do not conflate with the Atlas p. 27 'ordinary floods about 1% of GDP' framing, a different return-period basis.",
   "The preliminary census figure has no district breakdown in the Atlas, so this site's district panel and projection base are not replaced by it."
  ],

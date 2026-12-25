@@ -7,8 +7,9 @@ Transcribed as printed (see docs/IMRS_CONTEXT.md):
 - p. 28 expected average annual flood deaths/losses/affected by region
   (Country Risk Profile: Uzbekistan, CAREC 2022, via the Atlas);
 - p. 52 urban population share by region, with the Atlas's internal
-  inconsistency (regional shares imply ~45% nationally vs 54.5% in the
-  p. 53 text) stated, not smoothed over.
+  inconsistency (regional shares imply 50.1% nationally, 45.6%
+  excluding Tashkent city, vs 54.5% in the p. 53 text) stated, not
+  smoothed over.
 Regional forecast endpoints on p. 54 are chart-only approximations in
 the source notes, so no regional forecast numbers are published here.
 Generates data/imrs_context.json + .csv and embeds a compact copy in
@@ -95,8 +96,9 @@ def build():
                            "rank districts",
         "caveats": [
             "Urban shares are as printed on Atlas p. 52 (year not "
-            "stated there). Their population-weighted mean is about "
-            "45%, against 54.5% urbanisation in the Atlas p. 53 "
+            "stated there). Their population-weighted mean is 50.1% "
+            "(45.6% excluding Tashkent city), against 54.5% "
+            "urbanisation in the Atlas p. 53 "
             "text: an internal inconsistency in the book (or a "
             "different year/definition), stated on the site and to "
             "be verified against SIAT before citing either figure.",

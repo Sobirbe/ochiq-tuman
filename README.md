@@ -1,17 +1,18 @@
 # Ochiq Tuman — Open District Data for Uzbekistan
 
 A public district-level data observatory for Uzbekistan: all **206 districts
-and district-level cities** in 14 regions, **129 registered indicators** with
-their sources, interactive thematic maps, historical data, a research data
+and district-level cities** in 14 regions, **135 registered indicators** (81 district-level:
+75 district-measured + 6 grid-aggregated; 34 regional and 18 national
+context; 2 point/current) with their sources, interactive thematic maps, historical data, a research data
 centre and downloads — in **five languages**: O‘zbekcha (Latin), Ўзбекча
 (Cyrillic), Qaraqalpaqsha, Русский and English.
 
 **Live site:** https://sobirbe.github.io/ochiq-tuman/
 **Repository:** https://github.com/Sobirbe/ochiq-tuman
-**Release status:** version `1.0.2` (1.0.0 released 2026-12-23, quiet
-release; 1.0.1 adds the IMRS/HSE Atlas adaptation rating, see
-`docs/IMRS_RATING.md`; 1.0.2 adds Atlas census/flood/urban context
-panels, see `docs/IMRS_CONTEXT.md`). See `CHANGELOG.md` and `version.json` for the
+**Release status:** version `1.0.3` (1.0.0 released 2026-12-23, quiet
+release; 1.0.1/1.0.2 add IMRS/HSE Atlas panels; 1.0.3 fixes data
+errors found by the 2026-12-25 critical review, see
+`docs/DATA_CORRECTIONS.md`). See `CHANGELOG.md` and `version.json` for the
 machine-readable version record.
 
 Ambition, honestly qualified: **every publicly available district
@@ -85,17 +86,17 @@ Further rules enforced in code and in `scripts/check_site.py`:
   data honestly exist.
 - `history.html` — historical explorer: indicator, two districts, year
   range, chart, table, CSV download.
-- `language.js` — five-language interface (405 translation rows).
-  Definitions for all 129 indicators are drafted in five languages and
+- `language.js` — five-language interface (533 translation rows).
+  Definitions for all 135 indicators are drafted in five languages and
   flagged native-review-pending (Karakalpak first); see
   `docs/LANGUAGE_QA.md`, `docs/GLOSSARY.md`.
 
 ## Data
 
 The research data centre (foot of `index.html`, `#datacentre`) catalogues
-**24 datasets** with five-language names, geography, years, row counts,
+**26 datasets** with five-language names, geography, years, row counts,
 formats, sizes, SHA-256 checksums, sources and licences
-(`data/data_manifest.json`), a codebook for all 129 indicators
+(`data/data_manifest.json`), a codebook for all 135 indicators
 (`data/codebook.csv` / `.json`), and an Excel workbook
 (`data/ochiq_tuman.xlsx`, 10 sheets). Static files double as the API:
 `/data/<file>`, `?soato=&lang=` profile deep links, map deep links; see
@@ -156,8 +157,8 @@ their data.
 ## How to cite
 
 > Ochiq Tuman project (2026). Ochiq Tuman — Open District Data for
-> Uzbekistan. District-level data observatory: 206 districts, 129
-> registered indicators. Version 1.0.2, data as of 25 December 2026.
+> Uzbekistan. District-level data observatory: 206 districts, 135
+> registered indicators (81 district-level). Version 1.0.3, data as of 25 December 2026.
 > https://sobirbe.github.io/ochiq-tuman/ (repository:
 > https://github.com/Sobirbe/ochiq-tuman)
 

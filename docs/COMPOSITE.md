@@ -50,7 +50,7 @@ the coverage gate), built-up share and climatic water deficit
 | housing_utilities | sewage_share | 2025 | higher better | 206 | dwellings with sewerage |
 | housing_utilities | gas_share | 2025 | higher better | 206 | dwellings with natural gas |
 | housing_utilities | hot_water_share | 2025 | higher better | 206 | dwellings with hot water |
-| housing_utilities | heating_share | 2025 | higher better | 206 | dwellings with heating |
+| housing_utilities | heating_share | 2025 | higher better | 205 | dwellings with heating |
 | environment | pm25_exposure_population_weighted | 2024 | lower better | 204 | population-weighted PM2.5 exposure (modelled, ACAG) |
 | environment | vegetation_fraction_sentinel | summer 2025 | higher better | 204 | vegetation cover share (Sentinel-2, modelled) |
 | environment | vegetation_change | 2019-20 vs 2024-26 | higher better | 204 | vegetation cover change (modelled) |
@@ -84,12 +84,12 @@ the coverage gate), built-up share and climatic water deficit
 | Scenario | Domain weights | Spearman ρ vs baseline | Scored |
 |---|---|---|---|
 | equal_indicator | economy_work 0.278, health 0.278, housing_utilities 0.278, environment 0.167 | 0.9923 | 206 |
-| economy_heavy | economy_work 0.400, health 0.200, housing_utilities 0.200, environment 0.200 | 0.9801 | 206 |
-| environment_heavy | economy_work 0.200, health 0.200, housing_utilities 0.200, environment 0.400 | 0.9560 | 206 |
-| without_economy_work | economy_work 0.000, health 0.333, housing_utilities 0.333, environment 0.333 | 0.9191 | 204 |
-| without_health | economy_work 0.333, health 0.000, housing_utilities 0.333, environment 0.333 | 0.9568 | 204 |
+| economy_heavy | economy_work 0.400, health 0.200, housing_utilities 0.200, environment 0.200 | 0.9802 | 206 |
+| environment_heavy | economy_work 0.200, health 0.200, housing_utilities 0.200, environment 0.400 | 0.9559 | 206 |
+| without_economy_work | economy_work 0.000, health 0.333, housing_utilities 0.333, environment 0.333 | 0.9189 | 204 |
+| without_health | economy_work 0.333, health 0.000, housing_utilities 0.333, environment 0.333 | 0.9563 | 204 |
 | without_housing_utilities | economy_work 0.333, health 0.333, housing_utilities 0.000, environment 0.333 | 0.9085 | 204 |
-| without_environment | economy_work 0.333, health 0.333, housing_utilities 0.333, environment 0.000 | 0.9462 | 206 |
+| without_environment | economy_work 0.333, health 0.333, housing_utilities 0.333, environment 0.000 | 0.9463 | 206 |
 
 Per-district rank range across baseline + all scenarios is published
 (`rank_min/max_sensitivity`); median width
@@ -102,11 +102,11 @@ domain bars on the profile show which.
 
 | Rank | District | SOATO | Score | Economy | Health | Housing | Environment | Rank range |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Urganch shahri | 1733401 | 79.80 | 94.0 | 76.6 | 90.8 | 57.7 | 1–2 |
+| 1 | Urganch shahri | 1733401 | 79.79 | 94.0 | 76.6 | 90.8 | 57.7 | 1–2 |
 | 2 | Chilonzor tumani | 1726294 | 77.81 | 98.4 | 74.6 | 97.8 | 40.4 | 1–5 |
 | 3 | Farg‘ona shahri | 1730401 | 74.10 | 86.8 | 73.5 | 86.6 | 49.4 | 3–9 |
 | 4 | Urganch tumani | 1733217 | 72.80 | 59.4 | 78.0 | 65.0 | 88.8 | 1–42 |
-| 5 | Mirzo Ulug‘bek tumani | 1726269 | 72.72 | 97.0 | 72.6 | 90.9 | 30.4 | 3–21 |
+| 5 | Mirzo Ulug‘bek tumani | 1726269 | 72.71 | 97.0 | 72.6 | 90.9 | 30.4 | 3–21 |
 | 6 | Buxoro shahri | 1706401 | 72.64 | 92.6 | 53.5 | 90.8 | 53.7 | 2–14 |
 | 7 | Yunusobod tumani | 1726266 | 72.39 | 97.2 | 70.9 | 91.8 | 29.7 | 4–24 |
 | 8 | Yakkasaroy tumani | 1726287 | 71.85 | 98.6 | 68.3 | 92.6 | 27.8 | 5–31 |
@@ -117,16 +117,16 @@ domain bars on the profile show which.
 
 | Rank | District | SOATO | Score | Economy | Health | Housing | Environment | Rank range |
 |---|---|---|---|---|---|---|---|---|
-| 197 | Jarqo‘rg‘on tumani | 1722212 | 31.40 | 39.6 | 23.9 | 28.3 | 33.8 | 177–200 |
-| 198 | Boysun tumani | 1722204 | 30.99 | 26.6 | 53.7 | 17.1 | 26.6 | 181–202 |
-| 199 | Oltinsoy tumani | 1722201 | 30.77 | 13.7 | 50.6 | 21.2 | 37.6 | 183–201 |
-| 200 | Koson tumani | 1710229 | 28.58 | 20.9 | 16.6 | 14.7 | 62.1 | 185–204 |
-| 201 | Yakkabog‘ tumani | 1710250 | 27.98 | 15.7 | 33.5 | 26.8 | 35.9 | 195–202 |
-| 202 | Dehqonobod tumani | 1710212 | 26.29 | 34.1 | 31.3 | 5.6 | 34.2 | 195–204 |
-| 203 | Ko‘kdala tumani | 1710240 | 26.27 | 10.4 | 8.2 | 23.5 | 62.9 | 186–206 |
-| 204 | Uzun tumani | 1722221 | 25.37 | 16.4 | 33.8 | 11.7 | 39.6 | 199–204 |
-| 205 | Chiroqchi tumani | 1710242 | 24.71 | 18.3 | 15.2 | 26.6 | 38.8 | 195–205 |
-| 206 | Qamashi tumani | 1710220 | 21.53 | 25.6 | 20.5 | 3.0 | 36.9 | 202–206 |
+| 197 | Jarqo‘rg‘on tumani | 1722212 | 31.38 | 39.6 | 23.9 | 28.2 | 33.8 | 178–200 |
+| 198 | Boysun tumani | 1722204 | 30.97 | 26.6 | 53.7 | 17.0 | 26.6 | 181–202 |
+| 199 | Oltinsoy tumani | 1722201 | 30.74 | 13.7 | 50.6 | 21.1 | 37.6 | 183–201 |
+| 200 | Koson tumani | 1710229 | 28.56 | 20.9 | 16.6 | 14.6 | 62.1 | 186–204 |
+| 201 | Yakkabog‘ tumani | 1710250 | 27.96 | 15.7 | 33.5 | 26.7 | 35.9 | 196–202 |
+| 202 | Ko‘kdala tumani | 1710240 | 27.74 | 10.4 | 8.2 | 29.4 | 62.9 | 173–206 |
+| 203 | Dehqonobod tumani | 1710212 | 26.27 | 34.1 | 31.3 | 5.5 | 34.2 | 195–204 |
+| 204 | Uzun tumani | 1722221 | 25.34 | 16.4 | 33.8 | 11.6 | 39.6 | 199–204 |
+| 205 | Chiroqchi tumani | 1710242 | 24.69 | 18.3 | 15.2 | 26.5 | 38.8 | 195–205 |
+| 206 | Qamashi tumani | 1710220 | 21.51 | 25.6 | 20.5 | 2.9 | 36.9 | 202–206 |
 
 ## Caveats
 
