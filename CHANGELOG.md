@@ -6,6 +6,21 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.0.4 — 2026-12-25
+
+Licence and staging honesty (critical review batch 2):
+`LICENSE-DATA.md` now lists explicit carve-outs — SIAT and
+IMRS/CAREC underlying values are attribution-only, not CC BY, and
+the compilation licence does not relicense them; static-page
+citations, README, CITATION.cff and version.json say the same.
+Method citations in the UI now point to the repository
+(github.com/Sobirbe/ochiq-tuman/blob/main/docs/…) instead of
+unstaged `docs/…` paths that 404ed on the site. The manifest no
+longer lists the unpublished internal `SIAT_long.csv` as an
+excluded download, IMRS files are marked deployed (live since
+a9bb17b), and the local Pages workflow copy list is reconciled
+with the live deploy in `docs/DATA_CENTRE.md`.
+
 ## 1.0.3 — 2026-12-25
 
 Data corrections from the 2026-12-25 critical review

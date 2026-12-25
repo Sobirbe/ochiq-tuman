@@ -9,7 +9,7 @@ centre and downloads — in **five languages**: O‘zbekcha (Latin), Ўзбек�
 
 **Live site:** https://sobirbe.github.io/ochiq-tuman/
 **Repository:** https://github.com/Sobirbe/ochiq-tuman
-**Release status:** version `1.0.3` (1.0.0 released 2026-12-23, quiet
+**Release status:** version `1.0.4` (1.0.0 released 2026-12-23, quiet
 release; 1.0.1/1.0.2 add IMRS/HSE Atlas panels; 1.0.3 fixes data
 errors found by the 2026-12-25 critical review, see
 `docs/DATA_CORRECTIONS.md`). See `CHANGELOG.md` and `version.json` for the
@@ -139,6 +139,7 @@ gap is documented, never filled by invention.
 | Open-Meteo (incl. CAMS) | Current temperature/PM2.5 at reference coordinates | Open-Meteo terms; attribution in UI; modelled point values |
 | OpenStreetMap contributors | Map tiles; district boundary relations | ODbL; attribution on map and in `docs/BOUNDARIES.md` |
 | lex.uz / president.uz, SIAT notes, secondary reports | Administrative crosswalk (20 events) | Confidence labelled per event |
+| IMRS/HSE Atlas (2026); CAREC Country Risk Profile (2022) via Atlas | Adaptation rating (p. 74); census/flood/urban context (pp. 28, 52–54) | Transcribed **with attribution — attribution is not a licence**; no CC BY claimed over Atlas tables (`LICENSE-DATA.md`) |
 | UN WPP 2024 | National projection context | Context only; gap vs SIAT base stated |
 | Derived by Ochiq Tuman | Benchmarking, inequality, composite, projections, codebook, manifest, workbook | Cite Ochiq Tuman **and** the underlying source; methods in `docs/BENCHMARKING.md`, `docs/INEQUALITY.md`, `docs/COMPOSITE.md`, `docs/PROJECTIONS.md` |
 
@@ -147,7 +148,9 @@ Supplementary mixed-source data stay unpublished until terms are verified.
 
 **Project licences (confirmed 2026-12-23):** the Ochiq Tuman data
 compilation — registry, codebook, derived tables and documentation — is
-**CC BY 4.0** (`LICENSE-DATA.md`); cite "Ochiq Tuman project" and the
+**CC BY 4.0** (`LICENSE-DATA.md`) — compilation only, with explicit
+carve-outs: SIAT and IMRS/CAREC values are attribution-only, not
+CC BY, and are not relicensed; cite "Ochiq Tuman project" and the
 underlying source of each figure. Site and build **code is MIT**
 (`LICENSE`). The boundary GeoJSON remains an **ODbL** derivative of
 OpenStreetMap (with CC BY-IGO HDX and CC BY 4.0 components), labelled in
@@ -158,7 +161,7 @@ their data.
 
 > Ochiq Tuman project (2026). Ochiq Tuman — Open District Data for
 > Uzbekistan. District-level data observatory: 206 districts, 135
-> registered indicators (81 district-level). Version 1.0.3, data as of 25 December 2026.
+> registered indicators (81 district-level). Version 1.0.4, data as of 25 December 2026.
 > https://sobirbe.github.io/ochiq-tuman/ (repository:
 > https://github.com/Sobirbe/ochiq-tuman)
 

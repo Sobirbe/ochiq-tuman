@@ -194,7 +194,7 @@ td,th{{border:1px solid #d9dee3;padding:8px;text-align:left}} a{{color:#1d5fa8}}
 <p><a href="{BASE}/?soato={code}&amp;lang={lang}">{html.escape(t['full'])} →</a></p>
 <p><a href="{BASE}/?soato={code}&amp;lang={lang}&amp;report=district">{html.escape(t['report'])} →</a></p>
 <h2>{html.escape(t['cite'])}</h2>
-<p>Ochiq Tuman project (2026). {html.escape(name)} — {html.escape(rname)}. {url} · Data: CC BY 4.0; boundaries ODbL, candidate research geometry.</p>
+<p>Ochiq Tuman project (2026). {html.escape(name)} — {html.escape(rname)}. {url} · Compilation CC BY 4.0 with carve-outs for underlying SIAT/IMRS/source data (attribution, not CC BY — see LICENSE-DATA.md in the repository); boundaries ODbL, candidate research geometry.</p>
 </body></html>"""
             (out / f"{slug}{suffix}.html").write_text(page, encoding="utf-8")
     # former-name alias redirects
