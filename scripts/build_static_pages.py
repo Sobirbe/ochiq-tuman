@@ -24,7 +24,7 @@ L = {
    births="Tuğiliş koeffitsiyenti (‰)", doctors="Şifokorlar (10 ming aholiga)",
    water="Suv taʼminoti uluşi (%)", retail="Çakana savdo, aholi jon boşiga (söm)",
    km2="km²", perkm2="kishi/km²", combined="Namangan şahri va tumani birgalikda",
-   report="Tuman hisoboti (PDF)",
+   report="Tuman hisoboti (PDF)", open="Profilni oçiş",
    note="Har bir raqam yili va manbasi bilan körsatilgan. Batafsil maʼlumot interaktiv profilda."),
  "uzc": dict(pop="Аҳоли", area="Ҳудуд", dens="Зичлик", comp="Композит индекс",
    rank="ўрин", key="Асосий кўрсаткичлар", ind="Кўрсаткич", val="Қиймат",
@@ -33,7 +33,7 @@ L = {
    births="Туғилиш коэффициенти (‰)", doctors="Шифокорлар (10 минг аҳолига)",
    water="Сув таъминоти улуши (%)", retail="Чакана савдо, аҳоли жон бошига (сўм)",
    km2="км²", perkm2="киши/км²", combined="Наманган шаҳри ва тумани биргаликда",
-   report="Туман ҳисоботи (PDF)",
+   report="Туман ҳисоботи (PDF)", open="Профилни очиш",
    note="Ҳар бир рақам йили ва манбаси билан кўрсатилган. Батафсил маълумот интерактив профилда."),
  "kaa": dict(pop="Xalıq", area="Aymaq", dens="Tıǵızlıq", comp="Kompozit indeks",
    rank="orın", key="Tiykarǵı kórsetkishler", ind="Kórsetkish", val="Mánis",
@@ -42,7 +42,7 @@ L = {
    births="Tuwılıw koeffitsienti (‰)", doctors="Shıpakerler (10 mıń xalıqqa)",
    water="Suw támiyinleniwi úlesi (%)", retail="Bólshek sawda, jan basına (som)",
    km2="km²", perkm2="adam/km²", combined="Namangan qalası hám rayonı birgelikte",
-   report="Rayon esabatı (PDF)",
+   report="Rayon esabatı (PDF)", open="Rayon profilin ashıw",
    note="Hár bir san jılı hám deregi menen kórsetilgen. Tolıq maǵlıwmat interaktiv profilde."),
  "ru": dict(pop="Население", area="Территория", dens="Плотность", comp="Композитный индекс",
    rank="место", key="Ключевые показатели", ind="Показатель", val="Значение",
@@ -51,7 +51,7 @@ L = {
    births="Коэффициент рождаемости (‰)", doctors="Врачи (на 10 тыс. населения)",
    water="Доля водоснабжения (%)", retail="Розничная торговля на душу населения (сум)",
    km2="км²", perkm2="чел./км²", combined="Город и район Наманган вместе",
-   report="Отчёт по району (PDF)",
+   report="Отчёт по району (PDF)", open="Открыть профиль района",
    note="Каждая цифра показана с годом и источником. Подробнее — в интерактивном профиле."),
  "en": dict(pop="Population", area="Area", dens="Density", comp="Composite index",
    rank="rank", key="Key indicators", ind="Indicator", val="Value",
@@ -60,7 +60,7 @@ L = {
    births="Birth rate (‰)", doctors="Doctors (per 10,000 population)",
    water="Water supply share (%)", retail="Retail trade per capita (UZS)",
    km2="km²", perkm2="people/km²", combined="Namangan city and district combined",
-   report="District report (PDF)",
+   report="District report (PDF)", open="Open district profile",
    note="Every figure shows its year and source. See the interactive profile for detail."),
 }
 KEYS = [("wage", "wage"), ("unemployment", "unemp"), ("births_rate", "births"),
@@ -106,7 +106,31 @@ def rings(geom):
     if geom["type"] == "Polygon": return [geom["coordinates"][0]]
     return [p[0] for p in geom["coordinates"]]
 
-def thumbnail(geo, code, region_code):
+def thumbnail(geo, code, region_code, lang, by_code, slugs, panel, comp, name, rname):
+    """Region thumbnail with live sibling links (v1.2.1): every sibling
+    polygon is an <a> to that district's static page in the same language,
+    with a title/aria-label carrying name + population (year) + composite
+    score/rank (2025) — the same facts as the profile neighbour tooltip.
+    The combined Namangan polygon links to its first candidate and names
+    both districts; the selected district itself is not a link."""
+    t = L[lang]
+    suffix = "" if lang == "uz" else f".{lang}"
+    def label_for(codes):
+        out = []
+        for c in codes:
+            d = by_code[c]
+            nm = d.get(NAME_KEY[lang]) or d["name_uz_lat"]
+            parts = [nm]
+            pop = latest(panel.get(c, []), "population")
+            if pop:
+                parts.append(f"{t['pop']}: {fmt(pop['population'])} ({pop['year']})")
+            cc = comp.get(c, {})
+            if cc.get("composite_score"):
+                parts.append(f"{t['comp']}: {fmt(cc['composite_score'], 1)} · "
+                             f"{t['rank']} {cc.get('composite_rank', '—')}/"
+                             f"{cc.get('n_scored', '206')} (2025)")
+            out.append(" · ".join(parts))
+        return "; ".join(out)
     feats = geo["features"]
     mine = [f for f in feats if code in f["properties"]["soato_candidates"]]
     sibs = [f for f in feats if any(c[:4] == region_code for c in f["properties"]["soato_candidates"])]
@@ -123,9 +147,24 @@ def thumbnail(geo, code, region_code):
             seg = r[::step]
             out.append("M" + "L".join(f"{ox+(p[0]-x0)*sc:.1f},{H-(oy+(p[1]-y0)*sc):.1f}" for p in seg) + "Z")
         return "".join(out)
-    sib = "".join(f'<path d="{path(f)}" fill="#aecadd" stroke="#5a7186" stroke-width="0.7"/>' for f in sibs)
-    me = "".join(f'<path d="{path(f)}" fill="#e07b24" stroke="#10283d" stroke-width="1.4"/>' for f in mine)
-    return (f'<svg viewBox="0 0 {W} {H}" role="img" style="width:100%;height:auto;background:#ede9df;'
+    sib_parts = []
+    for f in sibs:
+        codes = f["properties"]["soato_candidates"]
+        if code in codes:
+            continue
+        lab = html.escape(label_for(codes), quote=True)
+        href = html.escape(f"{slugs[codes[0]]}{suffix}.html", quote=True)
+        aria = html.escape(f"{label_for(codes)}. {t['open']}", quote=True)
+        sib_parts.append(
+            f'<a href="{href}" tabindex="0" aria-label="{aria}">'
+            f'<title>{lab}</title><path class="sib" d="{path(f)}"/></a>')
+    sib = "".join(sib_parts)
+    own = html.escape(label_for([code]), quote=True)
+    me = "".join(f'<path class="me" d="{path(f)}"><title>{own}</title></path>'
+                 for f in mine)
+    aria_svg = html.escape(f"{name} — {rname}", quote=True)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{aria_svg}" '
+            f'style="width:100%;height:auto;background:#ede9df;'
             f'border:1px solid #5a7186;border-radius:6px">{sib}{me}</svg>')
 
 def main(out_dir):
@@ -139,6 +178,7 @@ def main(out_dir):
         if s in seen: s = f"{s}-{slugify(regions[d['region_code']]['name_en'])}"
         if s in seen: s = f"{s}-{d['soato_code']}"
         seen[s] = d["soato_code"]; slugs[d["soato_code"]] = s
+    by_code = {d["soato_code"]: d for d in districts}
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     urls = []
     for d in districts:
@@ -190,9 +230,15 @@ def main(out_dir):
 h1,h2{{text-align:center}} .sub{{text-align:center;color:#5a7186}} .cards{{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}}
 .card{{background:#fff;border:1px solid #d9dee3;border-radius:8px;padding:10px 14px;text-align:center;min-width:130px}}
 .card span{{display:block;color:#5a7186;font-size:.85em}} table{{width:100%;border-collapse:collapse;background:#fff}}
-td,th{{border:1px solid #d9dee3;padding:8px;text-align:left}} a{{color:#1d5fa8}}</style></head>
+td,th{{border:1px solid #d9dee3;padding:8px;text-align:left}} a{{color:#1d5fa8}}
+.sib{{fill:#aecadd;stroke:#5a7186;stroke-width:.7;cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .16s ease,fill .16s ease,stroke .16s ease,filter .16s ease}}
+.me{{fill:#e07b24;stroke:#10283d;stroke-width:1.4}}
+a:hover .sib,a:focus-visible .sib{{fill:#f3c98b;stroke:#b3402e;stroke-width:1.6;transform:translateY(-2px) scale(1.025);filter:drop-shadow(0 3px 3px rgba(21,52,78,.35))}}
+a:focus{{outline:none}}
+@media (prefers-reduced-motion:reduce){{.sib{{transition:none}}}}
+@media print{{a .sib{{transform:none;filter:none}}}}</style></head>
 <body><h1>{html.escape(name)}</h1><p class="sub">{html.escape(rname)}</p>
-{thumbnail(geo, code, d['region_code'])}
+{thumbnail(geo, code, d['region_code'], lang, by_code, slugs, panel, comp, name, rname)}
 <div class="cards">{cards_html}</div>
 <h2>{html.escape(t['key'])}</h2>
 <table><tr><th>{t['ind']}</th><th>{t['val']}</th><th>{t['year']}</th><th>{t['src']}</th></tr>{trs}</table>

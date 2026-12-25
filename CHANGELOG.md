@@ -6,6 +6,26 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.2.1 — 2026-12-25
+
+Neighbour interactivity across the three locator surfaces. Profile:
+every locator polygon (nation box, region box, enlarged district panel)
+now shows a tooltip with the district name, latest population with its
+year and composite score/rank (2025) — the same facts in its `<title>`
+and `aria-label`, in all five languages (Uzbek Latin in ZRU-1184
+spelling); hover/focus lifts the polygon and scales its neighbour
+label; other-region context polygons in the region box are clickable
+and keyboard-focusable instead of inert; a tap/click or Enter/Space
+opens that district, with focus restored after keyboard switching.
+Reports: cloned locator neighbours stay live through delegated
+click/Enter handling and switch the district while keeping the same
+report kind, level, sector, year and language; hover lift is
+screen-only and print output is unchanged. Static district pages:
+sibling polygons are links to the same-language static page of that
+district, with the same rich title/aria-label and hover/focus lift in
+all five languages. Checker guards cover all three surfaces. The
+approved locator layout is unchanged.
+
 ## 1.2.0 — 2026-12-25
 
 Analytical report builder (approved Qumqörğon sample generalised to all
