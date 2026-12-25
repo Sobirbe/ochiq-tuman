@@ -69,39 +69,39 @@ def L(a, b, c, d, e):
 
 NATIONAL = {
     "openbudget_proposals_national": ("proposals per season", L(
-        "Tashabbusli byudjet: kiritilgan takliflar (mavsum)",
+        "Taşabbusli byudjet: kiritilgan takliflar (mavsum)",
         "Ташаббусли бюджет: киритилган таклифлар (мавсум)",
         "Baslama byudjeti: kirgizilgen usınıslar (máwsim)",
         "Инициативный бюджет: поданные предложения (сезон)",
         "Participatory budget: proposals submitted (season)")),
     "openbudget_rejected_national": ("proposals per season", L(
-        "Tashabbusli byudjet: rad etilgan takliflar (mavsum)",
+        "Taşabbusli byudjet: rad etilgan takliflar (mavsum)",
         "Ташаббусли бюджет: рад этилган таклифлар (мавсум)",
         "Baslama byudjeti: biykar etilgen usınıslar (máwsim)",
         "Инициативный бюджет: отклонённые предложения (сезон)",
         "Participatory budget: proposals rejected (season)")),
     "openbudget_winners_national": ("projects per season", L(
-        "Tashabbusli byudjet: g‘olib loyihalar (mavsum)",
+        "Taşabbusli byudjet: ğolib loyihalar (mavsum)",
         "Ташаббусли бюджет: ғолиб лойиҳалар (мавсум)",
         "Baslama byudjeti: jeńimpaz joybarlar (máwsim)",
         "Инициативный бюджет: проекты-победители (сезон)",
         "Participatory budget: winning projects (season)")),
     "openbudget_funds_formed_national": (
         "billion UZS, current prices, per season", L(
-            "Tashabbusli byudjet: shakllangan mablag‘ (mlrd so‘m, joriy narxlarda, mavsum)",
+            "Taşabbusli byudjet: şakllangan mablağ (mlrd söm, joriy narxlarda, mavsum)",
             "Ташаббусли бюджет: шаклланган маблағ (млрд сўм, жорий нархларда, мавсум)",
             "Baslama byudjeti: qáliplesken qarjı (mlrd som, házirgi bahalarda, máwsim)",
             "Инициативный бюджет: сформированные средства (млрд сум, текущие цены, сезон)",
             "Participatory budget: funds formed (billion UZS, current prices, season)")),
     "openbudget_winning_value_national": (
         "billion UZS, current prices, allocated not executed, per season", L(
-            "Tashabbusli byudjet: g‘olib loyihalar qiymati (mlrd so‘m, joriy narxlarda, ajratilgan — ijro emas)",
+            "Taşabbusli byudjet: ğolib loyihalar qiymati (mlrd söm, joriy narxlarda, ajratilgan — ijro emas)",
             "Ташаббусли бюджет: ғолиб лойиҳалар қиймати (млрд сўм, жорий нархларда, ажратилган — ижро эмас)",
             "Baslama byudjeti: jeńimpaz joybarlar qunı (mlrd som, házirgi bahalarda, ajıratılǵan — orınlanıw emes)",
             "Инициативный бюджет: стоимость проектов-победителей (млрд сум, текущие цены, выделено — не исполнение)",
             "Participatory budget: winning projects' value (billion UZS, current prices, allocated — not execution)")),
     "openbudget_fund_utilisation_national": ("% of funds formed, derived", L(
-        "Tashabbusli byudjet: mablag‘dan foydalanish darajasi (%)",
+        "Taşabbusli byudjet: mablağdan foydalaniş darajasi (%)",
         "Ташаббусли бюджет: маблағдан фойдаланиш даражаси (%)",
         "Baslama byudjeti: qarjıdan paydalanıw dárejesi (%)",
         "Инициативный бюджет: уровень использования средств (%)",
@@ -110,14 +110,14 @@ NATIONAL = {
 REGIONAL = {
     "openbudget_funds_regional": (
         "billion UZS, current prices, allocated, 2026 season 1", L(
-            "Tashabbusli byudjet mablag‘i, hudud (mlrd so‘m, joriy narxlarda, 2026-yil 1-mavsum)",
+            "Taşabbusli byudjet mablaği, hudud (mlrd söm, joriy narxlarda, 2026-yil 1-mavsum)",
             "Ташаббусли бюджет маблағи, ҳудуд (млрд сўм, жорий нархларда, 2026-йил 1-мавсум)",
             "Baslama byudjeti qarjısı, aymaq (mlrd som, házirgi bahalarda, 2026-jıl 1-máwsim)",
             "Средства инициативного бюджета, регион (млрд сум, текущие цены, 1-й сезон 2026)",
             "Participatory budget funds, region (billion UZS, current prices, 2026 season 1)")),
     "openbudget_funds_pc_regional": (
         "UZS per capita, current prices, allocated, 2026 season 1", L(
-            "Tashabbusli byudjet mablag‘i jon boshiga, hudud (so‘m, joriy narxlarda, 2026-yil 1-mavsum)",
+            "Taşabbusli byudjet mablaği jon boşiga, hudud (söm, joriy narxlarda, 2026-yil 1-mavsum)",
             "Ташаббусли бюджет маблағи жон бошига, ҳудуд (сўм, жорий нархларда, 2026-йил 1-мавсум)",
             "Baslama byudjeti qarjısı jan basına, aymaq (som, házirgi bahalarda, 2026-jıl 1-máwsim)",
             "Средства инициативного бюджета на душу населения, регион (сум, текущие цены, 1-й сезон 2026)",
@@ -125,26 +125,26 @@ REGIONAL = {
 }
 
 UI_STRINGS = [
-    ["Tashabbusli byudjet (milliy kontekst, mavsumlar)",
-     "Tashabbusli byudjet (milliy kontekst, mavsumlar)",
+    ["Taşabbusli byudjet (milliy kontekst, mavsumlar)",
+     "Taşabbusli byudjet (milliy kontekst, mavsumlar)",
      "Ташаббусли бюджет (миллий контекст, мавсумлар)",
      "Participatory budget (national context, by season)",
      "Инициативный бюджет (национальный контекст, по сезонам)",
      "Baslama byudjeti (milliy kontekst, máwsimler)"],
-    ["Tashabbusli byudjet (hududiy kontekst)",
-     "Tashabbusli byudjet (hududiy kontekst)",
+    ["Taşabbusli byudjet (hududiy kontekst)",
+     "Taşabbusli byudjet (hududiy kontekst)",
      "Ташаббусли бюджет (ҳудудий контекст)",
      "Participatory budget (regional context)",
      "Инициативный бюджет (региональный контекст)",
      "Baslama byudjeti (aymaqlıq kontekst)"],
-    ["Ochiq byudjet portali statistikasi (ilmiy jamlanma orqali); takliflar, g‘oliblar va ajratilgan mablag‘ alohida — g‘olib qiymati ijro emas, nominal. Mavsumlar bo‘yicha ovozlar ochiq jamlanmada yo‘q; tuman/mahalla loyihalari e’lon qilinmagan.",
-     "Ochiq byudjet portali statistikasi (ilmiy jamlanma orqali); takliflar, g‘oliblar va ajratilgan mablag‘ alohida — g‘olib qiymati ijro emas, nominal. Mavsumlar bo‘yicha ovozlar ochiq jamlanmada yo‘q; tuman/mahalla loyihalari e’lon qilinmagan.",
+    ["Oçiq byudjet portali statistikasi (ilmiy jamlanma orqali); takliflar, ğoliblar va ajratilgan mablağ alohida — ğolib qiymati ijro emas, nominal. Mavsumlar böyiça ovozlar oçiq jamlanmada yöq; tuman/mahalla loyihalari eʼlon qilinmagan.",
+     "Oçiq byudjet portali statistikasi (ilmiy jamlanma orqali); takliflar, ğoliblar va ajratilgan mablağ alohida — ğolib qiymati ijro emas, nominal. Mavsumlar böyiça ovozlar oçiq jamlanmada yöq; tuman/mahalla loyihalari eʼlon qilinmagan.",
      "Очиқ бюджет портали статистикаси (илмий жамланма орқали); таклифлар, ғолиблар ва ажратилган маблағ алоҳида — ғолиб қиймати ижро эмас, номинал. Мавсумлар бўйича овозлар очиқ жамланмада йўқ; туман/маҳалла лойиҳалари эълон қилинмаган.",
      "Open Budget portal statistics (via a scholarly compilation); proposals, winners and allocated funds are distinct — winning value is an allocation, not execution, nominal. Votes by season are not in the open compilation; district/mahalla projects are not published.",
      "Статистика портала «Открытый бюджет» (через научную компиляцию); предложения, победители и выделенные средства различны — стоимость победителей это выделение, а не исполнение, номинально. Голосов по сезонам в открытой компиляции нет; проекты районов/махаллей не публикуются.",
      "Ashıq byudjet portalı statistikası (ilimiy jıynaq arqalı); usınıslar, jeńimpazlar hám ajıratılǵan qarjı bólek — jeńimpaz qunı orınlanıw emes, nominal. Máwsimler boyınsha dawıslar ashıq jıynaqta joq; rayon/máhálle joybarları járiyalanbaǵan."],
-    ["2026-yil 1-mavsum, hudud darajasi; hududiy qiymat tuman qiymati emas. Ajratilgan mablag‘, ijro emas, nominal.",
-     "2026-yil 1-mavsum, hudud darajasi; hududiy qiymat tuman qiymati emas. Ajratilgan mablag‘, ijro emas, nominal.",
+    ["2026-yil 1-mavsum, hudud darajasi; hududiy qiymat tuman qiymati emas. Ajratilgan mablağ, ijro emas, nominal.",
+     "2026-yil 1-mavsum, hudud darajasi; hududiy qiymat tuman qiymati emas. Ajratilgan mablağ, ijro emas, nominal.",
      "2026-йил 1-мавсум, ҳудуд даражаси; ҳудудий қиймат туман қиймати эмас. Ажратилган маблағ, ижро эмас, номинал.",
      "2026 season 1, region level; a regional value is not a district value. Allocated funds, not execution, nominal.",
      "1-й сезон 2026 года, уровень региона; региональное значение не является районным. Выделенные средства, а не исполнение, номинально.",
@@ -260,9 +260,9 @@ def main():
                             "drawFinContext();drawOpenBudget();", 1)
 
     nat_table = (
-        '<h3 style="text-align:center" data-i18n="Tashabbusli byudjet '
-        '(milliy kontekst, mavsumlar)">Tashabbusli byudjet (milliy '
-        'kontekst, mavsumlar)</h3><table><thead><tr><th>Ko‘rsatkich</th>'
+        '<h3 style="text-align:center" data-i18n="Taşabbusli byudjet '
+        '(milliy kontekst, mavsumlar)">Taşabbusli byudjet (milliy '
+        'kontekst, mavsumlar)</h3><table><thead><tr><th>Körsatkiç</th>'
         '<th>Yil</th><th data-i18n="Qiymat">Qiymat</th></tr></thead>'
         '<tbody id="obnatstats"></tbody></table>'
         f'<p id="obnatnote" style="text-align:center" '
@@ -273,9 +273,9 @@ def main():
         j = html.index("</p>", i) + len("</p>")
         html = html[:j] + nat_table + html[j:]
     reg_table = (
-        '<h3 style="text-align:center" data-i18n="Tashabbusli byudjet '
-        '(hududiy kontekst)">Tashabbusli byudjet (hududiy kontekst)</h3>'
-        '<table><thead><tr><th>Ko‘rsatkich</th><th>Yil</th>'
+        '<h3 style="text-align:center" data-i18n="Taşabbusli byudjet '
+        '(hududiy kontekst)">Taşabbusli byudjet (hududiy kontekst)</h3>'
+        '<table><thead><tr><th>Körsatkiç</th><th>Yil</th>'
         '<th data-i18n="Qiymat">Qiymat</th></tr></thead>'
         '<tbody id="obregstats"></tbody></table>'
         f'<p id="obregnote" style="text-align:center" '

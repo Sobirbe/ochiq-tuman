@@ -154,7 +154,7 @@ def main(wide_path, pm25_path):
             "update_frequency": "with Ochiq Mahalla boundary release",
             "update_path": "scripts/build_mahalla_index.py (Phase 11.1)",
             "labels": {
-                "uz-Latn": "Mahallalar soni (Ochiq Mahalla)",
+                "uz-Latn": "Mahallalar soni (Oçiq Mahalla)",
                 "uz-Cyrl": "Маҳаллалар сони (Ochiq Mahalla)",
                 "kaa": "Máhálleler sanı (Ochiq Mahalla)",
                 "ru": "Число махаллей (Ochiq Mahalla)",

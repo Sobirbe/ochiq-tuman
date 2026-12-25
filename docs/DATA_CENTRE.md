@@ -6,7 +6,7 @@ Live since PR #14 (2026-12-23); every catalogue file deploys under
 the manifest as a download.
 
 The data centre is the eighth profile tab in `index.html`, after Region
-(short tab label "Data" / "Ma’lumotlar" / "Данные", full "Research data
+(short tab label "Data" / "Maʼlumotlar" / "Данные", full "Research data
 centre" heading inside; top-row link and landing download task open it,
 deep link `?sector=datacentre`, legacy `#datacentre` alias kept), not a
 new page: a new HTML page would not deploy until the Pages workflow
@@ -30,16 +30,12 @@ copies it. The catalogue lazy-loads only when the tab is opened
 - **Excel**: `data/ochiq_tuman.xlsx` (openpyxl; README, codebook, panel,
   dictionary, economy/social/finance/openbudget/historical context,
   composite sheets). Regeneration is byte-identical (fixed zip timestamps
-  and document dates). **Pending (1.0.3):** the workbook is binary and
-  the GitHub App cannot push it, so the deployed copy predates the
-  1.0.3 data corrections. Permanent fix — add these two lines to
-  `.github/workflows/pages.yml` (Sobir; Muse cannot edit workflows):
-  change the pip line to
-  `pip install shapely==2.1.2 pyproj==3.7.2 openpyxl`
-  and add before the "Stage public files" step:
-  `- run: python scripts/build_data_centre.py`
-  The staging step then copies the freshly regenerated workbook (and
-  codebook/manifest) instead of the committed copies.
+  and document dates). The workbook is binary and the GitHub App cannot
+  push it, so since 2026-12-25 (Sobir's workflow edit, 461d675) the
+  Pages workflow installs openpyxl and runs
+  `python scripts/build_data_centre.py` before staging: the deployed
+  workbook/codebook/manifest are regenerated in CI from the committed
+  registry and CSVs, including the 1.1.0 ZRU-1184 respelling.
 - **GeoJSON boundaries**: `data/district_maps.geojson` is generated in CI
   from the committed `data/boundary_source.geojson` — an OpenStreetMap
   (ODbL) / HDX COD-AB (CC BY-IGO) / pdlpad (CC BY 4.0) planar partition,
@@ -75,19 +71,13 @@ anything). Current staging lines:
 cp data/SIAT_panel.csv data/SIAT_dictionary.csv build/district_area.json _site/data/
 cp data/economy_context.csv data/economy_context.json data/social_context.csv data/social_context.json data/finance_context.csv data/finance_context.json data/openbudget_context.csv data/openbudget_context.json data/population_projections.csv data/population_projections.json data/inequality.csv data/inequality.json data/benchmarking.csv data/benchmarking.json data/composite.csv data/composite.json data/thematic_maps.json data/mahalla_index.json data/mahalla_index.csv data/codebook.csv data/codebook.json data/data_manifest.json data/ochiq_tuman.xlsx _site/data/
 cp data/imrs_rating.json data/imrs_rating.csv data/imrs_context.json data/imrs_context.csv _site/data/
-cp version.json sitemap.xml robots.txt og-image.svg _site/
+cp version.json sitemap.xml robots.txt og-image.svg og-image.png _site/
 cp data/indicator_registry.json data/district_names.json data/environment_dashboard.json data/environment_official.csv data/environment_official.json data/environment_satellite.csv data/environment_satellite.json data/pm25_district_2015_2024.csv data/pm25_district_2015_2024.json data/historical_context.csv data/historical_context.json data/admin_crosswalk.json _site/data/
 ```
 
-Still pending Sobir's workflow edit (Muse cannot edit workflow
-files; exact lines, add/replace as marked):
+Sobir applied the workflow edits on 2026-12-25 (461d675 + og-image.png
+upload bc81fb3): openpyxl install, `build_data_centre.py` before
+staging, and `og-image.png` in the staging copy line. Still optional:
 
-1. Workbook regeneration in CI (binary cannot be pushed via the
-   GitHub App): **replace** the pip line with
-   `pip install shapely==2.1.2 pyproj==3.7.2 openpyxl`
-   and **add** before "Stage public files":
-   `- run: python scripts/build_data_centre.py`
-2. Social-preview PNG (batch 3): **add** `og-image.png` to the
-   `cp version.json …` line above.
-3. Optional: stage `docs/` (`cp -r docs _site/`) — not required;
+1. Stage `docs/` (`cp -r docs _site/`) — not required;
    UI citations now link to the repository instead.

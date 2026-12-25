@@ -107,8 +107,8 @@ sector-taxonomy changes.
   map `?indicator=wage&year=2025&class=jenks` legend/ranking 206
   rows/inset correct; invalid soato/lang/sector fall back gracefully
   with no exceptions.
-- Search selects correctly for Нукус, 1735401, To‘ytepa (former name
-  → Nurafshan), Qo‘qon, Kokand, Кумкурган, Юнусабадский. Note: search
+- Search selects correctly for Нукус, 1735401, Töytepa (former name
+  → Nurafshan), Qöqon, Kokand, Кумкурган, Юнусабадский. Note: search
   auto-selects the first match on each keystroke and filters the
   district dropdown; there is no suggestion list or aria-live
   announcement — usable, but a UX/a11y improvement candidate.

@@ -7,15 +7,15 @@ adversarial audit of v1.0.2. Implemented in
 the placeholder rows) and guarded in `scripts/check_site.py`.
 Missing stays missing, never zero.
 
-## 1. Dwellings code swap (Chilonzor / Yangihayot)
+## 1. Dwellings code swap (Çilonzor / Yangihayot)
 
-`dwellings_apartment_buildings` for Chilonzor (1726294) was 0 for
+`dwellings_apartment_buildings` for Çilonzor (1726294) was 0 for
 2010–2018, while the exact apartment-dwelling counts sat on
 Yangihayot (1726292) — a district formed in 2020 — for the same
 years. The identity total = apartment + individual houses holds for
-every other district-year in the panel, and Chilonzor's
+every other district-year in the panel, and Çilonzor's
 total − individual equals Yangihayot's values exactly (60,014 in
-2010; 61,198 in 2018). The nine values were moved back to Chilonzor
+2010; 61,198 in 2018). The nine values were moved back to Çilonzor
 and Yangihayot's pre-formation cells nulled. Adjacent Tashkent codes
 were audited: no other district breaks the dwellings identity, and
 Yangihayot's only other pre-2021 panel values are 2020 investment /
@@ -30,7 +30,7 @@ including non-zero values such as Yangihayot sewage 100% in
 2016–2019 and Tuproqqal'a gas 2010–2019) and placeholder zeros
 (102 rows: leading zero runs before the first positive value,
 interior zeros flanked by positives, one trailing zero after a
->10pp value — e.g. Chilonzor sewage 0% 2016–2020 then 100%,
+>10pp value — e.g. Çilonzor sewage 0% 2016–2020 then 100%,
 Xazorasp gas 0% 2010–2019, Zangiota gas 0% in 2020 between 93% and
 97%, Ko'kdala heating 0% in 2025 after 30.6%).
 
@@ -73,7 +73,7 @@ population.
   other. From 2017 the ratio is ~0.99 for every district (the
   per-capita series is evidently derived with a slightly different
   population denominator), except Zangiota 2017 (1.48; its
-  population series breaks in 2018 when Toshkent district split
+  population series breaks in 2018 when Toşkent district split
   off, so the 2017 denominator differs).
 
 ## 4. IMRS urban-share caveat

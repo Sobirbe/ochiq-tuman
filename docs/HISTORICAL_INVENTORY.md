@@ -57,14 +57,14 @@ unclear republication terms, so they are not published here.
 `data/admin_crosswalk.json`, built by `scripts/build_historical.py`:
 
 - **13 formations** with first panel year: 12 stated verbatim in SIAT
-  dataset metadata notes (Bo'zatov 2020, Taxiatosh 2018, Shahrisabz city
-  2018, G'ozg'on 2020, Bandixon 2020, Nurafshon 2018, Ohangaron city
-  2018, Yangiyo'l city 2018, Toshkent district 2018, Xiva city 2018,
+  dataset metadata notes (Bo'zatov 2020, Taxiatoş 2018, Şahrisabz city
+  2018, G'ozg'on 2020, Bandixon 2020, Nurafşon 2018, Ohangaron city
+  2018, Yangiyo'l city 2018, Toşkent district 2018, Xiva city 2018,
   Tuproqqal'a 2021, Yangihayot 2021) plus Ko'kdala (first year 2023,
   formation act to confirm).
 - **14 series breaks** in 14 districts detected as >12% year-on-year
-  population change (e.g. Zangiota −65.2% in 2018 when Toshkent district
-  was formed; Chiroqchi −38.4% in 2023 when Ko'kdala split). Flagged in
+  population change (e.g. Zangiota −65.2% in 2018 when Toşkent district
+  was formed; Çiroqçi −38.4% in 2023 when Ko'kdala split). Flagged in
   the profile Overview and history explorer as "boundary change: series
   break, not growth". Official acts still to be cited per event in
   Phase 8.1; series are flagged, never spliced or back-cast.

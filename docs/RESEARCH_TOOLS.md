@@ -51,8 +51,8 @@ pairwise/indicator-wise and counted; they are never treated as zero.
    spatial support, polarity, quality, calculation, coverage, source
    URLs, licence, definition status) downloads for the same ticked
    indicators.
-4. **District comparison export**: 2–4 districts (defaults Nukus shahri
-   and Chilonzor tumani) × ticked indicators × year range, long CSV with
+4. **District comparison export**: 2–4 districts (defaults Nukus şahri
+   and Çilonzor tumani) × ticked indicators × year range, long CSV with
    the same metadata header. This extends the history explorer's
    two-district chart export to multi-indicator, multi-district research
    extracts.
@@ -68,7 +68,7 @@ never invented).
 - **Wage, 2025** (206/206 districts): simple mean 3,977,616 UZS,
   employment-weighted mean 4,201,103 UZS, median 3,404,340 UZS, sample
   SD 1,574,554 UZS, Q1 3,080,524, Q3 4,106,090, minimum Parkent tumani
-  2,469,143, maximum Uchquduq tumani 11,424,134.
+  2,469,143, maximum Uçquduq tumani 11,424,134.
 - **Wage × retail turnover per capita, 2025**: Pearson r = 0.679,
   Spearman ρ = 0.423, n = 206; log10 scale r = 0.633 (ρ unchanged).
   The Pearson–Spearman gap is the outlier/skew warning in action.

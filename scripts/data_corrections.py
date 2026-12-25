@@ -10,12 +10,12 @@ environment files in place (idempotent):
     python3 scripts/data_corrections.py
 
 Corrections:
-1. Dwellings code swap: Chilonzor (1726294) apartment dwellings were 0
+1. Dwellings code swap: Çilonzor (1726294) apartment dwellings were 0
    for 2010-2018 while the exact values (total - individual houses,
    e.g. 60,014 in 2010) sat on Yangihayot (1726292), a district formed
    in 2020. The identity total = apartment + individual holds for
    every other district-year, so the values are moved back to
-   Chilonzor and Yangihayot's pre-formation cells are nulled.
+   Çilonzor and Yangihayot's pre-formation cells are nulled.
 2. Investment: Asaka (1703224) total was 0 for 2011-2025 with a
    positive per-capita series -> total nulled (placeholder zero).
    The 2016 per-capita series is inconsistent with the 2016 total
@@ -47,7 +47,7 @@ LEGAL_FORMATION = {
     "1710405": 2017,  # Shahrisabz city
     "1733406": 2017,  # Xiva city
     "1735228": 2017,  # Taxiatosh
-    "1727265": 2017,  # Toshkent district
+    "1727265": 2017,  # Toşkent district
     "1727415": 2017,  # Ohangaron city
     "1727424": 2017,  # Yangiyo'l city
     "1712412": 2019,  # G'ozg'on city
@@ -111,7 +111,7 @@ def correct_panel(rows):
     """Apply panel corrections in place; return list of changes."""
     changes = []
     by_key = {(r["soato_code"], int(r["year"])): r for r in rows}
-    # 1. Dwellings swap Chilonzor <-> Yangihayot, 2010-2018.
+    # 1. Dwellings swap Çilonzor <-> Yangihayot, 2010-2018.
     for year in range(2010, 2019):
         chil = by_key.get(("1726294", year))
         yang = by_key.get(("1726292", year))
@@ -125,7 +125,7 @@ def correct_panel(rows):
                 f"dwellings identity fails {year}: {total}-{indiv}!={yang_val}")
             chil["dwellings_apartment_buildings"] = yang_val
             yang["dwellings_apartment_buildings"] = ""
-            changes.append(f"dwellings {year}: {yang_val} Yangihayot->Chilonzor")
+            changes.append(f"dwellings {year}: {yang_val} Yangihayot->Çilonzor")
     # 2a. Asaka investment total placeholder zeros.
     for r in rows:
         if (r["soato_code"] == "1703224"

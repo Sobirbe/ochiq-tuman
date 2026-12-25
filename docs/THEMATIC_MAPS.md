@@ -125,7 +125,7 @@ Headless Chromium (CDP) desktop en/uz + mobile ru/kaa: picker
 swatch, animation 2017→2019 with slider sync, CSV+PNG downloads
 generated and inspected, regional ranking 14 rows, national 1 row with
 empty legend, inset 12 paths, mobile overflow 0. Spot-checks exact vs
-panel (Nukus wage 2019 = 2,361,569; max wage 2025 Uchquduq 11,424,134).
+panel (Nukus wage 2019 = 2,361,569; max wage 2025 Uçquduq 11,424,134).
 Leaflet tiles/CDN and Open-Meteo remain unverifiable headless — Sobir's
 phone glance still applies. Comprehensive browser/mobile QA pending.
 

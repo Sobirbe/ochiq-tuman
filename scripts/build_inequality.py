@@ -37,26 +37,26 @@ def L(a, b, c, d, e):
 # id, unit, nominal, short Uzbek label (UI key, translated in language.js)
 BASE = [
     ("population", "people", False, "Aholi soni"),
-    ("wage", "UZS, current prices", True, "Oylik ish haqi (so‘m)"),
+    ("wage", "UZS, current prices", True, "Oylik iş haqi (söm)"),
     ("retail_pc", "UZS per capita, current prices", True,
-     "Chakana savdo (jon boshiga, so‘m)"),
+     "Çakana savdo (jon boşiga, söm)"),
     ("services_pc", "UZS per capita, current prices", True,
-     "Xizmatlar (jon boshiga, so‘m)"),
+     "Xizmatlar (jon boşiga, söm)"),
     ("industry_pc", "thousand UZS per capita, current prices (derived: "
      "industry_output / population)", True,
-     "Sanoat mahsuloti jon boshiga (ming so‘m, joriy narxlarda)"),
+     "Sanoat mahsuloti jon boşiga (ming söm, joriy narxlarda)"),
     ("investment_fixed_assets_pc",
      "thousand UZS per capita, current prices", True,
-     "Investitsiyalar jon boshiga (ming so‘m, joriy narxlarda)"),
+     "Investitsiyalar jon boşiga (ming söm, joriy narxlarda)"),
     ("doctors_rate", "per 10,000", False, "Shifokorlar (10000 kishiga)"),
     ("beds_rate", "per 10,000", False,
-     "Shifoxona o‘rinlari (10000 kishiga)"),
-    ("water_share", "%", False, "Suv ta’minoti (%)"),
+     "Şifoxona örinlari (10000 kişiga)"),
+    ("water_share", "%", False, "Suv taʼminoti (%)"),
     ("sewage_share", "%", False, "Kanalizatsiya bor uylar (%)"),
     ("gas_share", "%", False, "Tabiiy gaz bor uylar (%)"),
-    ("unemployment", "%", False, "Ishsizlik (%)"),
+    ("unemployment", "%", False, "Işsizlik (%)"),
     ("enterprises_rate", "per 1,000", False,
-     "Faol korxonalar (1000 kishiga)"),
+     "Faol korxonalar (1000 kişiga)"),
 ]
 ENV_IDS = {"sewage_share", "gas_share"}
 
@@ -80,23 +80,23 @@ REGISTRY = {
         "Соотношение p90/p10 между районами",
         "Inter-district p90/p10 ratio"),
     "inequality_theil_between_share": L(
-        "Teyl indeksida hududlararo ulush (%)",
+        "Teyl indeksida hududlararo uluş (%)",
         "Тейл индексида ҳудудлараро улуш (%)",
         "Teyl indeksinde aymaqlar ara úles (%)",
         "Межрегиональная доля в индексе Тейла (%)",
         "Between-region share of the Theil index (%)"),
     "inequality_beta_convergence": L(
-        "Beta-konvergensiya qiyaligi (log o‘sish ~ log boshlang‘ich daraja)",
+        "Beta-konvergensiya qiyaligi (log ösiş ~ log boşlanğiç daraja)",
         "Бета-конвергенция қиялиги (log ўсиш ~ log бошланғич даража)",
         "Beta-konvergentsiya qıyalıǵı (log ósiw ~ log baslanǵısh dáreje)",
         "Наклон бета-конвергенции (лог рост ~ лог начальный уровень)",
         "Beta-convergence slope (log growth ~ log initial level)"),
 }
 
-NOTE_UZ = ("Tumanlararo tengsizlik — uy xo‘jaliklari tengsizligi emas: "
-           "bu tuman o‘rtachalari/jamilari orasidagi farq. Jini va "
-           "variatsiya aholi bilan vaznlangan; nominal ko‘rsatkichlar "
-           "faqat yil ichidagi nisbatlarda. Tafsilotlar: "
+NOTE_UZ = ("Tumanlararo tengsizlik — uy xöjaliklari tengsizligi emas: "
+           "bu tuman örtaçalari/jamilari orasidagi farq. Jini va "
+           "variatsiya aholi bilan vaznlangan; nominal körsatkiçlar "
+           "faqat yil içidagi nisbatlarda. Tafsilotlar: "
            "docs/INEQUALITY.md.")
 UI_STRINGS = [
     ["Tumanlararo tengsizlik: hudud va mamlakat",
@@ -126,18 +126,18 @@ UI_STRINGS = [
      "Джини региона", "Aymaq Djini"],
     ["Mamlakat Jini", "Mamlakat Jini", "Мамлакат Жини", "Country Gini",
      "Джини страны", "Mámleket Djini"],
-    ["Hududlararo Teyl ulushi (%)", "Hududlararo Teyl ulushi (%)",
+    ["Hududlararo Teyl uluşi (%)", "Hududlararo Teyl uluşi (%)",
      "Ҳудудлараро Тейл улуши (%)", "Between-region Theil share (%)",
      "Межрегиональная доля Тейла (%)", "Aymaqlar ara Teyl úlesi (%)"],
-    ["Ish haqi bo‘yicha tumanlararo Jini (aholi bilan vaznlangan)",
-     "Ish haqi bo‘yicha tumanlararo Jini (aholi bilan vaznlangan)",
+    ["Iş haqi böyiça tumanlararo Jini (aholi bilan vaznlangan)",
+     "Iş haqi böyiça tumanlararo Jini (aholi bilan vaznlangan)",
      "Иш ҳақи бўйича туманлараро Жини (аҳоли билан вазнланган)",
      "Inter-district wage Gini (population-weighted)",
      "Джини заработной платы между районами (взвешен по населению)",
      "Miynet haqı boyınsha rayonlar ara Djini (xalıq penen "
      "salmaqlanǵan)"],
-    ["Sanoat mahsuloti jon boshiga (ming so‘m, joriy narxlarda)",
-     "Sanoat mahsuloti jon boshiga (ming so‘m, joriy narxlarda)",
+    ["Sanoat mahsuloti jon boşiga (ming söm, joriy narxlarda)",
+     "Sanoat mahsuloti jon boşiga (ming söm, joriy narxlarda)",
      "Саноат маҳсулоти жон бошига (минг сўм, жорий нархларда)",
      "Industrial output per capita (thousand UZS, current prices)",
      "Промышленная продукция на душу населения (тыс. сум, текущие "
@@ -599,17 +599,17 @@ descriptive, not real convergence speeds. Implied speed
         'font-size:14px"><colgroup><col style="width:36%">'
         '<col style="width:12%"><col style="width:16%">'
         '<col style="width:16%"><col style="width:20%"></colgroup>'
-        '<thead><tr><th>Ko‘rsatkich</th>'
+        '<thead><tr><th>Körsatkiç</th>'
         '<th>Yil</th><th data-i18n="Hudud Jini">Hudud Jini</th>'
         '<th data-i18n="Mamlakat Jini">Mamlakat Jini</th>'
-        '<th data-i18n="Hududlararo Teyl ulushi (%)">Hududlararo '
-        'Teyl ulushi (%)</th></tr></thead>'
+        '<th data-i18n="Hududlararo Teyl uluşi (%)">Hududlararo '
+        'Teyl uluşi (%)</th></tr></thead>'
         '<tbody id="ineqstats"></tbody></table>'
         f'<p id="ineqnote" style="text-align:center" '
         f'data-i18n="{NOTE_UZ}">{NOTE_UZ}</p>'
-        '<h4 style="text-align:center" data-i18n="Ish haqi bo‘yicha '
-        'tumanlararo Jini (aholi bilan vaznlangan)">Ish haqi '
-        'bo‘yicha tumanlararo Jini (aholi bilan vaznlangan)</h4>'
+        '<h4 style="text-align:center" data-i18n="Iş haqi böyiça '
+        'tumanlararo Jini (aholi bilan vaznlangan)">Iş haqi '
+        'böyiça tumanlararo Jini (aholi bilan vaznlangan)</h4>'
         '<svg id="ineqchart" viewBox="0 0 600 145" role="img" '
         'aria-label="Inter-district wage Gini trend" '
         'style="width:100%;height:auto"></svg>')

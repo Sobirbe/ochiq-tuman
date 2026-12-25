@@ -18,9 +18,9 @@ symptoms on 2026-12-23.
 | Source | Units | Licence | Verdict |
 |---|---|---|---|
 | pdlpad/SOATO mahalla union (previous) | 205 groups | CC BY 4.0 | Inhabited land only; holes/gaps above |
-| HDX COD-AB (OCHA), valid 2026-01-06 | 199 | CC BY-IGO | Gap-free tiling (448,925 km²), but 7 current units missing (Bo'zatov, Taxiatosh, Ko'kdala, G'ozg'on, Shirin, Tuproqqal'a, Yangihayot) and city polygons are urban cores (Nukus city 17.7 km² vs official 222 km²; Kogon city/district swapped scale) |
+| HDX COD-AB (OCHA), valid 2026-01-06 | 199 | CC BY-IGO | Gap-free tiling (448,925 km²), but 7 current units missing (Bo'zatov, Taxiatoş, Ko'kdala, G'ozg'on, Şirin, Tuproqqal'a, Yangihayot) and city polygons are urban cores (Nukus city 17.7 km² vs official 222 km²; Kogon city/district swapped scale) |
 | geoBoundaries gbOpen ADM2 (OCHA ROCCA, 2020) | 193 | CC BY 3.0 IGO | Same family, older, fewer units |
-| OpenStreetMap admin_level=6 (Geofabrik extract 2026-12-22) | 207 relations | ODbL 1.0 | Current districts incl. the 7 above; Nukus city 216 km² in 3 parts (main + Karatau exclave — genuine, official area 222 km²); overlaps 133 km², 20 holes, some cities missing (Jizzakh, Termiz, Shirin, Urgench, Khiva), Namangan city split into Davlatobod + Yangi Namangan, Yangi Toshkent extra, 3 foreign enclave relations in the extract |
+| OpenStreetMap admin_level=6 (Geofabrik extract 2026-12-22) | 207 relations | ODbL 1.0 | Current districts incl. the 7 above; Nukus city 216 km² in 3 parts (main + Karatau exclave — genuine, official area 222 km²); overlaps 133 km², 20 holes, some cities missing (Jizzakh, Termiz, Şirin, Urgench, Khiva), Namangan city split into Davlatobod + Yangi Namangan, Yangi Toşkent extra, 3 foreign enclave relations in the extract |
 | GADM | — | Non-commercial only | Not used |
 
 ## Replacement construction
@@ -29,12 +29,12 @@ symptoms on 2026-12-23.
 coordinates 5 dp) is a **planar partition**: OSM district polygons
 (simplified 0.0003°) plus HDX polygons inserted for the five units OSM
 lacks (Jizzakh city, Termiz city, Farg'ona district, Urgench city,
-Khiva city) and the pdlpad mahalla union for Shirin city; all polygon
+Khiva city) and the pdlpad mahalla union for Şirin city; all polygon
 boundaries polygonised into faces; each face assigned to the smallest
 containing district, gap faces to the HDX district containing them.
 Namangan city + district stay one combined group (Davlatobod + Yangi
 Namangan + Namangan district), matching the statistical grouping used
-elsewhere. Yangi Toshkent is merged into Yuqorichirchiq (its parent in
+elsewhere. Yangi Toşkent is merged into Yuqoriçirçiq (its parent in
 the 206-unit statistical universe); the Uzun enclave into Uzun;
 foreign relations excluded.
 

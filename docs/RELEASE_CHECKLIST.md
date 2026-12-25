@@ -123,15 +123,15 @@ Karakalpak draft needs native review before any use.
 
 > **Ochiq Tuman — O‘zbekiston tumanlari bo‘yicha ochiq ma’lumotlar**
 >
-> O‘zbekistonning barcha 206 tumani va tuman darajasidagi shahri bo‘yicha
-> 135 ta ko‘rsatkich (81 tasi tuman darajasida) bitta saytda: aholi, iqtisodiyot, ish haqi, ta’lim va
-> sog‘liqni saqlash, uy-joy va kommunal xizmatlar, havo sifati va atrof-
+> Özbekistonning barça 206 tumani va tuman darajasidagi şahri böyiça
+> 135 ta körsatkiç (81 tasi tuman darajasida) bitta saytda: aholi, iqtisodiyot, iş haqi, taʼlim va
+> soğliqni saqlaş, uy-joy va kommunal xizmatlar, havo sifati va atrof-
 > muhit, byudjet konteksti. Har bir raqamda yil, birlik va manba
-> ko‘rsatilgan; hududiy yoki milliy ma’lumot tuman qiymati sifatida
-> berilmaydi, yetishmayotgan ma’lumot esa nol bilan to‘ldirilmaydi.
-> Interaktiv xaritalar, tumanlar reytingi va taqqoslash, 2035-yilgacha
-> aholi prognozi (prognoz ekani aniq belgilangan), CSV/Excel yuklab olish
-> va ko‘rsatkichlar ta’riflari — besh tilda: o‘zbek (lotin va kirill),
+> körsatilgan; hududiy yoki milliy maʼlumot tuman qiymati sifatida
+> berilmaydi, yetişmayotgan maʼlumot esa nol bilan töldirilmaydi.
+> Interaktiv xaritalar, tumanlar reytingi va taqqoslaş, 2035-yilgaça
+> aholi prognozi (prognoz ekani aniq belgilangan), CSV/Excel yuklab oliş
+> va körsatkiçlar taʼriflari — beş tilda: özbek (lotin va kirill),
 > qoraqalpoq, rus va ingliz tillarida.
 >
 > https://sobirbe.github.io/ochiq-tuman/

@@ -30,7 +30,7 @@ languages. Projected values are never written into
 - **Horizon:** 2027–2035 in the data file; 2030 and 2035 in the UI
   table. No projection beyond 2035 is published.
 
-Short estimation windows (post-break): Zarbdor tumani (1708220, from 2018); Chiroqchi tumani (1710242, from 2023); Shahrisabz tumani (1710245, from 2018); Qiziriq tumani (1722215, from 2020); Sirg‘ali tumani (1726283, from 2021); Yangihayot tumani (1726292, from 2022); Ohangaron tumani (1727212, from 2018); Zangiota tumani (1727237, from 2018); O‘rtachirchiq tumani (1727253, from 2018); Yangiyo‘l tumani (1727259, from 2018); Xazorasp tumani (1733220, from 2021); Xiva tumani (1733226, from 2018); Kegeyli tumani (1735212, from 2020); Xo‘jayli tumani (1735236, from 2018).
+Short estimation windows (post-break): Zarbdor tumani (1708220, from 2018); Çiroqçi tumani (1710242, from 2023); Şahrisabz tumani (1710245, from 2018); Qiziriq tumani (1722215, from 2020); Sirğali tumani (1726283, from 2021); Yangihayot tumani (1726292, from 2022); Ohangaron tumani (1727212, from 2018); Zangiota tumani (1727237, from 2018); Örtaçirçiq tumani (1727253, from 2018); Yangiyöl tumani (1727259, from 2018); Xazorasp tumani (1733220, from 2021); Xiva tumani (1733226, from 2018); Kegeyli tumani (1735212, from 2020); Xöjayli tumani (1735236, from 2018).
 
 ## Why not cohort-component
 

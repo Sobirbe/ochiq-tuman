@@ -27,7 +27,7 @@
   },
   "health": {
    "labels": {
-    "uz-Latn": "Sog‘liq",
+    "uz-Latn": "Soğliq",
     "uz-Cyrl": "Соғлиқ",
     "kaa": "Densawlıq",
     "ru": "Здоровье",
@@ -7714,37 +7714,37 @@
  "top10": [
   {
    "soato_code": "1733401",
-   "name": "Urganch shahri",
+   "name": "Urganç şahri",
    "score": 79.79,
    "rank": 1
   },
   {
    "soato_code": "1726294",
-   "name": "Chilonzor tumani",
+   "name": "Çilonzor tumani",
    "score": 77.81,
    "rank": 2
   },
   {
    "soato_code": "1730401",
-   "name": "Farg‘ona shahri",
+   "name": "Farğona şahri",
    "score": 74.1,
    "rank": 3
   },
   {
    "soato_code": "1733217",
-   "name": "Urganch tumani",
+   "name": "Urganç tumani",
    "score": 72.8,
    "rank": 4
   },
   {
    "soato_code": "1726269",
-   "name": "Mirzo Ulug‘bek tumani",
+   "name": "Mirzo Uluğbek tumani",
    "score": 72.71,
    "rank": 5
   },
   {
    "soato_code": "1706401",
-   "name": "Buxoro shahri",
+   "name": "Buxoro şahri",
    "score": 72.64,
    "rank": 6
   },
@@ -7768,7 +7768,7 @@
   },
   {
    "soato_code": "1712408",
-   "name": "Zarafshon shahri",
+   "name": "Zarafşon şahri",
    "score": 70.91,
    "rank": 10
   }
@@ -7776,7 +7776,7 @@
  "bottom10": [
   {
    "soato_code": "1722212",
-   "name": "Jarqo‘rg‘on tumani",
+   "name": "Jarqörğon tumani",
    "score": 31.38,
    "rank": 197
   },
@@ -7800,13 +7800,13 @@
   },
   {
    "soato_code": "1710250",
-   "name": "Yakkabog‘ tumani",
+   "name": "Yakkaboğ tumani",
    "score": 27.96,
    "rank": 201
   },
   {
    "soato_code": "1710240",
-   "name": "Ko‘kdala tumani",
+   "name": "Kökdala tumani",
    "score": 27.74,
    "rank": 202
   },
@@ -7824,13 +7824,13 @@
   },
   {
    "soato_code": "1710242",
-   "name": "Chiroqchi tumani",
+   "name": "Çiroqçi tumani",
    "score": 24.69,
    "rank": 205
   },
   {
    "soato_code": "1710220",
-   "name": "Qamashi tumani",
+   "name": "Qamaşi tumani",
    "score": 21.51,
    "rank": 206
   }

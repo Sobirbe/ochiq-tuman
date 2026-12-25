@@ -78,9 +78,9 @@ WEIGHT = {
 }
 
 PEER_LABELS = {
-    "city": L("shaharlar", "шаҳарлар", "qalalar", "города", "cities"),
+    "city": L("şaharlar", "шаҳарлар", "qalalar", "города", "cities"),
     "tashkent_districts": L(
-        "Toshkent shahri tumanlari", "Тошкент шаҳри туманлари",
+        "Toşkent şahri tumanlari", "Тошкент шаҳри туманлари",
         "Tashkent qalası rayonları", "районы города Ташкента",
         "Tashkent city districts"),
     "district_large": L(
@@ -88,11 +88,11 @@ PEER_LABELS = {
         "úlken rayonlar (≥200 mıń)", "крупные районы (≥200 тыс.)",
         "large districts (≥200k)"),
     "district_medium": L(
-        "o‘rta tumanlar (100–200 ming)", "ўрта туманлар (100–200 минг)",
+        "örta tumanlar (100–200 ming)", "ўрта туманлар (100–200 минг)",
         "orta rayonlar (100–200 mıń)", "средние районы (100–200 тыс.)",
         "medium districts (100–200k)"),
     "district_small": L(
-        "kichik tumanlar (<100 ming)", "кичик туманлар (<100 минг)",
+        "kiçik tumanlar (<100 ming)", "кичик туманлар (<100 минг)",
         "kishi rayonlar (<100 mıń)", "малые районы (<100 тыс.)",
         "small districts (<100k)"),
 }
@@ -260,17 +260,17 @@ def main():
          L("Tuman foizili", "Туман фоизили", "Rayon procentili",
            "Процентиль района", "District percentile")),
         ("benchmark_index_national", "index, national average = 100",
-         L("Indeks (mamlakat o‘rtachasi = 100)",
+         L("Indeks (mamlakat örtaçasi = 100)",
            "Индекс (мамлакат ўртачаси = 100)",
            "Indeks (mámleket ortashası = 100)",
            "Индекс (среднее по стране = 100)",
            "Index (national average = 100)")),
         ("benchmark_region_average", "same unit as indicator",
-         L("Hudud o‘rtachasi (taqqoslash)", "Ҳудуд ўртачаси (таққослаш)",
+         L("Hudud örtaçasi (taqqoslaş)", "Ҳудуд ўртачаси (таққослаш)",
            "Aymaq ortashası (salıstırıw)", "Среднее по региону (бенчмарк)",
            "Region average (benchmark)")),
         ("benchmark_peer_median", "same unit as indicator",
-         L("O‘xshash tumanlar medianasi", "Ўхшаш туманлар медианаси",
+         L("Öxşaş tumanlar medianasi", "Ўхшаш туманлар медианаси",
            "Uqsas rayonlar medianası", "Медиана похожих районов",
            "Peer-group median")),
     ]

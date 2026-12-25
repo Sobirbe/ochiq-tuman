@@ -101,24 +101,24 @@ used meanwhile, checker-verified.
 
 ## Draft MEF data request (Uzbek, for Sobir to send)
 
-> O‘zbekiston Respublikasi Iqtisodiyot va moliya vazirligiga
+> Özbekiston Respublikasi Iqtisodiyot va moliya vazirligiga
 >
 > "Ochiq byudjet" axborot portali (openbudget.uz) tashabbusli byudjet
-> jarayonlari bo‘yicha ochiq ma’lumotlar to‘plamini taqdim etish
-> to‘g‘risida so‘rov.
+> jarayonlari böyiça ochiq maʼlumotlar töplamini taqdim etish
+> töğrisida sörov.
 >
-> Ochiq Tuman (sobirbe.github.io/ochiq-tuman) — O‘zbekiston
-> tumanlari bo‘yicha ochiq ma’lumotlar platformasi — uchun
+> Ochiq Tuman (sobirbe.github.io/ochiq-tuman) — Özbekiston
+> tumanlari böyiça ochiq maʼlumotlar platformasi — uchun
 > tashabbusli byudjet jarayonlarining mavsumlar kesimidagi
-> (2021-yildan boshlab) quyidagi ma’lumotlarini mashina o‘qiy
+> (2021-yildan boshlab) quyidagi maʼlumotlarini mashina öqiy
 > oladigan formatda (CSV/XLSX yoki API) taqdim etishingizni
-> so‘raymiz: har bir taklif bo‘yicha — taklif ID raqami, hudud va
-> tuman (SOATO kodi), mahalla, mavsum, yo‘nalish, dastlabki qiymat,
-> to‘plangan ovozlar soni, g‘olib deb topilganligi, ajratilgan
-> mablag‘, moliyalashtirish manbasi hamda amalga oshirish holati
-> (boshlanmagan / jarayonda / yakunlangan) va sarflangan mablag‘.
-> Shuningdek, portal statistikasi (mavsumlar bo‘yicha takliflar,
-> ovozlar, g‘oliblar va ajratilgan mablag‘lar) uchun ochiq API yoki
+> söraymiz: har bir taklif böyiça — taklif ID raqami, hudud va
+> tuman (SOATO kodi), mahalla, mavsum, yönaliş, dastlabki qiymat,
+> töplangan ovozlar soni, ğolib deb topilganligi, ajratilgan
+> mablağ, moliyalashtirish manbasi hamda amalga oshirish holati
+> (boshlanmagan / jarayonda / yakunlangan) va sarflangan mablağ.
+> Shuningdek, portal statistikasi (mavsumlar böyiça takliflar,
+> ovozlar, g‘oliblar va ajratilgan mablağlar) uchun ochiq API yoki
 > muntazam yangilanadigan eksport mavjud bo‘lsa, uning manzilini
-> ko‘rsatishingizni so‘raymiz. Ma’lumotlar manba ko‘rsatilgan holda
-> ochiq litsenziya asosida qayta e’lon qilinadi.
+> ko‘rsatishingizni söraymiz. Maʼlumotlar manba körsatilgan holda
+> ochiq litsenziya asosida qayta eʼlon qilinadi.
