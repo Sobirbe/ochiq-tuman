@@ -1,0 +1,15 @@
+region_code,region_en,flood_deaths_per_year,flood_losses_usd_m_per_year,flood_affected_per_year,urban_share_pct
+1726,Tashkent city,1,2.5,1357,100.0
+1727,Tashkent region,15,5.8,14997,50.0
+1708,Jizzakh,5,5.1,5061,47.0
+1712,Navoi,9,9.1,8893,49.3
+1730,Fergana,7,16.4,7365,56.8
+1724,Syrdarya,11,18.5,11053,43.0
+1722,Surkhandarya,8,20.3,8375,36.1
+1710,Kashkadarya,14,20.5,13540,42.7
+1718,Samarkand,19,31.6,18983,36.5
+1706,Bukhara,23,40.0,22919,36.9
+1714,Namangan,17,47.2,17369,54.4
+1733,Khorezm,31,55.7,30976,33.0
+1703,Andijan,27,60.7,26947,52.2
+1735,Karakalpakstan,32,65.2,32224,48.8

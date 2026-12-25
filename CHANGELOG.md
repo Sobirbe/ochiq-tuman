@@ -6,6 +6,25 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.0.2 — 2026-12-25
+
+IMRS/HSE Atlas (2026) context panels (pp. 28, 52–54), five languages:
+preliminary 2026 census (over 39 million) and the IMRS forecast
+(50 million by 2050) in the People tab beside this site's own
+projection (2026 base 39.02m; 2030 42.13m; 2035 46.38m) — compared,
+not replaced, with the difference explained and no invented regional
+forecast numbers; expected average annual flood deaths/losses/
+affected for all 14 regions in the Environment tab (Country Risk
+Profile: Uzbekistan, CAREC 2022, via Atlas p. 28; totals 219 deaths
+and $398.6m a year, Karakalpakstan 32 / $65.2m / 32,224), labelled
+regional context and never used to rank districts; urban population
+share by region in the Region tab as printed on p. 52 (Fergana 56.8%
+… Khorezm 33.0%), with the Atlas's internal inconsistency stated
+(regional shares imply ≈45% nationally vs 54.5% in the p. 53 text).
+Data `data/imrs_context.json`/`.csv` (pending-deploy in the manifest;
+embedded in `index.html` meanwhile), method and caveats in
+`docs/IMRS_CONTEXT.md`.
+
 ## 1.0.1 — 2026-12-25
 
 IMRS/HSE Atlas (2026) climate adaptation rating: the p. 74 top-25%

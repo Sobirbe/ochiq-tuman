@@ -1649,12 +1649,12 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.1", "version.json: version must be 1.0.1")
+check(_ver.get("version") == "1.0.2", "version.json: version must be 1.0.2")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("1.0.1 released" in _ver.get("status", ""),
-      "version.json: status must state 1.0.1 released")
+check("1.0.2 released" in _ver.get("status", ""),
+      "version.json: status must state 1.0.2 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
@@ -1687,7 +1687,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.1"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.0.2"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1871,8 +1871,64 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.1",
-      "version.json must be 1.0.1")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.2",
+      "version.json must be 1.0.2")
+
+# --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
+_ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
+check(len(_ctx["regions"]) == 14, "imrs_context: expected 14 regions")
+check({r["region_code"] for r in _ctx["regions"]} == region_codes,
+      "imrs_context: region codes differ from district_names regions")
+check(_ctx["totals"] == {"flood_deaths_per_year": 219,
+                         "flood_losses_usd_m_per_year": 398.6,
+                         "flood_affected_per_year": 220059},
+      f"imrs_context: totals changed {_ctx['totals']}")
+check(sum(r["flood_deaths_per_year"] for r in _ctx["regions"]) == 219,
+      "imrs_context: deaths must sum to Atlas p. 27 figure 219")
+_kk = next(r for r in _ctx["regions"] if r["region_code"] == "1735")
+check((_kk["flood_deaths_per_year"], _kk["flood_losses_usd_m_per_year"],
+       _kk["flood_affected_per_year"]) == (32, 65.2, 32224),
+      "imrs_context: Karakalpakstan flood row changed")
+_urban = {r["region_code"]: r["urban_share_pct"] for r in _ctx["regions"]}
+check(_urban["1730"] == 56.8 and _urban["1733"] == 33.0
+      and _urban["1726"] == 100.0,
+      "imrs_context: urban endpoints Fergana 56.8 / Khorezm 33.0 changed")
+check(_ctx["population"]["site_base_2026"] == 39023600
+      and _ctx["population"]["site_projection_2030_central"] == 42134000
+      and _ctx["population"]["site_projection_2035_central"] == 46381300,
+      "imrs_context: site base/projection figures changed")
+check("54.5" in " ".join(_ctx["caveats"]),
+      "imrs_context: urban 54.5% inconsistency caveat missing")
+with open(root / "data/imrs_context.csv", encoding="utf-8", newline="") as _fh:
+    check(sum(1 for _ in _fh) - 1 == 14, "imrs_context.csv rows != 14")
+_mc = re.search(r"/\*IMRSCTX_START\*/const IMRS_CONTEXT=(\{.*?\});/\*IMRSCTX_END\*/",
+                _idx_imrs, re.S)
+check(_mc is not None, "index.html: embedded IMRS_CONTEXT block missing")
+if _mc:
+    _embc = json.loads(_mc.group(1))
+    check(_embc["regions"] == [[r["region_code"], r["flood_deaths_per_year"],
+                                r["flood_losses_usd_m_per_year"],
+                                r["flood_affected_per_year"],
+                                r["urban_share_pct"]]
+                               for r in _ctx["regions"]],
+          "embedded IMRS_CONTEXT regions differ from data/imrs_context.json")
+    check(_embc["totals"] == [219, 398.6, 220059],
+          "embedded IMRS_CONTEXT totals changed")
+for _tok in ('id="imrs-population"', 'id="imrs-flood"', 'id="imrs-urban"',
+             "drawImrsContext()", 'location.hash==="#imrs-population"',
+             'location.hash==="#imrs-flood"', 'location.hash==="#imrs-urban"',
+             "data/imrs_context.json", "data/imrs_context.csv",
+             "docs/IMRS_CONTEXT.md", "districts are not ranked by them",
+             "no regional forecast numbers are shown here"):
+    check(_tok in _idx_imrs, f"index.html IMRS context token missing: {_tok}")
+for _key in ("Census and population outlook (national context)",
+             "Flood losses by region (regional context)",
+             "Urban population share by region (regional context)",
+             "internal inconsistency in the book",
+             "54.5% urbanisation",
+             "Country Risk Profile: Uzbekistan (CAREC Program, 2022)"):
+    check(_key in _lang_imrs, f"language.js IMRS context caveat missing: {_key[:50]}")
+check((root / "docs/IMRS_CONTEXT.md").exists(), "docs/IMRS_CONTEXT.md missing")
 
 if failures:
     print("FAIL")

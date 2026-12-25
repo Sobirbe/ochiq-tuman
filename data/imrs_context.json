@@ -1,0 +1,137 @@
+{
+ "source": "IMRS/HSE Atlas: Impact of changing water-climate conditions on the economic development of Uzbekistan (2026), pp. 28, 52-54",
+ "flood_source": "Country Risk Profile: Uzbekistan (CAREC Program, Manila, 2022), via Atlas p. 28; expected average annual impact, modelled, not observed counts for a single year",
+ "spatial_support": "regional_context (flood, urban) and national_context (census/forecast); never district values, never used to rank districts",
+ "caveats": [
+  "Urban shares are as printed on Atlas p. 52 (year not stated there). Their population-weighted mean is about 45%, against 54.5% urbanisation in the Atlas p. 53 text: an internal inconsistency in the book (or a different year/definition), stated on the site and to be verified against SIAT before citing either figure.",
+  "Flood losses here (about $398.6m/yr average annual) use the Country Risk Profile framing; do not conflate with the Atlas p. 27 'ordinary floods about 1% of GDP' framing, a different return-period basis.",
+  "The preliminary census figure has no district breakdown in the Atlas, so this site's district panel and projection base are not replaced by it."
+ ],
+ "population": {
+  "census_2026_preliminary": ">39 million (preliminary 2026 census results, Atlas p. 53; no district breakdown published there)",
+  "imrs_forecast": "50 million no later than 2050 (IMRS forecast cited Atlas pp. 53-54; regional chart endpoints are approximate readings only and are not published here as data)",
+  "site_base_2026": 39023600,
+  "site_projection_2030_central": 42134000,
+  "site_projection_2035_central": 46381300,
+  "site_method": "Exponential extrapolation of 2016-2026 growth shrunk toward regional/national growth; not a cohort-component model (docs/PROJECTIONS.md). Shown beside the census/IMRS figures, not replaced by them."
+ },
+ "totals": {
+  "flood_deaths_per_year": 219,
+  "flood_losses_usd_m_per_year": 398.6,
+  "flood_affected_per_year": 220059
+ },
+ "regions": [
+  {
+   "region_code": "1726",
+   "region_en": "Tashkent city",
+   "flood_deaths_per_year": 1,
+   "flood_losses_usd_m_per_year": 2.5,
+   "flood_affected_per_year": 1357,
+   "urban_share_pct": 100.0
+  },
+  {
+   "region_code": "1727",
+   "region_en": "Tashkent region",
+   "flood_deaths_per_year": 15,
+   "flood_losses_usd_m_per_year": 5.8,
+   "flood_affected_per_year": 14997,
+   "urban_share_pct": 50.0
+  },
+  {
+   "region_code": "1708",
+   "region_en": "Jizzakh",
+   "flood_deaths_per_year": 5,
+   "flood_losses_usd_m_per_year": 5.1,
+   "flood_affected_per_year": 5061,
+   "urban_share_pct": 47.0
+  },
+  {
+   "region_code": "1712",
+   "region_en": "Navoi",
+   "flood_deaths_per_year": 9,
+   "flood_losses_usd_m_per_year": 9.1,
+   "flood_affected_per_year": 8893,
+   "urban_share_pct": 49.3
+  },
+  {
+   "region_code": "1730",
+   "region_en": "Fergana",
+   "flood_deaths_per_year": 7,
+   "flood_losses_usd_m_per_year": 16.4,
+   "flood_affected_per_year": 7365,
+   "urban_share_pct": 56.8
+  },
+  {
+   "region_code": "1724",
+   "region_en": "Syrdarya",
+   "flood_deaths_per_year": 11,
+   "flood_losses_usd_m_per_year": 18.5,
+   "flood_affected_per_year": 11053,
+   "urban_share_pct": 43.0
+  },
+  {
+   "region_code": "1722",
+   "region_en": "Surkhandarya",
+   "flood_deaths_per_year": 8,
+   "flood_losses_usd_m_per_year": 20.3,
+   "flood_affected_per_year": 8375,
+   "urban_share_pct": 36.1
+  },
+  {
+   "region_code": "1710",
+   "region_en": "Kashkadarya",
+   "flood_deaths_per_year": 14,
+   "flood_losses_usd_m_per_year": 20.5,
+   "flood_affected_per_year": 13540,
+   "urban_share_pct": 42.7
+  },
+  {
+   "region_code": "1718",
+   "region_en": "Samarkand",
+   "flood_deaths_per_year": 19,
+   "flood_losses_usd_m_per_year": 31.6,
+   "flood_affected_per_year": 18983,
+   "urban_share_pct": 36.5
+  },
+  {
+   "region_code": "1706",
+   "region_en": "Bukhara",
+   "flood_deaths_per_year": 23,
+   "flood_losses_usd_m_per_year": 40.0,
+   "flood_affected_per_year": 22919,
+   "urban_share_pct": 36.9
+  },
+  {
+   "region_code": "1714",
+   "region_en": "Namangan",
+   "flood_deaths_per_year": 17,
+   "flood_losses_usd_m_per_year": 47.2,
+   "flood_affected_per_year": 17369,
+   "urban_share_pct": 54.4
+  },
+  {
+   "region_code": "1733",
+   "region_en": "Khorezm",
+   "flood_deaths_per_year": 31,
+   "flood_losses_usd_m_per_year": 55.7,
+   "flood_affected_per_year": 30976,
+   "urban_share_pct": 33.0
+  },
+  {
+   "region_code": "1703",
+   "region_en": "Andijan",
+   "flood_deaths_per_year": 27,
+   "flood_losses_usd_m_per_year": 60.7,
+   "flood_affected_per_year": 26947,
+   "urban_share_pct": 52.2
+  },
+  {
+   "region_code": "1735",
+   "region_en": "Karakalpakstan",
+   "flood_deaths_per_year": 32,
+   "flood_losses_usd_m_per_year": 65.2,
+   "flood_affected_per_year": 32224,
+   "urban_share_pct": 48.8
+  }
+ ]
+}
