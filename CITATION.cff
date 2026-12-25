@@ -18,8 +18,8 @@ abstract: >-
 # no personal author credit.
 authors:
   - name: "Ochiq Tuman project"
-version: "1.0.0"
-date-released: "2026-12-23"
+version: "1.0.1"
+date-released: "2026-12-25"
 url: "https://sobirbe.github.io/ochiq-tuman/"
 repository-code: "https://github.com/Sobirbe/ochiq-tuman"
 keywords:

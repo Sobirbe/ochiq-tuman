@@ -6,6 +6,20 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.0.1 — 2026-12-25
+
+IMRS/HSE Atlas (2026) climate adaptation rating: the p. 74 top-25%
+table (22 units, five risks × SSP1-2.6/SSP2-4.5/SSP5-8.5, ranks
+transcribed as printed, not recomputed) in the Environment tab at
+`?sector=environment#imrs-rating`, with a profile badge for districts
+in the table (Tashkent labelled city-wide on all 12 city-district
+profiles) and prominent caveats: 195-unit Atlas universe vs 206
+districts here, only the top table published, absence ≠ low risk,
+vulnerability largely socio-economic. Hazard-only maps linked on
+Ochiq EcoAtlas plate IX. Data `data/imrs_rating.json`/`.csv`
+(pending-deploy in the manifest; embedded in `index.html` meanwhile),
+method and caveats in `docs/IMRS_RATING.md`, five languages.
+
 ## 1.0.0 — 2026-12-23 (quiet release)
 
 All 23 roadmap phases live and verified (PRs #1–#24). 206 districts in
