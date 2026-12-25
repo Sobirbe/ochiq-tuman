@@ -461,6 +461,28 @@ check("neighbour-label" in _html and "neighbour-region-label" in _html
       "index.html: neighbour labels / collision dropping missing")
 check('class="locator"' not in _html,
       "index.html: old locator layout must stay replaced")
+# Neighbour interactivity (v1.2.1): rich tooltip (name + population year +
+# composite/rank), hover/focus lift + label scale, other-region context
+# clickable (never pointer-events:none), data-district-code stamped for
+# report delegation, labels linked to their polygon by map group.
+check('id="neighbour-tooltip"' in _html and "function neighbourInfo" in _html
+      and "function showNeighbourTooltip" in _html
+      and "dataset.districtCode" in _html and "dataset.districtGroup" in _html
+      and "data-label-for" in _html and "neighbour-label-active" in _html
+      and ".neighbour-path:not(.selected):hover" in _html
+      and ".neighbour-path:not(.selected):focus-visible" in _html
+      and "translateY(-2px) scale(1.025)" in _html
+      and ".neighbour-label-active{transform:scale(1.18)" in _html
+      and 'mkPath(f,proj,"locator-context")' in _html
+      and 'class="locator-context" d="' not in _html,
+      "index.html: neighbour tooltip/lift/label/context interactivity missing")
+_nb = _html.split("function neighbourInfo", 1)[1].split("function drawLocator", 1)[0]
+check('"Aholi soni"' in _nb and '"Kompozit indeks"' in _nb
+      and "pop.year" in _nb and "comp.rank" in _nb and "(2025)" in _nb,
+      "index.html: neighbour tooltip must carry population year + composite/rank")
+for _key in ("Kompozit indeks", "Profilni oçiş"):
+    check(f'"{_key}"' in _lang_js,
+          f"language.js: neighbour translation row missing: {_key}")
 
 # On-demand district/region reports (Sobir 2026-12-23): chosen district /
 # chosen region, current language, print-isolated A4, no pre-generated PDFs.
@@ -473,6 +495,17 @@ check('id="district-report-btn"' in _html and 'id="region-report-btn"' in _html
       and 'id="district-report-year"' in _html and 'id="region-report-year"' in _html and "body.reporting" in _html
       and "@page{size:A4" in _html and 'report=district' in _html,
       "index.html: district/region report feature missing")
+# Report neighbours (v1.2.1): cloned locators keep data-district-code and
+# delegated click/Enter switches district, reopening the same report;
+# hover lift is screen-only (print reset).
+check("async function switchReportDistrict" in _html
+      and "openReport(currentReport.kind)" in _html
+      and "switchReportDistrict(p.dataset.districtCode,false)" in _html
+      and "switchReportDistrict(p.dataset.districtCode,true)" in _html
+      and 'closest("[data-district-code]")' in _html
+      and "@media print{#neighbour-tooltip{display:none!important}" in _html
+      and "#report-doc .neighbour-path" in _html,
+      "index.html: report neighbour delegation/print guard missing")
 for _key in ("District report (PDF)", "Region report (PDF)",
              "District barometer", "Region barometer", "Report methods note"):
     check(_key in _lang_js, f"language.js: report translation row missing: {_key}")
@@ -1709,7 +1742,7 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.2.0", "version.json: version must be 1.2.0")
+check(_ver.get("version") == "1.2.1", "version.json: version must be 1.2.1")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
@@ -1747,7 +1780,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.2.0"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.2.1"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1860,6 +1893,25 @@ with _tf.TemporaryDirectory() as _td:
     check("Çilonzor tumani — Toşkent şahri | Oçiq Tuman" in _chil
           and "Chilonzor" not in _chil and "Toshkent" not in _chil,
           "static pages: Uzbek page must use ZRU-1184 spelling (Çilonzor/Toşkent)")
+    # Sibling polygons are same-language links with rich title/aria and
+    # hover/focus lift in all five languages (v1.2.1).
+    for _suffix, _pop_lab, _comp_lab in (
+            ("", "Aholi:", "Kompozit indeks:"),
+            (".uzc", "Аҳоли:", "Композит индекс:"),
+            (".kaa", "Xalıq:", "Kompozit indeks:"),
+            (".ru", "Население:", "Композитный индекс:"),
+            (".en", "Population:", "Composite index:")):
+        _page = (Path(_td) / f"nukus-city{_suffix}.html").read_text(encoding="utf-8")
+        _links = re.findall(
+            r'<a href="([^"]+)" tabindex="0" aria-label="([^"]+)">'
+            r'<title>([^<]+)</title><path class="sib"', _page)
+        check(len(_links) >= 10
+              and all(h.endswith(f"{_suffix}.html") for h, _, _ in _links)
+              and all(h != f"nukus-city{_suffix}.html" for h, _, _ in _links)
+              and any(_pop_lab in a and _comp_lab in a and "(2025)" in a
+                      for _, a, _ in _links)
+              and "a:hover .sib" in _page and "a:focus-visible .sib" in _page,
+              f"static pages: sibling links/title/aria/hover missing ({_suffix or 'uz'})")
     _chil_en = (Path(_td) / "chilanzar-district.en.html").read_text(encoding="utf-8")
     check("Chilanzar district — Tashkent city | Ochiq Tuman" in _chil_en,
           "static pages: English page must keep English names/brand")
@@ -1938,8 +1990,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.0",
-      "version.json must be 1.2.0")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.1",
+      "version.json must be 1.2.1")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
