@@ -56,7 +56,7 @@ the same year (robust to capital-city outliers).
 
 ## Data
 
-`data/benchmarking.csv`: 11101 records — every panel
+`data/benchmarking.csv`: 11100 records — every panel
 indicator × district at its latest observed year, with value,
 rank, n, percentile, region/national averages and simple
 means, index, peer group/n/median, weight method and polarity.

@@ -158,7 +158,8 @@ def main(out_dir):
             cards = [(t["pop"], f"{fmt(pop['population']) if pop else '—'} ({pop['year'] if pop else ''})"),
                      (t["area"], f"{fmt(a,1)} {t['km2']}" if a else "—"),
                      (t["dens"], f"{fmt(dens)} {t['perkm2']}" if dens else "—"),
-                     ("PM2.5 2024", f"{fmt(pmr['pm25_population_weighted_ugm3'],1)} µg/m³" if pmr else "—"),
+                     (f"PM2.5 2024 ({t['combined']})" if code in ("1714401", "1714212") else "PM2.5 2024",
+                      f"{fmt(pmr['pm25_population_weighted_ugm3'],1)} µg/m³" if pmr else "—"),
                      (t["comp"], f"{fmt(c.get('composite_score'),1)} · {t['rank']} {c.get('composite_rank','—')}/206")]
             cards_html = "".join(f'<div class="card"><span>{html.escape(k)}</span><strong>{html.escape(v)}</strong></div>' for k, v in cards)
             trs = ""

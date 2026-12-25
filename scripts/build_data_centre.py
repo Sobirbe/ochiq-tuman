@@ -29,7 +29,7 @@ DATASETS = [
   "Panel column definitions and SIAT dataset codes.", "district_measured",
   ["SIAT_dictionary.csv"], "SIAT", SIAT_LIC, "docs/DATA_POLICY.md"),
  ("codebook", ["Ko‘rsatkichlar kodeksi","Кўрсаткичлар кодекси","Indicator codebook","Кодекс показателей","Kórsetkishler kodeksi"],
-  "All 129 registry indicators: labels and drafted formal definitions in five languages (Phase 13.1, native review pending), unit, polarity, spatial support, quality flag, calculation, coverage, source.",
+  "All 135 registry indicators (75 district-measured, 6 grid-aggregated, 34 regional, 18 national, 2 point): labels and drafted formal definitions in five languages (Phase 13.1, native review pending), unit, polarity, spatial support, quality flag, calculation, coverage, source.",
   "mixed — see spatial_support per indicator", ["codebook.csv","codebook.json","indicator_registry.json"],
   "Ochiq Tuman registry", DERIVED, "docs/ROADMAP.md"),
  ("district_names", ["Tuman nomlari","Туман номлари","District names","Названия районов","Rayon atları"],
@@ -208,7 +208,7 @@ def build_workbook():
       "Cite: Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ — and cite the underlying source named in the codebook for every indicator used.",
       "Rules: missing stays missing, never zero. Regional/national context is never a district value. Nominal values are current prices. Projections are not observed data. Composite domains carry equal 25% weights.",
       "Licences: data compilation CC BY 4.0 (LICENSE-DATA.md), code MIT (LICENSE), boundary GeoJSON ODbL; SIAT official aggregates reusable with attribution (docs/DATA_POLICY.md); see codebook sheet per indicator.",
-      "Sheets: codebook (129 indicators), panel (district-year), dictionary, economy/social/finance/openbudget/historical context, composite. Full catalogue: data/data_manifest.json."]
+      "Sheets: codebook (135 indicators), panel (district-year), dictionary, economy/social/finance/openbudget/historical context, composite. Full catalogue: data/data_manifest.json."]
     for i,t in enumerate(lines,1): ws.cell(row=i,column=1,value=t)
     ws.column_dimensions["A"].width=150
     add_csv_sheet(wb,"codebook",DATA/"codebook.csv")
@@ -263,7 +263,7 @@ def main():
       "site":"https://sobirbe.github.io/ochiq-tuman/","repository":"https://github.com/Sobirbe/ochiq-tuman",
       "district_universe":206,"indicators":len(codebook),"datasets":datasets,
       "licence":"Data compilation CC BY 4.0 (LICENSE-DATA.md); code MIT (LICENSE); boundary GeoJSON ODbL derivative; underlying source terms per dataset below",
-      "version":"1.0.2",
+      "version":"1.0.3",
       "excluded":[{"path":"data/SIAT_long.csv","reason":"Internal long-format working file (6.1 MB), not a published table; publish only explicitly approved tables (docs/DATA_POLICY.md)."}],
       "citation":"Ochiq Tuman project (2026). District-level data for Uzbekistan. https://sobirbe.github.io/ochiq-tuman/ (accessed YYYY-MM-DD). Cite also the underlying source named in the codebook for every indicator used (SIAT/National Statistics Agency for official statistics; ACAG, Sentinel-2/Landsat/GHSL/TerraClimate via Ochiq Mahalla for modelled layers; OpenStreetMap/HDX/pdlpad for research boundaries).",
       "api":{"kind":"static files (no server API)","patterns":[
@@ -278,7 +278,8 @@ def main():
         "10.0-10.3 projections, inequality, benchmarking, composite index (registry 128)",
         "11.0-11.1 thematic maps (114 indicators) and Ochiq Mahalla integration (registry 129)",
         "12.0 research data centre: catalogue, codebook, Excel workbook, manifest with checksums",
-        "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)"],
+        "13.1 language quality: drafted five-language definitions for all 129 indicators, glossary, translation proofread (native review pending)",
+        "1.0.3 data corrections (docs/DATA_CORRECTIONS.md); IMRS/HSE Atlas series registered, registry 135 with honest spatial-support breakdown"],
       "workbook_generated":workbook_ok,
       "workflow_pending_cp":PENDING,
       "workflow_note":"Catalogue files deploy as files under /data/ except workflow_pending_cp (imrs_rating added 1.0.1, imrs_context added 1.0.2; embedded in index.html and linked via raw.githubusercontent until the Pages workflow copy line gains them)."}

@@ -58,8 +58,10 @@ Kashkadarya 42.7%, Bukhara 36.9%, Samarkand 36.5%, Surkhandarya
 36.1%, Khorezm 33.0%, Tashkent city 100%.
 
 **Internal inconsistency in the Atlas, stated on the site:** the
-population-weighted mean of these regional shares is about 45%,
-against 54.5% urbanisation in the Atlas p. 53 text. That is either
+population-weighted mean of these regional shares is 50.1%
+(45.6% excluding Tashkent city; weights are this site's 2026
+regional populations), against 54.5% urbanisation in the Atlas
+p. 53 text. That is either
 an error in the book or a different year/definition; verify against
 SIAT before citing either figure, and do not derive a national share
 from the regional table.
