@@ -6,6 +6,27 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.1.0 — 2026-12-25
+
+Uzbek Latin orthography, law ZRU-1184 (21 Oct 2026, effective
+22 Apr 2027), applied ahead of the effective date: O‘→Ö, G‘→Ğ,
+Sh→Ş, Ch→Ç; `ng` no longer a letter, spelling unchanged; tutuq
+belgisi remains as ʼ (`maʼlumot`). Every Uzbek Latin display surface
+converted — UI strings (541 translation rows), district/region names
+(116 of 206 districts, 5 of 14 regions respelled; Özbekiston, Toşkent,
+Çilonzor, Ğuzor), mahalla names, static district pages, reports, map
+labels, download labels and codebook Uzbek columns, generator scripts
+and user-facing Uzbek in docs. The site name displays as Oçiq Tuman in
+Uzbek Latin. Karakalpak, Russian, English and Uzbek Cyrillic are
+unchanged; URLs, slugs, SOATO codes and identifiers are unchanged.
+Search folds old and new spellings together (O'zbek/Özbek,
+Toshkent/Toşkent, Chilonzor/Çilonzor, G'uzor/Ğuzor) in district,
+mahalla, dataset and codebook search; pre-2027 name forms are kept as
+search aliases in `data/district_names.json`. Checker guards in
+`scripts/check_site.py` (rules in `scripts/uz_latn.py`, exceptions in
+`docs/LANGUAGE_QA.md`) fail on old-orthography Uzbek Latin strings
+outside the documented exception list.
+
 ## 1.0.6 — 2026-12-25
 
 Reproducibility and documentation honesty (critical review
@@ -54,7 +75,7 @@ with the live deploy in `docs/DATA_CENTRE.md`.
 
 Data corrections from the 2026-12-25 critical review
 (`docs/DATA_CORRECTIONS.md`): Chilonzor/Yangihayot dwellings code
-swap fixed (2010–2018 apartment dwellings back on Chilonzor);
+swap fixed (2010–2018 apartment dwellings back on Çilonzor);
 293 pre-formation / placeholder-zero housing-amenity rows removed
 (gas 139, sewage 53, hot water 62, heating 39; Tomdi/Norin gas
 zeros kept as possibly genuine); Asaka investment totals (0,
@@ -217,7 +238,7 @@ finance context only). No announcement made.
 - 18 components, 4 domains, equal 25% domain weights **provisional pending
   maintainer decision**, percentile normalisation, no imputation, all 206
   scored, per-district sensitivity rank ranges (median width 46). Top:
-  Urganch city, Chilonzor, Farg‘ona city. Explicitly relative position,
+  Urganç city, Çilonzor, Farğona city. Explicitly relative position,
   not welfare; components shown alongside.
 
 ### Phase 10.2 — District benchmarking (local)
@@ -278,7 +299,7 @@ finance context only). No announcement made.
 - 20 events (12 formations, 5 boundary transfers, 2 renames, 1 merger)
   with legal-act/effect/break years distinct and confidence labelled;
   13/14 series breaks explained; profile timeline, chart break markers,
-  former-name search (To‘ytepa → Nurafshon, Bo‘z → Bo‘ston).
+  former-name search (Töytepa → Nurafşon, Böz → Böston).
 
 ### Phase 8.0 — Historical data expansion (PR #11, live 2026-12-22)
 - Honest district data stops at 2010 (verified at source); national-context

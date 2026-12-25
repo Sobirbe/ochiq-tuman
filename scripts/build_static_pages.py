@@ -17,15 +17,15 @@ NAME_KEY = {"uz": "name_uz_lat", "uzc": "name_uz_cyrl", "kaa": "name_kaa_lat",
             "ru": "name_ru", "en": "name_en"}
 HTML_LANG = {"uz": "uz", "uzc": "uz-Cyrl", "kaa": "kaa", "ru": "ru", "en": "en"}
 L = {
- "uz": dict(pop="Aholi", area="Hudud", dens="Zichlik", comp="Kompozit indeks",
-   rank="o‘rin", key="Asosiy ko‘rsatkichlar", ind="Ko‘rsatkich", val="Qiymat",
-   year="Yil", src="Manba", full="To‘liq interaktiv profil", cite="Iqtibos",
-   wage="O‘rtacha oylik ish haqi (so‘m)", unemp="Ishsizlik darajasi (%)",
-   births="Tug‘ilish koeffitsiyenti (‰)", doctors="Shifokorlar (10 ming aholiga)",
-   water="Suv ta’minoti ulushi (%)", retail="Chakana savdo, aholi jon boshiga (so‘m)",
-   km2="km²", perkm2="kishi/km²", combined="Namangan shahri va tumani birgalikda",
+ "uz": dict(pop="Aholi", area="Hudud", dens="Ziçlik", comp="Kompozit indeks",
+   rank="örin", key="Asosiy körsatkiçlar", ind="Körsatkiç", val="Qiymat",
+   year="Yil", src="Manba", full="Töliq interaktiv profil", cite="Iqtibos",
+   wage="Örtaça oylik iş haqi (söm)", unemp="Işsizlik darajasi (%)",
+   births="Tuğiliş koeffitsiyenti (‰)", doctors="Şifokorlar (10 ming aholiga)",
+   water="Suv taʼminoti uluşi (%)", retail="Çakana savdo, aholi jon boşiga (söm)",
+   km2="km²", perkm2="kishi/km²", combined="Namangan şahri va tumani birgalikda",
    report="Tuman hisoboti (PDF)",
-   note="Har bir raqam yili va manbasi bilan ko‘rsatilgan. Batafsil ma’lumot interaktiv profilda."),
+   note="Har bir raqam yili va manbasi bilan körsatilgan. Batafsil maʼlumot interaktiv profilda."),
  "uzc": dict(pop="Аҳоли", area="Ҳудуд", dens="Зичлик", comp="Композит индекс",
    rank="ўрин", key="Асосий кўрсаткичлар", ind="Кўрсаткич", val="Қиймат",
    year="Йил", src="Манба", full="Тўлиқ интерактив профил", cite="Иқтибос",
@@ -67,7 +67,12 @@ KEYS = [("wage", "wage"), ("unemployment", "unemp"), ("births_rate", "births"),
         ("doctors_rate", "doctors"), ("water_share", "water"), ("retail_pc", "retail")]
 
 def slugify(s):
+    # Slugs/URLs never change with orthography (ZRU-1184): fold the new
+    # letters back to the pre-2027 slug form (Çilonzor -> chilonzor).
     s = s.lower().replace("‘", "").replace("’", "").replace("'", "")
+    s = s.replace("ʼ", "").replace("ʻ", "")
+    s = (s.replace("ö", "o").replace("ğ", "g")
+           .replace("ş", "sh").replace("ç", "ch"))
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 def fmt(v, dec=0):
@@ -169,14 +174,15 @@ def main(out_dir):
                     dec = 1 if col in ("unemployment", "births_rate", "doctors_rate", "water_share") else 0
                     trs += (f"<tr><td>{html.escape(t[lab])}</td><td>{fmt(r[col],dec)}</td>"
                             f"<td>{r['year']}</td><td>SIAT</td></tr>")
-            desc = f"{name}, {rname}: {t['pop'].lower()} {fmt(pop['population']) if pop else ''} ({pop['year'] if pop else ''}), Ochiq Tuman."
+            brand = "Oçiq Tuman" if lang == "uz" else "Ochiq Tuman"
+            desc = f"{name}, {rname}: {t['pop'].lower()} {fmt(pop['population']) if pop else ''} ({pop['year'] if pop else ''}), {brand}."
             page = f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(name)} — {html.escape(rname)} | Ochiq Tuman</title>
+<title>{html.escape(name)} — {html.escape(rname)} | {brand}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">{hreflang}
-<meta property="og:title" content="{html.escape(name)} | Ochiq Tuman">
+<meta property="og:title" content="{html.escape(name)} | {brand}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="article"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/og-image.png">
@@ -205,6 +211,7 @@ td,th{{border:1px solid #d9dee3;padding:8px;text-align:left}} a{{color:#1d5fa8}}
             if not alias: continue
             s = slugify(alias)
             if s in seen: continue
+            seen[s] = code  # first (new-orthography) alias wins the slug
             target = f"{BASE}/district/{slugs[code]}.html"
             (out / f"{s}.html").write_text(
                 f'<!DOCTYPE html><html><head><meta charset="utf-8">'

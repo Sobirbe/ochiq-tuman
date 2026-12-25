@@ -1,6 +1,6 @@
 # Language QA — Phase 13.1 proofread (2026-12-23)
 
-Scope: all **538 translation rows** (377 at Phase 13.1; rows added since are checker-enforced for completeness, native review still pending) in `language.js` (key + Uzbek Latin,
+Scope: all **541 translation rows** (377 at Phase 13.1; rows added since are checker-enforced for completeness, native review still pending) in `language.js` (key + Uzbek Latin,
 Uzbek Cyrillic, English, Russian, Karakalpak), the 135 registry labels, and
 the new drafted definitions. This is a consistency proofread, **not**
 professional native proofreading: every language, Karakalpak above all,
@@ -35,10 +35,10 @@ Definition status in the registry/codebook says exactly that.
    new `Definition` row added. Row count stayed 377 at that phase.
 2. “Deployed district panel” was mistranslated with the “placed/housed”
    verb (`joylashtirilgan` / `жойлаштирилган` / `jaylastırılǵan`); now
-   “published” (`e’lon qilingan` / `эълон қилинган` / `járiyalanǵan`).
+   “published” (`eʼlon qilingan` / `эълон қилинган` / `járiyalanǵan`).
 3. “Correlation explorer” was “correlation researcher”
    (`tadqiqotchisi` / `тадқиқотчиси` / `izertlewshisi`); now “studying the
-   correlation” (`korrelyatsiyani o‘rganish` / `корреляцияни ўрганиш` /
+   correlation” (`korrelyatsiyani örganiş` / `корреляцияни ўрганиш` /
    `korrelyaciyanı úyreniw`).
 4. Uzbek budget spelling standardised to **byudjet** (was `budjet` in
    Uzbek Latin values, keys, embedded labels, registry labels and
@@ -47,9 +47,9 @@ Definition status in the registry/codebook says exactly that.
    preserved; checker now forbids `budjet` in pages/language/registry.
    Build scripts `build_public_finance.py` / `build_open_budget.py`
    updated so regeneration does not reintroduce it.
-5. Apostrophe audit: Uzbek Latin rows and registry labels already follow
-   o‘/g‘ (U+2018) vs tutuq belgisi (U+2019) with zero violations; the
-   checker now enforces both directions on translation rows.
+5. Apostrophe audit (Phase 13.1, superseded by 1.1.0 below): Uzbek Latin
+   rows and registry labels then followed o‘/g‘ (U+2018) vs tutuq belgisi
+   (U+2019) with zero violations.
 6. Placeholder audit: `{n}`, `{min}`, `{max}`, `{year}`, `{v}`, `{a}`,
    `{b}` sets match across all five languages in every row.
 7. Untranslated leftovers: only `Format` and `PM2.5` are identical to
@@ -78,8 +78,8 @@ Uzbek (Latin/Cyrillic):
 - `foizil` / `фоизл` for percentile is used consistently; confirm against
   `persentil` in statistical usage.
 - `fazoviy qamrov` (spatial support) and `kodeks` (codebook) are calques;
-  confirm or replace (`ma’lumotnoma`?).
-- `tashabbusli byudjet` vs the portal's own naming for participatory
+  confirm or replace (`maʼlumotnoma`?).
+- `taşabbusli byudjet` vs the portal's own naming for participatory
   budgeting; `ijro` for budget execution is standard but check collocations.
 - Wage/employment labels: `band aholi` vs `bandlik` usage across rows.
 
@@ -102,3 +102,34 @@ English:
 - Reproduce SIAT methodological definitions from source texts for the 81
   official series (with attribution), replacing the pending flag.
 - Karakalpak district-name source (0/206) — unchanged, see `docs/GAPS.md`.
+
+## Uzbek Latin orthography — law ZRU-1184 (1.1.0, 2026-12-25)
+
+Law ZRU-1184 of 21 Oct 2026 (effective 22 Apr 2027) respells Uzbek Latin:
+O‘→Ö, G‘→Ğ, Sh→Ş, Ch→Ç (lower-case likewise); `ng` stops being a letter
+but keeps its spelling; the tutuq belgisi remains as ʼ (U+02BC,
+`maʼlumot`). Applied 2026-12-25 ahead of the effective date to every
+Uzbek Latin display surface: UI strings, district/region names, static
+district pages, reports, map labels, download labels and codebook Uzbek
+columns, and user-facing Uzbek in docs. The site name displays as
+**Oçiq Tuman** in Uzbek Latin; URLs, slugs, SOATO codes and identifiers
+are unchanged. Karakalpak, Russian, English and Uzbek Cyrillic text is
+unchanged (Karakalpak district-name fallback shows the Uzbek name, so it
+respells with it; no Karakalpak names were invented).
+
+Search folds old and new spellings together (`scripts/uz_latn.py`):
+Özbek/O'zbek, Toşkent/Toshkent, Çilonzor/Chilonzor, Ğuzor/G'uzor all
+match, in district, mahalla, dataset and codebook search.
+
+Documented exceptions (checker-enforced list in `scripts/check_site.py`):
+
+- Search aliases keep the pre-2027 forms: `search_aliases_uz_lat` in
+  `data/district_names.json` and the former-name aliases in
+  `data/admin_crosswalk.json` / embedded ADMIN data.
+- Verbatim source-citation titles and the English citation form
+  “Ochiq Tuman project (2026)” stay as published; other-language proper
+  names (Tashkent, Chilanzar, Karakalpak `Tashkent qalası`) stay.
+- URLs, slugs, file names, SOATO/indicator codes and other identifiers
+  stay (`ochiq-tuman`, `district_name_uz_lat`).
+- This section and the 1.1.0 changelog entry quote the old spellings
+  when describing the change.

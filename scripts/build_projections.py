@@ -77,8 +77,8 @@ UI_STRINGS = [
      "Population projection 2030 and 2035 (projection — not observed)",
      "Прогноз населения на 2030 и 2035 годы (прогноз — не наблюдение)",
      "Xalıq prognozı 2030 hám 2035 (prognoz — baqlaw emes)"],
-    ["Prognoz — kuzatuv emas: 2026-yil bazasi, 2016–2026 o‘sishi hududiy/milliy o‘sishga qisqartirilgan; past/yuqori = markaziy ±0,5 foiz punkti. Orqa test (2021→2026): o‘rtacha mutlaq xato 1,7%. Tafsilotlar: docs/PROJECTIONS.md.",
-     "Prognoz — kuzatuv emas: 2026-yil bazasi, 2016–2026 o‘sishi hududiy/milliy o‘sishga qisqartirilgan; past/yuqori = markaziy ±0,5 foiz punkti. Orqa test (2021→2026): o‘rtacha mutlaq xato 1,7%. Tafsilotlar: docs/PROJECTIONS.md.",
+    ["Prognoz — kuzatuv emas: 2026-yil bazasi, 2016–2026 ösişi hududiy/milliy ösişga qisqartirilgan; past/yuqori = markaziy ±0,5 foiz punkti. Orqa test (2021→2026): örtaça mutlaq xato 1,7%. Tafsilotlar: docs/PROJECTIONS.md.",
+     "Prognoz — kuzatuv emas: 2026-yil bazasi, 2016–2026 ösişi hududiy/milliy ösişga qisqartirilgan; past/yuqori = markaziy ±0,5 foiz punkti. Orqa test (2021→2026): örtaça mutlaq xato 1,7%. Tafsilotlar: docs/PROJECTIONS.md.",
      "Прогноз — кузатув эмас: 2026-йил базаси, 2016–2026 ўсиши ҳудудий/миллий ўсишга қисқартирилган; паст/юқори = марказий ±0,5 фоиз пункти. Орқа тест (2021→2026): ўртача мутлақ хато 1,7%. Тафсилотлар: docs/PROJECTIONS.md.",
      "Projection — not observed: 2026 base, 2016–2026 growth shrunk toward regional/national growth; low/high = central ±0.5 percentage points. Backtest (2021→2026): mean absolute error 1.7%. Details: docs/PROJECTIONS.md.",
      "Прогноз — не наблюдение: база 2026 года, рост 2016–2026 сжат к региональному/национальному; низкий/высокий = центральный ±0,5 п.п. Бэктест (2021→2026): средняя абсолютная ошибка 1,7%. Подробнее: docs/PROJECTIONS.md.",
@@ -443,7 +443,7 @@ district-level forecast was found in structured open sources.
         '<h3 style="text-align:center" data-i18n="Aholi prognozi 2030 va '
         '2035 (prognoz — kuzatuv emas)">Aholi prognozi 2030 va 2035 '
         '(prognoz — kuzatuv emas)</h3><table><thead><tr>'
-        '<th>Ko‘rsatkich</th><th>Yil</th><th data-i18n="Qiymat">Qiymat</th>'
+        '<th>Körsatkiç</th><th>Yil</th><th data-i18n="Qiymat">Qiymat</th>'
         '</tr></thead><tbody id="projstats"></tbody></table>'
         f'<p id="projnote" style="text-align:center" '
         f'data-i18n="{UI_STRINGS[1][0]}">{UI_STRINGS[1][0]}</p>')

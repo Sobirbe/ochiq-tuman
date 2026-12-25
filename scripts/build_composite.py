@@ -88,7 +88,7 @@ DOMAIN_LABELS = {
     "economy_work": L("Iqtisodiyot va mehnat", "Иқтисодиёт ва меҳнат",
                       "Ekonomika hám miynet", "Экономика и труд",
                       "Economy & work"),
-    "health": L("Sog‘liq", "Соғлиқ", "Densawlıq", "Здоровье", "Health"),
+    "health": L("Soğliq", "Соғлиқ", "Densawlıq", "Здоровье", "Health"),
     "housing_utilities": L("Uy-joy va kommunal xizmatlar",
                            "Уй-жой ва коммунал хизматлар",
                            "Úy-jay hám kommunal xızmetler",
@@ -333,7 +333,7 @@ def main():
                           .read_text(encoding="utf-8"))
     new = [
         ("composite_development_score", "score 0-100 (percentile-based)",
-         L("Kompozit rivojlanish balli (0–100, nisbiy)",
+         L("Kompozit rivojlaniş balli (0–100, nisbiy)",
            "Композит ривожланиш балли (0–100, нисбий)",
            "Kompozit rawajlanıw ballı (0–100, salıstırmalı)",
            "Композитный балл развития (0–100, относительный)",
@@ -352,7 +352,7 @@ def main():
             f"{DOMAIN_LABELS[d]['en']} (composite domain score)"))
          for d in DOMAINS] + [
         ("composite_rank_range_sensitivity", "rank range across scenarios",
-         L("Reyting oralig‘i (vazn ssenariylari)",
+         L("Reyting oraliği (vazn ssenariylari)",
            "Рейтинг оралиғи (вазн сценарийлари)",
            "Reyting aralıǵı (salmaq scenariyleri)",
            "Диапазон рейтинга (сценарии весов)",

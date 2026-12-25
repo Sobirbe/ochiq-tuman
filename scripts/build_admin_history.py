@@ -49,7 +49,7 @@ EVENTS = [
     "Senate decision SQ-207-III 2017-08-24",
     "http://news.muz.uz/news/47647/to-ytepa-shahri-nomi-nurafshon-shahri-deb-o-zgartirildi",
     "To'ytepa renamed Nurafshon, made regional-subordination city and Tashkent region centre; boundary with O'rtachirchiq changed (city territory 3,248.2 ha); contributes to O'rtachirchiq -21.0% break in 2018.",
-    former="To‘ytepa", aliases=["To‘ytepa","Toytepa","Тўйтепа","Тойтепа"]),
+    former="Töytepa", aliases=["Töytepa","To‘ytepa","Toytepa","Тўйтепа","Тойтепа"]),
  ev("taxiatosh_formation_2017","formation","2017-08-09",2018,
     [("1735228","new"),("1735236","parent")],"siat_note",
     "SIAT metadata: Taxiatosh city closed 2013, formed 2018 as Taxiatosh district; secondary sources date establishment 2017-08-09",
@@ -91,7 +91,7 @@ EVENTS = [
     "Legislative Chamber 2019-09-30; Senate 2019-10-12",
     "https://www.gazeta.uz/oz/2019/10/12/boz-boston/",
     "Bo'z district renamed Bo'ston. District centre settlement retained the name Bo'z in reports at the time.",
-    former="Bo‘z", aliases=["Bo‘z","Boz","Бўз","Буз"]),
+    former="Böz", aliases=["Böz","Bo‘z","Boz","Бўз","Буз"]),
  ev("bandixon_reestablished_2019","formation","2019-11-30",2020,
     [("1722203","new"),("1722215","parent"),("1722204","parent"),("1722214","parent")],"official_act",
     "Legislative Chamber 2932-III and Senate SQ-539-III 2019-11-30; Cabinet resolution 58 2020-01-31",
@@ -172,7 +172,7 @@ def main():
     admin = {"events": EVENTS, "breaks": breaks, "aliases": aliases}
     blob = "const ADMIN=" + json.dumps(admin, ensure_ascii=False, separators=(",", ":")) + ";\n"
     if "const ADMIN=" in html:
-        html = re.sub(r"const ADMIN=\{.*?\};\nfunction drawHist", blob + "function drawHist", html, flags=re.S)
+        html = re.sub(r"const ADMIN=\{.*?\};(?=\s*function drawAdmin)", blob.rstrip("\n"), html, flags=re.S)
     else:
         html = html.replace("function drawHist", blob + "function drawHist", 1)
     (root/"index.html").write_text(html)
@@ -185,7 +185,7 @@ def main():
       "Confidence: `official_act` = lex.uz/president.uz act text or citation seen;",
       "`siat_note` = SIAT metadata note; `secondary_report` = news/agency report",
       "of an act whose text was not retrieved; `inferred_break` = panel detection",
-      "only. Ko'kdala was legally established in **2022** (Senate SQ-503-IV,",
+      "only. Kökdala was legally established in **2022** (Senate SQ-503-IV,",
       "2022-03-17); 2023 is its first panel year — this corrects the 8.0 seed.", "",
       "| Date | Type | Districts (SOATO, role) | Effect | Confidence | Act / source |",
       "|---|---|---|---|---|---|"]

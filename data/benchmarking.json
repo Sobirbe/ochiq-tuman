@@ -5,7 +5,7 @@
  "peer_groups": {
   "city": {
    "labels": {
-    "uz-Latn": "shaharlar",
+    "uz-Latn": "şaharlar",
     "uz-Cyrl": "шаҳарлар",
     "kaa": "qalalar",
     "ru": "города",
@@ -48,7 +48,7 @@
   },
   "tashkent_districts": {
    "labels": {
-    "uz-Latn": "Toshkent shahri tumanlari",
+    "uz-Latn": "Toşkent şahri tumanlari",
     "uz-Cyrl": "Тошкент шаҳри туманлари",
     "kaa": "Tashkent qalası rayonları",
     "ru": "районы города Ташкента",
@@ -151,7 +151,7 @@
   },
   "district_medium": {
    "labels": {
-    "uz-Latn": "o‘rta tumanlar (100–200 ming)",
+    "uz-Latn": "örta tumanlar (100–200 ming)",
     "uz-Cyrl": "ўрта туманлар (100–200 минг)",
     "kaa": "orta rayonlar (100–200 mıń)",
     "ru": "средние районы (100–200 тыс.)",
@@ -224,7 +224,7 @@
   },
   "district_small": {
    "labels": {
-    "uz-Latn": "kichik tumanlar (<100 ming)",
+    "uz-Latn": "kiçik tumanlar (<100 ming)",
     "uz-Cyrl": "кичик туманлар (<100 минг)",
     "kaa": "kishi rayonlar (<100 mıń)",
     "ru": "малые районы (<100 тыс.)",

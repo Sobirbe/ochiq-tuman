@@ -678,7 +678,7 @@ check("preschool_coverage_regional" in _sctx["indicators"]
 check("/*SOCCTX_START*/let SOCCTX;/*SOCCTX_END*/" in _html and "data/social_context.json" in _html, "SOCCTX not lazy-loaded from data/social_context.json")
 check('id="socregstats"' in _html and "drawSocContext" in _html,
       "regional social context table missing from Region sector")
-check("Ta’lim" in _html and "Uy-joy va kommunal" in _html,
+check("Taʼlim" in _html and "Uy-joy va kommunal" in _html,
       "social grouped latest-statistics headers missing")
 check((root / "docs/SIAT_SOCIAL_INVENTORY.md").exists(),
       "docs/SIAT_SOCIAL_INVENTORY.md missing")
@@ -964,7 +964,7 @@ check("/*INEQ_START*/let INEQ;/*INEQ_END*/" in _html and "data/inequality.json" 
 check('id="ineqstats"' in _html and 'id="ineqchart"' in _html
       and "drawInequality" in _html,
       "inequality table/chart missing from Region sector")
-check("uy xo‘jaliklari tengsizligi emas" in _html,
+check("uy xöjaliklari tengsizligi emas" in _html,
       "district != household note missing from UI")
 check((root / "docs/INEQUALITY.md").exists(), "docs/INEQUALITY.md missing")
 
@@ -1225,8 +1225,8 @@ check("/*COMP_START*/let COMP;/*COMP_END*/" in _html and "data/composite.json" i
 check('id="compblock"' in _html and "drawComposite" in _html
       and 'id="compnote"' in _html,
       "composite block/note missing from Overview")
-check("farovonlik o‘lchovi emas" in _html
-      and "indeks ularni almashtirmaydi" in _html,
+check("farovonlik ölçovi emas" in _html
+      and "indeks ularni almaştirmaydi" in _html,
       "composite relative/not-replacing note missing from UI")
 check((root / "docs/COMPOSITE.md").exists(), "docs/COMPOSITE.md missing")
 
@@ -1601,29 +1601,24 @@ for _ind in reg["indicators"]:
 for _doc in ("docs/GLOSSARY.md", "docs/LANGUAGE_QA.md"):
     check((root / _doc).exists(), f"{_doc} missing (Phase 13.1)")
 _gloss = (root / "docs/GLOSSARY.md").read_text(encoding="utf-8")
-for _term in ("tuman", "hudud", "mahalla", "ko‘rsatkich", "manba",
+for _term in ("tuman", "hudud", "mahalla", "körsatkiç", "manba",
               "rayon", "aymaq", "máhálle", "kórsetkish", "derek", "byudjet"):
     check(_term in _gloss, f"GLOSSARY.md missing term {_term}")
 _qa = (root / "docs/LANGUAGE_QA.md").read_text(encoding="utf-8")
 for _tok in ("native review", "Karakalpak", "377", "budjet"):
     check(_tok in _qa, f"LANGUAGE_QA.md missing {_tok!r}")
-# Translation hygiene: no duplicate keys, Uzbek apostrophe convention
-# (o‘/g‘ with U+2018, tutuq belgisi with U+2019), standard byudjet spelling.
+# Translation hygiene: no duplicate keys; Uzbek Latin orthography is
+# law ZRU-1184 (Ö/Ğ/Ş/Ç, tutuq ʼ) — full guard in the 1.1.0 section below.
 _cells = [re.findall(r'"((?:[^"\\]|\\.)*)"', _r) for _r in rows]
 _keys = [_c[0] for _c in _cells]
 check(len(_keys) == len(set(_keys)),
       f"duplicate translation keys: {sorted({k for k in _keys if _keys.count(k) > 1})}")
-for _c in _cells:
-    check(not re.search(r"[oOgG]’", _c[1]),
-          f"Uzbek o‘/g‘ must use U+2018, not U+2019: {_c[0][:60]}")
-    check(not re.search(r"(?<![oOgG])‘", _c[1]),
-          f"Uzbek tutuq belgisi must use U+2019, not U+2018: {_c[0][:60]}")
 for _page in ("index.html", "map.html", "language.js"):
     check("budjet" not in (root / _page).read_text(encoding="utf-8"),
           f"{_page}: non-standard 'budjet' spelling remains (glossary: byudjet)")
 check("budjet" not in (root / "data/indicator_registry.json").read_text(encoding="utf-8"),
       "registry: non-standard 'budjet' spelling remains (glossary: byudjet)")
-check('["Definition", "Ta’rif"' in _lang_js,
+check('["Definition", "Taʼrif"' in _lang_js,
       "language.js: Definition translation row missing")
 check("<details><summary>Definition</summary>" in _idx
       and "definition_kaa" in _idx,
@@ -1676,12 +1671,12 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.0.6", "version.json: version must be 1.0.6")
+check(_ver.get("version") == "1.1.0", "version.json: version must be 1.1.0")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
-check("1.0.6 released" in _ver.get("status", ""),
-      "version.json: status must state 1.0.6 released")
+check("1.1.0 released" in _ver.get("status", ""),
+      "version.json: status must state 1.1.0 released")
 _readme = (root / "README.md").read_text(encoding="utf-8")
 for _tok in ("Honest-geography principles", "District measured",
              "Regional context", "National context", "How to cite",
@@ -1714,7 +1709,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.0.6"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.1.0"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1823,6 +1818,13 @@ with _tf.TemporaryDirectory() as _td:
           "static pages: Nukus spot-check (population/link/hreflang/citation) failed")
     check((Path(_td) / "toytepa.html").exists(),
           "static pages: former-name alias page missing")
+    _chil = (Path(_td) / "chilanzar-district.html").read_text(encoding="utf-8")
+    check("Çilonzor tumani — Toşkent şahri | Oçiq Tuman" in _chil
+          and "Chilonzor" not in _chil and "Toshkent" not in _chil,
+          "static pages: Uzbek page must use ZRU-1184 spelling (Çilonzor/Toşkent)")
+    _chil_en = (Path(_td) / "chilanzar-district.en.html").read_text(encoding="utf-8")
+    check("Chilanzar district — Tashkent city | Ochiq Tuman" in _chil_en,
+          "static pages: English page must keep English names/brand")
 check("build_static_pages" in (root / "scripts/build_area.py").read_text(encoding="utf-8"),
       "static pages must generate in CI build step (build_area.py), no workflow paste")
 check(_sitemap.count("/district/") >= 206,
@@ -1898,8 +1900,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.0.6",
-      "version.json must be 1.0.6")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.1.0",
+      "version.json must be 1.1.0")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -2063,6 +2065,137 @@ check(_sm.count(".en.html") == 206 and _sm.count(".kaa.html") == 206,
 check("2026-12-23</lastmod>" not in _sm, "sitemap lastmod stale")
 check('class="sr-only" data-sector-heading=' in index_html,
       "sector headings must be sr-only (no duplicated tab labels)")
+
+
+
+# --- Uzbek Latin orthography guard: law ZRU-1184 (1.1.0) ---
+# Ö/Ğ/Ş/Ç replace o‘/g‘/sh/ch; tutuq belgisi is ʼ; ng spelling unchanged.
+# Fail on old-orthography Uzbek Latin strings. Documented exceptions
+# (docs/LANGUAGE_QA.md): search aliases (search_aliases_uz_lat, admin
+# former-name aliases), verbatim citations / other-language proper names
+# (en/ru/kaa/uz-Cyrl cells are never scanned), URLs/slugs/codes/identifiers
+# (protected in uz_latn.old_forms), and old spellings quoted in the
+# changelog/language-QA change descriptions.
+import sys as _sys
+_sys.path.insert(0, str(root / "scripts"))
+from uz_latn import convert as _uz_convert, fold_search as _uz_fold, old_forms as _uz_old
+
+
+def _uz_check(value, where):
+    if isinstance(value, str) and value:
+        bad = _uz_old(value)
+        check(not bad, f"ZRU-1184 old Uzbek Latin form {bad} in {where}: {value[:70]!r}")
+
+
+def _uz_walk(obj, where):
+    if isinstance(obj, dict):
+        for _k, _v in obj.items():
+            if _k in ("uz-Latn", "label_uz", "definition_uz", "name_uz_lat",
+                      "former_name", "min_district", "max_district"):
+                _uz_check(_v, f"{where}.{_k}")
+            elif _k == "names" and isinstance(_v, dict):
+                _uz_check(_v.get("uz"), f"{where}.names.uz")
+            elif _k in ("search_aliases_uz_lat", "aliases"):
+                continue  # documented exception: pre-2027 search aliases
+            else:
+                _uz_walk(_v, where)
+    elif isinstance(obj, list):
+        for _v in obj:
+            _uz_walk(_v, where)
+
+
+for _c in _cells:
+    _uz_check(_c[1], "language.js uz cell")
+check("Özbekça" in _lang_js and "O‘zbekcha" not in _lang_js,
+      "language.js: Uzbek language label must be Özbekça")
+for _row in ('["OCHIQ TUMAN", "OÇIQ TUMAN"', '["Ochiq Tuman", "Oçiq Tuman"'):
+    check(_row in _lang_js, f"language.js: brand row missing {_row}")
+for _rel in ("data/district_names.json", "data/indicator_registry.json",
+             "data/codebook.json", "data/data_manifest.json",
+             "data/benchmarking.json", "data/composite.json",
+             "data/thematic_maps.json", "data/environment_dashboard.json",
+             "data/inequality.json", "data/admin_crosswalk.json"):
+    _uz_walk(json.loads((root / _rel).read_text(encoding="utf-8")), _rel)
+_envdash = json.loads((root / "data/environment_dashboard.json").read_text(encoding="utf-8"))
+for _grp in ("regions", "districts"):
+    for _row in _envdash[_grp]:
+        _uz_check(_row[1], f"environment_dashboard {_grp} name")
+_comp_uz = json.loads((root / "data/composite.json").read_text(encoding="utf-8"))
+for _grp in ("top10", "bottom10"):
+    for _t in _comp_uz.get(_grp, []):
+        _uz_check(_t.get("name"), f"composite {_grp} name")
+_mah = json.loads((root / "data/mahalla_index.json").read_text(encoding="utf-8"))
+for _g in _mah["groups"].values():
+    for _m in _g["mahallas"]:
+        _uz_check(_m[1], "mahalla_index name")
+for _rel, _cols in (("data/SIAT_panel.csv", ["district_name_uz_lat"]),
+                    ("data/composite.csv", ["district_name_uz_lat"]),
+                    ("data/population_projections.csv", ["district_name_uz_lat"]),
+                    ("data/codebook.csv", ["label_uz", "definition_uz"]),
+                    ("data/mahalla_index.csv", ["mahalla_name"]),
+                    ("data/inequality.csv", ["min_district", "max_district"])):
+    for _r in csv.DictReader(open(root / _rel, encoding="utf-8")):
+        for _col in _cols:
+            _uz_check(_r.get(_col), f"{_rel} {_col}")
+# Search aliases: old forms kept, fold to the new name
+for _grp in ("regions", "districts"):
+    for _d in names[_grp]:
+        for _alias in _d.get("search_aliases_uz_lat", []):
+            check(_uz_convert(_alias) == _d["name_uz_lat"]
+                  and _uz_fold(_alias) == _uz_fold(_d["name_uz_lat"]),
+                  f"{_grp} search alias {_alias!r} does not fold to {_d['name_uz_lat']!r}")
+check(any(d.get("search_aliases_uz_lat") for d in names["districts"]),
+      "district_names: pre-2027 search aliases missing")
+# Embedded page data + search folding
+for _page in ("index.html", "map.html", "history.html"):
+    _txt = (root / _page).read_text(encoding="utf-8")
+    for _v in re.findall(r'"uz-Latn"\s*:\s*"((?:[^"\\]|\\.)*)"', _txt):
+        _uz_check(json.loads('"' + _v + '"'), f"{_page} uz-Latn value")
+_idx_uz = (root / "index.html").read_text(encoding="utf-8")
+check("otFold" in _idx_uz and 'replace(/ö/g,"o\'")' in _idx_uz
+      and 'replace(/ş/g,"sh")' in _idx_uz and 'replace(/ç/g,"ch")' in _idx_uz
+      and 'replace(/ğ/g,"g\'")' in _idx_uz,
+      "index.html: search must fold Ö/Ğ/Ş/Ç to old forms (ZRU-1184)")
+for _tok in ("Çilonzor tumani", "Toşkent şahri", "Ğuzor tumani", "Özbekiston"):
+    check(_tok in _idx_uz, f"index.html: new-orthography token missing {_tok}")
+for _old, _new in (("O'zbek", "Özbek"), ("Toshkent", "Toşkent"),
+                   ("Chilonzor", "Çilonzor"), ("G'uzor", "Ğuzor"),
+                   ("ma'lumot", "maʼlumot")):
+    check(_uz_fold(_old) == _uz_fold(_new),
+          f"search fold: {_old} must match {_new}")
+check(_bsp.slugify("Çilonzor") == "chilonzor"
+      and _bsp.slugify("Töytepa") == "toytepa"
+      and _bsp.slugify("Ğuzor") == "guzor",
+      "static slugs must fold new letters back to pre-2027 URLs")
+# Generator scripts: Uzbek literals (L() first arg, uz-Latn dict values,
+# static-page uz dict) must already be in the new orthography
+import ast as _ast
+for _script in sorted((root / "scripts").glob("*.py")):
+    if _script.name in ("check_site.py", "uz_latn.py"):
+        continue
+    _tree = _ast.parse(_script.read_text(encoding="utf-8"))
+    for _node in _ast.walk(_tree):
+        if isinstance(_node, _ast.Call) and isinstance(_node.func, _ast.Name) \
+                and _node.func.id == "L" and _node.args \
+                and isinstance(_node.args[0], _ast.Constant):
+            _uz_check(_node.args[0].value, f"{_script.name} L() uz")
+        if isinstance(_node, _ast.Dict):
+            for _k, _v in zip(_node.keys, _node.values):
+                if isinstance(_k, _ast.Constant) and _k.value in (
+                        "uz-Latn", "label_uz", "definition_uz") \
+                        and isinstance(_v, _ast.Constant):
+                    _uz_check(_v.value, f"{_script.name} {_k.value}")
+                if _script.name == "build_static_pages.py" \
+                        and isinstance(_k, _ast.Constant) and _k.value == "uz" \
+                        and isinstance(_v, _ast.Dict):
+                    for _vv in _v.values:
+                        if isinstance(_vv, _ast.Constant):
+                            _uz_check(_vv.value, "build_static_pages uz dict")
+for _doc in ("docs/GLOSSARY.md", "docs/LANGUAGE_QA.md", "CHANGELOG.md"):
+    check("ZRU-1184" in (root / _doc).read_text(encoding="utf-8"),
+          f"{_doc}: ZRU-1184 orthography note missing")
+check("ko‘rsatkich" not in _gloss and "körsatkiç" in _gloss,
+      "GLOSSARY.md: Uzbek terms must use ZRU-1184 spelling")
 
 
 # --- Reproducibility / stale-count guards (batch 4) ---

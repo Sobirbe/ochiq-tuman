@@ -6,4 +6,4 @@ Every Karakalpak string the site publishes, for native review: `interface.csv` (
 
 Reviewer workflow: work in the .xlsx copy (Instructions sheet, uz/ru/en), fill `correction`/`status`, return it; corrections are then applied to `language.js`, the registry and `data/district_names.json`, and this pack regenerated.
 
-Counts at generation: interface rows 495, interface priority-1 43, indicators 129, indicators priority-1 7, glossary concepts 35, glossary priority-1 5, district names 206, region names 14, kaa names filled 0.
+Counts at generation: interface rows 619, interface priority-1 58, indicators 135, indicators priority-1 8, glossary concepts 35, glossary priority-1 5, district names 206, region names 14, kaa names filled 0.

@@ -26,13 +26,13 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_POLICY.md",
    "files": [
     {
-     "bytes": 942603,
+     "bytes": 940376,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/SIAT_panel.csv",
      "rows": 3502,
-     "sha256": "bf1c31cd63df00e599952f2382dc995ea9a5a107704ee999a35990f1c7457d4d",
+     "sha256": "f91b7b29a63a87fb81e9dc92d40e21ce9614b4cfb34a395e52da9d7096f9a66d",
      "updated": "2026-12-25"
     }
    ],
@@ -75,7 +75,7 @@
     "en": "Panel dictionary",
     "kaa": "Panel sózligi",
     "ru": "Словарь панели",
-    "uz": "Panel lug‘ati"
+    "uz": "Panel luğati"
    },
    "rows": 54,
    "source": "SIAT",
@@ -87,31 +87,31 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/ROADMAP.md",
    "files": [
     {
-     "bytes": 631267,
+     "bytes": 628152,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/codebook.csv",
      "rows": 135,
-     "sha256": "0934744b0f083f8c6267e0f981299e771647cb79a19bf7dfce5e9342a9d1ecb9",
+     "sha256": "7bbed8c702fabfaa7de1977acc16b80b62b54ee8764e8e57674abec6783b5979",
      "updated": "2026-12-25"
     },
     {
-     "bytes": 707512,
+     "bytes": 704397,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/codebook.json",
-     "sha256": "3e46bb4d52df67fc9041adef78589fd12c807877753c34852c76b82e1388fc81",
+     "sha256": "1bb970a25c7babb165af9bac0e3e91e9c8cbc34b7a375d6c7686663f39174f04",
      "updated": "2026-12-25"
     },
     {
-     "bytes": 714875,
+     "bytes": 711760,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
-     "sha256": "6c49e26a3c168974aa63395941ed9bc5ffbc251cb05306167947f540ceaeac8e",
+     "sha256": "d26e9173850bff84384bcafe0abcfedd233bf43444ce5552613b9aa5c945140f",
      "updated": "2026-12-25"
     }
    ],
@@ -122,10 +122,10 @@
     "en": "Indicator codebook",
     "kaa": "Kórsetkishler kodeksi",
     "ru": "Кодекс показателей",
-    "uz": "Ko‘rsatkichlar kodeksi"
+    "uz": "Körsatkiçlar kodeksi"
    },
    "rows": 135,
-   "source": "Ochiq Tuman registry",
+   "source": "Oçiq Tuman registry",
    "years": null
   },
   {
@@ -134,12 +134,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/GAPS.md",
    "files": [
     {
-     "bytes": 62923,
+     "bytes": 70233,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/district_names.json",
-     "sha256": "5281394069d68759a869a13b32df50e090d93a303227fe222f2acdb9a6a2558b",
+     "sha256": "c56ae82487838b04b616f2947387c942403520eaacf79b6b8dda3b54aa65bf21",
      "updated": "2026-12-23"
     }
    ],
@@ -162,12 +162,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/ADMIN_HISTORY.md",
    "files": [
     {
-     "bytes": 20445,
+     "bytes": 20493,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/admin_crosswalk.json",
-     "sha256": "83e93599e6980436ccebd44b9ff5526a85fb56efb15c49d2a5706e11e88cd11d",
+     "sha256": "62e943719d380f393c3e5bf2ec18ad88e38029813a2bf123c10d2f7fe9e9ba82",
      "updated": "2026-12-22"
     }
    ],
@@ -178,7 +178,7 @@
     "en": "Administrative history crosswalk",
     "kaa": "Hákimshilik tariyxı",
     "ru": "Административная история",
-    "uz": "Ma’muriy tarix"
+    "uz": "Maʼmuriy tarix"
    },
    "rows": null,
    "source": "lex.uz / president.uz acts, SIAT notes, secondary reports (labelled)",
@@ -380,7 +380,7 @@
     "en": "Open Budget context",
     "kaa": "Ashıq byudjet kontekstı",
     "ru": "Контекст открытого бюджета",
-    "uz": "Ochiq byudjet konteksti"
+    "uz": "Oçiq byudjet konteksti"
    },
    "rows": 64,
    "source": "Murtozaeva 2026 (CC BY 4.0) compilation of openbudget.uz portal statistics",
@@ -459,10 +459,10 @@
     "en": "Satellite environmental indicators",
     "kaa": "Jasalma joldas ekologiyalıq kórsetkishleri",
     "ru": "Спутниковые экологические показатели",
-    "uz": "Sun’iy yo‘ldosh ekologik ko‘rsatkichlari"
+    "uz": "Sunʼiy yöldoş ekologik körsatkiçlari"
    },
    "rows": 1025,
-   "source": "Sentinel-2 / Landsat / GHSL / TerraClimate via Ochiq Mahalla layers",
+   "source": "Sentinel-2 / Landsat / GHSL / TerraClimate via Oçiq Mahalla layers",
    "years": null
   },
   {
@@ -497,10 +497,10 @@
     "en": "PM2.5 exposure 2015-2024",
     "kaa": "PM2.5 tásiri 2015–2024",
     "ru": "Воздействие PM2.5 2015–2024",
-    "uz": "PM2.5 ta’siri 2015–2024"
+    "uz": "PM2.5 taʼsiri 2015–2024"
    },
    "rows": 2050,
-   "source": "ACAG V6.GL.03 via Ochiq Mahalla; GHSL GHS-POP 2025 weights (modelled)",
+   "source": "ACAG V6.GL.03 via Oçiq Mahalla; GHSL GHS-POP 2025 weights (modelled)",
    "years": [
     2015,
     2024
@@ -512,12 +512,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 135046,
+     "bytes": 134896,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/environment_dashboard.json",
-     "sha256": "7671e6b2846f5540775aaf2a257deac4a15a74864db7d814e699107b0e656548",
+     "sha256": "c4ad040b12cde5bdc45cf15c08bdbf99766b0b8a8cab6808f8446cbf3e1d5391",
      "updated": "2026-12-25"
     }
    ],
@@ -528,7 +528,7 @@
     "en": "Environmental dashboard data",
     "kaa": "Ekologiyalıq panel maǵlıwmatları",
     "ru": "Данные экологического дашборда",
-    "uz": "Ekologik panel ma’lumotlari"
+    "uz": "Ekologik panel maʼlumotlari"
    },
    "rows": null,
    "source": "See environment_official/satellite/pm25",
@@ -540,12 +540,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 155495,
+     "bytes": 155384,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/thematic_maps.json",
-     "sha256": "f8b5346250f28eb8078de59b96c30e4872817a284cffda42dee3ac4100b44b38",
+     "sha256": "e4e65ce708429bceb35286d5147723f41e417d259a24cd0f8683b648ce53cd7d",
      "updated": "2026-12-25"
     }
    ],
@@ -568,13 +568,13 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/PROJECTIONS.md",
    "files": [
     {
-     "bytes": 815218,
+     "bytes": 811681,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/population_projections.csv",
      "rows": 5562,
-     "sha256": "72de09cfa377df9ed85d7df5f94825e7ec257de670b02bc66c7714a2900ca3f8",
+     "sha256": "3c8bb4803c08bc87da55d33239fba1f9a733961855aaca3a61842e620b0d185b",
      "updated": "2026-12-23"
     },
     {
@@ -609,22 +609,22 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/INEQUALITY.md",
    "files": [
     {
-     "bytes": 626078,
+     "bytes": 623474,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/inequality.csv",
      "rows": 2790,
-     "sha256": "1299846db0223225c99e066ef960a560f8a09744c91f153eb588cd28a7581642",
+     "sha256": "fcb44fa65e49dd46c828d953f74791146893c03b217aacaa60e2a0196458e41b",
      "updated": "2026-12-25"
     },
     {
-     "bytes": 66995,
+     "bytes": 66776,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/inequality.json",
-     "sha256": "52dec7f7e19976f68c075eab2114935a7568d0e12e3e57c6069aaeccab8edc56",
+     "sha256": "8fdcc6441be244b8875fc9322d5280e447567d334d797ccc3de3a815b3d05b43",
      "updated": "2026-12-25"
     }
    ],
@@ -660,12 +660,12 @@
      "updated": "2026-12-25"
     },
     {
-     "bytes": 11104,
+     "bytes": 11102,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/benchmarking.json",
-     "sha256": "d9f5557adcc54bdceddd32e5cf5f9e6b9fb5215b85b0317f76c9bba0415b8e6f",
+     "sha256": "b2e161347b42c740d3b3de6a9c8fa91bb16be25634d0bb1e2006f79bc524c43d",
      "updated": "2026-12-25"
     }
    ],
@@ -676,7 +676,7 @@
     "en": "District benchmarking",
     "kaa": "Rayon salıstırıw kórsetkishleri",
     "ru": "Бенчмаркинг районов",
-    "uz": "Tuman taqqoslash ko‘rsatkichlari"
+    "uz": "Tuman taqqoslaş körsatkiçlari"
    },
    "rows": 11100,
    "source": "Derived from published panel",
@@ -691,22 +691,22 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/COMPOSITE.md",
    "files": [
     {
-     "bytes": 75375,
+     "bytes": 75244,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/composite.csv",
      "rows": 206,
-     "sha256": "ae98a47c334a9988073eec5304aea244420064f91abc83f016f140b4324dd49a",
+     "sha256": "47a4fa5d921b2dc33f70e97d35d5847f4fc9cdf6e390119aa879f9dbb8b42bc4",
      "updated": "2026-12-25"
     },
     {
-     "bytes": 178712,
+     "bytes": 178698,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/composite.json",
-     "sha256": "91b408d0fc404e2862789d96362350aac8f46723179709579b1c4508e82af70b",
+     "sha256": "9aa31c6af39e1b110268984c14d049cf353c3617fb6d96a6d6f7c50c2cc1161b",
      "updated": "2026-12-25"
     }
    ],
@@ -717,7 +717,7 @@
     "en": "Composite development index",
     "kaa": "Kompozit rawajlanıw indeksi",
     "ru": "Композитный индекс развития",
-    "uz": "Kompozit rivojlanish indeksi"
+    "uz": "Kompozit rivojlaniş indeksi"
    },
    "rows": 206,
    "source": "Derived from published district data",
@@ -729,22 +729,22 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/MAHALLA_INTEGRATION.md",
    "files": [
     {
-     "bytes": 802841,
+     "bytes": 800444,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/mahalla_index.csv",
      "rows": 9471,
-     "sha256": "8b30d92cfeb5f58db8667467398db5852d9ec65d509e53165db43820ad93c9d4",
+     "sha256": "4b4afb185205cf890067d06c6f13159d4db30a9d527efa3886c523f309b939aa",
      "updated": "2026-12-23"
     },
     {
-     "bytes": 244345,
+     "bytes": 241948,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/mahalla_index.json",
-     "sha256": "55329d8aabbd6fa7cea983a69069a86cdd74840412ab33874b4d5e066d8e5aa6",
+     "sha256": "8d1e792e785a22c3cd1671b24788bb76537bab3b1cc6d89f99f90d5796fd2ab8",
      "updated": "2026-12-23"
     }
    ],
@@ -758,7 +758,7 @@
     "uz": "Mahallalar indeksi"
    },
    "rows": 9471,
-   "source": "Ochiq Mahalla boundary dataset",
+   "source": "Oçiq Mahalla boundary dataset",
    "years": null
   },
   {
@@ -784,7 +784,7 @@
     "en": "District boundaries (GeoJSON)",
     "kaa": "Rayon shegaraları (GeoJSON)",
     "ru": "Границы районов (GeoJSON)",
-    "uz": "Tuman chegaralari (GeoJSON)"
+    "uz": "Tuman çegaralari (GeoJSON)"
    },
    "rows": null,
    "source": "OpenStreetMap admin_level=6 (ODbL) + HDX COD-AB (CC BY-IGO) + pdlpad/SOATO (CC BY 4.0); see docs/BOUNDARIES.md",
@@ -825,12 +825,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 1290107,
+     "bytes": 1290695,
      "deployed_as_file": true,
      "format": "xlsx",
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
-     "sha256": "b291ffa05e9adc00d16a1aad11ba662202bb9fd69f93ba4cfe18e4a70cef342b",
+     "sha256": "07d58d3fe3421c7c5743fa7f7cd8a23abd85a647e31ca9826dba39b6703077f2",
      "updated": "2026-12-23"
     }
    ],
@@ -841,7 +841,7 @@
     "en": "Excel workbook",
     "kaa": "Excel jumıs kitabı",
     "ru": "Книга Excel",
-    "uz": "Excel ish kitobi"
+    "uz": "Excel iş kitobi"
    },
    "rows": null,
    "source": "See component datasets",
@@ -879,7 +879,7 @@
     "en": "IMRS/HSE adaptation rating",
     "kaa": "IMRS/HSE iyiklesiw reytingi",
     "ru": "Рейтинг адаптации IMRS/HSE",
-    "uz": "IMRS/HSE moslashuv reytingi"
+    "uz": "IMRS/HSE moslaşuv reytingi"
    },
    "rows": 22,
    "source": "IMRS/HSE Atlas (2026), p. 74; method pp. 7-10",
@@ -917,7 +917,7 @@
     "en": "IMRS/HSE context: census, flood losses, urban share",
     "kaa": "IMRS/HSE kontekst: xalıq dizimi, tasqın, qala úlesi",
     "ru": "Контекст IMRS/HSE: перепись, ущерб от наводнений, доля городского населения",
-    "uz": "IMRS/HSE kontekst: aholi ro‘yxati, toshqin, shahar ulushi"
+    "uz": "IMRS/HSE kontekst: aholi röyxati, toşqin, şahar uluşi"
    },
    "rows": 14,
    "source": "IMRS/HSE Atlas (2026), pp. 28, 52-54; flood table via Country Risk Profile: Uzbekistan (CAREC, 2022)",
@@ -946,10 +946,10 @@
     "en": "Data manifest",
     "kaa": "Maǵlıwmatlar manifesti",
     "ru": "Манифест данных",
-    "uz": "Ma’lumotlar manifesti"
+    "uz": "Maʼlumotlar manifesti"
    },
    "rows": null,
-   "source": "Ochiq Tuman",
+   "source": "Oçiq Tuman",
    "years": null
   }
  ],
@@ -963,7 +963,7 @@
  "schema_version": 1,
  "site": "https://sobirbe.github.io/ochiq-tuman/",
  "title": "Ochiq Tuman research data centre manifest",
- "version": "1.0.6",
+ "version": "1.1.0",
  "workbook_generated": true,
  "workflow_note": "Every catalogue file deploys as a file under /data/ (IMRS files since a9bb17b, 2026-12-25; local pages.yml reconciled with the live deploy). The internal SIAT_long.csv working file is not published and is not listed as a download. Workbook regeneration in CI is pending the workflow lines in docs/DATA_CENTRE.md.",
  "workflow_pending_cp": []

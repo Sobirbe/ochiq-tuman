@@ -128,14 +128,14 @@ def name_rows():
 
 
 INSTRUCTIONS = [
-    ("Ochiq Tuman — Qaraqalpaqsha matnlarni tekshirish",
-     "Bu fayl Ochiq Tuman saytidagi barcha qoraqalpoqcha matnlarni o‘z ichiga oladi. "
-     "Ular hali ona tili mutaxassisi tomonidan tekshirilmagan. Iltimos, har bir qatorda "
-     "qoraqalpoqcha matnni o‘qing: to‘g‘ri bo‘lsa status ustuniga OK yozing, xato bo‘lsa "
-     "tuzatilgan variantni correction ustuniga yozing. priority=1 qatorlar — eng shubhali "
-     "atamalar, avval shularni tekshiring. District names varag‘ida tuman nomlarining "
-     "qoraqalpoqcha shaklini yozing (lotin va, iloji bo‘lsa, kirill). {placeholder} "
-     "belgilarini o‘zgartirmang. Qoraqalpoq lotin harflari: Áá Ǵǵ Íı Ńń Óó Úú."),
+    ("Oçiq Tuman — Qaraqalpaqşa matnlarni tekşiriş",
+     "Bu fayl Oçiq Tuman saytidagi barça qoraqalpoqça matnlarni öz içiga oladi. "
+     "Ular hali ona tili mutaxassisi tomonidan tekşirilmagan. Iltimos, har bir qatorda "
+     "qoraqalpoqça matnni öqing: töğri bölsa status ustuniga OK yozing, xato bölsa "
+     "tuzatilgan variantni correction ustuniga yozing. priority=1 qatorlar — eng şubhali "
+     "atamalar, avval şularni tekşiring. District names varağida tuman nomlarining "
+     "qoraqalpoqça şaklini yozing (lotin va, iloji bölsa, kirill). {placeholder} "
+     "belgilarini özgartirmang. Qoraqalpoq lotin harflari: Áá Ǵǵ Íı Ńń Óó Úú."),
     ("Ochiq Tuman — проверка текстов на каракалпакском",
      "Этот файл содержит все каракалпакские тексты сайта Ochiq Tuman. Они ещё не проверены "
      "носителем языка. Пожалуйста, прочитайте каракалпакский текст в каждой строке: если "

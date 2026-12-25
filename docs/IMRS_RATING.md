@@ -53,18 +53,18 @@ socio-economic.
 - **Different universe.** The Atlas ranks **195** cities/districts;
   this site covers **206** districts. The Atlas merges Denov city into
   Denov district, Davlatobod and Yangi Namangan into Namangan city,
-  and Uchquduq city into Uchquduq district. Tashkent is one city-wide
+  and Uçquduq city into Uçquduq district. Tashkent is one city-wide
   Atlas unit; here it is shown on all 12 Tashkent city-district
   profiles, labelled city-wide, never attributed to one city district.
 - **Only the top table is published.** 22 units qualify (top 25% for
-  ≥3 risks in ≥1 scenario; five units for ≥4 risks — Qarshi for all
+  ≥3 risks in ≥1 scenario; five units for ≥4 risks — Qarşi for all
   five — and 17 for three). Absence from the table does **not** mean
   low risk: Karakalpakstan, Khorezm, Navoi, Bukhara, Jizzakh and
   Syrdarya have no qualifying unit because their risk is concentrated
   in fewer risk types (e.g. Karakalpakstan dust/agriculture).
   Kashkadarya + Surkhandarya supply 12 of the 22 units.
-- **Name matching.** Qarshi is the district (1710224), not Qarshi city
-  — the Atlas text (pp. 68–71) discusses Qarshi district; likewise
+- **Name matching.** Qarşi is the district (1710224), not Qarşi city
+  — the Atlas text (pp. 68–71) discusses Qarşi district; likewise
   Andijon is the district and Fergana is the city, as printed. Every
   other unit is the district of that name in the stated region; the
   matched SOATO code and match note are in the data files.
