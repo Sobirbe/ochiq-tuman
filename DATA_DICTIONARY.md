@@ -1,0 +1,2 @@
+# Data dictionary
+Machine-readable registry: `data/indicator_registry.json` (135 indicators, registry_version 1.3.1). Each indicator carries definition (five languages), unit, spatial support, aggregation method/weight, price basis, source institution/URL, coverage, revision/comparability notes, missing-value rules, quality and licence. `definition_status: provisional` where numerator/denominator are not yet verified from official methodology — those fields stay null rather than invented.

@@ -179,3 +179,6 @@ build step via `scripts/build_area.py`, so no workflow copy-line change is
 needed. Former-name aliases (e.g. Toytepa) redirect to the current slug.
 Regenerate `sitemap.xml` district entries if slugs ever change;
 `check_site.py` guards count, slug uniqueness, sitemap and spot values.
+
+## Data health (Phase 14)
+Revision log: `data/maintenance/revision_log.csv` (never silently overwrite historical observations; quarantine material unexplained discrepancies, preserve last validated production dataset when a source is unavailable). Health = last successful update, latest source release, indicators checked/updated, failed sources, revisions, missing observations, pending validation, production version (version.json).

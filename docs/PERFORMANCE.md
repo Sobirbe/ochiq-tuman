@@ -44,3 +44,5 @@ blobs; `check_site.py` guards the lazy loaders.
 Total bytes for a full profile/map session are similar; the win is
 HTML parse time, landing weight, per-tab deferral and separate
 caching of the JSON files.
+
+Phase 15 baseline 2026-12-26: index.html/language.js/history.html/map.html byte sizes recorded in PROJECT_PROGRESS checkpoint; on-demand data loading and build-stamped assets already in place. LCP/CLS/INP require real-browser measurement — not claimed from code changes.

@@ -1,4 +1,10 @@
 (()=>{const langs=[["uz","🇺🇿 Özbekça"],["cy","🇺🇿 Ўзбекча"],["en","🇬🇧 English"],["ru","🇷🇺 Русский"],["kaa","Qaraqalpaqsha"]],rows=[
+["Territories", "Hududlar", "Ҳудудлар", "Territories", "Территории", "Aymaqlar"],
+["Maps", "Xaritalar", "Хариталар", "Maps", "Карты", "Kartalar"],
+["Comparison", "Taqqoslaş", "Таққослаш", "Comparison", "Сравнение", "Salıstırıw"],
+["Analysis", "Tahlil", "Таҳлил", "Analysis", "Анализ", "Analiz"],
+["Research data", "Tadqiqot maʼlumotlari", "Тадқиқот маълумотлари", "Research data", "Исследовательские данные", "Izertlew maǵlıwmatları"],
+["Methodology", "Metodologiya", "Методология", "Methodology", "Методология", "Metodologiya"],
 ["OCHIQ TUMAN", "OÇIQ TUMAN", "OCHIQ TUMAN", "OCHIQ TUMAN", "OCHIQ TUMAN", "OCHIQ TUMAN"],
 ["Ochiq Tuman", "Oçiq Tuman", "Ochiq Tuman", "Ochiq Tuman", "Ochiq Tuman", "Ochiq Tuman"],
 ["Ochiq Tuman — Thematic maps", "Oçiq Tuman — Mavzuli xaritalar", "Ochiq Tuman — Thematic maps", "Ochiq Tuman — Thematic maps", "Ochiq Tuman — Thematic maps", "Ochiq Tuman — Thematic maps"],
