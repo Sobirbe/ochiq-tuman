@@ -1742,7 +1742,7 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.2.2", "version.json: version must be 1.2.2")
+check(_ver.get("version") == "1.2.3", "version.json: version must be 1.2.3")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
@@ -1780,7 +1780,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.2.2"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.2.3"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1994,8 +1994,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.2",
-      "version.json must be 1.2.2")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.3",
+      "version.json must be 1.2.3")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -2381,6 +2381,35 @@ check("Source: SIAT district panel (data/SIAT_panel.csv)" in _idx122
       and "Cite Ochiq Tuman plus the underlying SIAT source" in _idx122,
       "v1.2.2: download attribution must be retained")
 
+
+
+# --- Ochiq Tuman 2.0 Phases 1-3 (v1.2.3): exact-year observations ---
+_idx123 = (root / "index.html").read_text(encoding="utf-8")
+for _fn in ("getExactObservation", "getLatestAvailableObservation",
+            "getCommonObservationYear", "getHistoricalSeries",
+            "getObservationCoverage", "getComparableObservations"):
+    check(f"function {_fn}" in _idx123, f"v1.2.3: observation helper missing: {_fn}")
+for _tok in ('anaAgg(codes,"wage",y,true)', 'anaAgg(codes,"unemployment",y,true)',
+             'anaPopSum(codes,y,true)', 'wage:"employed"',
+             'unemployment:"labour_force"', 'level!=="national"',
+             'coverage_lab', 'nat_mean_lab'):
+    check(_tok in _idx123, f"v1.2.3: guard token missing: {_tok}")
+check('anaAgg(codes,"wage",y)' not in _idx123
+      and 'anaAgg(codes,"unemployment",y)' not in _idx123,
+      "v1.2.3: historical chart must not carry values forward (exactOnly)")
+for _doc in ("docs/IMPLEMENTATION_ROADMAP.md", "docs/STATISTICAL_AUDIT.md",
+             "docs/KNOWN_LIMITATIONS.md",
+             "scripts/test_analytical_observations.mjs"):
+    check((root / _doc).exists(), f"v1.2.3: {_doc} missing")
+# Data premise of the bug: population reaches 2026, wage/unemployment do not.
+_cov = {}
+for _r in panel:
+    for _k in ("population", "wage", "unemployment"):
+        if _r[_k] not in ("", None):
+            _cov.setdefault(_k, set()).add(int(_r["year"]))
+check(max(_cov["population"]) == 2026 and max(_cov["wage"]) == 2025
+      and max(_cov["unemployment"]) == 2025,
+      "v1.2.3: panel coverage premise changed; re-audit exact-year rules")
 
 if failures:
     print("FAIL")

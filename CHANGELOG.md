@@ -6,6 +6,30 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.2.3 — 2026-12-26
+
+Ochiq Tuman 2.0 Phases 0–3. Phase 0: baseline recorded (main
+`169b03b`, live v1.2.2; pre-existing checker failures — xlsx manifest
+stale, workbook codebook rows != registry — documented, not absorbed)
+with `docs/IMPLEMENTATION_ROADMAP.md`, `docs/STATISTICAL_AUDIT.md` and
+`docs/KNOWN_LIMITATIONS.md`. Phase 1 (critical): the analytical
+territory report no longer plots artificial 2026 wage/unemployment
+points — historical charts use exact-year observations only, nothing
+is carried forward; summary figures use the latest available
+observation labelled with its actual year; observation helpers
+(`getExactObservation`, `getLatestAvailableObservation`,
+`getCommonObservationYear`, `getHistoricalSeries`,
+`getObservationCoverage`, `getComparableObservations`) return
+coverage counts, shown in report tables. Regression tests in
+`scripts/test_analytical_observations.mjs`, guards in the checker.
+Phase 2: aggregation weights match the indicator — wage by employed,
+unemployment by labour force derived in the observation year,
+population ratios by population; no universal population weighting.
+Phase 3: national reports no longer compare the country with itself
+(no National = 100 column/chart/KPI, no duplicate domain marks).
+Five languages, Uzbek Latin ZRU-1184 (Ö/Ğ/Ş/Ç), citations unchanged
+(full references in Data centre, short source + year in place).
+
 ## 1.2.2 — 2026-12-26
 
 Full citations, references and licences now live in one place: the
