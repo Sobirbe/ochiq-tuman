@@ -213,3 +213,17 @@ testing.
   panel, no scroll jump, no console errors). Comprehensive
   browser/mobile QA still pending; live tiles/current values deserve a
   glance on a real phone.
+
+### 2026-12-26 — Ochiq Tuman 2.0 Phases 0–3 (v1.2.3)
+
+Baseline: main `169b03b` (PR #44), live v1.2.2. Pre-existing checker
+failures recorded, not absorbed: xlsx manifest size/sha256 stale,
+workbook codebook rows != registry (data rebuild, own approval).
+Phase 1 fixed artificial 2026 wage/unemployment chart points in the
+analytical territory report (exact-year historical observations, no
+carry-forward; latest-available summaries labelled with actual year;
+coverage counts). Phase 2: indicator-matched aggregation weights
+(wage by employed, unemployment by labour force). Phase 3: national
+self-comparison (=100) removed. Docs: `docs/IMPLEMENTATION_ROADMAP.md`,
+`docs/STATISTICAL_AUDIT.md`, `docs/KNOWN_LIMITATIONS.md`. Tests:
+`scripts/test_analytical_observations.mjs` + checker guards.
