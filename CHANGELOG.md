@@ -6,7 +6,7 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
-## 1.7.1 — 2026-12-26
+## 1.9.1 — 2026-12-26
 
 Phases 10–11 advanced and spatial analysis module + weights.
 
