@@ -1742,7 +1742,7 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.2.3", "version.json: version must be 1.2.3")
+check(_ver.get("version") == "1.4.1", "version.json: version must be 1.4.1")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
@@ -1780,7 +1780,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.2.3"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.4.1"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1994,8 +1994,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.3",
-      "version.json must be 1.2.3")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.4.1",
+      "version.json must be 1.4.1")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -2410,6 +2410,18 @@ for _r in panel:
 check(max(_cov["population"]) == 2026 and max(_cov["wage"]) == 2025
       and max(_cov["unemployment"]) == 2025,
       "v1.2.3: panel coverage premise changed; re-audit exact-year rules")
+
+# --- Ochiq Tuman 2.0 Phases 4-7 ---
+for _f in ("data/geography/administrative_history.csv","data/geography/district_lineage.csv",
+ "data/geography/boundary_events.csv","data/geography/historical_crosswalk.csv",
+ "data/geography/comparable_panel.json","DATA_DICTIONARY.md","METHODOLOGY.md",
+ "REPLICATION_GUIDE.md","tests/statistical/test_integrity.py"):
+    check((root/_f).exists(), f"Phase4-7: {_f} missing")
+_cp=json.loads((root/"data/geography/comparable_panel.json").read_text())
+check(_cp["n_comparable"]==192 and len(_cp["break_affected"])==14,"Phase4 comparable panel counts")
+_reg=json.loads((root/"data/indicator_registry.json").read_text())
+check(all("aggregation_method" in i and "definition_status" in i for i in _reg["indicators"]),"Phase5 registry fields")
+check('aria-label="Primary"' in _idx123 and 'id="geomode"' in (root/"history.html").read_text(),"Phase6 nav / Phase4 geomode missing")
 
 if failures:
     print("FAIL")

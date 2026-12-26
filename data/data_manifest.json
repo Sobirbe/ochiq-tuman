@@ -106,12 +106,12 @@
      "updated": "2026-12-25"
     },
     {
-     "bytes": 711760,
+     "bytes": 865811,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
-     "sha256": "d26e9173850bff84384bcafe0abcfedd233bf43444ce5552613b9aa5c945140f",
+     "sha256": "783653228303dde700cbb10887991437d732f49a11f00c111b699d0fb93aa3c8",
      "updated": "2026-12-25"
     }
    ],

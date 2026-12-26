@@ -227,3 +227,7 @@ coverage counts). Phase 2: indicator-matched aggregation weights
 self-comparison (=100) removed. Docs: `docs/IMPLEMENTATION_ROADMAP.md`,
 `docs/STATISTICAL_AUDIT.md`, `docs/KNOWN_LIMITATIONS.md`. Tests:
 `scripts/test_analytical_observations.mjs` + checker guards.
+
+
+### 2026-12-26 — Ochiq Tuman 2.0 Phases 4–7 (v1.4.1)
+Phase 4 geography CSVs + comparable panel 192/206, history Modes A/B/C with break markers. Phase 5 registry fields all 135 (provisional where numerator/denominator unverified). Phase 6 primary navigation; Phase 7 awkward phrases fixed. Phase 12 report date already Intl long; Phase 13 DATA_DICTIONARY/METHODOLOGY/REPLICATION_GUIDE; Phase 14 revision log; Phase 15 baseline index 426,756 B (gzip 128,403), language 232,238 B; Phase 16 statistical tests. Next: integrate Phase 8–11 diagnostics/advanced/spatial, then ship/verify, Phase 17 adversarial review before any 2.0.0 claim.
