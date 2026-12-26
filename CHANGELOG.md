@@ -6,6 +6,28 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.2.2 — 2026-12-26
+
+Full citations, references and licences now live in one place: the
+Data centre "Sources and licences" section
+(`?sector=datacentre#sources`) — how to cite Ochiq Tuman, SIAT/stat.uz,
+IMRS/HSE Atlas (2026) with page numbers, CAREC (2022), Ministry of
+Economy and Finance / Open Budget, ACAG PM2.5 and Ochiq Mahalla
+satellite layers, OpenStreetMap/HDX/pdlpad boundaries, Open-Meteo,
+UN WPP 2024, and the licence summary with carve-outs. District
+profile, static district pages and district/region/analytical reports
+no longer repeat the full citation block: each figure keeps its short
+source and year/period (evidence-table source column, table source
+column, IMRS short source with page), denominators and caveats stay in
+place, licence-required short attribution stays (© OpenStreetMap
+contributors, ODbL), and a discreet "Sources and licences" link leads
+to the full section. Downloads keep their embedded attribution
+unchanged. Five languages, Uzbek Latin in ZRU-1184 spelling
+(Ö/Ğ/Ş/Ç), Karakalpak translated with district-name fallback as
+before. Checker guards: no full citation blocks on district/static/
+report surfaces, sources anchor and full references present in the
+Data centre, short source present on static pages and in reports.
+
 ## 1.2.1 — 2026-12-25
 
 Neighbour interactivity across the three locator surfaces. Profile:

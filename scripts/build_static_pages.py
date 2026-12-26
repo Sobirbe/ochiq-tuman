@@ -25,7 +25,9 @@ L = {
    water="Suv taʼminoti uluşi (%)", retail="Çakana savdo, aholi jon boşiga (söm)",
    km2="km²", perkm2="kishi/km²", combined="Namangan şahri va tumani birgalikda",
    report="Tuman hisoboti (PDF)", open="Profilni oçiş",
-   note="Har bir raqam yili va manbasi bilan körsatilgan. Batafsil maʼlumot interaktiv profilda."),
+   note="Har bir raqam yili va manbasi bilan körsatilgan. Batafsil maʼlumot interaktiv profilda.",
+   srcline="Manba: SIAT (yillar jadvalda) · PM2.5 ACAG/Oçiq Mahalla, 2024 · kompozit 2025 · çegaralar © OpenStreetMap contributors (ODbL)",
+   srclink="Manbalar va litsenziyalar"),
  "uzc": dict(pop="Аҳоли", area="Ҳудуд", dens="Зичлик", comp="Композит индекс",
    rank="ўрин", key="Асосий кўрсаткичлар", ind="Кўрсаткич", val="Қиймат",
    year="Йил", src="Манба", full="Тўлиқ интерактив профил", cite="Иқтибос",
@@ -34,7 +36,9 @@ L = {
    water="Сув таъминоти улуши (%)", retail="Чакана савдо, аҳоли жон бошига (сўм)",
    km2="км²", perkm2="киши/км²", combined="Наманган шаҳри ва тумани биргаликда",
    report="Туман ҳисоботи (PDF)", open="Профилни очиш",
-   note="Ҳар бир рақам йили ва манбаси билан кўрсатилган. Батафсил маълумот интерактив профилда."),
+   note="Ҳар бир рақам йили ва манбаси билан кўрсатилган. Батафсил маълумот интерактив профилда.",
+   srcline="Манба: SIAT (йиллар жадвалда) · PM2.5 ACAG/Очиқ Маҳалла, 2024 · композит 2025 · чегаралар © OpenStreetMap contributors (ODbL)",
+   srclink="Манбалар ва лицензиялар"),
  "kaa": dict(pop="Xalıq", area="Aymaq", dens="Tıǵızlıq", comp="Kompozit indeks",
    rank="orın", key="Tiykarǵı kórsetkishler", ind="Kórsetkish", val="Mánis",
    year="Jıl", src="Derek", full="Tolıq interaktiv profil", cite="Siltama",
@@ -43,7 +47,9 @@ L = {
    water="Suw támiyinleniwi úlesi (%)", retail="Bólshek sawda, jan basına (som)",
    km2="km²", perkm2="adam/km²", combined="Namangan qalası hám rayonı birgelikte",
    report="Rayon esabatı (PDF)", open="Rayon profilin ashıw",
-   note="Hár bir san jılı hám deregi menen kórsetilgen. Tolıq maǵlıwmat interaktiv profilde."),
+   note="Hár bir san jılı hám deregi menen kórsetilgen. Tolıq maǵlıwmat interaktiv profilde.",
+   srcline="Derek: SIAT (jıllar kestede) · PM2.5 ACAG/Ochiq Mahalla, 2024 · kompozit 2025 · shegaralar © OpenStreetMap contributors (ODbL)",
+   srclink="Derekler hám licenziyalar"),
  "ru": dict(pop="Население", area="Территория", dens="Плотность", comp="Композитный индекс",
    rank="место", key="Ключевые показатели", ind="Показатель", val="Значение",
    year="Год", src="Источник", full="Полный интерактивный профиль", cite="Цитирование",
@@ -52,7 +58,9 @@ L = {
    water="Доля водоснабжения (%)", retail="Розничная торговля на душу населения (сум)",
    km2="км²", perkm2="чел./км²", combined="Город и район Наманган вместе",
    report="Отчёт по району (PDF)", open="Открыть профиль района",
-   note="Каждая цифра показана с годом и источником. Подробнее — в интерактивном профиле."),
+   note="Каждая цифра показана с годом и источником. Подробнее — в интерактивном профиле.",
+   srcline="Источник: SIAT (годы в таблице) · PM2.5 ACAG/Ochiq Mahalla, 2024 · композит 2025 · границы © OpenStreetMap contributors (ODbL)",
+   srclink="Источники и лицензии"),
  "en": dict(pop="Population", area="Area", dens="Density", comp="Composite index",
    rank="rank", key="Key indicators", ind="Indicator", val="Value",
    year="Year", src="Source", full="Full interactive profile", cite="Citation",
@@ -61,7 +69,9 @@ L = {
    water="Water supply share (%)", retail="Retail trade per capita (UZS)",
    km2="km²", perkm2="people/km²", combined="Namangan city and district combined",
    report="District report (PDF)", open="Open district profile",
-   note="Every figure shows its year and source. See the interactive profile for detail."),
+   note="Every figure shows its year and source. See the interactive profile for detail.",
+   srcline="Source: SIAT (years in table) · PM2.5 ACAG/Ochiq Mahalla, 2024 · composite 2025 · boundaries © OpenStreetMap contributors (ODbL)",
+   srclink="Sources and licences"),
 }
 KEYS = [("wage", "wage"), ("unemployment", "unemp"), ("births_rate", "births"),
         ("doctors_rate", "doctors"), ("water_share", "water"), ("retail_pc", "retail")]
@@ -245,8 +255,7 @@ a:focus{{outline:none}}
 <p>{html.escape(t['note'])}</p>
 <p><a href="{BASE}/?soato={code}&amp;lang={lang}">{html.escape(t['full'])} →</a></p>
 <p><a href="{BASE}/?soato={code}&amp;lang={lang}&amp;report=district">{html.escape(t['report'])} →</a></p>
-<h2>{html.escape(t['cite'])}</h2>
-<p>Ochiq Tuman project (2026). {html.escape(name)} — {html.escape(rname)}. {url} · Compilation CC BY 4.0 with carve-outs for underlying SIAT/IMRS/source data (attribution, not CC BY — see LICENSE-DATA.md in the repository); boundaries ODbL, candidate research geometry.</p>
+<p><small>{html.escape(t['srcline'])} · <a href="{BASE}/?sector=datacentre&amp;lang={lang}#sources">{html.escape(t['srclink'])} →</a></small></p>
 </body></html>"""
             (out / f"{slug}{suffix}.html").write_text(page, encoding="utf-8")
     # former-name alias redirects

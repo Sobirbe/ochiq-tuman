@@ -9,7 +9,7 @@ centre and downloads — in **five languages**: Özbekça (Latin), Ўзбекч�
 
 **Live site:** https://sobirbe.github.io/ochiq-tuman/
 **Repository:** https://github.com/Sobirbe/ochiq-tuman
-**Release status:** version `1.2.1` (1.0.0 released 2026-12-23, quiet
+**Release status:** version `1.2.2` (1.0.0 released 2026-12-23, quiet
 release; 1.0.1/1.0.2 add IMRS/HSE Atlas panels; 1.0.3 fixes data
 errors found by the 2026-12-25 critical review, see
 `docs/DATA_CORRECTIONS.md`; 1.1.0 respells Uzbek Latin to law ZRU-1184,
@@ -17,7 +17,11 @@ errors found by the 2026-12-25 critical review, see
 spellings; 1.2.0 adds the socio-economic analytical report builder,
 see `docs/ANALYTICAL_REPORT.md`; 1.2.1 makes locator neighbours
 interactive — rich tooltip, hover/focus lift, clickable other-region
-context, report neighbours switch district, static sibling links). See `CHANGELOG.md` and `version.json` for the
+context, report neighbours switch district, static sibling links;
+1.2.2 moves full citations/references/licences to the Data centre
+"Sources and licences" section — district, static and report pages
+keep only the short source and year beside each figure, with a
+discreet link back). See `CHANGELOG.md` and `version.json` for the
 machine-readable version record.
 
 Ambition, honestly qualified: **every publicly available district
@@ -166,7 +170,7 @@ their data.
 
 > Ochiq Tuman project (2026). Ochiq Tuman — Open District Data for
 > Uzbekistan. District-level data observatory: 206 districts, 135
-> registered indicators (81 district-level). Version 1.2.1, data as of 25 December 2026.
+> registered indicators (81 district-level). Version 1.2.2, data as of 25 December 2026.
 > https://sobirbe.github.io/ochiq-tuman/ (repository:
 > https://github.com/Sobirbe/ochiq-tuman)
 

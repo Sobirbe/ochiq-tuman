@@ -1742,7 +1742,7 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.2.1", "version.json: version must be 1.2.1")
+check(_ver.get("version") == "1.2.2", "version.json: version must be 1.2.2")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
@@ -1780,7 +1780,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.2.1"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.2.2"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1885,8 +1885,12 @@ with _tf.TemporaryDirectory() as _td:
     check(len(_files) >= 1030, f"static pages: only {len(_files)} html files generated")
     _nukus = (Path(_td) / "nukus-city.en.html").read_text(encoding="utf-8")
     check("356" in _nukus and "100" in _nukus and "?soato=1735401" in _nukus
-          and 'hreflang="kaa"' in _nukus and "Ochiq Tuman project (2026)" in _nukus,
-          "static pages: Nukus spot-check (population/link/hreflang/citation) failed")
+          and 'hreflang="kaa"' in _nukus
+          and "Source: SIAT (years in table)" in _nukus
+          and "© OpenStreetMap contributors (ODbL)" in _nukus
+          and "?sector=datacentre&amp;lang=en#sources" in _nukus
+          and "Ochiq Tuman project (2026)" not in _nukus,
+          "static pages: Nukus spot-check (population/link/hreflang/short source) failed")
     check((Path(_td) / "toytepa.html").exists(),
           "static pages: former-name alias page missing")
     _chil = (Path(_td) / "chilanzar-district.html").read_text(encoding="utf-8")
@@ -1990,8 +1994,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.1",
-      "version.json must be 1.2.1")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.2.2",
+      "version.json must be 1.2.2")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))
@@ -2322,6 +2326,60 @@ for _r in _bench:
     _pct = 100 * (_below + 0.5 * (_ties - 1)) / max(1, _n - 1) if _n > 1 else 100.0
     check(abs(float(_r["percentile"]) - round(_pct, 2)) < 0.011,
           f"benchmarking percentile formula mismatch {_iid} {_r['soato_code']}")
+
+
+# --- Citations centralised (v1.2.2): full references only in Data centre ---
+_idx122 = (root / "index.html").read_text(encoding="utf-8")
+_lang122 = (root / "language.js").read_text(encoding="utf-8")
+_bsp122 = (root / "scripts/build_static_pages.py").read_text(encoding="utf-8")
+_map122 = (root / "map.html").read_text(encoding="utf-8")
+# Full citation blocks must not repeat on district/static/report surfaces.
+for _full in ("Citation: Ochiq Tuman project (2026). District and region reports",
+              "Data compilation CC BY 4.0; code MIT; boundary GeoJSON ODbL.",
+              "Compilation CC BY 4.0 with carve-outs for underlying SIAT/IMRS"):
+    check(_full not in _idx122 and _full not in _lang122
+          and _full not in _bsp122,
+          f"v1.2.2: full citation block still repeated: {_full[:50]}")
+# IMRS/CAREC full titles appear once (Data centre reference), not per panel:
+# index carries the English reference item, language.js its translations.
+check(_idx122.count("Impact of changing water-climate conditions") == 1
+      and _lang122.count("Impact of changing water-climate conditions") == 1,
+      "v1.2.2: IMRS Atlas full title must appear only in the full reference")
+check('T("Source: IMRS/HSE Atlas (2026), p. 74; method pp. 7–10.")' in _idx122
+      and 'T("Source: CAREC (2022), via IMRS/HSE Atlas (2026), p. 28.")' in _idx122,
+      "v1.2.2: profile IMRS panels must keep short source + page")
+# Sources anchor + full references/licences in the Data centre.
+check('id="sources"' in _idx122
+      and 'data-i18n="Sources and licences"' in _idx122
+      and "openSources" in _idx122
+      and 'location.hash==="#sources"' in _idx122,
+      "v1.2.2: Data centre sources anchor / openSources missing")
+for _ref in ("SIAT full reference", "IMRS full reference",
+             "CAREC full reference", "Budget full reference",
+             "Satellite full reference", "Boundaries full reference",
+             "Open-Meteo UN full reference", "Licences full reference",
+             "Cite Ochiq Tuman full", "Short sources line"):
+    check(f'data-i18n="{_ref}"' in _idx122 or _ref == "Short sources line",
+          f"v1.2.2: full reference item missing in Data centre: {_ref}")
+    check(f'["{_ref}"' in _lang122,
+          f"v1.2.2: translation row missing: {_ref}")
+for _tok in ("© OpenStreetMap contributors", "HDX COD-AB", "pdlpad/SOATO",
+             "attribution-only, not CC BY", "LICENSE-DATA.md",
+             "CITATION.cff", "World Population Prospects 2024"):
+    check(_tok in _idx122, f"v1.2.2: full reference token missing: {_tok}")
+# Short source present in reports + discreet link on profile/map/static.
+check(_idx122.count("meth+=srcLine();") == 2 and "const srcLine=" in _idx122
+      and "?sector=datacentre#sources" in _idx122,
+      "v1.2.2: reports must use the short sources line with anchor link")
+check("./?sector=datacentre#sources" in _map122,
+      "v1.2.2: map footer sources link missing")
+check("srcline" in _bsp122 and "#sources" in _bsp122
+      and "© OpenStreetMap contributors (ODbL)" in _bsp122,
+      "v1.2.2: static pages short source + sources link missing")
+# Downloads keep embedded attribution.
+check("Source: SIAT district panel (data/SIAT_panel.csv)" in _idx122
+      and "Cite Ochiq Tuman plus the underlying SIAT source" in _idx122,
+      "v1.2.2: download attribution must be retained")
 
 
 if failures:
