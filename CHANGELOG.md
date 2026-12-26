@@ -6,6 +6,10 @@ https://sobirbe.github.io/ochiq-tuman/ as of 1.0.0 (2026-12-23).
 Entries marked "local" record how they were built overnight on
 2026-12-22/23 before shipping in PR #14.
 
+## 1.7.1 — 2026-12-26
+
+Phases 10–11 advanced and spatial analysis module + weights.
+
 ## 1.4.1 — 2026-12-26
 
 Phases 4–7: geography tables/modes, registry methodology fields, primary navigation, language fixes. Diagnostics/advanced analysis follow in next increment.
