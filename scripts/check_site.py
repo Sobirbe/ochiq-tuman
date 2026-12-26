@@ -349,10 +349,14 @@ check(_html.index('id="sector-region"') < _html.index('id="datacentre" data-sect
 check('href="?sector=datacentre"' in _html and "openDataCentre" in _html
       and 'q.get("sector")==="datacentre"||location.hash==="#datacentre"' in _html,
       "data-centre entry points / deep link / legacy alias missing")
+# Phase 15: catalogue loads on tab open; research tools (panel+codebook)
+# defer until their section nears the viewport (maybeLoad).
 check("ot-datacentre-open" in _html
-      and _html.count('addEventListener("ot-datacentre-open",load)') == 2
+      and _html.count('addEventListener("ot-datacentre-open",load)') == 1
+      and _html.count('addEventListener("ot-datacentre-open",maybeLoad)') == 1
       and 'if(dc.hidden)return' in _html,
-      "data-centre lazy loaders must fire on tab open only")
+      "data-centre lazy loaders must fire on tab open only "
+      "(research tools near-viewport, Phase 15)")
 check("IntersectionObserver" not in _html and "scrollIntoView" not in _html,
       "stacked-sector scroll-spy must stay deleted (cleaner layout)")
 check("applySector" in _html and "p.hidden=p.dataset.sectorPanel!==id" in _html
@@ -1742,7 +1746,7 @@ for _f in ("CHANGELOG.md", "CITATION.cff", "version.json", "sitemap.xml",
            "docs/RELEASE_CHECKLIST.md"):
     check((root / _f).exists(), f"{_f} missing (Phase 15.0)")
 _ver = _json15.loads((root / "version.json").read_text(encoding="utf-8"))
-check(_ver.get("version") == "1.7.1", "version.json: version must be 1.7.1")
+check(_ver.get("version") == "1.9.1", "version.json: version must be 1.9.1")
 check(_ver.get("indicators") == len(ids),
       "version.json: indicators must match registry count")
 check(_ver.get("districts") == universe, "version.json: districts must match universe")
@@ -1780,7 +1784,7 @@ for _lang_head in ("Uzbek (Latin) — draft", "Russian — draft",
                    "English — draft", "Karakalpak — draft"):
     check(_lang_head in _rel, f"RELEASE_CHECKLIST.md missing announcement {_lang_head}")
 _cff = (root / "CITATION.cff").read_text(encoding="utf-8")
-for _tok in ("cff-version: 1.2.0", 'version: "1.7.1"',
+for _tok in ("cff-version: 1.2.0", 'version: "1.9.1"',
              "Ochiq Tuman project", "Author is the project name"):
     check(_tok in _cff, f"CITATION.cff missing {_tok!r}")
 _sitemap = (root / "sitemap.xml").read_text(encoding="utf-8")
@@ -1871,6 +1875,47 @@ check("data/boundary_source.geojson" in _ba,
 _idx = (root / "index.html").read_text(encoding="utf-8")
 check("window.otLoadPanel" in _idx and _idx.count('fetch(otUrl("data/SIAT_panel.csv"))') == 1,
       "panel must lazy-load via otLoadPanel only (landing performance)")
+
+# --- Phase 15 performance guards (2026-12-26) ---
+# Gzip-9 page-weight budgets: current size + ~6% headroom. Raising a
+# budget is a deliberate decision (docs/PERFORMANCE.md), not a reflex.
+import gzip as _gzip
+for _f, _cap in (("index.html", 136_000), ("language.js", 71_000),
+                 ("map.html", 22_000), ("history.html", 4_400)):
+    _gz = len(_gzip.compress((root / _f).read_bytes(), 9))
+    check(_gz <= _cap,
+          f"{_f} gzip {_gz} exceeds Phase 15 budget {_cap}; "
+          "trim or raise the budget deliberately in docs/PERFORMANCE.md")
+for _page in ("index.html", "map.html", "history.html"):
+    _html = (root / _page).read_text(encoding="utf-8")
+    check(f'<link rel="preload" as="script" href="language.js?v={_build}">' in _html,
+          f"{_page} must preload language.js with the build stamp "
+          "(it is discovered late in the document otherwise)")
+for _page in ("index.html", "map.html"):
+    _html = (root / _page).read_text(encoding="utf-8")
+    check(f'<link rel="preload" as="fetch" crossorigin="anonymous" '
+          f'href="data/district_maps.geojson?v={_build}">' in _html,
+          f"{_page} must preload district_maps.geojson as fetch with the "
+          "build stamp (crossorigin must match fetch() or it downloads twice)")
+_map = (root / "map.html").read_text(encoding="utf-8")
+check('<link rel="preconnect" href="https://unpkg.com" crossorigin>' in _map,
+      "map.html must preconnect to unpkg (blocking Leaflet CSS/JS)")
+check("https://unpkg.com/leaflet@1.9.4/" in _map,
+      "Leaflet must stay pinned to an exact version on unpkg")
+# No new render-blocking external assets: Leaflet on map.html is the only
+# allowed external script/stylesheet; everything else is same-origin.
+import re as _re15
+for _page in ("index.html", "map.html", "history.html"):
+    _html = (root / _page).read_text(encoding="utf-8")
+    for _tag in _re15.findall(r'<(?:script|link)[^>]+(?:src|href)="https?://[^"]+"[^>]*>', _html):
+        if 'rel="canonical"' in _tag or 'rel="preconnect"' in _tag or 'rel="dns-prefetch"' in _tag:
+            continue
+        check(_page == "map.html" and "unpkg.com/leaflet@1.9.4" in _tag,
+              f"{_page} has a render-blocking external asset: {_tag[:120]}")
+check('addEventListener("ot-datacentre-open",maybeLoad)' in _idx
+      and '$("rtstatus").getBoundingClientRect()' in _idx,
+      "research tools must defer until their section nears the viewport "
+      "(Phase 15: no eager panel+codebook on data-centre open)")
 
 # --- Static district pages guard (2026-12-23) ---
 import tempfile as _tf
@@ -1994,8 +2039,8 @@ for _key in ("Climate adaptation rating (IMRS/HSE Atlas, 2026)",
              "Hazard maps (hazard only) on Ochiq EcoAtlas, plate IX"):
     check(_key in _lang_imrs, f"language.js IMRS caveat missing: {_key[:50]}")
 check((root / "docs/IMRS_RATING.md").exists(), "docs/IMRS_RATING.md missing")
-check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.7.1",
-      "version.json must be 1.7.1")
+check(json.loads((root / "version.json").read_text(encoding="utf-8"))["version"] == "1.9.1",
+      "version.json must be 1.9.1")
 
 # --- IMRS/HSE Atlas context guard (1.0.2, Atlas 2026 pp. 28, 52-54) ---
 _ctx = json.loads((root / "data/imrs_context.json").read_text(encoding="utf-8"))

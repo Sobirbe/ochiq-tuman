@@ -13,7 +13,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "map.html", "history.html"]
-STAMP_RE = re.compile(rb'(OT_BUILD="|language\.js\?v=)[0-9a-f]{12}')
+STAMP_RE = re.compile(
+    rb'(OT_BUILD="|language\.js\?v=|district_maps\.geojson\?v=)[0-9a-f]{12}')
 EXCLUDE = {"data/SIAT_long.csv", "data/boundary_source.geojson"}
 
 
@@ -55,6 +56,8 @@ def main():
         text = re.sub(r'OT_BUILD="[0-9a-f]{12}"', f'OT_BUILD="{build}"', text)
         text = re.sub(r'language\.js\?v=[0-9a-f]{12}',
                       f'language.js?v={build}', text)
+        text = re.sub(r'district_maps\.geojson\?v=[0-9a-f]{12}',
+                      f'district_maps.geojson?v={build}', text)
         p.write_text(text, encoding="utf-8")
     vpath = root / "version.json"
     version = json.loads(vpath.read_text(encoding="utf-8"))
