@@ -4,6 +4,21 @@ Live site: https://sobirbe.github.io/ochiq-tuman/ (GitHub Pages, deployed
 from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 `docs/GAPS.md`. Indicator registry: `data/indicator_registry.json`.
 
+## 2026-12-30 · Navigation and readability
+
+- Added shared navigation with SOATO and language links across profiles,
+  maps and comparison. Search now waits for an explicit district choice.
+- Profiles show four key figures, indicators and population history first.
+  Reports, neighbouring maps, benchmarks and analysis open on demand.
+  Maps start with population. Advanced settings and gallery remain available.
+- Separated downloads, indicator codebook, tools and sources. Paginated the
+  two catalogues and stacked cells for narrow screens. Regenerated the stale
+  workbook and updated its manifest entry without changing observations.
+- Verified with check_site.py, statistical integrity and analytical observation
+  tests, plus Chromium desktop and mobile flows. Repeat the navigation check
+  against a staged site with tests/browser/navigation.py. Karakalpak district
+  names still use the existing Uzbek fallback.
+
 ## Principles
 
 - National Statistics Agency (stat.uz / SIAT) is the authority for

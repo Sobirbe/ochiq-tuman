@@ -1,4 +1,26 @@
 (()=>{const langs=[["uz","🇺🇿 Özbekça"],["cy","🇺🇿 Ўзбекча"],["en","🇬🇧 English"],["ru","🇷🇺 Русский"],["kaa","Qaraqalpaqsha"]],rows=[
+["Browse districts", "Tuman tanlaş", "Туман танлаш", "Choose a district", "Выбрать район", "Rayon tańlaw"],
+["Data hub", "Maʼlumotlar", "Маълумотлар", "Data", "Данные", "Maǵlıwmatlar"],
+["Reports", "Hisobotlar", "Ҳисоботлар", "Reports", "Отчёты", "Esabatlar"],
+["Close panel", "Yopiş", "Ёпиш", "Close", "Закрыть", "Jabıw"],
+["Map settings", "Xarita sozlamalari va eksport", "Харита созламалари ва экспорт", "Map settings and export", "Настройки карты и экспорт", "Karta sazlamaları hám eksport"],
+["Map gallery", "Mavzuli xaritalar", "Мавзули хариталар", "Map gallery", "Галерея карт", "Temalı kartalar"],
+["Profile maps", "Qöşni tumanlar", "Қўшни туманлар", "Neighbouring districts", "Соседние районы", "Qońsı rayonlar"],
+["No match", "Tuman topilmadi", "Туман топилмади", "No matching district", "Район не найден", "Rayon tabılmadı"],
+["Compare districts", "Tumanlarni taqqoslaş", "Туманларни таққослаш", "Compare districts", "Сравнение районов", "Rayonlardı salıstırıw"],
+["District overview", "Tuman haqida", "Туман ҳақида", "District overview", "Обзор района", "Rayon haqqında"],
+["Advanced comparisons", "Batafsil taqqoslaş", "Батафсил таққослаш", "Detailed comparisons", "Подробное сравнение", "Tolıq salıstırıw"],
+["Population rank", "Aholi soni böyiça örni", "Аҳоли сони бўйича ўрни", "Population rank", "Место по населению", "Xalıq sanı boyınsha ornı"],
+["Previous page", "Oldingi", "Олдинги", "Previous", "Назад", "Aldınǵı"],
+["Next page", "Keyingi", "Кейинги", "Next", "Далее", "Keyingi"],
+["Menu", "Menyu", "Меню", "Menu", "Меню", "Menyu"],
+["District analysis", "Tuman tahlili", "Туман таҳлили", "District analysis", "Анализ района", "Rayon analizi"],
+["Regional analysis", "Hududiy tahlil", "Ҳудудий таҳлил", "Regional analysis", "Региональный анализ", "Aymaqlıq analiz"],
+["Pick a district to analyse", "Tahlil uçun tumanni tanlang", "Таҳлил учун туманни танланг", "Choose a district to analyse", "Выберите район для анализа", "Analiz ushın rayondı tańlań"],
+["Map source", "Manba", "Манба", "Source", "Источник", "Derek"],
+["Historical mode", "Tarixiy çegaralar", "Тарихий чегаралар", "Historical geography", "Исторические границы", "Tariyxıy shegaralar"],
+["Constant mode", "Özgarmas çegaralar", "Ўзгармас чегаралар", "Constant geography", "Постоянные границы", "Ózgermes shegaralar"],
+["Comparable mode", "Taqqoslanadigan panel", "Таққосланадиган панель", "Comparable panel", "Сопоставимая панель", "Salıstırmalı panel"],
 ["Territories", "Hududlar", "Ҳудудлар", "Territories", "Территории", "Aymaqlar"],
 ["Maps", "Xaritalar", "Хариталар", "Maps", "Карты", "Kartalar"],
 ["Comparison", "Taqqoslaş", "Таққослаш", "Comparison", "Сравнение", "Salıstırıw"],
@@ -286,3 +308,81 @@ window.OTAralSvg=function(proj,op){
     +'<path class="aral-water-path" d="'+path(A.water)+'" style="fill:#5b9bd5;fill-opacity:'+(0.98*op)+';stroke:#2f6da3;stroke-width:1"><title>'+t("Aral Sea: remaining water")+"</title></path>"+(window.OT_RIVERS?(()=>{const lp=lines=>lines.map(r=>r.map((pt,i)=>{const[x,y]=proj(pt);return(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}).join("")).join("");const lab=(pt,k)=>{const[x,y]=proj(pt);return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" style="font:italic 9px sans-serif;fill:#2f6da3" text-anchor="middle">'+t(k)+"</text>"};return '<path d="'+lp(window.OT_RIVERS.amu)+'" style="fill:none;stroke:#5b9bd5;stroke-width:1.6;stroke-opacity:.85;stroke-linecap:round"/><path d="'+lp(window.OT_RIVERS.syr)+'" style="fill:none;stroke:#5b9bd5;stroke-width:1.6;stroke-opacity:.85;stroke-linecap:round"/>'+lab([63.4,37.85],"Amu Darya")+lab([67.6,40.55],"Syr Darya")})():"")+"</g>";
 };
 window.dispatchEvent(new Event("ot-aral-ready"));
+
+/* Shared navigation for the three standalone Pages documents. */
+(()=>{
+  const nav=document.getElementById("primary");
+  if(!nav)return;
+  const toggle=document.getElementById("nav-toggle");
+  const targets=[
+    ["Territories","./?home=1"],["Maps","map.html"],["Comparison","history.html"],
+    ["Analysis","./?sector=overview#analysis"],["Data hub","./?sector=datacentre"]
+  ];
+  for(const [key,path] of targets){
+    const a=document.createElement("a");a.dataset.i18n=key;a.dataset.path=path;
+    a.textContent=OT.t(key);nav.append(a);
+  }
+  function menu(open){
+    toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("expanded",open);
+  }
+  toggle.onclick=()=>menu(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&nav.classList.contains("expanded")){menu(false);toggle.focus()}
+  });
+  function sync(){
+    const u=new URL(location.href),landing=document.body.classList.contains("landing");
+    const map=u.pathname.endsWith("map.html"),compare=u.pathname.endsWith("history.html");
+    const code=u.searchParams.get("soato")||(!landing&&document.getElementById(compare?"a":"district")?.value);
+    const current=map?1:compare?2:document.body.classList.contains("data-view")?4:
+      !landing&&(u.hash==="#analysis"||u.searchParams.get("sector")==="region")?3:0;
+    const url=path=>{
+      const link=new URL(path,location.href);link.searchParams.set("lang",OT.lang());
+      if(code&&/^\d{7}$/.test(code))link.searchParams.set("soato",code);
+      return link.href;
+    };
+    for(const a of document.querySelectorAll("a[data-path]"))a.href=url(a.dataset.path);
+    document.querySelector(".brand").href=url("./?home=1");
+    [...nav.children].forEach((a,j)=>{
+      if(j===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    if(code&&!landing&&!document.body.classList.contains("data-view")){
+      try{localStorage.setItem("ot-district",code)}catch{}
+    }
+  }
+  window.otNavigation=sync;
+  for(const event of ["ot-language-change","pageshow","popstate","hashchange"])window.addEventListener(event,sync);
+  sync();
+  const style=document.createElement("style");
+  style.textContent=`
+  .site-head{background:#103449;color:white;padding:0 18px;position:relative;z-index:1100}
+  .site-inner{max-width:1120px;margin:auto;display:flex;align-items:center;gap:24px;min-height:72px}
+  .site-head a{color:white;text-decoration:none;display:inline-flex;align-items:center}
+  .brand{white-space:nowrap;letter-spacing:.055em;font-size:16px;gap:9px}
+  .brand:before{content:"";display:block;width:24px;height:24px;background:linear-gradient(90deg,#67d2bd 24%,transparent 24% 38%,#67d2bd 38% 62%,transparent 62% 76%,#67d2bd 76%);clip-path:polygon(0 58%,38% 58%,38% 30%,76% 30%,76% 0,100% 0,100% 100%,0 100%)}
+  #primary{display:flex;flex:1;gap:4px;justify-content:center;flex-wrap:wrap}
+  #primary a{padding:0 13px;min-height:44px;color:#dfedf3;font-size:15px;font-weight:550;border-radius:7px}
+  #primary a:hover,#primary a[aria-current]{background:#225166;color:white}
+  #primary a[aria-current]{box-shadow:inset 0 -3px #6ddbc4}
+  .site-head #langslot{margin-left:auto}
+  #langslot summary{display:flex;align-items:center;background:#fff;color:#16374c;white-space:nowrap;min-height:42px;box-sizing:border-box;font-size:14px}
+  #nav-toggle{display:none}
+  #sectorbar{flex-wrap:wrap;position:static;overflow:visible;gap:5px;margin:12px 0;padding:0;background:none}
+  #sectorbar button{flex:auto;min-height:44px;border:1px solid #cedae2!important;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:550;white-space:normal}
+  #sectorbar button.active{background:#106560;color:white}
+  @media(max-width:960px){
+    .site-inner{flex-wrap:wrap;gap:6px 10px;padding:9px 0;min-height:44px}
+    .site-head{padding:0 12px}
+    .brand{font-size:14px}
+    #nav-toggle{display:block;background:transparent;color:white;border:1px solid #668194;min-height:44px;width:auto;border-radius:7px;padding:6px 10px;font:inherit;font-size:14px;margin-left:auto}
+    .site-head #langslot{margin:0}
+    #primary{display:none;order:4;flex:1 1 100%;justify-content:flex-start}
+    #primary.expanded{display:flex}
+    #primary a{flex:1 1 36%;justify-content:center}
+    #sectorbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    #sectorbar button{font-size:13px;padding:6px;overflow-wrap:anywhere;line-height:1.25}
+  }
+  @media(max-width:440px){.brand:before{display:none}.site-inner{column-gap:6px}#langslot summary{padding:7px!important;font-size:13px}#langslot summary img{display:none}}
+  @media(max-width:355px){.brand{font-size:12px}#nav-toggle{padding:5px}#sectorbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media print{.site-head{display:none!important}}`;
+  document.head.append(style);
+})();

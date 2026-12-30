@@ -825,13 +825,13 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 1290695,
+     "bytes": 1290714,
      "deployed_as_file": true,
      "format": "xlsx",
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
-     "sha256": "07d58d3fe3421c7c5743fa7f7cd8a23abd85a647e31ca9826dba39b6703077f2",
-     "updated": "2026-12-23"
+     "sha256": "fde65abc4828f23e64aba637038692b4d9ab6360a79f32a79f1bed4198772d0c",
+     "updated": "2026-12-30"
     }
    ],
    "geography": "mixed — see sheets",
