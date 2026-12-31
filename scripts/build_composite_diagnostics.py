@@ -6,7 +6,7 @@ scripts/build_composite.py) and the Phase 10.2 peer groups
 diagnoses it:
 
 - coverage of every component/domain/district (missing stays missing);
-- Pearson and Spearman correlations between the 18 components, on the
+- Pearson and Spearman correlations between the 17 components, on the
   polarity-adjusted percentile scores actually aggregated (primary)
   and on the raw values (for reference), pairwise-complete with n;
 - redundancy: strongly correlated pairs, mean |r| per component, and
@@ -138,7 +138,7 @@ def main():
     comp_domain = {c: d for d, comps in domains.items() for c in comps}
     codes = [r["soato_code"] for r in rows]
     names = {r["soato_code"]: r["district_name_uz_lat"] for r in rows}
-    assert len(codes) == 206 and len(components) == 18
+    assert len(codes) == 206 and len(components) == 17
 
     def col(name):
         return {r["soato_code"]: (None if r[name] == "" else float(r[name]))
@@ -641,7 +641,7 @@ def main():
     doc = f"""# Composite diagnostics (Ochiq Tuman 2.0, Phase 8)
 
 Diagnostics of the published composite development index
-(`docs/COMPOSITE.md`): 18 components, 4 domains, equal domain weights
+(`docs/COMPOSITE.md`): 17 components, 4 domains, equal domain weights
 (25% each), mid-rank percentile scores, no imputation. This phase
 changes nothing in the index; it measures how much the published
 ranks depend on component overlap, on any single component or
@@ -686,7 +686,7 @@ Eigenvalues of the component Spearman matrix
 ({eff['n_listwise_complete']} listwise-complete districts): the first
 component carries {eff['pc1_share_of_variance'] * 100:.1f}% of the
 variance and the effective number of components is
-{eff['effective_number_of_components']:.1f} of 18 — the components
+{eff['effective_number_of_components']:.1f} of 17 — the components
 overlap substantially, as expected for development indicators, but
 are far from one-dimensional. This is descriptive only: the index is
 formative (components define the concept), so internal consistency
@@ -744,7 +744,7 @@ profile is most uneven, so their rank is most weight-dependent:
 
 These intervals cover weight uncertainty only. They do not include
 measurement error in the components (modelled PM2.5/vegetation,
-supply-side health counts, near-ceiling vaccination percentiles —
+supply-side health counts, tied values in some components —
 see `docs/COMPOSITE.md` caveats), so true rank uncertainty is wider.
 The Namangan units' intervals also inherit the renormalisation
 artefact noted in `docs/COMPOSITE.md`.

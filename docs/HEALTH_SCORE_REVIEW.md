@@ -1,6 +1,6 @@
 # Health score: evidence for a decision (2026-12-31)
 
-Nothing in the published scores has been changed.
+**Decision (2026-12-31): option 2, drop vaccination from the score.** The figures below compare the old 18-component score with that option.
 
 **Problem.** `vaccination_measles` is tied for 102 of 204 districts (percentile 75.4), so it adds little to telling districts apart, yet carries one fifth of the health domain.
 

@@ -3841,7 +3841,7 @@
    "years_to": 2026
   },
   {
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "coverage_districts": 206,
    "coverage_observations": 206,
    "definition_cy": "«Композит ривожланиш балли (0–100, нисбий)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — балл 0–100 (фоизл асосида). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",
@@ -3871,7 +3871,7 @@
    "years_to": 2025
   },
   {
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "coverage_districts": 206,
    "coverage_observations": 206,
    "definition_cy": "«Композит рейтинг (1 = энг юқори балл)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — рейтинг (1 = энг юқори балл). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",
@@ -3901,7 +3901,7 @@
    "years_to": 2025
   },
   {
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "coverage_districts": 206,
    "coverage_observations": 206,
    "definition_cy": "«Иқтисодиёт ва меҳнат (композит соҳа балли)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — домен бали 0–100 (фоизл асосида). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",
@@ -3931,7 +3931,7 @@
    "years_to": 2025
   },
   {
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "coverage_districts": 206,
    "coverage_observations": 206,
    "definition_cy": "«Соғлиқ (композит соҳа балли)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — домен бали 0–100 (фоизл асосида). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",
@@ -3961,7 +3961,7 @@
    "years_to": 2025
   },
   {
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "coverage_districts": 206,
    "coverage_observations": 206,
    "definition_cy": "«Уй-жой ва коммунал хизматлар (композит соҳа балли)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — домен бали 0–100 (фоизл асосида). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",
@@ -3991,7 +3991,7 @@
    "years_to": 2025
   },
   {
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "coverage_districts": 206,
    "coverage_observations": 206,
    "definition_cy": "«Атроф-муҳит (композит соҳа балли)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — домен бали 0–100 (фоизл асосида). Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",
@@ -4021,7 +4021,7 @@
    "years_to": 2025
   },
   {
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "coverage_districts": 206,
    "coverage_observations": 206,
    "definition_cy": "«Рейтинг оралиғи (вазн сценарийлари)» кўрсаткичи Ўзбекистоннинг ҳар бир тумани ва шаҳри бўйича берилади. Ўлчов бирлиги — сценарийлар бўйича рейтинг оралиғи. Қийматлар Ochiq Tuman томонидан реестрда кўрсатилган эълон қилинган манбалардан ҳисобланади; аниқ ҳисоблаш кодекснинг ҳисоблаш майдонида ёзилган, етишмаётган манба қийматлари эса нолга айлантирилмасдан етишмаётган ҳолда қолади. Балл фаровонликни эмас, туманлар орасидаги нисбий ўринни ифодалайди; тенг домен вазнлари Собир қароригача вақтинчалик, сезгирлик рейтинг оралиқлари эълон қилинган ва таркибий кўрсаткичлар индекс билан бирга ўқилиши керак, индекс уларни алмаштирмайди.",

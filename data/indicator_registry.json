@@ -8465,7 +8465,7 @@
    "source_urls": [
     "https://siat.stat.uz/"
    ],
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "licence": "Derived from official aggregate statistics and CC BY modelled layers, reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
     "districts_with_data": 206,
@@ -8531,7 +8531,7 @@
    "source_urls": [
     "https://siat.stat.uz/"
    ],
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "licence": "Derived from official aggregate statistics and CC BY modelled layers, reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
     "districts_with_data": 206,
@@ -8597,7 +8597,7 @@
    "source_urls": [
     "https://siat.stat.uz/"
    ],
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "licence": "Derived from official aggregate statistics and CC BY modelled layers, reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
     "districts_with_data": 206,
@@ -8663,7 +8663,7 @@
    "source_urls": [
     "https://siat.stat.uz/"
    ],
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "licence": "Derived from official aggregate statistics and CC BY modelled layers, reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
     "districts_with_data": 206,
@@ -8729,7 +8729,7 @@
    "source_urls": [
     "https://siat.stat.uz/"
    ],
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "licence": "Derived from official aggregate statistics and CC BY modelled layers, reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
     "districts_with_data": 206,
@@ -8795,7 +8795,7 @@
    "source_urls": [
     "https://siat.stat.uz/"
    ],
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "licence": "Derived from official aggregate statistics and CC BY modelled layers, reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
     "districts_with_data": 206,
@@ -8861,7 +8861,7 @@
    "source_urls": [
     "https://siat.stat.uz/"
    ],
-   "calculation": "18 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=14/18 components, no imputation); sensitivity scenarios published",
+   "calculation": "17 components in 4 domains (economy & work, health, housing & utilities, environment), mid-rank percentile 0-100 polarity-adjusted, domain mean (>=half components), equal domain weights renormalised over present domains (>=3 domains, >=13/17 components, no imputation); sensitivity scenarios published",
    "licence": "Derived from official aggregate statistics and CC BY modelled layers, reusable with attribution (see docs/DATA_POLICY.md)",
    "coverage": {
     "districts_with_data": 206,
