@@ -31,3 +31,11 @@ Admission test for closing a gap: district granularity or an honest
 spatial-support class, identifiable source and licence, definition and unit,
 stated coverage, an update path, five-language labels or a marked translation
 gap. See `docs/ROADMAP.md`.
+
+## Open after the 2026-12-31 round
+
+- Performance: LCP and CLS targets not met (docs/PERFORMANCE.md).
+- No keyboard or screen-reader audit; no field performance data.
+- Composite: no archive of superseded scores by methodology version.
+- Physician series: the 2025 rise in rural districts is unexplained (docs/HEALTH_DOMAIN_SENSITIVITY.md).
+

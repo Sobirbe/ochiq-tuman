@@ -163,6 +163,8 @@
 ["No year has data for all selected", "Barça tanlanganlar uçun umumiy yil yöq", "Барча танланганлар учун умумий йил йўқ", "No year has data for all selected", "Нет года с данными по всем выбранным", "Barlıq tańlanǵanlar ushın ulıwma jıl joq"],
 ["Base year: {year}", "Bazis yil: {year}", "Базис йил: {year}", "Base year: {year}", "Базовый год: {year}", "Bazis jıl: {year}"],
 ["Percentile shows position by size of the value, not better or worse.", "Foizil qiymat kattaligi böyiça örinni körsatadi, yaxşi yoki yomonlikni emas.", "Перцентил қиймат катталиги бўйича ўринни кўрсатади, яхши ёки ёмонликни эмас.", "Percentile shows position by size of the value, not better or worse.", "Процентиль показывает место по величине значения, а не «лучше» или «хуже».", "Procentil mánistiń úlkenligi boyınsha orındı kórsetedi, jaqsı yamasa jamanlıqtı emes."],
+["Havolani nusxalaş", "Havolani nusxalaş", "Ҳаволани нусхалаш", "Copy link", "Скопировать ссылку", "Siltemeni kóshiriw"],
+["Nusxalandi", "Nusxalandi", "Нусхаланди", "Copied", "Скопировано", "Kóshirildi"],
 ["SIAT dataset last updated","SIAT maʼlumot yangilangan sana","SIAT маълумот янгиланган сана","SIAT dataset last updated","Дата обновления набора данных SIAT","SIAT maǵlıwmatı jańalanǵan sáne"],["Rank range","Reyting oraliği","Рейтинг оралиғи","Rank range","Диапазон рейтинга","Reyting aralıǵı"],
 ["reyting oraliği","reyting oraliği","рейтинг оралиғи","rank range","диапазон рейтинга","reyting aralıǵı"],
 ["reyting oraliği {a}–{b}","reyting oraliği {a}–{b}","рейтинг оралиғи {a}–{b}","rank range {a}–{b}","диапазон рейтинга {a}–{b}","reyting aralıǵı {a}–{b}"],

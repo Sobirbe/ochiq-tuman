@@ -4,6 +4,14 @@ Live site: https://sobirbe.github.io/ochiq-tuman/ (GitHub Pages, deployed
 from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 `docs/GAPS.md`. Indicator registry: `data/indicator_registry.json`.
 
+## 2026-12-31 · Brief "Oçiq Tuman 2.0": priority items
+
+Done and published: national homepage at the root URL with resume link, compare action and footer; baseline regression check in the deploy; equal-weight rank shown with scenario range; weighting and health-domain sensitivity (scripts, results, `docs/HEALTH_DOMAIN_SENSITIVITY.md`); up to five districts in comparison with views, benchmarks and break warnings; long-format panel; deploy check for catalogued files; translation, apostrophe-search, layout-shift and 320px fixes; SOATO and copy link on profiles.
+
+Open: performance targets (docs/PERFORMANCE.md); profile and report redesign; report options; archive of earlier composite methodologies; native translation review; Karakalpak district names; official boundaries; physician 2025 change unexplained; field data, screen-reader and keyboard audit not done.
+
+Checks: `check_site.py`, `check_baseline.py`, `test_analytical_observations.mjs`, `tests/statistical`, `tests/browser/navigation.py`.
+
 ## 2026-12-30 · Navigation and readability
 
 - Added shared navigation with SOATO and language links across profiles,

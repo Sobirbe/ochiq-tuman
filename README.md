@@ -254,3 +254,8 @@ district (SOATO), year, published and expected values, source URL.
 
 Contact: GitHub issues at https://github.com/Sobirbe/ochiq-tuman/issues
 — no personal contact details are published.
+
+## Checks and sensitivity
+
+`python3 scripts/check_site.py`, `python3 scripts/check_baseline.py` (fails if territories, indicators, observations or composite ranks change), `node scripts/test_analytical_observations.mjs`, `python3 -m pytest tests/statistical`, and `python tests/browser/navigation.py <url>`. Composite sensitivity: `docs/COMPOSITE_DIAGNOSTICS.md`, `docs/HEALTH_DOMAIN_SENSITIVITY.md`.
+
