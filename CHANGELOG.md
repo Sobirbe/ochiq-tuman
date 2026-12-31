@@ -8,6 +8,8 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Comparison: up to five districts in a shareable link, region filter, values / % change / index / percentile views, district-median benchmarks, latest common year and series-break warnings.
+- Homepage footer and compare action; search tolerates omitted apostrophes; remaining untranslated labels on profiles fixed.
 - The bare site address opens the national page; returning visitors get a "Continue with …" link.
 - Composite block shows the equal-weight rank beside the scenario range, with indicator and domain coverage; component count corrected to 17.
 - Added weighting-scenario diagnostics (`data/composite_sensitivity.csv`) and a health-domain sensitivity test (`docs/HEALTH_DOMAIN_SENSITIVITY.md`). Published scores and ranks are unchanged.
