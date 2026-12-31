@@ -1,0 +1,43 @@
+{
+  "checked": "2026-12-31",
+  "note": "Date SIAT last updated each source dataset (updated_at from api.siat.stat.uz). For ratios, the latest of the input datasets. It is not the date the values were downloaded into this site.",
+  "datasets": {
+    "246": "2026-11-13",
+    "223": "2026-10-29",
+    "1191": "2026-11-13",
+    "2838": "2026-11-13",
+    "2837": "2026-11-13",
+    "1875": "2026-11-25",
+    "567": "2026-04-20",
+    "500": "2026-07-08",
+    "256": "2026-03-30",
+    "259": "2026-03-30",
+    "2846": "2026-10-21",
+    "1432": "2026-09-30",
+    "1362": "2026-09-30",
+    "2631": "2026-06-30",
+    "2706": "2026-11-13",
+    "3414": "2026-12-30"
+  },
+  "indicators": {
+    "population": "2026-11-13",
+    "births_rate": "2026-11-13",
+    "net_migration": "2026-11-13",
+    "age65_share": "2026-11-13",
+    "kids_3_5": "2026-11-13",
+    "kids_7_13": "2026-11-13",
+    "unemployment": "2026-11-25",
+    "employed": "2026-04-20",
+    "wage": "2026-07-08",
+    "enterprises_rate": "2026-11-13",
+    "new_firms_rate": "2026-11-13",
+    "doctors_rate": "2026-11-13",
+    "beds_rate": "2026-11-13",
+    "outpatient": "2026-09-30",
+    "water_share": "2026-06-30",
+    "retail_pc": "2026-11-13",
+    "services_pc": "2026-12-30",
+    "doctors_count": "2026-10-21",
+    "hospital_beds": "2026-09-30"
+  }
+}

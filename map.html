@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><script>window.OT_BUILD="51254511f9cb";window.otUrl=u=>u+(u.includes("?")?"&":"?")+"v="+window.OT_BUILD;</script>
+<meta charset="utf-8"><script>window.OT_BUILD="76e9d26511c6";window.otUrl=u=>u+(u.includes("?")?"&":"?")+"v="+window.OT_BUILD;</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ochiq Tuman — Thematic maps</title><meta name="description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta name="theme-color" content="#15344e"><link rel="canonical" href="https://sobirbe.github.io/ochiq-tuman/map.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ochiq Tuman"><meta property="og:title" content="Ochiq Tuman — Thematic maps of Uzbekistan districts"><meta property="og:description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta property="og:url" content="https://sobirbe.github.io/ochiq-tuman/map.html"><meta property="og:image" content="https://sobirbe.github.io/ochiq-tuman/og-image.png"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ochiq Tuman — Thematic maps of Uzbekistan districts"><meta name="twitter:description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta name="twitter:image" content="https://sobirbe.github.io/ochiq-tuman/og-image.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -164,6 +164,7 @@ main .controls{grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(100px,
 <div class="grid">
 <section>
 <h2 data-i18n="Map">Map</h2>
+<p class="note" id="maploading" role="status">Loading map…</p>
 <div class="mapwrap"><div id="map"></div><div id="tashkent-inset"></div></div>
 <div class="legend" id="legend"></div><p class="meta" id="meta"></p>
 <p class="note" id="mapnote"></p>
@@ -207,7 +208,7 @@ main .controls{grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(100px,
 </main>
 <footer><span data-i18n="Approximate research boundaries, not official administrative boundaries.">Approximate research boundaries, not official administrative boundaries.</span> <a href="https://github.com/pdlpad/SOATO/tree/57b7cf0b79360e37fc6e34567146b7955b1263f9">pdlpad/SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="./?sector=datacentre#sources" data-i18n="Sources and licences">Sources and licences</a></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="language.js?v=51254511f9cb"></script>
+<script src="language.js?v=76e9d26511c6"></script>
 <script>
 /*ENV_DASH_START*/let ENV_DASH;/*ENV_DASH_END*/
 </script>
@@ -740,7 +741,7 @@ function render(){
   slider.disabled=ind.years.length<2;$("play").disabled=ind.years.length<2;
   $("classnote").textContent=t("Classification note");
   const allRows=rows(ind);
-  renderMeta(ind);renderProfiles();renderMap(ind,allRows);
+  renderMeta(ind);renderProfiles();renderMap(ind,allRows);if(geoReady)$("maploading")?.remove();
   renderDistribution(ind,allRows);renderTrend(ind);renderRanking(ind,allRows);
   $("status").textContent=geoReady
     ?fmt(layers.size||smallFeatures?.length||0,{maximumFractionDigits:0})+" "+t("map groups")+" · "+
@@ -1097,6 +1098,7 @@ if(districts.has(requested))selectedDistrict=requested;
 $("district").value=selectedDistrict;
 fillYears(indicator(),params.get("year"));
 render();renderCurrent();renderSmallMultiples();
+if($("maploading"))$("maploading").textContent=t("Loading map…");
 fetch(otUrl("data/district_maps.geojson"))
   .then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
   .then(data=>{
@@ -1124,7 +1126,7 @@ fetch(otUrl("data/district_maps.geojson"))
       else{const b=countryBounds;if(window.OT_ARAL)for(const ring of window.OT_ARAL.dry)for(const[x,y]of ring)b.extend([y,x]);map.fitBounds(b,{padding:[12,12]});render();}
     }else render();
   })
-  .catch(()=>{$("status").textContent=t("Map data unavailable.")});
+  .catch(()=>{$("maploading")?.remove();$("status").textContent=t("Map data unavailable.")});
 }
 </script>
 </body>
