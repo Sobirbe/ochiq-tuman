@@ -26,7 +26,7 @@ jobs:
       # Stop the deploy if the committed site fails its own checks (runs before build outputs exist).
       - run: python scripts/check_site.py && node --check language.js && node scripts/test_analytical_observations.mjs && python scripts/check_baseline.py
       - run: python scripts/build_boundaries.py && python scripts/validate_map_crosswalk.py && python scripts/build_area.py
-      - run: python scripts/build_data_centre.py
+      - run: python scripts/build_long_panel.py && python scripts/build_data_centre.py
       - name: Stage public files
         run: |
           mkdir -p _site/data
@@ -38,6 +38,8 @@ jobs:
           cp data/imrs_rating.json data/imrs_rating.csv data/imrs_context.json data/imrs_context.csv _site/data/
           cp version.json sitemap.xml robots.txt og-image.svg og-image.png _site/
           cp data/indicator_registry.json data/district_names.json data/environment_dashboard.json data/environment_official.csv data/environment_official.json data/environment_satellite.csv data/environment_satellite.json data/pm25_district_2015_2024.csv data/pm25_district_2015_2024.json data/historical_context.csv data/historical_context.json data/admin_crosswalk.json _site/data/
+          cp data/composite_sensitivity.csv data/health_sensitivity.csv data/health_sensitivity.json data/SIAT_panel_long.csv.gz _site/data/
+          python scripts/check_deployed.py _site
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v5.0.1
         with:

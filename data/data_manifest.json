@@ -34,6 +34,15 @@
      "rows": 3502,
      "sha256": "ba433188214e763415522e0574687cb0ac3f8a4246b854ca360eff995b82edb2",
      "updated": "2026-12-31"
+    },
+    {
+     "bytes": 1010006,
+     "deployed_as_file": true,
+     "format": "gz",
+     "generated_in_ci": false,
+     "path": "data/SIAT_panel_long.csv.gz",
+     "sha256": "c7bfb0137ec1dacaad337498b3e62e3c13c405e315655a4edd498757c0596fbd",
+     "updated": "2026-12-25"
     }
    ],
    "geography": "district_measured",

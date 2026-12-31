@@ -8,6 +8,8 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Data centre: long-format district panel (`data/SIAT_panel_long.csv.gz`, one row per district, indicator and year, with source and comparability notes).
+- Deploy now fails if a catalogued file is missing from the site; sensitivity result files added to the deployment.
 - Comparison: up to five districts in a shareable link, region filter, values / % change / index / percentile views, district-median benchmarks, latest common year and series-break warnings.
 - Homepage footer and compare action; search tolerates omitted apostrophes; remaining untranslated labels on profiles fixed.
 - The bare site address opens the national page; returning visitors get a "Continue with …" link.

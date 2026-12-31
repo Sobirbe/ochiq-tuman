@@ -24,7 +24,7 @@ DERIVED = "Compilation CC BY 4.0 (LICENSE-DATA.md) for Ochiq Tuman derived value
 DATASETS = [
  ("panel", ["Tuman paneli (asosiy jadval)","Туман панели (асосий жадвал)","District panel (main table)","Районная панель (основная таблица)","Rayon paneli (tiykarǵı keste)"],
   "One row per district-year: 54 SIAT district indicators, 2010-2026. Missing stays missing, never zero.",
-  "district_measured", ["SIAT_panel.csv"], "SIAT — National Statistics Agency", SIAT_LIC, "docs/DATA_POLICY.md"),
+  "district_measured", ["SIAT_panel.csv","SIAT_panel_long.csv.gz"], "SIAT — National Statistics Agency", SIAT_LIC, "docs/DATA_POLICY.md"),
  ("dictionary", ["Panel luğati","Панель луғати","Panel dictionary","Словарь панели","Panel sózligi"],
   "Panel column definitions and SIAT dataset codes.", "district_measured",
   ["SIAT_dictionary.csv"], "SIAT", SIAT_LIC, "docs/DATA_POLICY.md"),
@@ -120,7 +120,7 @@ DATASETS = [
   "metadata", ["data_manifest.json"], "Oçiq Tuman", DERIVED, "docs/DATA_CENTRE.md"),
 ]
 
-DEPLOYED = {"SIAT_panel.csv","SIAT_dictionary.csv","district_area.json","district_maps.geojson",
+DEPLOYED = {"SIAT_panel.csv","SIAT_panel_long.csv.gz","SIAT_dictionary.csv","district_area.json","district_maps.geojson",
  "indicator_registry.json","district_names.json","environment_dashboard.json",
  "environment_official.csv","environment_official.json","environment_satellite.csv",
  "environment_satellite.json","pm25_district_2015_2024.csv","pm25_district_2015_2024.json",
