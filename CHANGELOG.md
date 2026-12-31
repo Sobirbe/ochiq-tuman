@@ -8,6 +8,8 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Arrow keys move between section tabs, Escape closes the language menu, focused map areas are outlined, and more screen-reader labels are translated.
+- Earlier composite method and its results kept: `docs/COMPOSITE_HISTORY.md`.
 - Karakalpak names for the Republic of Karakalpakstan and its 16 districts and Nukus city, from the Karakalpak page of the Joqarǵı Keńes (retrieved 2026-12-31). Names elsewhere in the country are still shown in Uzbek.
 - Translation is applied only to the parts of a page that change, not the whole page each time. Fixes map tooltips losing their composite-index text.
 - Profile shows the SOATO code and a copy-link button.

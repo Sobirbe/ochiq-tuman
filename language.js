@@ -323,6 +323,7 @@ rows[rows.length-1].push('SIAT rásmiy rayon statistikası · joq maǵlıwmatlar
 ["Kompozit indeks", "Kompozit indeks", "Композит индекс", "Composite index", "Композитный индекс", "Kompozit indeks"],
 ["Profilni oçiş", "Profilni oçiş", "Профилни очиш", "Open district profile", "Открыть профиль района", "Rayon profilin ashıw"],
 ]);
+rows.push(["District profile sections","Tuman profili bölimlari","Туман профили бўлимлари","District profile sections","Разделы профиля района","Rayon profili bólimleri"],["Map sections","Xarita bölimlari","Харита бўлимлари","Map sections","Разделы карты","Karta bólimleri"],["National population since 1991","1991-yildan respublika aholisi","1991 йилдан республика аҳолиси","National population since 1991","Население страны с 1991 года","1991-jıldan baslap respublika xalqı"],["Scatter plot","Nuqtali diagramma","Нуқтали диаграмма","Scatter plot","Точечная диаграмма","Noqatlı diagramma"],["Primary","Asosiy menyu","Асосий меню","Main menu","Главное меню","Bas menyu"]);
 const lookup=new Map();for(const row of rows)for(const v of row)lookup.set(v,row);let lang;try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("ot-language")}catch{}lang={"uz-cyrl":"cy","uzc":"cy","cyrl":"cy","uz-latn":"uz","uz_latn":"uz","uz_cyrl":"cy"}[String(lang||"").toLowerCase()]||lang;if(!langs.some(x=>x[0]===lang))lang="uz";const originals=new WeakMap();window.OT={lang:()=>lang,t:key=>{const row=lookup.get(key);return row?.[1+langs.findIndex(x=>x[0]===lang)]??key},locale:()=>({uz:"uz-Latn-UZ",cy:"uz-Cyrl-UZ",kaa:"uz-Latn-UZ",ru:"ru-RU",en:"en-GB"})[lang],format:(v,opts={})=>new Intl.NumberFormat(window.OT.locale(),{maximumFractionDigits:2,...opts}).format(v),date:(iso)=>{const d=new Date(iso);return Number.isNaN(d)?iso:new Intl.DateTimeFormat(window.OT.locale(),{dateStyle:"medium",timeStyle:"short"}).format(d)}};const column=()=>1+langs.findIndex(x=>x[0]===lang);
 const applied=new WeakMap();
 function attrs(el){for(const [attr,key] of [["aria-label","i18nAria"],["placeholder","i18nPh"]]){if(!el.hasAttribute(attr))continue;const last=applied.get(el)||{},now=el.getAttribute(attr);if(!el.dataset[key]||(attr in last&&now!==last[attr]))el.dataset[key]=now;const v=window.OT.t(el.dataset[key]);if(now!==v)el.setAttribute(attr,v);last[attr]=v;applied.set(el,last)}}
@@ -427,5 +428,23 @@ window.dispatchEvent(new Event("ot-aral-ready"));
   @media(max-width:440px){.brand:before{display:none}.site-inner{column-gap:6px}#langslot summary{padding:7px!important;font-size:13px}#langslot summary img{display:none}}
   @media(max-width:355px){.brand{font-size:12px}#nav-toggle{padding:5px}#sectorbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media print{.site-head{display:none!important}}`;
+  document.head.append(style);
+})();
+
+/* Keyboard support shared by all pages: arrow keys move between section tabs,
+   Escape closes the language menu, and focused map areas are outlined. */
+(()=>{
+  document.addEventListener("keydown",e=>{
+    const menu=document.getElementById("ot-language");
+    if(e.key==="Escape"&&menu?.open){menu.open=false;menu.querySelector("summary").focus();return}
+    const tab=e.target.closest?.('[role="tablist"] button');
+    if(!tab)return;
+    const tabs=[...tab.closest('[role="tablist"]').querySelectorAll("button")].filter(b=>b.offsetParent);
+    const i=tabs.indexOf(tab),to={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+    if(to===undefined)return;
+    e.preventDefault();tabs[(to+tabs.length)%tabs.length].focus();
+  });
+  const style=document.createElement("style");
+  style.textContent="svg path:focus-visible{stroke:#111!important;stroke-width:3px!important;vector-effect:non-scaling-stroke;outline:2px solid #106560}";
   document.head.append(style);
 })();
