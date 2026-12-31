@@ -8,6 +8,8 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Map page: removed the Tashkent city inset that covered part of the map (PNG export keeps it).
+
 - Units in profile Highlights; SIAT last-updated date for 19 indicators.
 - Map shows a loading message until boundaries are drawn.
 - Tied ranks shown as ranges.
