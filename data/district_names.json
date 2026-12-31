@@ -375,7 +375,7 @@
    ],
    "name_uz_cyrl": "Хонобод шаҳри",
    "name_ru": "Город Ханабад",
-   "name_en": "Khanabadcity",
+   "name_en": "Khanabad city",
    "name_kaa_lat": null,
    "name_kaa_cyrl": null
   },
@@ -1314,13 +1314,13 @@
   {
    "soato_code": "1718406",
    "region_code": "1718",
-   "name_uz_lat": "Kattaqörğon şahar",
+   "name_uz_lat": "Kattaqörğon şahri",
    "search_aliases_uz_lat": [
-    "Kattaqo'rg'on shahar"
+    "Kattaqo'rg'on shahri"
    ],
-   "name_uz_cyrl": "Каттақўрғон шаҳар",
-   "name_ru": "Город  Каттакурган",
-   "name_en": "Kattaqo'rg'on city",
+   "name_uz_cyrl": "Каттақўрғон шаҳри",
+   "name_ru": "Город Каттакурган",
+   "name_en": "Kattakurgan city",
    "name_kaa_lat": null,
    "name_kaa_cyrl": null
   },
@@ -1847,11 +1847,11 @@
   {
    "soato_code": "1727424",
    "region_code": "1727",
-   "name_uz_lat": "Yangiyölşahri",
+   "name_uz_lat": "Yangiyöl şahri",
    "search_aliases_uz_lat": [
-    "Yangiyo‘lshahri"
+    "Yangiyo‘l shahri"
    ],
-   "name_uz_cyrl": "Янгийўлшаҳри",
+   "name_uz_cyrl": "Янгийўл шаҳри",
    "name_ru": "Город Янгиюль",
    "name_en": "Yangiyul city",
    "name_kaa_lat": null,

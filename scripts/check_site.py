@@ -478,7 +478,7 @@ check('id="neighbour-tooltip"' in _html and "function neighbourInfo" in _html
       "index.html: neighbour tooltip/lift/label/context interactivity missing")
 _nb = _html.split("function neighbourInfo", 1)[1].split("function drawLocator", 1)[0]
 check('"Aholi soni"' in _nb and '"Kompozit indeks"' in _nb
-      and "pop.year" in _nb and "comp.rank" in _nb and "(2025)" in _nb,
+      and "pop.year" in _nb and "compBand(comp)" in _nb and "(2025)" in _nb,
       "index.html: neighbour tooltip must carry population year + composite/rank")
 for _key in ("Kompozit indeks", "Profilni oçiş"):
     check(f'"{_key}"' in _lang_js,
