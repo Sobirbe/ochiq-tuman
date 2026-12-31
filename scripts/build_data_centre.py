@@ -85,7 +85,7 @@ DATASETS = [
   "derived from district_measured", ["benchmarking.csv","benchmarking.json"], "Derived from published panel", DERIVED, "docs/BENCHMARKING.md"),
  ("composite", ["Kompozit rivojlaniş indeksi","Композит ривожланиш индекси","Composite development index","Композитный индекс развития","Kompozit rawajlanıw indeksi"],
   "17 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
-  "derived from district_measured + district_aggregated_grid", ["composite.csv","composite.json"],
+  "derived from district_measured + district_aggregated_grid", ["composite.csv","composite.json","composite_sensitivity.csv","health_sensitivity.csv","health_sensitivity.json"],
   "Derived from published district data", DERIVED, "docs/COMPOSITE.md"),
  ("mahalla_index", ["Mahallalar indeksi","Маҳаллалар индекси","Mahalla index","Индекс махаллей","Máhálleler indeksi"],
   "9,471 mahallas in 205 district groups with Ochiq Mahalla profile URLs and modelled PM2.5/vegetation ranges. Boundaries predate 2025 mergers, not cadastral.",
@@ -128,7 +128,7 @@ DEPLOYED = {"SIAT_panel.csv","SIAT_dictionary.csv","district_area.json","distric
  "economy_context.csv","economy_context.json","social_context.csv","social_context.json",
  "finance_context.csv","finance_context.json","openbudget_context.csv","openbudget_context.json",
  "population_projections.csv","population_projections.json","inequality.csv","inequality.json",
- "benchmarking.csv","benchmarking.json","composite.csv","composite.json","thematic_maps.json",
+ "benchmarking.csv","benchmarking.json","composite.csv","composite.json","composite_sensitivity.csv","health_sensitivity.csv","health_sensitivity.json","thematic_maps.json",
  "mahalla_index.json","mahalla_index.csv","codebook.csv","codebook.json","data_manifest.json",
  "ochiq_tuman.xlsx","imrs_rating.json","imrs_rating.csv","imrs_context.json","imrs_context.csv"}
 PENDING = []  # IMRS files deploy since a9bb17b (2026-12-25)

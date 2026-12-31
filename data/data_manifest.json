@@ -94,7 +94,7 @@
      "path": "data/codebook.csv",
      "rows": 135,
      "sha256": "b7704cb3a7170fcb3a8e78d7f2dbf92a874ecb956c50590493242a629981e0ed",
-     "updated": "2026-12-25"
+     "updated": "2026-12-31"
     },
     {
      "bytes": 704397,
@@ -103,7 +103,7 @@
      "generated_in_ci": false,
      "path": "data/codebook.json",
      "sha256": "2b80775106faba2ff9e567c6a0c6c00631c3d33a7de5965e1c2631b1e77183ac",
-     "updated": "2026-12-25"
+     "updated": "2026-12-31"
     },
     {
      "bytes": 865811,
@@ -112,7 +112,7 @@
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
      "sha256": "29e255ea5b3be808cecbbbec064ef7cc1ca7ad437fe35546eb39c62a5641a511",
-     "updated": "2026-12-26"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "mixed — see spatial_support per indicator",
@@ -546,7 +546,7 @@
      "generated_in_ci": false,
      "path": "data/thematic_maps.json",
      "sha256": "ad88acd1aadb0eb2e75f29d8a182e268e8f04b4800f56a6f0a85ac428636205d",
-     "updated": "2026-12-25"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "mixed — spatial support per indicator",
@@ -707,7 +707,36 @@
      "generated_in_ci": false,
      "path": "data/composite.json",
      "sha256": "d7a7dce65cf61bb3d4c69c56aec718ba436c4ded5cf2c0b6e6cfd263c75b0317",
-     "updated": "2026-12-25"
+     "updated": "2026-12-31"
+    },
+    {
+     "bytes": 12897,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/composite_sensitivity.csv",
+     "rows": 206,
+     "sha256": "1e03fbedf2d19c28a39929379c04005e56860ea81e72e7832c0acf6fe485e80f",
+     "updated": "2026-12-31"
+    },
+    {
+     "bytes": 20414,
+     "deployed_as_file": true,
+     "format": "csv",
+     "generated_in_ci": false,
+     "path": "data/health_sensitivity.csv",
+     "rows": 206,
+     "sha256": "b7da49ff422f91bda4d5f94dcdfe134c561ebcf556af8de88f19b3b138ef4ad1",
+     "updated": "2026-12-31"
+    },
+    {
+     "bytes": 20084,
+     "deployed_as_file": true,
+     "format": "json",
+     "generated_in_ci": false,
+     "path": "data/health_sensitivity.json",
+     "sha256": "2b89d4096ccb8ddbfdb21870e225c3dba5324624cbe21e2a602c4869413f9861",
+     "updated": "2026-12-31"
     }
    ],
    "geography": "derived from district_measured + district_aggregated_grid",
