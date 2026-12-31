@@ -76,6 +76,12 @@ L = {
 KEYS = [("wage", "wage"), ("unemployment", "unemp"), ("births_rate", "births"),
         ("doctors_rate", "doctors"), ("water_share", "water"), ("retail_pc", "retail")]
 
+def band(row):
+    """Composite rank as its sensitivity range, never a single position."""
+    lo, hi = row.get("rank_min_sensitivity"), row.get("rank_max_sensitivity")
+    return f"{lo}–{hi}" if lo and hi else "—"
+
+
 def slugify(s):
     # Slugs/URLs never change with orthography (ZRU-1184): fold the new
     # letters back to the pre-2027 slug form (Çilonzor -> chilonzor).
@@ -137,7 +143,7 @@ def thumbnail(geo, code, region_code, lang, by_code, slugs, panel, comp, name, r
             cc = comp.get(c, {})
             if cc.get("composite_score"):
                 parts.append(f"{t['comp']}: {fmt(cc['composite_score'], 1)} · "
-                             f"{t['rank']} {cc.get('composite_rank', '—')}/"
+                             f"{t['rank']} {band(cc)}/"
                              f"{cc.get('n_scored', '206')} (2025)")
             out.append(" · ".join(parts))
         return "; ".join(out)
@@ -215,7 +221,7 @@ def main(out_dir):
                      (t["dens"], f"{fmt(dens)} {t['perkm2']}" if dens else "—"),
                      (f"PM2.5 2024 ({t['combined']})" if code in ("1714401", "1714212") else "PM2.5 2024",
                       f"{fmt(pmr['pm25_population_weighted_ugm3'],1)} µg/m³" if pmr else "—"),
-                     (t["comp"], f"{fmt(c.get('composite_score'),1)} · {t['rank']} {c.get('composite_rank','—')}/206")]
+                     (t["comp"], f"{fmt(c.get('composite_score'),1)} · {t['rank']} {band(c)}/206")]
             cards_html = "".join(f'<div class="card"><span>{html.escape(k)}</span><strong>{html.escape(v)}</strong></div>' for k, v in cards)
             trs = ""
             for col, lab in KEYS:

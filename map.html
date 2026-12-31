@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><script>window.OT_BUILD="92e3d0800b35";window.otUrl=u=>u+(u.includes("?")?"&":"?")+"v="+window.OT_BUILD;</script>
+<meta charset="utf-8"><script>window.OT_BUILD="51254511f9cb";window.otUrl=u=>u+(u.includes("?")?"&":"?")+"v="+window.OT_BUILD;</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ochiq Tuman — Thematic maps</title><meta name="description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta name="theme-color" content="#15344e"><link rel="canonical" href="https://sobirbe.github.io/ochiq-tuman/map.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ochiq Tuman"><meta property="og:title" content="Ochiq Tuman — Thematic maps of Uzbekistan districts"><meta property="og:description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta property="og:url" content="https://sobirbe.github.io/ochiq-tuman/map.html"><meta property="og:image" content="https://sobirbe.github.io/ochiq-tuman/og-image.png"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ochiq Tuman — Thematic maps of Uzbekistan districts"><meta name="twitter:description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta name="twitter:image" content="https://sobirbe.github.io/ochiq-tuman/og-image.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -94,7 +94,8 @@ section,[id]{scroll-margin-top:78px}
  input[type=checkbox]{width:22px;height:22px;accent-color:#15344e;flex:none}
  table:has(#ranking){table-layout:fixed;font-size:14px}
  table:has(#ranking) td,table:has(#ranking) th{padding:8px 4px;overflow-wrap:break-word}
- table:has(#ranking) th:first-child,table:has(#ranking) td:first-child{width:44px}
+ table:has(#ranking) th:first-child,table:has(#ranking) td:first-child{width:66px}
+ table:has(#ranking) td.num:first-child{white-space:nowrap}
  table:has(#ranking) th:last-child,table:has(#ranking) td:last-child{width:84px}
  #histogram text,#trend text{font-size:24px}
  .smallgrid{grid-template-columns:repeat(2,1fr)}
@@ -206,7 +207,7 @@ main .controls{grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(100px,
 </main>
 <footer><span data-i18n="Approximate research boundaries, not official administrative boundaries.">Approximate research boundaries, not official administrative boundaries.</span> <a href="https://github.com/pdlpad/SOATO/tree/57b7cf0b79360e37fc6e34567146b7955b1263f9">pdlpad/SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="./?sector=datacentre#sources" data-i18n="Sources and licences">Sources and licences</a></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="language.js?v=92e3d0800b35"></script>
+<script src="language.js?v=51254511f9cb"></script>
 <script>
 /*ENV_DASH_START*/let ENV_DASH;/*ENV_DASH_END*/
 </script>
@@ -606,7 +607,14 @@ function renderTrend(ind){
     :ind.spatial_support==="national_context"?t("Uzbekistan"):districtName(s.code));
   $("trendnote").textContent=names.join(" · ")+" ("+t("solid")+") · "+t("median")+" ("+t("dashed")+") · "+ind.unit;
 }
+// The composite score is ranked as its sensitivity range, never a single position.
+let compRanges=null,compAsked=false;
 function renderRanking(ind,allRows){
+  const banded=ind.id==="composite_development_score";
+  if(banded&&!compAsked){compAsked=true;fetch(otUrl("data/composite.json")).then(r=>r.json()).then(j=>{compRanges=j.districts;render()}).catch(()=>{compAsked=false})}
+  const head=$("ranking").parentElement.querySelector("th");
+  head.dataset.i18n=banded?"Rank range":"Rank";
+  head.textContent=t(head.dataset.i18n);
   const sorted=[...allRows].sort((a,b)=>
     (b.value??-Infinity)-(a.value??-Infinity)||a.name.localeCompare(b.name));
   const sel=selectedRowCode(ind);
@@ -616,7 +624,8 @@ function renderRanking(ind,allRows){
     if(r.value!==prev){rank=i+1;prev=r.value}
     const tr=document.createElement("tr");
     if(r.code===sel||(groupOf(r.code)===groupOf(selectedDistrict)&&ind.spatial_support==="district_measured"))tr.className="selected";
-    const c1=document.createElement("td");c1.className="num";c1.textContent=r.value==null?"—":fmt(rank,{maximumFractionDigits:0});
+    const c1=document.createElement("td");c1.className="num";const band=banded?compRanges?.[r.code]?.rank_range:null;
+    c1.textContent=r.value==null?"—":banded?(band?band[0]+"–"+band[1]:"…"):fmt(rank,{maximumFractionDigits:0});
     const c2=document.createElement("td");c2.textContent=r.name;
     const c3=document.createElement("td");c3.className="num";
     c3.textContent=r.value==null?t("No data"):fmt(r.value)+" "+ind.unit;

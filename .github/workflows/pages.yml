@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install shapely==2.1.2 pyproj==3.7.2 openpyxl
+      # Stop the deploy if the committed site fails its own checks (runs before build outputs exist).
+      - run: python scripts/check_site.py && node --check language.js && node scripts/test_analytical_observations.mjs
       - run: python scripts/build_boundaries.py && python scripts/validate_map_crosswalk.py && python scripts/build_area.py
       - run: python scripts/build_data_centre.py
       - name: Stage public files

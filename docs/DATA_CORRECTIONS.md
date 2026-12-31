@@ -105,3 +105,15 @@ Namangan city and district share one PM2.5 grid group
 now label the value "Namangan city + district combined" in all
 five languages instead of presenting it as a single-district
 figure.
+
+## 2026-12-31 — district name forms
+
+The SIAT classifier spellings below were normalised on the site. Search
+aliases were updated to the pre-2027 spelling of the new forms.
+
+| SOATO | Before | After |
+|---|---|---|
+| 1727424 | Yangiyölşahri / Янгийўлшаҳри | Yangiyöl şahri / Янгийўл шаҳри |
+| 1703408 | Khanabadcity | Khanabad city |
+| 1718406 | Kattaqo'rg'on city | Kattakurgan city |
+| 1718406 | Kattaqörğon şahar / Каттақўрғон шаҳар | Kattaqörğon şahri / Каттақўрғон шаҳри |
