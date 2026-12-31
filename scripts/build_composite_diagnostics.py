@@ -29,6 +29,8 @@ import random
 import statistics
 from pathlib import Path
 
+from build_composite import SCENARIOS
+
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 20261226
 N_DRAWS = 10000
@@ -100,6 +102,26 @@ def corr(a, b, codes, method):
         rb = rankdata([p[1] for p in pairs])
         pairs = list(zip(ra, rb))
     return pearson_pairs(pairs), len(pairs)
+
+
+def kendall_tau_b(x, y):
+    """Kendall tau-b (tie-corrected), O(n^2); fine for 206 districts."""
+    conc = disc = tx = ty = 0
+    for i in range(len(x)):
+        for j in range(i + 1, len(x)):
+            dx, dy = x[i] - x[j], y[i] - y[j]
+            if dx == 0 and dy == 0:
+                continue
+            if dx == 0:
+                tx += 1
+            elif dy == 0:
+                ty += 1
+            elif dx * dy > 0:
+                conc += 1
+            else:
+                disc += 1
+    den = math.sqrt((conc + disc + tx) * (conc + disc + ty))
+    return (conc - disc) / den if den else None
 
 
 def jacobi_eigenvalues(matrix, sweeps=100):
@@ -328,7 +350,26 @@ def main():
         absd = sorted(abs(d) for d in deltas)
         s, _ = corr(base_score, new_score, codes, "spearman")
         worst = sorted(common, key=lambda c: -abs(new_rank[c] - base_rank[c]))[:5]
+        n = len(common)
+        decile = math.ceil(n / 10)
+
+        def stable(reverse):
+            a = set(sorted(common, key=lambda c: (-base_score[c] if not reverse
+                                                  else base_score[c], c))[:decile])
+            b = set(sorted(common, key=lambda c: (-new_score[c] if not reverse
+                                                  else new_score[c], c))[:decile])
+            return round(len(a & b) / decile, 3)
+
         return {
+            "kendall_tau_b_vs_baseline": round(kendall_tau_b(
+                [base_score[c] for c in common],
+                [new_score[c] for c in common]), 4),
+            "pct_moving_5_or_more": round(100 * sum(d >= 5 for d in absd) / n, 1),
+            "pct_moving_10_or_more": round(100 * sum(d >= 10 for d in absd) / n, 1),
+            "pct_moving_20_or_more": round(100 * sum(d >= 20 for d in absd) / n, 1),
+            "top_decile_retained": stable(False),
+            "bottom_decile_retained": stable(True),
+            "decile_size": decile,
             "n_scored": sum(1 for c in codes if new_score[c] is not None),
             "n_common_with_baseline": len(common),
             "spearman_vs_baseline": None if s is None else round(s, 4),
@@ -379,6 +420,27 @@ def main():
                         and stats["n_scored"] == published["n_scored"]),
         }
         lodo[dropped] = stats
+
+    # --- named weighting scenarios (those behind the published ranges) --
+    scenarios, scenario_ranks = {}, {}
+    for name, weights in SCENARIOS.items():
+        score = composite_from(domain_score, weights)
+        stats, scenario_ranks[name] = shift_stats(score)
+        stats["weights"] = {d: round(w, 4) for d, w in weights.items()}
+        scenarios[name] = stats
+    with open(ROOT / "data/composite_sensitivity.csv", "w", encoding="utf-8",
+              newline="") as fh:
+        out = csv.writer(fh, lineterminator="\n")
+        out.writerow(["soato_code", "district_name_uz_lat", "baseline_rank",
+                      *[f"rank_{n}" for n in SCENARIOS],
+                      "best_rank", "worst_rank", "range_width"])
+        for c in codes:
+            every = [r for r in [base_rank[c],
+                     *[scenario_ranks[n][c] for n in SCENARIOS]] if r is not None]
+            out.writerow([c, names[c], base_rank[c] or "",
+                          *[scenario_ranks[n][c] or "" for n in SCENARIOS],
+                          min(every, default=""), max(every, default=""),
+                          max(every) - min(every) if every else ""])
 
     # --- Monte Carlo Dirichlet weight perturbation ---------------------
     rng = random.Random(SEED)
@@ -587,6 +649,7 @@ def main():
         "redundancy": redundancy,
         "leave_one_indicator_out": loio,
         "leave_one_domain_out": lodo,
+        "weighting_scenarios": scenarios,
         "monte_carlo": monte_carlo_out,
         "peer_groups": {
             "source": "data/benchmarking.json (Phase 10.2: unit type + "
@@ -620,6 +683,14 @@ def main():
         f"| {v['max_abs_rank_change']} | {v['n_moving_more_than_10']} |"
         for k, v in sorted(lodo.items(),
                            key=lambda kv: kv[1]["spearman_vs_baseline"]))
+    scen_rows = "\n".join(
+        f"| {k} | {v['n_scored']} | {fmt(v['spearman_vs_baseline'])} "
+        f"| {fmt(v['kendall_tau_b_vs_baseline'])} "
+        f"| {v['median_abs_rank_change']:.0f} / {v['max_abs_rank_change']} "
+        f"| {v['pct_moving_5_or_more']}% | {v['pct_moving_10_or_more']}% "
+        f"| {v['pct_moving_20_or_more']}% "
+        f"| {v['top_decile_retained']:.0%} | {v['bottom_decile_retained']:.0%} |"
+        for k, v in scenarios.items())
     peer_rows = "\n".join(
         f"| {g} | {v['n']} | {fmt(v['composite_median'], 1)} "
         f"| {fmt(v['composite_q1'], 1)}–{fmt(v['composite_q3'], 1)} |"
@@ -657,7 +728,7 @@ reproduces every published rank exactly (max score difference
 
 {coverage['districts_scored']} of {coverage['districts_total']} districts
 are scored. Components present per district:
-{', '.join(f"{v} districts with {k}/18" for k, v in present_dist.items())}.
+{', '.join(f"{v} districts with {k}/17" for k, v in present_dist.items())}.
 The shortfall is the two Namangan units (no Environment domain: the
 combined PM2.5/satellite group is not split or duplicated) and one
 district missing heating share. Per-component and per-domain missing
@@ -694,6 +765,20 @@ is not a validity requirement and no Cronbach alpha is reported.
 Per-component mean |Spearman| (within/between domains), strongest
 partner and correlation with the composite are in the JSON
 (`redundancy.per_component`, `correlations`).
+
+## Weighting scenarios
+
+The seven scenarios behind the published rank ranges, each against the
+equal-domain-weight baseline. "Moving" is an absolute rank change; decile
+retention is the share of the baseline top (bottom) tenth that stays there.
+Per-district ranks: `data/composite_sensitivity.csv`.
+
+| Scenario | n | Spearman | Kendall τ-b | Median / max change | ≥5 | ≥10 | ≥20 | Top decile kept | Bottom decile kept |
+|---|---|---|---|---|---|---|---|---|---|
+{scen_rows}
+
+A range between scenario ranks is not a confidence interval: it reflects
+weighting choices only, not measurement error or change over time.
 
 ## Leave-one-out
 

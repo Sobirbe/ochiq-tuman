@@ -8,6 +8,10 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- The bare site address opens the national page; returning visitors get a "Continue with …" link.
+- Composite block shows the equal-weight rank beside the scenario range, with indicator and domain coverage; component count corrected to 17.
+- Added weighting-scenario diagnostics (`data/composite_sensitivity.csv`) and a health-domain sensitivity test (`docs/HEALTH_DOMAIN_SENSITIVITY.md`). Published scores and ranks are unchanged.
+- Added a baseline regression check (`scripts/check_baseline.py`) to the deploy workflow.
 - Map page: removed the Tashkent city inset that covered part of the map (PNG export keeps it).
 
 - Units in profile Highlights; SIAT last-updated date for 19 indicators.

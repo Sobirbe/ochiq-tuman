@@ -17,7 +17,7 @@ reproduces every published rank exactly (max score difference
 
 206 of 206 districts
 are scored. Components present per district:
-2 districts with 14/18, 1 districts with 16/18, 203 districts with 17/18.
+2 districts with 14/17, 1 districts with 16/17, 203 districts with 17/17.
 The shortfall is the two Namangan units (no Environment domain: the
 combined PM2.5/satellite group is not split or duplicated) and one
 district missing heating share. Per-component and per-domain missing
@@ -58,6 +58,26 @@ is not a validity requirement and no Cronbach alpha is reported.
 Per-component mean |Spearman| (within/between domains), strongest
 partner and correlation with the composite are in the JSON
 (`redundancy.per_component`, `correlations`).
+
+## Weighting scenarios
+
+The seven scenarios behind the published rank ranges, each against the
+equal-domain-weight baseline. "Moving" is an absolute rank change; decile
+retention is the share of the baseline top (bottom) tenth that stays there.
+Per-district ranks: `data/composite_sensitivity.csv`.
+
+| Scenario | n | Spearman | Kendall τ-b | Median / max change | ≥5 | ≥10 | ≥20 | Top decile kept | Bottom decile kept |
+|---|---|---|---|---|---|---|---|---|---|
+| equal_indicator | 206 | 0.992 | 0.926 | 5 / 23 | 51.0% | 22.8% | 1.0% | 86% | 95% |
+| economy_heavy | 206 | 0.982 | 0.889 | 6 / 38 | 64.1% | 35.0% | 11.2% | 86% | 90% |
+| environment_heavy | 206 | 0.961 | 0.831 | 11 / 53 | 76.7% | 56.3% | 25.2% | 57% | 81% |
+| without_economy_work | 204 | 0.928 | 0.765 | 15 / 70 | 78.9% | 64.7% | 37.3% | 57% | 81% |
+| without_health | 204 | 0.955 | 0.819 | 10 / 54 | 71.6% | 52.5% | 26.5% | 81% | 67% |
+| without_housing_utilities | 204 | 0.924 | 0.764 | 14 / 64 | 80.4% | 63.2% | 35.3% | 67% | 71% |
+| without_environment | 206 | 0.951 | 0.806 | 12 / 54 | 77.7% | 56.3% | 27.2% | 76% | 81% |
+
+A range between scenario ranks is not a confidence interval: it reflects
+weighting choices only, not measurement error or change over time.
 
 ## Leave-one-out
 
