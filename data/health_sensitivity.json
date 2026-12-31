@@ -1,0 +1,902 @@
+{
+ "generated_by": "scripts/build_health_sensitivity.py",
+ "settlement_rule": "city = name ends in 'şahri' or Toşkent city district (SOATO 1726)",
+ "h0_rank_mismatches_vs_published": 0,
+ "physicians_2024_2025": {
+  "cities": {
+   "n": 43,
+   "median_pct_change_count": 0.8,
+   "n_rise_over_20pct": 7,
+   "n_fall_over_20pct": 3
+  },
+  "districts": {
+   "n": 163,
+   "median_pct_change_count": 19.6,
+   "n_rise_over_20pct": 79,
+   "n_fall_over_20pct": 1
+  }
+ },
+ "physicians_district_totals": {
+  "2022": 97214,
+  "2023": 103852,
+  "2024": 105013,
+  "2025": 111426
+ },
+ "scenarios": {
+  "H0_current": {
+   "label": "Current four health indicators",
+   "n_scored": 206,
+   "health_score_median_abs_change": 0.0,
+   "health_score_max_abs_change": 0.0,
+   "spearman": 1.0,
+   "kendall_tau_b": 1.0,
+   "median_abs_rank_change": 0.0,
+   "max_abs_rank_change": 0,
+   "n_moving_10_or_more": 0,
+   "cities": {
+    "n": 43,
+    "median_abs_change": 0,
+    "mean_signed_change": 0,
+    "n_up_10_or_more": 0,
+    "n_down_10_or_more": 0
+   },
+   "districts": {
+    "n": 163,
+    "median_abs_change": 0,
+    "mean_signed_change": 0,
+    "n_up_10_or_more": 0,
+    "n_down_10_or_more": 0
+   },
+   "regions": {
+    "1703": {
+     "n": 16,
+     "median_abs_change": 0.0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1706": {
+     "n": 13,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1708": {
+     "n": 13,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1710": {
+     "n": 16,
+     "median_abs_change": 0.0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1712": {
+     "n": 11,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1714": {
+     "n": 12,
+     "median_abs_change": 0.0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1718": {
+     "n": 16,
+     "median_abs_change": 0.0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1722": {
+     "n": 15,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1724": {
+     "n": 11,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1726": {
+     "n": 12,
+     "median_abs_change": 0.0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1727": {
+     "n": 22,
+     "median_abs_change": 0.0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1730": {
+     "n": 19,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1733": {
+     "n": 13,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1735": {
+     "n": 17,
+     "median_abs_change": 0,
+     "mean_signed_change": 0,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    }
+   }
+  },
+  "H1_no_physicians": {
+   "label": "Without physician density",
+   "n_scored": 206,
+   "health_score_median_abs_change": 5.33,
+   "health_score_max_abs_change": 14.76,
+   "spearman": 0.9905,
+   "kendall_tau_b": 0.9227,
+   "median_abs_rank_change": 5.0,
+   "max_abs_rank_change": 28,
+   "n_moving_10_or_more": 44,
+   "cities": {
+    "n": 43,
+    "median_abs_change": 1,
+    "mean_signed_change": 2.42,
+    "n_up_10_or_more": 0,
+    "n_down_10_or_more": 4
+   },
+   "districts": {
+    "n": 163,
+    "median_abs_change": 5,
+    "mean_signed_change": -0.64,
+    "n_up_10_or_more": 22,
+    "n_down_10_or_more": 18
+   },
+   "regions": {
+    "1703": {
+     "n": 16,
+     "median_abs_change": 3.5,
+     "mean_signed_change": -4.06,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 0
+    },
+    "1706": {
+     "n": 13,
+     "median_abs_change": 2,
+     "mean_signed_change": 5.38,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 3
+    },
+    "1708": {
+     "n": 13,
+     "median_abs_change": 13,
+     "mean_signed_change": -10.77,
+     "n_up_10_or_more": 8,
+     "n_down_10_or_more": 0
+    },
+    "1710": {
+     "n": 16,
+     "median_abs_change": 1.5,
+     "mean_signed_change": 1.31,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 1
+    },
+    "1712": {
+     "n": 11,
+     "median_abs_change": 8,
+     "mean_signed_change": 10.55,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 5
+    },
+    "1714": {
+     "n": 12,
+     "median_abs_change": 5.5,
+     "mean_signed_change": 5.42,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 2
+    },
+    "1718": {
+     "n": 16,
+     "median_abs_change": 3.5,
+     "mean_signed_change": 1.06,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 1
+    },
+    "1722": {
+     "n": 15,
+     "median_abs_change": 6,
+     "mean_signed_change": -4.6,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 1
+    },
+    "1724": {
+     "n": 11,
+     "median_abs_change": 3,
+     "mean_signed_change": -3.36,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 0
+    },
+    "1726": {
+     "n": 12,
+     "median_abs_change": 1.0,
+     "mean_signed_change": 1.67,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1727": {
+     "n": 22,
+     "median_abs_change": 5.0,
+     "mean_signed_change": -3.82,
+     "n_up_10_or_more": 5,
+     "n_down_10_or_more": 0
+    },
+    "1730": {
+     "n": 19,
+     "median_abs_change": 3,
+     "mean_signed_change": 0.95,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 2
+    },
+    "1733": {
+     "n": 13,
+     "median_abs_change": 3,
+     "mean_signed_change": -3.15,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1735": {
+     "n": 17,
+     "median_abs_change": 6,
+     "mean_signed_change": 6.41,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 7
+    }
+   }
+  },
+  "H2_no_beds": {
+   "label": "Without hospital beds",
+   "n_scored": 206,
+   "health_score_median_abs_change": 5.53,
+   "health_score_max_abs_change": 19.7,
+   "spearman": 0.9894,
+   "kendall_tau_b": 0.9137,
+   "median_abs_rank_change": 5.0,
+   "max_abs_rank_change": 25,
+   "n_moving_10_or_more": 53,
+   "cities": {
+    "n": 43,
+    "median_abs_change": 3,
+    "mean_signed_change": 2.02,
+    "n_up_10_or_more": 3,
+    "n_down_10_or_more": 6
+   },
+   "districts": {
+    "n": 163,
+    "median_abs_change": 6,
+    "mean_signed_change": -0.53,
+    "n_up_10_or_more": 23,
+    "n_down_10_or_more": 21
+   },
+   "regions": {
+    "1703": {
+     "n": 16,
+     "median_abs_change": 4.0,
+     "mean_signed_change": 0.19,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 2
+    },
+    "1706": {
+     "n": 13,
+     "median_abs_change": 4,
+     "mean_signed_change": -5,
+     "n_up_10_or_more": 4,
+     "n_down_10_or_more": 0
+    },
+    "1708": {
+     "n": 13,
+     "median_abs_change": 8,
+     "mean_signed_change": -2.92,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 1
+    },
+    "1710": {
+     "n": 16,
+     "median_abs_change": 4.5,
+     "mean_signed_change": 0.25,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 2
+    },
+    "1712": {
+     "n": 11,
+     "median_abs_change": 6,
+     "mean_signed_change": -3.55,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 1
+    },
+    "1714": {
+     "n": 12,
+     "median_abs_change": 13.5,
+     "mean_signed_change": 11.42,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 8
+    },
+    "1718": {
+     "n": 16,
+     "median_abs_change": 3.5,
+     "mean_signed_change": 2.19,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 2
+    },
+    "1722": {
+     "n": 15,
+     "median_abs_change": 5,
+     "mean_signed_change": 0.13,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 3
+    },
+    "1724": {
+     "n": 11,
+     "median_abs_change": 6,
+     "mean_signed_change": 1.64,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 1
+    },
+    "1726": {
+     "n": 12,
+     "median_abs_change": 1.5,
+     "mean_signed_change": -0.58,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 0
+    },
+    "1727": {
+     "n": 22,
+     "median_abs_change": 5.5,
+     "mean_signed_change": 4.41,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 4
+    },
+    "1730": {
+     "n": 19,
+     "median_abs_change": 4,
+     "mean_signed_change": 1,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 2
+    },
+    "1733": {
+     "n": 13,
+     "median_abs_change": 10,
+     "mean_signed_change": -9.31,
+     "n_up_10_or_more": 7,
+     "n_down_10_or_more": 0
+    },
+    "1735": {
+     "n": 17,
+     "median_abs_change": 6,
+     "mean_signed_change": -2.65,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 1
+    }
+   }
+  },
+  "H3_no_infrastructure": {
+   "label": "Without physicians and beds",
+   "n_scored": 206,
+   "health_score_median_abs_change": 12.13,
+   "health_score_max_abs_change": 42.07,
+   "spearman": 0.9486,
+   "kendall_tau_b": 0.8021,
+   "median_abs_rank_change": 11.0,
+   "max_abs_rank_change": 53,
+   "n_moving_10_or_more": 119,
+   "cities": {
+    "n": 43,
+    "median_abs_change": 10,
+    "mean_signed_change": 10,
+    "n_up_10_or_more": 3,
+    "n_down_10_or_more": 19
+   },
+   "districts": {
+    "n": 163,
+    "median_abs_change": 13,
+    "mean_signed_change": -2.64,
+    "n_up_10_or_more": 54,
+    "n_down_10_or_more": 43
+   },
+   "regions": {
+    "1703": {
+     "n": 16,
+     "median_abs_change": 8.5,
+     "mean_signed_change": -4.69,
+     "n_up_10_or_more": 5,
+     "n_down_10_or_more": 3
+    },
+    "1706": {
+     "n": 13,
+     "median_abs_change": 9,
+     "mean_signed_change": -0.85,
+     "n_up_10_or_more": 4,
+     "n_down_10_or_more": 2
+    },
+    "1708": {
+     "n": 13,
+     "median_abs_change": 25,
+     "mean_signed_change": -20.38,
+     "n_up_10_or_more": 10,
+     "n_down_10_or_more": 2
+    },
+    "1710": {
+     "n": 16,
+     "median_abs_change": 7.5,
+     "mean_signed_change": 1.81,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 5
+    },
+    "1712": {
+     "n": 11,
+     "median_abs_change": 8,
+     "mean_signed_change": 10.27,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 4
+    },
+    "1714": {
+     "n": 12,
+     "median_abs_change": 22.0,
+     "mean_signed_change": 24.92,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 11
+    },
+    "1718": {
+     "n": 16,
+     "median_abs_change": 8.5,
+     "mean_signed_change": 3.06,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 5
+    },
+    "1722": {
+     "n": 15,
+     "median_abs_change": 11,
+     "mean_signed_change": -7.6,
+     "n_up_10_or_more": 7,
+     "n_down_10_or_more": 2
+    },
+    "1724": {
+     "n": 11,
+     "median_abs_change": 11,
+     "mean_signed_change": -1.36,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 3
+    },
+    "1726": {
+     "n": 12,
+     "median_abs_change": 9.0,
+     "mean_signed_change": 6.58,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 5
+    },
+    "1727": {
+     "n": 22,
+     "median_abs_change": 11.0,
+     "mean_signed_change": 2.55,
+     "n_up_10_or_more": 5,
+     "n_down_10_or_more": 7
+    },
+    "1730": {
+     "n": 19,
+     "median_abs_change": 6,
+     "mean_signed_change": 1.89,
+     "n_up_10_or_more": 4,
+     "n_down_10_or_more": 5
+    },
+    "1733": {
+     "n": 13,
+     "median_abs_change": 25,
+     "mean_signed_change": -21.31,
+     "n_up_10_or_more": 10,
+     "n_down_10_or_more": 0
+    },
+    "1735": {
+     "n": 17,
+     "median_abs_change": 15,
+     "mean_signed_change": 5.65,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 8
+    }
+   }
+  },
+  "H4_no_incidence": {
+   "label": "Without both disease-incidence indicators",
+   "n_scored": 206,
+   "health_score_median_abs_change": 12.13,
+   "health_score_max_abs_change": 42.07,
+   "spearman": 0.9606,
+   "kendall_tau_b": 0.8371,
+   "median_abs_rank_change": 9.0,
+   "max_abs_rank_change": 63,
+   "n_moving_10_or_more": 100,
+   "cities": {
+    "n": 43,
+    "median_abs_change": 4,
+    "mean_signed_change": -2.02,
+    "n_up_10_or_more": 8,
+    "n_down_10_or_more": 3
+   },
+   "districts": {
+    "n": 163,
+    "median_abs_change": 11,
+    "mean_signed_change": 0.53,
+    "n_up_10_or_more": 45,
+    "n_down_10_or_more": 44
+   },
+   "regions": {
+    "1703": {
+     "n": 16,
+     "median_abs_change": 9.5,
+     "mean_signed_change": 4.06,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 5
+    },
+    "1706": {
+     "n": 13,
+     "median_abs_change": 10,
+     "mean_signed_change": 3.62,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 4
+    },
+    "1708": {
+     "n": 13,
+     "median_abs_change": 14,
+     "mean_signed_change": 19.77,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 8
+    },
+    "1710": {
+     "n": 16,
+     "median_abs_change": 7.5,
+     "mean_signed_change": -7.06,
+     "n_up_10_or_more": 5,
+     "n_down_10_or_more": 2
+    },
+    "1712": {
+     "n": 11,
+     "median_abs_change": 13,
+     "mean_signed_change": -7.55,
+     "n_up_10_or_more": 5,
+     "n_down_10_or_more": 1
+    },
+    "1714": {
+     "n": 12,
+     "median_abs_change": 32.0,
+     "mean_signed_change": -27.33,
+     "n_up_10_or_more": 12,
+     "n_down_10_or_more": 0
+    },
+    "1718": {
+     "n": 16,
+     "median_abs_change": 7.0,
+     "mean_signed_change": -5.62,
+     "n_up_10_or_more": 4,
+     "n_down_10_or_more": 1
+    },
+    "1722": {
+     "n": 15,
+     "median_abs_change": 4,
+     "mean_signed_change": 2.67,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 2
+    },
+    "1724": {
+     "n": 11,
+     "median_abs_change": 10,
+     "mean_signed_change": 2.82,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 3
+    },
+    "1726": {
+     "n": 12,
+     "median_abs_change": 2.0,
+     "mean_signed_change": 0.42,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 1
+    },
+    "1727": {
+     "n": 22,
+     "median_abs_change": 5.0,
+     "mean_signed_change": 3.23,
+     "n_up_10_or_more": 4,
+     "n_down_10_or_more": 5
+    },
+    "1730": {
+     "n": 19,
+     "median_abs_change": 9,
+     "mean_signed_change": -3.16,
+     "n_up_10_or_more": 6,
+     "n_down_10_or_more": 3
+    },
+    "1733": {
+     "n": 13,
+     "median_abs_change": 12,
+     "mean_signed_change": 14.77,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 10
+    },
+    "1735": {
+     "n": 17,
+     "median_abs_change": 9,
+     "mean_signed_change": -2,
+     "n_up_10_or_more": 6,
+     "n_down_10_or_more": 2
+    }
+   }
+  },
+  "H5_with_measles": {
+   "label": "Measles vaccination restored (2025)",
+   "n_scored": 206,
+   "health_score_median_abs_change": 4.66,
+   "health_score_max_abs_change": 16.55,
+   "spearman": 0.993,
+   "kendall_tau_b": 0.9305,
+   "median_abs_rank_change": 5.0,
+   "max_abs_rank_change": 22,
+   "n_moving_10_or_more": 34,
+   "cities": {
+    "n": 43,
+    "median_abs_change": 4,
+    "mean_signed_change": 0.63,
+    "n_up_10_or_more": 2,
+    "n_down_10_or_more": 3
+   },
+   "districts": {
+    "n": 163,
+    "median_abs_change": 5,
+    "mean_signed_change": -0.17,
+    "n_up_10_or_more": 12,
+    "n_down_10_or_more": 17
+   },
+   "regions": {
+    "1703": {
+     "n": 16,
+     "median_abs_change": 3.5,
+     "mean_signed_change": -1.25,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 1
+    },
+    "1706": {
+     "n": 13,
+     "median_abs_change": 6,
+     "mean_signed_change": 0.15,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 3
+    },
+    "1708": {
+     "n": 13,
+     "median_abs_change": 4,
+     "mean_signed_change": -2.77,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 0
+    },
+    "1710": {
+     "n": 16,
+     "median_abs_change": 2.5,
+     "mean_signed_change": -2.62,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 0
+    },
+    "1712": {
+     "n": 11,
+     "median_abs_change": 7,
+     "mean_signed_change": 1.82,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 2
+    },
+    "1714": {
+     "n": 12,
+     "median_abs_change": 7.0,
+     "mean_signed_change": 3,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 2
+    },
+    "1718": {
+     "n": 16,
+     "median_abs_change": 5.5,
+     "mean_signed_change": -2.12,
+     "n_up_10_or_more": 3,
+     "n_down_10_or_more": 0
+    },
+    "1722": {
+     "n": 15,
+     "median_abs_change": 3,
+     "mean_signed_change": 1.8,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 3
+    },
+    "1724": {
+     "n": 11,
+     "median_abs_change": 9,
+     "mean_signed_change": 8.55,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 3
+    },
+    "1726": {
+     "n": 12,
+     "median_abs_change": 3.0,
+     "mean_signed_change": -1.58,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1727": {
+     "n": 22,
+     "median_abs_change": 7.0,
+     "mean_signed_change": -0.82,
+     "n_up_10_or_more": 4,
+     "n_down_10_or_more": 3
+    },
+    "1730": {
+     "n": 19,
+     "median_abs_change": 3,
+     "mean_signed_change": 1.16,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1733": {
+     "n": 13,
+     "median_abs_change": 4,
+     "mean_signed_change": -2.54,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1735": {
+     "n": 17,
+     "median_abs_change": 5,
+     "mean_signed_change": 0.06,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 3
+    }
+   }
+  },
+  "H6_physicians_2024": {
+   "label": "Physician density for 2024 instead of 2025",
+   "n_scored": 206,
+   "health_score_median_abs_change": 1.52,
+   "health_score_max_abs_change": 17.26,
+   "spearman": 0.9964,
+   "kendall_tau_b": 0.9578,
+   "median_abs_rank_change": 2.0,
+   "max_abs_rank_change": 24,
+   "n_moving_10_or_more": 15,
+   "cities": {
+    "n": 43,
+    "median_abs_change": 0,
+    "mean_signed_change": 0.02,
+    "n_up_10_or_more": 0,
+    "n_down_10_or_more": 0
+   },
+   "districts": {
+    "n": 163,
+    "median_abs_change": 3,
+    "mean_signed_change": -0.01,
+    "n_up_10_or_more": 5,
+    "n_down_10_or_more": 10
+   },
+   "regions": {
+    "1703": {
+     "n": 16,
+     "median_abs_change": 4.5,
+     "mean_signed_change": 3.06,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 3
+    },
+    "1706": {
+     "n": 13,
+     "median_abs_change": 1,
+     "mean_signed_change": -0.77,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1708": {
+     "n": 13,
+     "median_abs_change": 3,
+     "mean_signed_change": 2.15,
+     "n_up_10_or_more": 1,
+     "n_down_10_or_more": 0
+    },
+    "1710": {
+     "n": 16,
+     "median_abs_change": 0.5,
+     "mean_signed_change": -0.56,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1712": {
+     "n": 11,
+     "median_abs_change": 2,
+     "mean_signed_change": 1.91,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 1
+    },
+    "1714": {
+     "n": 12,
+     "median_abs_change": 6.0,
+     "mean_signed_change": 2.33,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 3
+    },
+    "1718": {
+     "n": 16,
+     "median_abs_change": 1.0,
+     "mean_signed_change": -2.12,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1722": {
+     "n": 15,
+     "median_abs_change": 1,
+     "mean_signed_change": -0.13,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1724": {
+     "n": 11,
+     "median_abs_change": 1,
+     "mean_signed_change": 1.73,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 1
+    },
+    "1726": {
+     "n": 12,
+     "median_abs_change": 0.5,
+     "mean_signed_change": -0.33,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1727": {
+     "n": 22,
+     "median_abs_change": 3.0,
+     "mean_signed_change": -2.91,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 0
+    },
+    "1730": {
+     "n": 19,
+     "median_abs_change": 2,
+     "mean_signed_change": 0.53,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 1
+    },
+    "1733": {
+     "n": 13,
+     "median_abs_change": 2,
+     "mean_signed_change": -0.08,
+     "n_up_10_or_more": 0,
+     "n_down_10_or_more": 0
+    },
+    "1735": {
+     "n": 17,
+     "median_abs_change": 3,
+     "mean_signed_change": -1.82,
+     "n_up_10_or_more": 2,
+     "n_down_10_or_more": 1
+    }
+   }
+  }
+ }
+}
