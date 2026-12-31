@@ -46,3 +46,16 @@ HTML parse time, landing weight, per-tab deferral and separate
 caching of the JSON files.
 
 Phase 15 baseline 2026-12-26: index.html/language.js/history.html/map.html byte sizes recorded in PROJECT_PROGRESS checkpoint; on-demand data loading and build-stamped assets already in place. LCP/CLS/INP require real-browser measurement — not claimed from code changes.
+
+## 2026-12-31 lab run
+
+Lighthouse 12.8.2, default mobile emulation and simulated throttling, headless Chromium, local gzip server (not GitHub Pages). Third-party hosts (map library, flags, weather) were blocked in the test environment, so the map figures omit the Leaflet map itself. Lab values, not field data; INP was not measured.
+
+| Page | Performance | Accessibility | SEO | LCP | CLS before → after | Total blocking |
+|---|---|---|---|---|---|---|
+| Home | 84 | 100 | 100 | 3.2 s | 0.145 → 0.128 | 240 ms |
+| District profile | 51 | 100 | 100 | 5.8 s | 0.467 → 0.225 | 640 ms |
+| Map | 65 | 100 | 100 | 5.8 s | 0.571 → 0.181 | 240 ms |
+| Comparison | 92 | 100 | 100 | 3.3 s | 0.333 → 0 | 70 ms |
+
+Targets not met: LCP ≤ 2.5 s on all four pages; CLS ≤ 0.1 except comparison; performance ≥ 85 except comparison. The main cause of the profile figure is the single large page with inline data and script; splitting it is the next step. An automated accessibility score does not establish WCAG 2.2 AA conformance.

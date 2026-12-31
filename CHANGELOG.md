@@ -8,6 +8,7 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Less layout movement while pages load; profile and map tabs now have a tab-list parent for screen readers. Measured results in `docs/PERFORMANCE.md`.
 - Data centre: long-format district panel (`data/SIAT_panel_long.csv.gz`, one row per district, indicator and year, with source and comparability notes).
 - Deploy now fails if a catalogued file is missing from the site; sensitivity result files added to the deployment.
 - Comparison: up to five districts in a shareable link, region filter, values / % change / index / percentile views, district-median benchmarks, latest common year and series-break warnings.
