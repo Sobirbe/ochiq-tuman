@@ -33,7 +33,7 @@
      "path": "data/SIAT_panel.csv",
      "rows": 3502,
      "sha256": "ba433188214e763415522e0574687cb0ac3f8a4246b854ca360eff995b82edb2",
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "district_measured",
@@ -140,7 +140,7 @@
      "generated_in_ci": false,
      "path": "data/district_names.json",
      "sha256": "05ed52c1117872bbc83143e56691ad5ae2892425e8e17b10a75810c62adead51",
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "district_measured",
@@ -518,7 +518,7 @@
      "generated_in_ci": false,
      "path": "data/environment_dashboard.json",
      "sha256": "6d3d53286d076ff0bb837e89c32ab609b8b1ac9959c81bf049980d719220009b",
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "mixed — spatial support per indicator",
@@ -575,7 +575,7 @@
      "path": "data/population_projections.csv",
      "rows": 5562,
      "sha256": "18e8380e0eb28291464358c6ae7c4a02e5cfe920b30c2f91d9647ee36b5962b0",
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     },
     {
      "bytes": 61069,
@@ -616,7 +616,7 @@
      "path": "data/inequality.csv",
      "rows": 2790,
      "sha256": "b59fd912f66c53d039f41e48ba0c4732379a1e1d7a303d87126dda5f1187caca",
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     },
     {
      "bytes": 66776,
@@ -698,7 +698,7 @@
      "path": "data/composite.csv",
      "rows": 206,
      "sha256": "2c096f0e34e8737fc77c4967268942eb8327963f387f3116f1793c1d78ebfa7d",
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     },
     {
      "bytes": 178698,
@@ -831,7 +831,7 @@
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
      "sha256": "ccf2c9150040cd2d6dafb2141f1672b2983751aeb6f2d22f03988f04f8c1df19",
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "mixed — see sheets",
@@ -936,7 +936,7 @@
      "note": "Self-reference: size and sha256 are intentionally null (a file cannot carry its own verifiable checksum); verify other files against their entries.",
      "path": "data/data_manifest.json",
      "sha256": null,
-     "updated": "2026-12-30"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "metadata",
