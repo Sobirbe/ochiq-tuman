@@ -13,6 +13,7 @@ Entries marked "local" record how they were built overnight on
 - Tied ranks shown as ranges.
 - README version corrected to 1.7.1.
 - `docs/HEALTH_SCORE_REVIEW.md` added.
+- Warnings for the 2018 unemployment method change and the 2025 jump in doctors; SIAT dates now use each dataset file's last-modified date.
 - Measles vaccination removed from the composite health score (17 components; tied for half of districts). Scores and ranks changed; the indicator stays on profiles.
 
 ## 1.7.1 — 2026-12-26
