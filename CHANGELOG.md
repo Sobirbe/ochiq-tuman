@@ -8,6 +8,9 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Education and Health are separate profile tabs and report choices, using the same indicators as before.
+- Karakalpak names for all regions and Tashkent city, from the Karakalpak pages of gov.uz. District names outside Karakalpakstan are still in Uzbek.
+- District profiles block for about half as long while loading.
 - Profile headline figures appear much sooner and pages move less while loading (`docs/PERFORMANCE.md`).
 - Each district map is one Tab stop; arrow keys, Home and End move between areas.
 - Profile shows district or city, data update date, the source and status of each headline figure, year-on-year changes (not across known breaks) and a population data table with CSV.

@@ -306,15 +306,16 @@ for _page, _text in (("index.html", _html), ("map.html", _map_html)):
     check('id="sectorbar"' in _text and "sectorbar" in _text,
           f"{_page}: sector bar missing")
 if len(_sectors) == 2:
-    # Profile has an eighth tab (Research data centre, after Region);
+    # Profile also has Education and Health tabs and, last, Research data centre;
     # the map page keeps the seven theme tabs for catalogue filtering.
-    check(_sectors["index.html"][:7] == _sectors["map.html"]
-          and len(_sectors["index.html"]) == 8
-          and _sectors["index.html"][7]["id"] == "datacentre",
+    _profile = [x for x in _sectors["index.html"] if x["id"] not in ("education", "health")]
+    check(_profile[:7] == _sectors["map.html"]
+          and len(_sectors["index.html"]) == 10
+          and _sectors["index.html"][9]["id"] == "datacentre",
           "sector definitions differ between profile and dashboard")
     _secs = _sectors["index.html"]
     _sec_ids = [x["id"] for x in _secs]
-    check(_sec_ids == ["overview", "people", "economy", "housing-services", "environment", "budget", "region", "datacentre"], f"sector ids {_sec_ids}")
+    check(_sec_ids == ["overview", "people", "education", "health", "economy", "housing-services", "environment", "budget", "region", "datacentre"], f"sector ids {_sec_ids}")
     _assigned = [iid for x in _secs for iid in x["indicators"]]
     check(len(_assigned) == len(set(_assigned)),
           "an environmental indicator is assigned to more than one sector")
@@ -356,8 +357,8 @@ check("ot-datacentre-open" in _html
 check("IntersectionObserver" not in _html and "scrollIntoView" not in _html,
       "stacked-sector scroll-spy must stay deleted (cleaner layout)")
 check("applySector" in _html and "p.hidden=p.dataset.sectorPanel!==id" in _html
-      and _html.count('data-sector-panel=') == 8
-      and _html.count('hidden><h2 class="sr-only" data-sector-heading=') == 6,
+      and _html.count('data-sector-panel=') == 10
+      and _html.count('hidden><h2 class="sr-only" data-sector-heading=') == 8,
       "exactly one sector panel visible logic missing")
 check('id="langslot"' in _html and 'id="langslot"' in _map_html
       and 'id="search"' in _html.split("</header>")[0],
@@ -1610,7 +1611,7 @@ check(".topbar{flex-wrap:wrap}" in _idx, "index: mobile topbar wrap fix missing"
 check("[hidden]{display:block!important}" in _idx,
       "index: print must show all sector panels")
 # Option D taxonomy + landing (approved by Sobir 2026-12-23, implemented)
-for _sid in ("overview", "people", "economy", "housing-services",
+for _sid in ("overview", "people", "education", "health", "economy", "housing-services",
              "environment", "budget", "region"):
     check(f'data-sector-panel="{_sid}"' in _idx,
           f"index: Option D sector panel {_sid} missing")
@@ -1628,6 +1629,8 @@ check(_sg is not None, "STAT_GROUPS missing from index.html")
 if _sg:
     _groups = json.loads(_sg.group(1).replace("peoplestats:", '"peoplestats":')
                          .replace("economystats:", '"economystats":')
+                         .replace("educationstats:", '"educationstats":')
+                         .replace("healthstats:", '"healthstats":')
                          .replace("housingstats:", '"housingstats":'))
     _keys = [k for _tb in _groups.values() for _g, _ks in _tb for k in _ks]
     check(len(_keys) == len(set(_keys)) == 54,

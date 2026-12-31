@@ -75,3 +75,15 @@ Changes: headline figures are written into the page at deploy (`scripts/build_he
 Same lab setup as above; accessibility 100 on the three pages (SEO not rerun). A second measure with applied throttling (412×823, 150 ms latency, 200 kB/s, CPU ×4) puts the profile headline figures at about 0.6 s (5.3 s before). The two methods differ widely, and neither is field data.
 
 Still not met: profile and map LCP ≤ 2.5 s and performance ≥ 85. Most of the remaining delay is script execution, mainly `language.js`.
+
+## 2026-12-31 fourth pass: draw only what is on screen
+
+Small indicator maps are drawn only when their tab is open (and before printing), the landing map only when the landing page is shown, map extents are cached, and the map page's data parsing no longer searches column names on every row.
+
+| Page | Lighthouse performance | LCP | CLS | Total blocking |
+|---|---|---|---|---|
+| Home | 94 | 2.5 s | 0 | 120 ms |
+| District profile | 71 → 79 | 4.2 → 4.1 s | 0.014 | 530 → 260 ms |
+| Map | 71 | 5.9 s | 0.021 | 300 ms (map run-to-run scores 70–73) |
+
+Profile and map are still short of LCP ≤ 2.5 s and performance ≥ 85. The pages carry large inline data and script; closing the gap needs those moved into separate deferred files, which also means changing the build scripts that write into the pages. Lighthouse attributes long tasks to `language.js`, but a CPU profile shows the cost was mainly map drawing.

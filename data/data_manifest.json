@@ -143,12 +143,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/GAPS.md",
    "files": [
     {
-     "bytes": 72180,
+     "bytes": 73339,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/district_names.json",
-     "sha256": "2977f64202c552a0a3c7d47aa0008f9915cf02196f88f96af5c555238304e176",
+     "sha256": "b7f065447b736723ee5884c21211dbb38bd2819b0780e7f80ebbcd3233b288c7",
      "updated": "2026-12-31"
     }
    ],
@@ -521,12 +521,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 138883,
+     "bytes": 138912,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/environment_dashboard.json",
-     "sha256": "1b7da370429f42b52a30cbe28f2d185f01ccb5a9a97ad38ad771a5559599c68e",
+     "sha256": "50609794a6cdaa2ae4466eacfff7c6a388e9e30f4d4c3c891de82b00c0664612",
      "updated": "2026-12-31"
     }
    ],

@@ -8,7 +8,7 @@ from `main`). Roadmap and guardrails: `docs/ROADMAP.md`. Gaps register:
 
 Done and published: national homepage at the root URL with resume link, compare action and footer; baseline regression check in the deploy; equal-weight rank shown with scenario range; weighting and health-domain sensitivity (scripts, results, `docs/HEALTH_DOMAIN_SENSITIVITY.md`); up to five districts in comparison with views, benchmarks and break warnings; long-format panel; deploy check for catalogued files; translation, apostrophe-search, layout-shift and 320px fixes; SOATO and copy link on profiles.
 
-Open: profile and map speed targets (docs/PERFORMANCE.md); separate Health and Education profile sections; native translation review, including the new profile and report labels; Karakalpak district names outside Karakalpakstan; official boundaries; physician 2025 change unexplained; field data, screen-reader and full keyboard audit not done (no skip link).
+Open: profile and map speed targets (docs/PERFORMANCE.md); native translation review, including the new profile and report labels; Karakalpak district names outside Karakalpakstan (no reliable official source); official boundaries; physician 2025 change unexplained; field data, screen-reader and full keyboard audit not done (no skip link).
 
 Checks: `check_site.py`, `check_baseline.py`, `test_analytical_observations.mjs`, `tests/statistical`, `tests/browser/navigation.py`.
 

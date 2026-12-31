@@ -2,7 +2,7 @@
  "source": "SIAT (National Statistics Committee), dataset 307 'Tumanlar/Districts', SOATO (MHOBT) classifier names",
  "source_url": "https://api.siat.stat.uz/sdmx/307/table/download/?download_format=json",
  "retrieved": "2026-12-22",
- "method": "Region membership is the first four digits of the 7-digit SOATO code (17 + region), verified against the classifier's own region rows; counts per region sum to 206. Karakalpak names are not in this source. Those for the Republic of Karakalpakstan (17 districts and city, plus the republic) follow the Karakalpak-language page of the Joqarǵı Keńes (the republic's parliament), retrieved 2026-12-31, in name_kaa_source; all other Karakalpak names remain null until sourced; never invented. Uzbek Latin names respelled to law ZRU-1184 (21 Oct 2026, effective 22 Apr 2027: Ö/Ğ/Ş/Ç, tutuq ʼ); pre-2027 forms kept in search_aliases_uz_lat for search. Karakalpak/Russian/English/Cyrillic names unchanged.",
+ "method": "Region membership is the first four digits of the 7-digit SOATO code (17 + region), verified against the classifier's own region rows; counts per region sum to 206. Karakalpak names are not in this source. Those for the Republic of Karakalpakstan (17 districts and city, plus the republic) follow the Karakalpak-language page of the Joqarǵı Keńes (the republic's parliament), retrieved 2026-12-31, in name_kaa_source; all other Karakalpak names remain null until sourced; never invented. Uzbek Latin names respelled to law ZRU-1184 (21 Oct 2026, effective 22 Apr 2027: Ö/Ğ/Ş/Ç, tutuq ʼ); pre-2027 forms kept in search_aliases_uz_lat for search. Karakalpak/Russian/English/Cyrillic names unchanged. Karakalpak region names elsewhere follow the Karakalpak pages of gov.uz (retrieved 2026-12-31; Jizzaq and Xorezm from running text). District names outside Karakalpakstan have no reliable official source and are left blank.",
  "regions": [
   {
    "code": "1735",
@@ -23,8 +23,9 @@
    "name_uz_cyrl": "Андижон вилояти",
    "name_ru": "Андижанская область",
    "name_en": "Andijan region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Andijan wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/andijan"
   },
   {
    "code": "1706",
@@ -32,8 +33,9 @@
    "name_uz_cyrl": "Бухоро вилояти",
    "name_ru": "Бухарская область",
    "name_en": "Bukhara region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Buxara wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/buxoro"
   },
   {
    "code": "1708",
@@ -41,8 +43,9 @@
    "name_uz_cyrl": "Жиззах вилояти",
    "name_ru": "Джизакская область",
    "name_en": "Jizzakh region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Jizzaq wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/pages/tourism_type"
   },
   {
    "code": "1710",
@@ -53,8 +56,9 @@
    "name_uz_cyrl": "Қашқадарё вилояти",
    "name_ru": "Кашкадарьинская область",
    "name_en": "Kashkadarya region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Qashqadárya wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/qashqadaryo"
   },
   {
    "code": "1712",
@@ -62,8 +66,9 @@
    "name_uz_cyrl": "Навоий вилояти",
    "name_ru": "Навоийская область",
    "name_en": "Navoi region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Nawayı wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/navoi"
   },
   {
    "code": "1714",
@@ -71,8 +76,9 @@
    "name_uz_cyrl": "Наманган вилояти",
    "name_ru": "Наманганская область",
    "name_en": "Namangan region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Namangan wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/namangan"
   },
   {
    "code": "1718",
@@ -80,8 +86,9 @@
    "name_uz_cyrl": "Самарқанд вилояти",
    "name_ru": "Самаркандская область",
    "name_en": "Samarkand region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Samarqand wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/samarqand"
   },
   {
    "code": "1722",
@@ -89,8 +96,9 @@
    "name_uz_cyrl": "Сурхондарё вилояти",
    "name_ru": "Сурхандарьинская область",
    "name_en": "Surkhandarya region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Surxandárya wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/surxondaryo"
   },
   {
    "code": "1724",
@@ -98,8 +106,9 @@
    "name_uz_cyrl": "Сирдарё вилояти",
    "name_ru": "Сырдарьинская область",
    "name_en": "Syrdarya region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Sırdárya wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/bv-sirdaryo/pages/contacts"
   },
   {
    "code": "1727",
@@ -110,8 +119,9 @@
    "name_uz_cyrl": "Тошкент вилояти",
    "name_ru": "Ташкентская область",
    "name_en": "Tashkent region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Tashkent wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/toshvil"
   },
   {
    "code": "1730",
@@ -122,8 +132,9 @@
    "name_uz_cyrl": "Фарғона вилояти",
    "name_ru": "Ферганская область",
    "name_en": "Fergana region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Ferǵana wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/ferghana"
   },
   {
    "code": "1733",
@@ -131,8 +142,9 @@
    "name_uz_cyrl": "Хоразм вилояти",
    "name_ru": "Хорезмская область",
    "name_en": "Khorezm region",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Xorezm wálayatı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/pages/tourism_type"
   },
   {
    "code": "1726",
@@ -143,8 +155,9 @@
    "name_uz_cyrl": "Тошкент шаҳри",
    "name_ru": "город Ташкент",
    "name_en": "Tashkent city",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Tashkent qalası",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://gov.uz/qr/toshkent"
   }
  ],
  "districts": [
