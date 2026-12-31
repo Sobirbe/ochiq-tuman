@@ -42,7 +42,7 @@
      "generated_in_ci": false,
      "path": "data/SIAT_panel_long.csv.gz",
      "sha256": "c7bfb0137ec1dacaad337498b3e62e3c13c405e315655a4edd498757c0596fbd",
-     "updated": "2026-12-25"
+     "updated": "2026-12-31"
     }
    ],
    "geography": "district_measured",
@@ -143,12 +143,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/GAPS.md",
    "files": [
     {
-     "bytes": 70234,
+     "bytes": 72180,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/district_names.json",
-     "sha256": "05ed52c1117872bbc83143e56691ad5ae2892425e8e17b10a75810c62adead51",
+     "sha256": "2977f64202c552a0a3c7d47aa0008f9915cf02196f88f96af5c555238304e176",
      "updated": "2026-12-31"
     }
    ],
@@ -521,12 +521,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 134896,
+     "bytes": 138883,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/environment_dashboard.json",
-     "sha256": "6d3d53286d076ff0bb837e89c32ab609b8b1ac9959c81bf049980d719220009b",
+     "sha256": "1b7da370429f42b52a30cbe28f2d185f01ccb5a9a97ad38ad771a5559599c68e",
      "updated": "2026-12-31"
     }
    ],

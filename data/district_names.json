@@ -2,7 +2,7 @@
  "source": "SIAT (National Statistics Committee), dataset 307 'Tumanlar/Districts', SOATO (MHOBT) classifier names",
  "source_url": "https://api.siat.stat.uz/sdmx/307/table/download/?download_format=json",
  "retrieved": "2026-12-22",
- "method": "Region membership is the first four digits of the 7-digit SOATO code (17 + region), verified against the classifier's own region rows; counts per region sum to 206. Karakalpak names are not in this source and remain null until sourced; never invented. Uzbek Latin names respelled to law ZRU-1184 (21 Oct 2026, effective 22 Apr 2027: Ö/Ğ/Ş/Ç, tutuq ʼ); pre-2027 forms kept in search_aliases_uz_lat for search. Karakalpak/Russian/English/Cyrillic names unchanged.",
+ "method": "Region membership is the first four digits of the 7-digit SOATO code (17 + region), verified against the classifier's own region rows; counts per region sum to 206. Karakalpak names are not in this source. Those for the Republic of Karakalpakstan (17 districts and city, plus the republic) follow the Karakalpak-language page of the Joqarǵı Keńes (the republic's parliament), retrieved 2026-12-31, in name_kaa_source; all other Karakalpak names remain null until sourced; never invented. Uzbek Latin names respelled to law ZRU-1184 (21 Oct 2026, effective 22 Apr 2027: Ö/Ğ/Ş/Ç, tutuq ʼ); pre-2027 forms kept in search_aliases_uz_lat for search. Karakalpak/Russian/English/Cyrillic names unchanged.",
  "regions": [
   {
    "code": "1735",
@@ -13,8 +13,9 @@
    "name_uz_cyrl": "Қорақалпоғистон Республикаси",
    "name_ru": "Республика Каракалпакстан",
    "name_en": "Republic of Karakalpakstan",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Qaraqalpaqstan Respublikası",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "code": "1703",
@@ -157,8 +158,9 @@
    "name_uz_cyrl": "Нукус шаҳри",
    "name_ru": "Город Нукус",
    "name_en": "Nukus city",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Nókis qalası",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735204",
@@ -167,8 +169,9 @@
    "name_uz_cyrl": "Амударё тумани",
    "name_ru": "Амударьинский район",
    "name_en": "Amudarya district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Ámiwdárya rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735207",
@@ -177,8 +180,9 @@
    "name_uz_cyrl": "Беруний тумани",
    "name_ru": "Берунийский район",
    "name_en": "Beruniy  district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Beruniy rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735209",
@@ -190,8 +194,9 @@
    "name_uz_cyrl": "Бўзатов тумани",
    "name_ru": "Бозатауский район",
    "name_en": "Bozatau district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Bozataw rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735211",
@@ -203,8 +208,9 @@
    "name_uz_cyrl": "Қораўзак тумани",
    "name_ru": "Караузякский район",
    "name_en": "Karauzak district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Qaraózek rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735212",
@@ -213,8 +219,9 @@
    "name_uz_cyrl": "Кегейли тумани",
    "name_ru": "Кегейлийский район",
    "name_en": "Kegeyli district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Kegeyli rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735215",
@@ -226,8 +233,9 @@
    "name_uz_cyrl": "Қўнғирот тумани",
    "name_ru": "Кунградский район",
    "name_en": "Kungrad district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Qońırat rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735218",
@@ -239,8 +247,9 @@
    "name_uz_cyrl": "Қанликўл тумани",
    "name_ru": "Канлыкульский район",
    "name_en": "Kanlykul district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Qanlıkól rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735222",
@@ -252,8 +261,9 @@
    "name_uz_cyrl": "Мўйноқ тумани",
    "name_ru": "Муйнакский район",
    "name_en": "Muynak district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Moynaq rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735225",
@@ -262,8 +272,9 @@
    "name_uz_cyrl": "Нукус тумани",
    "name_ru": "Нукусский район",
    "name_en": "Nukus district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Nókis rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735228",
@@ -275,8 +286,9 @@
    "name_uz_cyrl": "Тахиатош тумани",
    "name_ru": "Тахиаташский район",
    "name_en": "Takhiatash district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Taqıyatas rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735230",
@@ -288,8 +300,9 @@
    "name_uz_cyrl": "Тахтакўпир тумани",
    "name_ru": "Тахтакупырский район",
    "name_en": "Takhtakupyr district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Taxtakópir rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735233",
@@ -301,8 +314,9 @@
    "name_uz_cyrl": "Тўрткўл тумани",
    "name_ru": "Турткульский район",
    "name_en": "Turtkul district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Tórtkúl rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735236",
@@ -314,8 +328,9 @@
    "name_uz_cyrl": "Хўжайли тумани",
    "name_ru": "Ходжейлийский район",
    "name_en": "Khojeyli district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Xojeli rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735240",
@@ -327,8 +342,9 @@
    "name_uz_cyrl": "Чимбой тумани",
    "name_ru": "Чимбайский район",
    "name_en": "Chimbay district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Shımbay rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735243",
@@ -340,8 +356,9 @@
    "name_uz_cyrl": "Шуманай тумани",
    "name_ru": "Шуманайский район",
    "name_en": "Shumanai district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Shomanay rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1735250",
@@ -350,8 +367,9 @@
    "name_uz_cyrl": "Елликкала тумани",
    "name_ru": "Элликкалинский район",
    "name_en": "Ellikkala district",
-   "name_kaa_lat": null,
-   "name_kaa_cyrl": null
+   "name_kaa_lat": "Ellikqala rayonı",
+   "name_kaa_cyrl": null,
+   "name_kaa_source": "https://joqargikenes.uz/qr/republic-of-karakalpakstan/"
   },
   {
    "soato_code": "1703401",

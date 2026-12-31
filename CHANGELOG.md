@@ -8,6 +8,8 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Karakalpak names for the Republic of Karakalpakstan and its 16 districts and Nukus city, from the Karakalpak page of the Joqarǵı Keńes (retrieved 2026-12-31). Names elsewhere in the country are still shown in Uzbek.
+- Translation is applied only to the parts of a page that change, not the whole page each time. Fixes map tooltips losing their composite-index text.
 - Profile shows the SOATO code and a copy-link button.
 - Less layout movement while pages load; profile and map tabs now have a tab-list parent for screen readers. Measured results in `docs/PERFORMANCE.md`.
 - Data centre: long-format district panel (`data/SIAT_panel_long.csv.gz`, one row per district, indicator and year, with source and comparability notes).

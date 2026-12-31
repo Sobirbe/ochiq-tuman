@@ -59,3 +59,5 @@ Lighthouse 12.8.2, default mobile emulation and simulated throttling, headless C
 | Comparison | 92 | 100 | 100 | 3.3 s | 0.333 → 0 | 70 ms |
 
 Targets not met: LCP ≤ 2.5 s on all four pages; CLS ≤ 0.1 except comparison; performance ≥ 85 except comparison. The main cause of the profile figure is the single large page with inline data and script; splitting it is the next step. An automated accessibility score does not establish WCAG 2.2 AA conformance.
+
+Second run the same day, after the translation change (same lab setup): home 86 (LCP 3.3 s, CLS 0.127, blocking 140 ms), profile 57 (LCP 5.8 s, CLS 0.173, blocking 510–520 ms; was 690 ms immediately before), map 66 (LCP 5.9 s, CLS 0.181, blocking 200 ms). Profile and map LCP did not improve; their targets are still not met.

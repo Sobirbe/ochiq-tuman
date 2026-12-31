@@ -68,7 +68,7 @@ Further rules enforced in code and in `scripts/check_site.py`:
 - Projections are dashed, banded and labelled "projection — not observed";
   the composite index publishes components, weights and sensitivity rank
   ranges and never replaces its components.
-- Karakalpak district names are not invented: they remain null (0/206) until
+- Karakalpak district names are not invented: they are filled for Karakalpakstan only (17/206, source in `data/district_names.json`); the rest remain null until
   a verified source and native review exist; the Karakalpak interface falls
   back to Uzbek Latin district names.
 

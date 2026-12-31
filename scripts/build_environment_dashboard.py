@@ -94,9 +94,9 @@ dash = {
              "official district series keep both districts separately."),
     "combined_group": COMBINED,
     "regions": [[r["code"], r["name_uz_lat"], r["name_uz_cyrl"], r["name_ru"],
-                 r["name_en"]] for r in names["regions"]],
+                 r["name_en"], r.get("name_kaa_lat") or r["name_uz_lat"]] for r in names["regions"]],
     "districts": [[d["soato_code"], d["name_uz_lat"], d["name_uz_cyrl"],
-                   d["name_ru"], d["name_en"]] for d in names["districts"]],
+                   d["name_ru"], d["name_en"], d.get("name_kaa_lat") or d["name_uz_lat"]] for d in names["districts"]],
     "indicators": indicators,
 }
 
