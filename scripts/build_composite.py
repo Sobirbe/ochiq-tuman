@@ -1,7 +1,7 @@
 """Phase 10.3: transparent composite development index.
 
 Four domains, equal domain weights (25% each, confirmed 2026-12-23): Economy & work, Health, Housing & utilities,
-Environment. 18 components, all published district data only, latest
+Environment. 17 components, all published district data only, latest
 common years stated per component (2025 panel/official; PM2.5 2024;
 vegetation summer 2025 / change 2019-20 vs 2024-26).
 
@@ -10,7 +10,7 @@ Normalisation: mid-rank percentile 0-100 within each component
 extreme right tails in retail/services/doctors. Domain score = mean
 of available component percentiles, requiring at least half the
 domain's components. Composite = weighted mean of domain scores,
-requiring >=3 of 4 domains AND >=75% of all 18 components; weights
+requiring >=3 of 4 domains AND >=75% of all 17 components; weights
 renormalised over present domains. Missing is never imputed: the
 Namangan city+district combined PM2.5/satellite group is not split
 or duplicated, so those two districts have no Environment domain
@@ -56,8 +56,6 @@ DOMAINS = {
          "medical staffing per 10,000 (supply, concentrated in cities)"),
         ("beds_rate", "panel", "2025", 1,
          "hospital capacity per 10,000 (supply)"),
-        ("vaccination_measles", "panel", "2025", 1,
-         "preventive coverage, children under 1"),
         ("incidence_viral_hepatitis", "panel", "2025", -1,
          "disease burden per 100,000"),
         ("incidence_acute_intestinal", "panel", "2025", -1,
@@ -99,7 +97,7 @@ DOMAIN_LABELS = {
 }
 BASE_WEIGHTS = {d: 0.25 for d in DOMAINS}
 SCENARIOS = {
-    "equal_indicator": {d: len(c) / 18 for d, c in DOMAINS.items()},
+    "equal_indicator": {d: len(c) / 17 for d, c in DOMAINS.items()},
     "economy_heavy": {"economy_work": .4, "health": .2,
                       "housing_utilities": .2, "environment": .2},
     "environment_heavy": {"economy_work": .2, "health": .2,
@@ -221,7 +219,7 @@ def main():
             present = [d for d in DOMAINS
                        if domain_score[d][c] is not None and weights[d] > 0]
             n_comp = sum(domain_n[d][c] for d in DOMAINS)
-            if len(present) < 3 or n_comp < 14:  # >=3 domains, >=75% of 18
+            if len(present) < 3 or n_comp < 13:  # >=3 domains, >=75% of 17
                 out[c] = None
                 continue
             w = sum(weights[d] for d in present)
@@ -246,7 +244,7 @@ def main():
                "composite_score": base[c], "composite_rank": base_rank[c],
                "n_scored": sum(1 for x in base.values() if x is not None),
                "components_present": sum(domain_n[d][c] for d in DOMAINS),
-               "components_total": 18,
+               "components_total": 17,
                "domains_present": sum(1 for d in DOMAINS
                                       if domain_score[d][c] is not None),
                "rank_min_sensitivity": min(all_ranks) if all_ranks else None,
@@ -287,7 +285,7 @@ def main():
         "normalisation": "mid-rank percentile 0-100 per component, "
                          "polarity-adjusted (100 = best observed)",
         "missing_rule": "domain needs >=half its components; composite "
-                        "needs >=3 of 4 domains and >=14 of 18 "
+                        "needs >=3 of 4 domains and >=13 of 17 "
                         "components (>=75%); weights renormalised over "
                         "present domains; no imputation",
         "sensitivity": sensitivity,
@@ -371,12 +369,12 @@ def main():
                       "not welfare; equal domain weights (25% each); method in "
                       "docs/COMPOSITE.md",
             "source_urls": ["https://siat.stat.uz/"],
-            "calculation": "18 components in 4 domains (economy & work, "
+            "calculation": "17 components in 4 domains (economy & work, "
                            "health, housing & utilities, environment), "
                            "mid-rank percentile 0-100 polarity-adjusted, "
                            "domain mean (>=half components), equal domain "
                            "weights renormalised over present domains "
-                           "(>=3 domains, >=14/18 components, no "
+                           "(>=3 domains, >=13/17 components, no "
                            "imputation); sensitivity scenarios published",
             "licence": "Derived from official aggregate statistics and "
                        "CC BY modelled layers, reusable with attribution "
@@ -459,7 +457,7 @@ component's percentile alongside the score.
 confirmed 2026-12-23; the sensitivity table below shows
 how much that choice matters.
 
-## Components (18, published district data only)
+## Components (17, published district data only)
 
 Latest common years: panel/official amenities 2025, PM2.5 exposure
 2024 (latest published), vegetation summer 2025 and change
@@ -494,13 +492,13 @@ the coverage gate), built-up share and climatic water deficit
 2. **Domain score:** mean of available component percentiles,
    requiring at least half the domain's components.
 3. **Composite:** weighted mean of domain scores, equal domain
-   weights (0.25 each), requiring ≥3 of 4 domains **and** ≥14 of 18
+   weights (0.25 each), requiring ≥3 of 4 domains **and** ≥13 of 17
    components (≥75%); weights renormalised over present domains.
    Missing components are never imputed.
 4. **Namangan city + Namangan district:** PM2.5 and satellite layers
    exist only for the combined group, which is never split or
    duplicated, so both districts have no Environment domain and are
-   scored on three domains (15/18 components), flagged by
+   scored on three domains (14/17 components), flagged by
    `domains_present=3` in the CSV and shown as missing in the UI.
 5. **Rank:** competition ranking, 1 = highest score, among
    {len(scored)} scored districts.

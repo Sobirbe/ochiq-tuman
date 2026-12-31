@@ -1146,8 +1146,9 @@ check(abs(sum(_comp["base_weights"].values()) - 1) < 1e-9
 check(len(_crows) == universe and _comp["n_scored"] ==
       sum(1 for r in _crows if r["composite_score"] != ""),
       "composite row/scored count mismatch")
-check(sum(len(d["components"]) for d in _comp["domains"].values()) == 18
-      and len(_comp["components"]) == 18, "composite must have 18 components")
+check(sum(len(d["components"]) for d in _comp["domains"].values()) == 17
+      and len(_comp["components"]) == 17, "composite must have 17 components")
+check("vaccination_measles" not in _comp["components"], "vaccination_measles is excluded from the composite (tied for half of districts)")
 # independent recomputation from published sources
 _env_rows = list(csv.DictReader(open(root / "data/environment_official.csv",
                                      encoding="utf-8")))
@@ -1276,7 +1277,7 @@ for _r in _crows:
 # Namangan combined group: environment domain missing, never duplicated
 _nam = [r for r in _crows if r["domains_present"] == "3"]
 check(len(_nam) == 2 and all(r["domain_environment"] == ""
-                             and r["components_present"] == "15"
+                             and r["components_present"] == "14"
                              for r in _nam),
       "exactly the Namangan pair must lack the environment domain")
 for _iid in ("composite_development_score", "composite_development_rank",

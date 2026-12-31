@@ -84,7 +84,7 @@ DATASETS = [
   "Rank, percentile, region/national averages, index and peer-group median for 54 panel indicators at latest observed year.",
   "derived from district_measured", ["benchmarking.csv","benchmarking.json"], "Derived from published panel", DERIVED, "docs/BENCHMARKING.md"),
  ("composite", ["Kompozit rivojlaniş indeksi","Композит ривожланиш индекси","Composite development index","Композитный индекс развития","Kompozit rawajlanıw indeksi"],
-  "18 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
+  "17 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
   "derived from district_measured + district_aggregated_grid", ["composite.csv","composite.json"],
   "Derived from published district data", DERIVED, "docs/COMPOSITE.md"),
  ("mahalla_index", ["Mahallalar indeksi","Маҳаллалар индекси","Mahalla index","Индекс махаллей","Máhálleler indeksi"],

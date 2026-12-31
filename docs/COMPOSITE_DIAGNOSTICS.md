@@ -1,7 +1,7 @@
 # Composite diagnostics (Ochiq Tuman 2.0, Phase 8)
 
 Diagnostics of the published composite development index
-(`docs/COMPOSITE.md`): 18 components, 4 domains, equal domain weights
+(`docs/COMPOSITE.md`): 17 components, 4 domains, equal domain weights
 (25% each), mid-rank percentile scores, no imputation. This phase
 changes nothing in the index; it measures how much the published
 ranks depend on component overlap, on any single component or
@@ -17,7 +17,7 @@ reproduces every published rank exactly (max score difference
 
 206 of 206 districts
 are scored. Components present per district:
-2 districts with 15/18, 1 districts with 17/18, 203 districts with 18/18.
+2 districts with 14/18, 1 districts with 16/18, 203 districts with 17/18.
 The shortfall is the two Namangan units (no Environment domain: the
 combined PM2.5/satellite group is not split or duplicated) and one
 district missing heating share. Per-component and per-domain missing
@@ -33,12 +33,12 @@ pair are in the JSON. Domain–domain Spearman correlations:
 
 | Domain | economy_work | health | housing_utilities | environment |
 |---|---|---|---|---|
-| economy_work | 1.000 | 0.359 | 0.623 | -0.320 |
-| health | 0.359 | 1.000 | 0.266 | -0.076 |
-| housing_utilities | 0.623 | 0.266 | 1.000 | -0.150 |
-| environment | -0.320 | -0.076 | -0.150 | 1.000 |
+| economy_work | 1.000 | 0.443 | 0.623 | -0.320 |
+| health | 0.443 | 1.000 | 0.389 | -0.098 |
+| housing_utilities | 0.623 | 0.389 | 1.000 | -0.150 |
+| environment | -0.320 | -0.098 | -0.150 | 1.000 |
 
-2 of 153 component pairs reach
+2 of 136 component pairs reach
 |Spearman| ≥ 0.70:
 
 | Component A | Component B | Same domain | Spearman | Pearson | n |
@@ -48,9 +48,9 @@ pair are in the JSON. Domain–domain Spearman correlations:
 
 Eigenvalues of the component Spearman matrix
 (203 listwise-complete districts): the first
-component carries 37.2% of the
+component carries 39.2% of the
 variance and the effective number of components is
-5.8 of 18 — the components
+5.3 of 17 — the components
 overlap substantially, as expected for development indicators, but
 are far from one-dimensional. This is descriptive only: the index is
 formative (components define the concept), so internal consistency
@@ -67,24 +67,23 @@ threshold ≥13 of 17), ordered by rank correlation with the baseline:
 
 | Dropped indicator | Domain | Spearman vs baseline | Mean |Δrank| | Max |Δrank| | Moving >10 |
 |---|---|---|---|---|---|
-| pm25_exposure_population_weighted | environment | 0.9612 | 12.4 | 48 | 95 |
-| vegetation_fraction_sentinel | environment | 0.9625 | 12.4 | 43 | 97 |
-| vegetation_change | environment | 0.9760 | 9.9 | 46 | 77 |
-| incidence_viral_hepatitis | health | 0.9900 | 6.5 | 27 | 44 |
-| beds_rate | health | 0.9915 | 5.9 | 22 | 42 |
-| water_share | housing_utilities | 0.9925 | 5.4 | 21 | 32 |
-| wage | economy_work | 0.9930 | 5.0 | 23 | 30 |
-| vaccination_measles | health | 0.9930 | 5.6 | 22 | 25 |
-| incidence_acute_intestinal | health | 0.9931 | 5.4 | 26 | 27 |
-| enterprises_rate | economy_work | 0.9932 | 4.7 | 25 | 26 |
-| doctors_rate | health | 0.9933 | 5.1 | 23 | 25 |
-| gas_share | housing_utilities | 0.9941 | 4.6 | 24 | 24 |
-| unemployment | economy_work | 0.9948 | 4.4 | 20 | 22 |
-| retail_pc | economy_work | 0.9949 | 4.6 | 16 | 21 |
-| heating_share | housing_utilities | 0.9959 | 3.7 | 26 | 14 |
-| services_pc | economy_work | 0.9963 | 3.7 | 15 | 13 |
-| sewage_share | housing_utilities | 0.9971 | 3.4 | 18 | 5 |
-| hot_water_share | housing_utilities | 0.9974 | 3.1 | 15 | 8 |
+| vegetation_fraction_sentinel | environment | 0.9647 | 11.9 | 46 | 92 |
+| pm25_exposure_population_weighted | environment | 0.9649 | 11.6 | 49 | 88 |
+| vegetation_change | environment | 0.9790 | 9.4 | 42 | 72 |
+| incidence_viral_hepatitis | health | 0.9850 | 8.0 | 36 | 57 |
+| incidence_acute_intestinal | health | 0.9892 | 6.8 | 31 | 43 |
+| beds_rate | health | 0.9894 | 6.7 | 25 | 45 |
+| doctors_rate | health | 0.9905 | 6.0 | 28 | 34 |
+| water_share | housing_utilities | 0.9926 | 5.3 | 24 | 31 |
+| wage | economy_work | 0.9927 | 5.1 | 26 | 27 |
+| enterprises_rate | economy_work | 0.9944 | 4.2 | 22 | 19 |
+| unemployment | economy_work | 0.9946 | 4.4 | 20 | 14 |
+| gas_share | housing_utilities | 0.9948 | 4.2 | 21 | 23 |
+| retail_pc | economy_work | 0.9956 | 4.1 | 18 | 12 |
+| heating_share | housing_utilities | 0.9964 | 3.5 | 21 | 8 |
+| services_pc | economy_work | 0.9966 | 3.5 | 18 | 11 |
+| sewage_share | housing_utilities | 0.9972 | 3.3 | 14 | 7 |
+| hot_water_share | housing_utilities | 0.9972 | 3.2 | 14 | 6 |
 
 Dropping each domain in turn (remaining domains renormalised to
 equal thirds; districts left with fewer than 3 domains are unscored,
@@ -94,10 +93,10 @@ two Namangan units). These replicate the published
 
 | Dropped domain | n scored | Spearman vs baseline | Mean |Δrank| | Max |Δrank| | Moving >10 |
 |---|---|---|---|---|---|
-| housing_utilities | 204 | 0.9085 | 19.8 | 67 | 127 |
-| economy_work | 204 | 0.9189 | 18.9 | 72 | 135 |
-| environment | 206 | 0.9463 | 15.2 | 59 | 112 |
-| health | 204 | 0.9563 | 13.4 | 63 | 97 |
+| housing_utilities | 204 | 0.9236 | 17.9 | 64 | 123 |
+| economy_work | 204 | 0.9278 | 17.6 | 70 | 127 |
+| environment | 206 | 0.9506 | 14.5 | 54 | 112 |
+| health | 204 | 0.9547 | 13.4 | 54 | 102 |
 
 ## Monte Carlo weight uncertainty
 
@@ -110,29 +109,29 @@ bottom-quartile probabilities and score intervals are in the JSON
 (`monte_carlo`).
 
 Domain-weights-only: median 90% rank-interval width
-33 places;
-8%
+32 places;
+9%
 of districts have width ≤10,
-27%
+29%
 ≤20, and
-19%
+14%
 wider than 50. Adding component-weight perturbation widens the
 median interval to
-46 places.
+43 places.
 Widest intervals (domain weights only) — districts whose domain
 profile is most uneven, so their rank is most weight-dependent:
 
 | District | Baseline rank | 5–95% rank interval | Width |
 |---|---|---|---|
-| Toşkent tumani | 105 | 73–158 | 85 |
-| Guliston tumani | 155 | 106–189 | 83 |
-| Sayxunobod tumani | 137 | 98–172 | 74 |
-| Termiz şahri | 64 | 43–116 | 73 |
-| Bekobod tumani | 107 | 78–151 | 73 |
+| Bekobod tumani | 129 | 90–171 | 81 |
+| Guliston tumani | 146 | 102–181 | 79 |
+| Toşkent tumani | 102 | 70–144 | 74 |
+| Quyiçirçiq tumani | 100 | 70–142 | 72 |
+| Sayxunobod tumani | 128 | 92–163 | 71 |
 
 These intervals cover weight uncertainty only. They do not include
 measurement error in the components (modelled PM2.5/vegetation,
-supply-side health counts, near-ceiling vaccination percentiles —
+supply-side health counts, tied values in some components —
 see `docs/COMPOSITE.md` caveats), so true rank uncertainty is wider.
 The Namangan units' intervals also inherit the renormalisation
 artefact noted in `docs/COMPOSITE.md`.
@@ -144,11 +143,11 @@ size; `docs/BENCHMARKING.md`). Composite distribution by peer group:
 
 | Peer group | n | Median score | IQR |
 |---|---|---|---|
-| city | 31 | 65.6 | 61.3–67.9 |
-| tashkent_districts | 12 | 70.0 | 66.4–72.0 |
-| district_large | 67 | 41.4 | 36.5–46.9 |
-| district_medium | 61 | 46.4 | 41.3–51.8 |
-| district_small | 35 | 50.1 | 45.6–55.1 |
+| city | 31 | 66.9 | 63.1–69.1 |
+| tashkent_districts | 12 | 71.1 | 67.0–72.2 |
+| district_large | 67 | 40.7 | 35.8–46.2 |
+| district_medium | 61 | 45.9 | 40.0–52.6 |
+| district_small | 35 | 50.3 | 45.0–56.7 |
 
 Per-district peer rank, peer domain ranks, score minus peer median,
 and region (SOATO prefix) rank are in the JSON (`districts`). Peer

@@ -19,7 +19,7 @@ component's percentile alongside the score.
 confirmed 2026-12-23; the sensitivity table below shows
 how much that choice matters.
 
-## Components (18, published district data only)
+## Components (17, published district data only)
 
 Latest common years: panel/official amenities 2025, PM2.5 exposure
 2024 (latest published), vegetation summer 2025 and change
@@ -43,7 +43,6 @@ the coverage gate), built-up share and climatic water deficit
 | economy_work | enterprises_rate | 2025 | higher better | 206 | business density per 1,000 residents |
 | health | doctors_rate | 2025 | higher better | 206 | medical staffing per 10,000 (supply, concentrated in cities) |
 | health | beds_rate | 2025 | higher better | 206 | hospital capacity per 10,000 (supply) |
-| health | vaccination_measles | 2025 | higher better | 206 | preventive coverage, children under 1 |
 | health | incidence_viral_hepatitis | 2025 | lower better | 206 | disease burden per 100,000 |
 | health | incidence_acute_intestinal | 2025 | lower better | 206 | water/food-borne disease burden per 100,000 |
 | housing_utilities | water_share | 2025 | higher better | 206 | dwellings with water supply |
@@ -71,13 +70,13 @@ the coverage gate), built-up share and climatic water deficit
 2. **Domain score:** mean of available component percentiles,
    requiring at least half the domain's components.
 3. **Composite:** weighted mean of domain scores, equal domain
-   weights (0.25 each), requiring ≥3 of 4 domains **and** ≥14 of 18
+   weights (0.25 each), requiring ≥3 of 4 domains **and** ≥13 of 17
    components (≥75%); weights renormalised over present domains.
    Missing components are never imputed.
 4. **Namangan city + Namangan district:** PM2.5 and satellite layers
    exist only for the combined group, which is never split or
    duplicated, so both districts have no Environment domain and are
-   scored on three domains (15/18 components), flagged by
+   scored on three domains (14/17 components), flagged by
    `domains_present=3` in the CSV and shown as missing in the UI.
 5. **Rank:** competition ranking, 1 = highest score, among
    206 scored districts.
@@ -86,17 +85,17 @@ the coverage gate), built-up share and climatic water deficit
 
 | Scenario | Domain weights | Spearman ρ vs baseline | Scored |
 |---|---|---|---|
-| equal_indicator | economy_work 0.278, health 0.278, housing_utilities 0.278, environment 0.167 | 0.9923 | 206 |
-| economy_heavy | economy_work 0.400, health 0.200, housing_utilities 0.200, environment 0.200 | 0.9802 | 206 |
-| environment_heavy | economy_work 0.200, health 0.200, housing_utilities 0.200, environment 0.400 | 0.9559 | 206 |
-| without_economy_work | economy_work 0.000, health 0.333, housing_utilities 0.333, environment 0.333 | 0.9189 | 204 |
-| without_health | economy_work 0.333, health 0.000, housing_utilities 0.333, environment 0.333 | 0.9563 | 204 |
-| without_housing_utilities | economy_work 0.333, health 0.333, housing_utilities 0.000, environment 0.333 | 0.9085 | 204 |
-| without_environment | economy_work 0.333, health 0.333, housing_utilities 0.333, environment 0.000 | 0.9463 | 206 |
+| equal_indicator | economy_work 0.294, health 0.235, housing_utilities 0.294, environment 0.176 | 0.9920 | 206 |
+| economy_heavy | economy_work 0.400, health 0.200, housing_utilities 0.200, environment 0.200 | 0.9816 | 206 |
+| environment_heavy | economy_work 0.200, health 0.200, housing_utilities 0.200, environment 0.400 | 0.9606 | 206 |
+| without_economy_work | economy_work 0.000, health 0.333, housing_utilities 0.333, environment 0.333 | 0.9278 | 204 |
+| without_health | economy_work 0.333, health 0.000, housing_utilities 0.333, environment 0.333 | 0.9547 | 204 |
+| without_housing_utilities | economy_work 0.333, health 0.333, housing_utilities 0.000, environment 0.333 | 0.9236 | 204 |
+| without_environment | economy_work 0.333, health 0.333, housing_utilities 0.333, environment 0.000 | 0.9506 | 206 |
 
 Per-district rank range across baseline + all scenarios is published
 (`rank_min/max_sensitivity`); median width
-46 ranks, widest 124 ranks.
+45 ranks, widest 112 ranks.
 Leave-one-domain-out is the harshest test: a district whose rank
 collapses without one domain is carried by that domain, and the
 domain bars on the profile show which.
@@ -105,31 +104,31 @@ domain bars on the profile show which.
 
 | Rank | District | SOATO | Score | Economy | Health | Housing | Environment | Rank range |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Urganç şahri | 1733401 | 79.79 | 94.0 | 76.6 | 90.8 | 57.7 | 1–2 |
-| 2 | Çilonzor tumani | 1726294 | 77.81 | 98.4 | 74.6 | 97.8 | 40.4 | 1–5 |
-| 3 | Farğona şahri | 1730401 | 74.10 | 86.8 | 73.5 | 86.6 | 49.4 | 3–9 |
-| 4 | Urganç tumani | 1733217 | 72.80 | 59.4 | 78.0 | 65.0 | 88.8 | 1–42 |
-| 5 | Mirzo Uluğbek tumani | 1726269 | 72.71 | 97.0 | 72.6 | 90.9 | 30.4 | 3–21 |
-| 6 | Buxoro şahri | 1706401 | 72.64 | 92.6 | 53.5 | 90.8 | 53.7 | 2–14 |
-| 7 | Yunusobod tumani | 1726266 | 72.39 | 97.2 | 70.9 | 91.8 | 29.7 | 4–24 |
-| 8 | Yakkasaroy tumani | 1726287 | 71.85 | 98.6 | 68.3 | 92.6 | 27.8 | 5–31 |
-| 9 | Olmazor tumani | 1726280 | 71.70 | 90.8 | 68.0 | 96.0 | 32.0 | 6–23 |
-| 10 | Zarafşon şahri | 1712408 | 70.91 | 86.6 | 57.1 | 89.1 | 50.9 | 4–19 |
+| 1 | Urganç şahri | 1733401 | 83.33 | 94.0 | 90.7 | 90.8 | 57.7 | 1–1 |
+| 2 | Çilonzor tumani | 1726294 | 77.76 | 98.4 | 74.5 | 97.8 | 40.4 | 2–7 |
+| 3 | Farğona şahri | 1730401 | 76.94 | 86.8 | 84.9 | 86.6 | 49.4 | 3–6 |
+| 4 | Buxoro şahri | 1706401 | 75.67 | 92.6 | 65.6 | 90.8 | 53.7 | 2–10 |
+| 5 | Guliston şahri | 1724401 | 73.08 | 90.1 | 71.0 | 84.0 | 47.1 | 5–15 |
+| 6 | Urganç tumani | 1733217 | 72.96 | 59.4 | 78.7 | 65.0 | 88.8 | 2–44 |
+| 7 | Zarafşon şahri | 1712408 | 72.72 | 86.6 | 64.3 | 89.1 | 50.9 | 4–18 |
+| 8 | Mirzo Uluğbek tumani | 1726269 | 72.54 | 97.0 | 72.0 | 90.9 | 30.4 | 4–28 |
+| 9 | Mirobod tumani | 1726273 | 72.29 | 97.9 | 72.9 | 91.9 | 26.4 | 3–32 |
+| 10 | Yunusobod tumani | 1726266 | 72.11 | 97.2 | 69.8 | 91.8 | 29.7 | 5–31 |
 
 ## Bottom 10
 
 | Rank | District | SOATO | Score | Economy | Health | Housing | Environment | Rank range |
 |---|---|---|---|---|---|---|---|---|
-| 197 | Jarqörğon tumani | 1722212 | 31.38 | 39.6 | 23.9 | 28.2 | 33.8 | 178–200 |
-| 198 | Boysun tumani | 1722204 | 30.97 | 26.6 | 53.7 | 17.0 | 26.6 | 181–202 |
-| 199 | Oltinsoy tumani | 1722201 | 30.74 | 13.7 | 50.6 | 21.1 | 37.6 | 183–201 |
-| 200 | Koson tumani | 1710229 | 28.56 | 20.9 | 16.6 | 14.6 | 62.1 | 186–204 |
-| 201 | Yakkaboğ tumani | 1710250 | 27.96 | 15.7 | 33.5 | 26.7 | 35.9 | 196–202 |
-| 202 | Kökdala tumani | 1710240 | 27.74 | 10.4 | 8.2 | 29.4 | 62.9 | 173–206 |
-| 203 | Dehqonobod tumani | 1710212 | 26.27 | 34.1 | 31.3 | 5.5 | 34.2 | 195–204 |
-| 204 | Uzun tumani | 1722221 | 25.34 | 16.4 | 33.8 | 11.6 | 39.6 | 199–204 |
-| 205 | Çiroqçi tumani | 1710242 | 24.69 | 18.3 | 15.2 | 26.5 | 38.8 | 195–205 |
-| 206 | Qamaşi tumani | 1710220 | 21.51 | 25.6 | 20.5 | 2.9 | 36.9 | 202–206 |
+| 197 | Boysun tumani | 1722204 | 29.61 | 26.6 | 48.2 | 17.0 | 26.6 | 185–202 |
+| 198 | Ğuzor tumani | 1710207 | 29.54 | 25.3 | 26.7 | 24.2 | 42.0 | 189–198 |
+| 199 | Oltinsoy tumani | 1722201 | 29.20 | 13.7 | 44.4 | 21.1 | 37.6 | 185–201 |
+| 200 | Koson tumani | 1710229 | 29.19 | 20.9 | 19.1 | 14.6 | 62.1 | 184–203 |
+| 201 | Yakkaboğ tumani | 1710250 | 27.43 | 15.7 | 31.4 | 26.7 | 35.9 | 196–202 |
+| 202 | Kökdala tumani | 1710240 | 26.50 | 10.4 | 3.3 | 29.4 | 62.9 | 173–206 |
+| 203 | Uzun tumani | 1722221 | 26.21 | 16.4 | 37.3 | 11.6 | 39.6 | 196–203 |
+| 204 | Dehqonobod tumani | 1710212 | 23.52 | 34.1 | 20.3 | 5.5 | 34.2 | 198–205 |
+| 205 | Çiroqçi tumani | 1710242 | 23.02 | 18.3 | 8.5 | 26.5 | 38.8 | 195–206 |
+| 206 | Qamaşi tumani | 1710220 | 21.54 | 25.6 | 20.7 | 2.9 | 36.9 | 201–206 |
 
 ## Caveats
 

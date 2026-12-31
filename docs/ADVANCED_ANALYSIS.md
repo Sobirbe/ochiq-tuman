@@ -136,7 +136,7 @@ Global Moran's I (row-standardised W) with Cliff–Ord randomisation z and 1999 
 | births_rate_2025 | 205 | 0.380 | -0.0049 | 8.08 | 0.0005 | 7/5/0/0 |
 | age65_share_2025 | 205 | 0.546 | -0.0049 | 11.66 | 0.0005 | 7/0/0/1 |
 | children_3_13_share_2025 | 205 | 0.528 | -0.0049 | 11.23 | 0.0005 | 6/7/0/0 |
-| composite_score | 205 | 0.478 | -0.0049 | 10.11 | 0.0005 | 12/16/0/1 |
+| composite_score | 205 | 0.475 | -0.0049 | 10.05 | 0.0005 | 13/17/0/1 |
 
 Growth windows (break districts excluded, induced weights):
 

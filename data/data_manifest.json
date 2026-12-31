@@ -93,7 +93,7 @@
      "generated_in_ci": false,
      "path": "data/codebook.csv",
      "rows": 135,
-     "sha256": "7bbed8c702fabfaa7de1977acc16b80b62b54ee8764e8e57674abec6783b5979",
+     "sha256": "b7704cb3a7170fcb3a8e78d7f2dbf92a874ecb956c50590493242a629981e0ed",
      "updated": "2026-12-25"
     },
     {
@@ -102,7 +102,7 @@
      "format": "json",
      "generated_in_ci": false,
      "path": "data/codebook.json",
-     "sha256": "1bb970a25c7babb165af9bac0e3e91e9c8cbc34b7a375d6c7686663f39174f04",
+     "sha256": "2b80775106faba2ff9e567c6a0c6c00631c3d33a7de5965e1c2631b1e77183ac",
      "updated": "2026-12-25"
     },
     {
@@ -111,7 +111,7 @@
      "format": "json",
      "generated_in_ci": false,
      "path": "data/indicator_registry.json",
-     "sha256": "783653228303dde700cbb10887991437d732f49a11f00c111b699d0fb93aa3c8",
+     "sha256": "29e255ea5b3be808cecbbbec064ef7cc1ca7ad437fe35546eb39c62a5641a511",
      "updated": "2026-12-26"
     }
    ],
@@ -540,12 +540,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/THEMATIC_MAPS.md",
    "files": [
     {
-     "bytes": 155384,
+     "bytes": 155387,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/thematic_maps.json",
-     "sha256": "e4e65ce708429bceb35286d5147723f41e417d259a24cd0f8683b648ce53cd7d",
+     "sha256": "ad88acd1aadb0eb2e75f29d8a182e268e8f04b4800f56a6f0a85ac428636205d",
      "updated": "2026-12-25"
     }
    ],
@@ -687,26 +687,26 @@
   },
   {
    "dataset_id": "composite",
-   "description_en": "18 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
+   "description_en": "17 components, 4 equal-weight domains (equal 25% weights, confirmed 2026-12-23), percentile normalisation, sensitivity rank ranges. Relative position, not welfare.",
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/COMPOSITE.md",
    "files": [
     {
-     "bytes": 75245,
+     "bytes": 72484,
      "deployed_as_file": true,
      "format": "csv",
      "generated_in_ci": false,
      "path": "data/composite.csv",
      "rows": 206,
-     "sha256": "2c096f0e34e8737fc77c4967268942eb8327963f387f3116f1793c1d78ebfa7d",
+     "sha256": "c857b081565bca770f1279b2c746d69938bbf51eb4832b2f57b8c32e778ef444",
      "updated": "2026-12-31"
     },
     {
-     "bytes": 178698,
+     "bytes": 171699,
      "deployed_as_file": true,
      "format": "json",
      "generated_in_ci": false,
      "path": "data/composite.json",
-     "sha256": "9aa31c6af39e1b110268984c14d049cf353c3617fb6d96a6d6f7c50c2cc1161b",
+     "sha256": "d7a7dce65cf61bb3d4c69c56aec718ba436c4ded5cf2c0b6e6cfd263c75b0317",
      "updated": "2026-12-25"
     }
    ],
@@ -825,12 +825,12 @@
    "documentation": "https://github.com/Sobirbe/ochiq-tuman/blob/main/docs/DATA_CENTRE.md",
    "files": [
     {
-     "bytes": 1284317,
+     "bytes": 1282439,
      "deployed_as_file": true,
      "format": "xlsx",
      "generated_in_ci": false,
      "path": "data/ochiq_tuman.xlsx",
-     "sha256": "a22531cbeb9c50a2edfa18ff862b90348022f7e569d9ca3e04e7d598fc9571e0",
+     "sha256": "c718bcfcc0eff470315bd3f2806e5b2d13373b2e314c8f70ac9e850d8626017f",
      "updated": "2026-12-31"
     }
    ],
