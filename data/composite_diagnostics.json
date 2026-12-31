@@ -2729,6 +2729,13 @@
  },
  "leave_one_indicator_out": {
   "wage": {
+   "kendall_tau_b_vs_baseline": 0.9338,
+   "pct_moving_5_or_more": 44.2,
+   "pct_moving_10_or_more": 17.5,
+   "pct_moving_20_or_more": 1.0,
+   "top_decile_retained": 0.952,
+   "bottom_decile_retained": 0.905,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9927,
@@ -2779,6 +2786,13 @@
    "domain": "economy_work"
   },
   "unemployment": {
+   "kendall_tau_b_vs_baseline": 0.943,
+   "pct_moving_5_or_more": 37.4,
+   "pct_moving_10_or_more": 10.7,
+   "pct_moving_20_or_more": 1.0,
+   "top_decile_retained": 0.952,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9946,
@@ -2829,6 +2843,13 @@
    "domain": "economy_work"
   },
   "retail_pc": {
+   "kendall_tau_b_vs_baseline": 0.9489,
+   "pct_moving_5_or_more": 35.4,
+   "pct_moving_10_or_more": 8.7,
+   "pct_moving_20_or_more": 0.0,
+   "top_decile_retained": 0.952,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9956,
@@ -2879,6 +2900,13 @@
    "domain": "economy_work"
   },
   "services_pc": {
+   "kendall_tau_b_vs_baseline": 0.9568,
+   "pct_moving_5_or_more": 29.6,
+   "pct_moving_10_or_more": 8.7,
+   "pct_moving_20_or_more": 0.0,
+   "top_decile_retained": 0.952,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9966,
@@ -2929,6 +2957,13 @@
    "domain": "economy_work"
   },
   "enterprises_rate": {
+   "kendall_tau_b_vs_baseline": 0.9463,
+   "pct_moving_5_or_more": 34.0,
+   "pct_moving_10_or_more": 11.7,
+   "pct_moving_20_or_more": 1.9,
+   "top_decile_retained": 0.952,
+   "bottom_decile_retained": 1.0,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9944,
@@ -2979,6 +3014,13 @@
    "domain": "economy_work"
   },
   "doctors_rate": {
+   "kendall_tau_b_vs_baseline": 0.9227,
+   "pct_moving_5_or_more": 50.5,
+   "pct_moving_10_or_more": 21.4,
+   "pct_moving_20_or_more": 3.4,
+   "top_decile_retained": 0.905,
+   "bottom_decile_retained": 0.905,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9905,
@@ -3029,6 +3071,13 @@
    "domain": "health"
   },
   "beds_rate": {
+   "kendall_tau_b_vs_baseline": 0.9137,
+   "pct_moving_5_or_more": 56.3,
+   "pct_moving_10_or_more": 25.7,
+   "pct_moving_20_or_more": 3.4,
+   "top_decile_retained": 0.857,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9894,
@@ -3079,6 +3128,13 @@
    "domain": "health"
   },
   "incidence_viral_hepatitis": {
+   "kendall_tau_b_vs_baseline": 0.8981,
+   "pct_moving_5_or_more": 61.7,
+   "pct_moving_10_or_more": 33.5,
+   "pct_moving_20_or_more": 7.8,
+   "top_decile_retained": 0.857,
+   "bottom_decile_retained": 0.81,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.985,
@@ -3129,6 +3185,13 @@
    "domain": "health"
   },
   "incidence_acute_intestinal": {
+   "kendall_tau_b_vs_baseline": 0.9115,
+   "pct_moving_5_or_more": 59.7,
+   "pct_moving_10_or_more": 27.7,
+   "pct_moving_20_or_more": 3.4,
+   "top_decile_retained": 0.857,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9892,
@@ -3179,6 +3242,13 @@
    "domain": "health"
   },
   "water_share": {
+   "kendall_tau_b_vs_baseline": 0.9319,
+   "pct_moving_5_or_more": 44.2,
+   "pct_moving_10_or_more": 16.5,
+   "pct_moving_20_or_more": 2.4,
+   "top_decile_retained": 0.905,
+   "bottom_decile_retained": 0.857,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9926,
@@ -3229,6 +3299,13 @@
    "domain": "housing_utilities"
   },
   "sewage_share": {
+   "kendall_tau_b_vs_baseline": 0.9595,
+   "pct_moving_5_or_more": 29.1,
+   "pct_moving_10_or_more": 3.9,
+   "pct_moving_20_or_more": 0.0,
+   "top_decile_retained": 1.0,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9972,
@@ -3279,6 +3356,13 @@
    "domain": "housing_utilities"
   },
   "gas_share": {
+   "kendall_tau_b_vs_baseline": 0.9455,
+   "pct_moving_5_or_more": 32.0,
+   "pct_moving_10_or_more": 13.6,
+   "pct_moving_20_or_more": 0.5,
+   "top_decile_retained": 0.905,
+   "bottom_decile_retained": 1.0,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9948,
@@ -3329,6 +3413,13 @@
    "domain": "housing_utilities"
   },
   "hot_water_share": {
+   "kendall_tau_b_vs_baseline": 0.96,
+   "pct_moving_5_or_more": 25.2,
+   "pct_moving_10_or_more": 4.9,
+   "pct_moving_20_or_more": 0.0,
+   "top_decile_retained": 1.0,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9972,
@@ -3379,6 +3470,13 @@
    "domain": "housing_utilities"
   },
   "heating_share": {
+   "kendall_tau_b_vs_baseline": 0.9552,
+   "pct_moving_5_or_more": 31.1,
+   "pct_moving_10_or_more": 5.3,
+   "pct_moving_20_or_more": 0.5,
+   "top_decile_retained": 0.952,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9964,
@@ -3429,6 +3527,13 @@
    "domain": "housing_utilities"
   },
   "pm25_exposure_population_weighted": {
+   "kendall_tau_b_vs_baseline": 0.8475,
+   "pct_moving_5_or_more": 65.5,
+   "pct_moving_10_or_more": 45.6,
+   "pct_moving_20_or_more": 22.3,
+   "top_decile_retained": 0.81,
+   "bottom_decile_retained": 0.905,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9649,
@@ -3479,6 +3584,13 @@
    "domain": "environment"
   },
   "vegetation_fraction_sentinel": {
+   "kendall_tau_b_vs_baseline": 0.8439,
+   "pct_moving_5_or_more": 72.8,
+   "pct_moving_10_or_more": 46.6,
+   "pct_moving_20_or_more": 20.4,
+   "top_decile_retained": 0.857,
+   "bottom_decile_retained": 0.762,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9647,
@@ -3529,6 +3641,13 @@
    "domain": "environment"
   },
   "vegetation_change": {
+   "kendall_tau_b_vs_baseline": 0.8788,
+   "pct_moving_5_or_more": 68.9,
+   "pct_moving_10_or_more": 38.8,
+   "pct_moving_20_or_more": 11.7,
+   "top_decile_retained": 0.857,
+   "bottom_decile_retained": 0.857,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.979,
@@ -3581,6 +3700,13 @@
  },
  "leave_one_domain_out": {
   "economy_work": {
+   "kendall_tau_b_vs_baseline": 0.765,
+   "pct_moving_5_or_more": 78.9,
+   "pct_moving_10_or_more": 64.7,
+   "pct_moving_20_or_more": 37.3,
+   "top_decile_retained": 0.571,
+   "bottom_decile_retained": 0.81,
+   "decile_size": 21,
    "n_scored": 204,
    "n_common_with_baseline": 204,
    "spearman_vs_baseline": 0.9278,
@@ -3635,6 +3761,13 @@
    }
   },
   "health": {
+   "kendall_tau_b_vs_baseline": 0.8193,
+   "pct_moving_5_or_more": 71.6,
+   "pct_moving_10_or_more": 52.5,
+   "pct_moving_20_or_more": 26.5,
+   "top_decile_retained": 0.81,
+   "bottom_decile_retained": 0.667,
+   "decile_size": 21,
    "n_scored": 204,
    "n_common_with_baseline": 204,
    "spearman_vs_baseline": 0.9547,
@@ -3689,6 +3822,13 @@
    }
   },
   "housing_utilities": {
+   "kendall_tau_b_vs_baseline": 0.7636,
+   "pct_moving_5_or_more": 80.4,
+   "pct_moving_10_or_more": 63.2,
+   "pct_moving_20_or_more": 35.3,
+   "top_decile_retained": 0.667,
+   "bottom_decile_retained": 0.714,
+   "decile_size": 21,
    "n_scored": 204,
    "n_common_with_baseline": 204,
    "spearman_vs_baseline": 0.9236,
@@ -3743,6 +3883,13 @@
    }
   },
   "environment": {
+   "kendall_tau_b_vs_baseline": 0.8063,
+   "pct_moving_5_or_more": 77.7,
+   "pct_moving_10_or_more": 56.3,
+   "pct_moving_20_or_more": 27.2,
+   "top_decile_retained": 0.762,
+   "bottom_decile_retained": 0.81,
+   "decile_size": 21,
    "n_scored": 206,
    "n_common_with_baseline": 206,
    "spearman_vs_baseline": 0.9506,
@@ -3794,6 +3941,442 @@
     "spearman_published": 0.9506,
     "n_scored_published": 206,
     "matches": true
+   }
+  }
+ },
+ "weighting_scenarios": {
+  "equal_indicator": {
+   "kendall_tau_b_vs_baseline": 0.926,
+   "pct_moving_5_or_more": 51.0,
+   "pct_moving_10_or_more": 22.8,
+   "pct_moving_20_or_more": 1.0,
+   "top_decile_retained": 0.857,
+   "bottom_decile_retained": 0.952,
+   "decile_size": 21,
+   "n_scored": 206,
+   "n_common_with_baseline": 206,
+   "spearman_vs_baseline": 0.992,
+   "mean_abs_rank_change": 5.88,
+   "median_abs_rank_change": 5.0,
+   "p90_abs_rank_change": 12.5,
+   "max_abs_rank_change": 23,
+   "n_moving_more_than_10": 35,
+   "n_moving_more_than_20": 1,
+   "mean_score_change": -0.003,
+   "largest_movers": [
+    {
+     "soato_code": "1727265",
+     "name": "Toşkent tumani",
+     "baseline_rank": 102,
+     "new_rank": 79,
+     "rank_change": -23
+    },
+    {
+     "soato_code": "1733217",
+     "name": "Urganç tumani",
+     "baseline_rank": 6,
+     "new_rank": 26,
+     "rank_change": 20
+    },
+    {
+     "soato_code": "1714236",
+     "name": "Çortoq tumani",
+     "baseline_rank": 137,
+     "new_rank": 119,
+     "rank_change": -18
+    },
+    {
+     "soato_code": "1727250",
+     "name": "Piskent tumani",
+     "baseline_rank": 103,
+     "new_rank": 86,
+     "rank_change": -17
+    },
+    {
+     "soato_code": "1703217",
+     "name": "Uluğnor tumani",
+     "baseline_rank": 111,
+     "new_rank": 127,
+     "rank_change": 16
+    }
+   ],
+   "weights": {
+    "economy_work": 0.2941,
+    "health": 0.2353,
+    "housing_utilities": 0.2941,
+    "environment": 0.1765
+   }
+  },
+  "economy_heavy": {
+   "kendall_tau_b_vs_baseline": 0.8888,
+   "pct_moving_5_or_more": 64.1,
+   "pct_moving_10_or_more": 35.0,
+   "pct_moving_20_or_more": 11.2,
+   "top_decile_retained": 0.857,
+   "bottom_decile_retained": 0.905,
+   "decile_size": 21,
+   "n_scored": 206,
+   "n_common_with_baseline": 206,
+   "spearman_vs_baseline": 0.9816,
+   "mean_abs_rank_change": 8.5,
+   "median_abs_rank_change": 6.0,
+   "p90_abs_rank_change": 20.5,
+   "max_abs_rank_change": 38,
+   "n_moving_more_than_10": 64,
+   "n_moving_more_than_20": 21,
+   "mean_score_change": -0.003,
+   "largest_movers": [
+    {
+     "soato_code": "1712230",
+     "name": "Navbahor tumani",
+     "baseline_rank": 136,
+     "new_rank": 98,
+     "rank_change": -38
+    },
+    {
+     "soato_code": "1712244",
+     "name": "Tomdi tumani",
+     "baseline_rank": 122,
+     "new_rank": 87,
+     "rank_change": -35
+    },
+    {
+     "soato_code": "1730209",
+     "name": "Boğdod tumani",
+     "baseline_rank": 125,
+     "new_rank": 159,
+     "rank_change": 34
+    },
+    {
+     "soato_code": "1710234",
+     "name": "Muborak tumani",
+     "baseline_rank": 149,
+     "new_rank": 119,
+     "rank_change": -30
+    },
+    {
+     "soato_code": "1724235",
+     "name": "Xovos tumani",
+     "baseline_rank": 97,
+     "new_rank": 127,
+     "rank_change": 30
+    }
+   ],
+   "weights": {
+    "economy_work": 0.4,
+    "health": 0.2,
+    "housing_utilities": 0.2,
+    "environment": 0.2
+   }
+  },
+  "environment_heavy": {
+   "kendall_tau_b_vs_baseline": 0.8313,
+   "pct_moving_5_or_more": 76.7,
+   "pct_moving_10_or_more": 56.3,
+   "pct_moving_20_or_more": 25.2,
+   "top_decile_retained": 0.571,
+   "bottom_decile_retained": 0.81,
+   "decile_size": 21,
+   "n_scored": 206,
+   "n_common_with_baseline": 206,
+   "spearman_vs_baseline": 0.9606,
+   "mean_abs_rank_change": 13.18,
+   "median_abs_rank_change": 11.0,
+   "p90_abs_rank_change": 29.0,
+   "max_abs_rank_change": 53,
+   "n_moving_more_than_10": 110,
+   "n_moving_more_than_20": 46,
+   "mean_score_change": 0.009,
+   "largest_movers": [
+    {
+     "soato_code": "1722401",
+     "name": "Termiz şahri",
+     "baseline_rank": 51,
+     "new_rank": 104,
+     "rank_change": 53
+    },
+    {
+     "soato_code": "1722210",
+     "name": "Denov tumani",
+     "baseline_rank": 116,
+     "new_rank": 159,
+     "rank_change": 43
+    },
+    {
+     "soato_code": "1724220",
+     "name": "Guliston tumani",
+     "baseline_rank": 146,
+     "new_rank": 108,
+     "rank_change": -38
+    },
+    {
+     "soato_code": "1710237",
+     "name": "Kasbi tumani",
+     "baseline_rank": 168,
+     "new_rank": 131,
+     "rank_change": -37
+    },
+    {
+     "soato_code": "1724216",
+     "name": "Sayxunobod tumani",
+     "baseline_rank": 128,
+     "new_rank": 91,
+     "rank_change": -37
+    }
+   ],
+   "weights": {
+    "economy_work": 0.2,
+    "health": 0.2,
+    "housing_utilities": 0.2,
+    "environment": 0.4
+   }
+  },
+  "without_economy_work": {
+   "kendall_tau_b_vs_baseline": 0.765,
+   "pct_moving_5_or_more": 78.9,
+   "pct_moving_10_or_more": 64.7,
+   "pct_moving_20_or_more": 37.3,
+   "top_decile_retained": 0.571,
+   "bottom_decile_retained": 0.81,
+   "decile_size": 21,
+   "n_scored": 204,
+   "n_common_with_baseline": 204,
+   "spearman_vs_baseline": 0.9278,
+   "mean_abs_rank_change": 17.64,
+   "median_abs_rank_change": 15.0,
+   "p90_abs_rank_change": 37.70000000000002,
+   "max_abs_rank_change": 70,
+   "n_moving_more_than_10": 127,
+   "n_moving_more_than_20": 72,
+   "mean_score_change": -0.005,
+   "largest_movers": [
+    {
+     "soato_code": "1712234",
+     "name": "Karmana tumani",
+     "baseline_rank": 71,
+     "new_rank": 141,
+     "rank_change": 70
+    },
+    {
+     "soato_code": "1712211",
+     "name": "Konimex tumani",
+     "baseline_rank": 87,
+     "new_rank": 148,
+     "rank_change": 61
+    },
+    {
+     "soato_code": "1730230",
+     "name": "Özbekiston tumani",
+     "baseline_rank": 153,
+     "new_rank": 96,
+     "rank_change": -57
+    },
+    {
+     "soato_code": "1712244",
+     "name": "Tomdi tumani",
+     "baseline_rank": 122,
+     "new_rank": 175,
+     "rank_change": 53
+    },
+    {
+     "soato_code": "1724220",
+     "name": "Guliston tumani",
+     "baseline_rank": 146,
+     "new_rank": 97,
+     "rank_change": -49
+    }
+   ],
+   "weights": {
+    "economy_work": 0.0,
+    "health": 0.3333,
+    "housing_utilities": 0.3333,
+    "environment": 0.3333
+   }
+  },
+  "without_health": {
+   "kendall_tau_b_vs_baseline": 0.8193,
+   "pct_moving_5_or_more": 71.6,
+   "pct_moving_10_or_more": 52.5,
+   "pct_moving_20_or_more": 26.5,
+   "top_decile_retained": 0.81,
+   "bottom_decile_retained": 0.667,
+   "decile_size": 21,
+   "n_scored": 204,
+   "n_common_with_baseline": 204,
+   "spearman_vs_baseline": 0.9547,
+   "mean_abs_rank_change": 13.45,
+   "median_abs_rank_change": 10.5,
+   "p90_abs_rank_change": 30.400000000000034,
+   "max_abs_rank_change": 54,
+   "n_moving_more_than_10": 102,
+   "n_moving_more_than_20": 50,
+   "mean_score_change": -0.036,
+   "largest_movers": [
+    {
+     "soato_code": "1724220",
+     "name": "Guliston tumani",
+     "baseline_rank": 146,
+     "new_rank": 92,
+     "rank_change": -54
+    },
+    {
+     "soato_code": "1727220",
+     "name": "Bekobod tumani",
+     "baseline_rank": 129,
+     "new_rank": 75,
+     "rank_change": -54
+    },
+    {
+     "soato_code": "1710224",
+     "name": "Qarşi tumani",
+     "baseline_rank": 180,
+     "new_rank": 135,
+     "rank_change": -45
+    },
+    {
+     "soato_code": "1727233",
+     "name": "Quyiçirçiq tumani",
+     "baseline_rank": 100,
+     "new_rank": 55,
+     "rank_change": -45
+    },
+    {
+     "soato_code": "1703211",
+     "name": "Jalaquduq tumani",
+     "baseline_rank": 139,
+     "new_rank": 183,
+     "rank_change": 44
+    }
+   ],
+   "weights": {
+    "economy_work": 0.3333,
+    "health": 0.0,
+    "housing_utilities": 0.3333,
+    "environment": 0.3333
+   }
+  },
+  "without_housing_utilities": {
+   "kendall_tau_b_vs_baseline": 0.7636,
+   "pct_moving_5_or_more": 80.4,
+   "pct_moving_10_or_more": 63.2,
+   "pct_moving_20_or_more": 35.3,
+   "top_decile_retained": 0.667,
+   "bottom_decile_retained": 0.714,
+   "decile_size": 21,
+   "n_scored": 204,
+   "n_common_with_baseline": 204,
+   "spearman_vs_baseline": 0.9236,
+   "mean_abs_rank_change": 17.87,
+   "median_abs_rank_change": 14.0,
+   "p90_abs_rank_change": 40.70000000000002,
+   "max_abs_rank_change": 64,
+   "n_moving_more_than_10": 123,
+   "n_moving_more_than_20": 67,
+   "mean_score_change": 0.056,
+   "largest_movers": [
+    {
+     "soato_code": "1727265",
+     "name": "Toşkent tumani",
+     "baseline_rank": 102,
+     "new_rank": 166,
+     "rank_change": 64
+    },
+    {
+     "soato_code": "1727233",
+     "name": "Quyiçirçiq tumani",
+     "baseline_rank": 100,
+     "new_rank": 160,
+     "rank_change": 60
+    },
+    {
+     "soato_code": "1712244",
+     "name": "Tomdi tumani",
+     "baseline_rank": 122,
+     "new_rank": 63,
+     "rank_change": -59
+    },
+    {
+     "soato_code": "1727220",
+     "name": "Bekobod tumani",
+     "baseline_rank": 129,
+     "new_rank": 187,
+     "rank_change": 58
+    },
+    {
+     "soato_code": "1727206",
+     "name": "Oqqörğon tumani",
+     "baseline_rank": 115,
+     "new_rank": 170,
+     "rank_change": 55
+    }
+   ],
+   "weights": {
+    "economy_work": 0.3333,
+    "health": 0.3333,
+    "housing_utilities": 0.0,
+    "environment": 0.3333
+   }
+  },
+  "without_environment": {
+   "kendall_tau_b_vs_baseline": 0.8063,
+   "pct_moving_5_or_more": 77.7,
+   "pct_moving_10_or_more": 56.3,
+   "pct_moving_20_or_more": 27.2,
+   "top_decile_retained": 0.762,
+   "bottom_decile_retained": 0.81,
+   "decile_size": 21,
+   "n_scored": 206,
+   "n_common_with_baseline": 206,
+   "spearman_vs_baseline": 0.9506,
+   "mean_abs_rank_change": 14.52,
+   "median_abs_rank_change": 12.0,
+   "p90_abs_rank_change": 33.0,
+   "max_abs_rank_change": 54,
+   "n_moving_more_than_10": 112,
+   "n_moving_more_than_20": 55,
+   "mean_score_change": -0.014,
+   "largest_movers": [
+    {
+     "soato_code": "1722220",
+     "name": "Termiz tumani",
+     "baseline_rank": 144,
+     "new_rank": 90,
+     "rank_change": -54
+    },
+    {
+     "soato_code": "1722210",
+     "name": "Denov tumani",
+     "baseline_rank": 116,
+     "new_rank": 65,
+     "rank_change": -51
+    },
+    {
+     "soato_code": "1724216",
+     "name": "Sayxunobod tumani",
+     "baseline_rank": 128,
+     "new_rank": 178,
+     "rank_change": 50
+    },
+    {
+     "soato_code": "1718238",
+     "name": "Tayloq tumani",
+     "baseline_rank": 114,
+     "new_rank": 163,
+     "rank_change": 49
+    },
+    {
+     "soato_code": "1724228",
+     "name": "Mirzaobod tumani",
+     "baseline_rank": 109,
+     "new_rank": 156,
+     "rank_change": 47
+    }
+   ],
+   "weights": {
+    "economy_work": 0.3333,
+    "health": 0.3333,
+    "housing_utilities": 0.3333,
+    "environment": 0.0
    }
   }
  },
