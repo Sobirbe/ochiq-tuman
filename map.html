@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><script>window.OT_BUILD="c38f6e0068de";window.otUrl=u=>u+(u.includes("?")?"&":"?")+"v="+window.OT_BUILD;</script>
+<meta charset="utf-8"><script>window.OT_BUILD="481722f1e4ad";window.otUrl=u=>u+(u.includes("?")?"&":"?")+"v="+window.OT_BUILD;</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ochiq Tuman — Thematic maps</title><meta name="description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta name="theme-color" content="#15344e"><link rel="canonical" href="https://sobirbe.github.io/ochiq-tuman/map.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Ochiq Tuman"><meta property="og:title" content="Ochiq Tuman — Thematic maps of Uzbekistan districts"><meta property="og:description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta property="og:url" content="https://sobirbe.github.io/ochiq-tuman/map.html"><meta property="og:image" content="https://sobirbe.github.io/ochiq-tuman/og-image.png"><meta property="og:locale" content="uz_UZ"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ochiq Tuman — Thematic maps of Uzbekistan districts"><meta name="twitter:description" content="Interactive choropleth maps for 114 indicators across 206 districts of Uzbekistan, with classification options, year animation and CSV/PNG export. District colours only where district data honestly exist."><meta name="twitter:image" content="https://sobirbe.github.io/ochiq-tuman/og-image.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -23,7 +23,7 @@ select{width:100%;padding:11px;font:inherit;border:1px solid #aab8c5;border-radi
 .meta{text-align:center;color:#42586c;margin:6px 0 16px;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}
 section{background:#fff;border:1px solid #dce3ea;border-radius:12px;padding:18px;margin-bottom:16px}
-#map{height:560px;border-radius:6px;z-index:0;border:1px solid #8aa0b2;box-sizing:border-box;background:#ede9df}.smallmap svg{border:1px solid #a9bccd;border-radius:4px;background:#ede9df;box-sizing:border-box}#tashkent-inset svg{border:1px solid #8aa0b2;border-radius:6px;background:#ede9df;box-sizing:border-box}.aral-water-path{fill:#5b9bd5!important}.aral-dry-path{fill:#e3c98f!important}
+#map{height:560px;border-radius:6px;z-index:0;border:1px solid #8aa0b2;box-sizing:border-box;background:#ede9df}.smallmap svg{border:1px solid #a9bccd;border-radius:4px;background:#ede9df;box-sizing:border-box}.aral-water-path{fill:#5b9bd5!important}.aral-dry-path{fill:#e3c98f!important}
 .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;font-size:14px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .sw{width:16px;height:16px;border:1px solid #8aa0b2;display:inline-block}.sw.nodata{background:repeating-linear-gradient(45deg,#5d7183 0 2px,#93a5b5 2px 6px)}.smalllegend i.nodata{flex:0 0 22px;background:repeating-linear-gradient(45deg,#5d7183 0 2px,#93a5b5 2px 6px)}
@@ -52,10 +52,8 @@ a{color:#185c91}
 .maptools button:hover{border-color:#287a86}
 .maptools input[type=range]{width:170px}
 .mapwrap{position:relative}
-#tashkent-inset{position:absolute;left:10px;bottom:26px;width:168px;background:#fffffff2;border:1px solid #aab8c5;border-radius:8px;padding:5px;z-index:600;text-align:center}
-#tashkent-inset svg{width:100%;height:auto;display:block}
-#tashkent-inset small{font-size:11px;color:#42586c}.region-border{fill:none!important;stroke:#5a7186;pointer-events:none}
-@media(max-width:640px){#tashkent-inset{width:112px}.maptools input[type=range]{width:120px}}
+.region-border{fill:none!important;stroke:#5a7186;pointer-events:none}
+@media(max-width:640px){.maptools input[type=range]{width:120px}}
 /* Phase 13.0 polish (layout unchanged): type, focus, touch, tables, print */
 body{line-height:1.55}h2{line-height:1.3}p{margin:.65em 0}
 a{text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
@@ -165,7 +163,7 @@ main .controls{grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(100px,
 <section>
 <h2 data-i18n="Map">Map</h2>
 <p class="note" id="maploading" role="status">Loading map…</p>
-<div class="mapwrap"><div id="map"></div><div id="tashkent-inset"></div></div>
+<div class="mapwrap"><div id="map"></div></div>
 <div class="legend" id="legend"></div><p class="meta" id="meta"></p>
 <p class="note" id="mapnote"></p>
 <p style="text-align:center"><button id="resetmap" type="button" data-i18n="Reset map">Reset map</button></p>
@@ -208,7 +206,7 @@ main .controls{grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(100px,
 </main>
 <footer><span data-i18n="Approximate research boundaries, not official administrative boundaries.">Approximate research boundaries, not official administrative boundaries.</span> <a href="https://github.com/pdlpad/SOATO/tree/57b7cf0b79360e37fc6e34567146b7955b1263f9">pdlpad/SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="./?sector=datacentre#sources" data-i18n="Sources and licences">Sources and licences</a></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="language.js?v=c38f6e0068de"></script>
+<script src="language.js?v=481722f1e4ad"></script>
 <script>
 /*ENV_DASH_START*/let ENV_DASH;/*ENV_DASH_END*/
 </script>
@@ -521,7 +519,6 @@ function renderMap(ind,allRows){
     ind.spatial_support==="point_station"?t("Current point value for the selected district below — no district choropleth."):
     ind.spatial_support==="district_measured"?t("Namangan city and Namangan district share one map polygon but have separate official values, so the polygon is shown as no data; both values are in the ranking."):
     t("Namangan city + Namangan district is one combined group for this modelled indicator. Grey means missing, never zero.")+" "+t("Grey hatched areas have no published data — never zero.");
-  renderInset(ind,allRows,br);
 }
 function renderDistribution(ind,allRows){
   const vals=allRows.map(r=>r.value).filter(v=>v!=null).sort((a,b)=>a-b);
@@ -919,26 +916,6 @@ function aralForFeatures(features,x0,y0,w,h,op){
   const sc=Math.min(w/Math.max(.01,(maxX-minX)*kx),h/Math.max(.01,maxY-minY));
   const ox=x0+(w-(maxX-minX)*kx*sc)/2,oy=y0+(h-(maxY-minY)*sc)/2;
   return window.OTAralSvg(([x,y])=>[ox+(x-minX)*kx*sc,oy+(maxY-y)*sc],op);
-}
-function renderInset(ind,allRows,br){
-  const box=$("tashkent-inset");if(!box)return;
-  if(!smallFeatures){box.replaceChildren();return}
-  const tash=smallFeatures.filter(f=>f.properties.map_group.startsWith("1726"));
-  const byCode=new Map(allRows.map(r=>[r.code,r.value]));
-  const valFor=group=>ind.spatial_support==="regional_context"?byCode.get("1726")??null
-    :["district_measured","district_aggregated_grid"].includes(ind.spatial_support)?byCode.get(group)??null:null;
-  const paths=projectPaths(tash,4,4,292,190);
-  const yearNow=ind.years.length?+$("year").value:null;
-  let inner=NODATA_PATTERN;
-  for(const p of paths){const v=valFor(p.group);
-    inner+='<path d="'+p.d+'" data-code="'+p.group+'" fill="'+(v==null?"url(#nodata-hatch)":colour(ind,v,br))+
-      '" stroke="'+(p.group===selectedDistrict?"#d97706":"#5b7488")+
-      '" stroke-width="'+(p.group===selectedDistrict?3:0.8)+'" style="cursor:pointer"><title>'+
-      escHtml(districtName(p.group)+(v==null?" · "+t("No data")+" — "+noDataReason(ind,p.group,yearNow)
-        :" · "+fmt(v)+" "+ind.unit))+"</title></path>";}
-  inner+=regionBorderOverlay(paths,0,0,300,198,"inset",1.8);
-  box.innerHTML='<svg viewBox="0 0 300 198" role="img" aria-label="'+escHtml(t("Tashkent city"))+'">'+inner+"</svg><small>"+escHtml(t("Tashkent city"))+"</small>";
-  box.querySelectorAll("path").forEach(el=>el.onclick=()=>selectDistrict(el.dataset.code));
 }
 let yearTouched=false;
 $("year").addEventListener("change",()=>{yearTouched=true;render()});

@@ -1359,8 +1359,8 @@ check(len(_pals) == len(set(_pals)) == len(_them_ids),
       "thematic palettes must be distinct per indicator")
 for _token in ('id="classification"', 'id="cb"', 'id="fixedbreaks"',
                'id="play"', 'id="yearslider"', 'id="exportpng"',
-               'id="exportcsv"', 'id="tashkent-inset"', "jenksBreaks",
-               "loadPanel", "renderInset", "projectPaths"):
+               'id="exportcsv"', "jenksBreaks",
+               "loadPanel", "projectPaths"):
     check(_token in _map_html, f"map.html missing Phase 11.0 token {_token}")
 check((root / "docs/THEMATIC_MAPS.md").exists(), "docs/THEMATIC_MAPS.md missing")
 
