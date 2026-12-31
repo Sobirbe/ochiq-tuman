@@ -8,6 +8,10 @@ Entries marked "local" record how they were built overnight on
 
 ## Unreleased
 
+- Profile headline figures appear much sooner and pages move less while loading (`docs/PERFORMANCE.md`).
+- Each district map is one Tab stop; arrow keys, Home and End move between areas.
+- Profile shows district or city, data update date, the source and status of each headline figure, year-on-year changes (not across known breaks) and a population data table with CSV.
+- Report settings: choose contents and themes, and add a comparison appendix with another district and regional or national medians.
 - Arrow keys move between section tabs, Escape closes the language menu, focused map areas are outlined, and more screen-reader labels are translated.
 - Earlier composite method and its results kept: `docs/COMPOSITE_HISTORY.md`.
 - Karakalpak names for the Republic of Karakalpakstan and its 16 districts and Nukus city, from the Karakalpak page of the Joqarǵı Keńes (retrieved 2026-12-31). Names elsewhere in the country are still shown in Uzbek.

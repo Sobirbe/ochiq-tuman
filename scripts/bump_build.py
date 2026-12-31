@@ -13,12 +13,12 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "map.html", "history.html"]
-STAMP_RE = re.compile(rb'(OT_BUILD="|language\.js\?v=)[0-9a-f]{12}')
+STAMP_RE = re.compile(rb'(OT_BUILD="|language\.js\?v=|profile\.js\?v=)[0-9a-f]{12}')
 EXCLUDE = {"data/SIAT_long.csv", "data/boundary_source.geojson"}
 
 
 def inputs():
-    files = PAGES + ["language.js", "flags/kaa.svg", "og-image.svg"]
+    files = PAGES + ["language.js", "profile.js", "flags/kaa.svg", "og-image.svg"]
     files += [str(p.relative_to(root)) for p in sorted((root / "data").iterdir())
               if p.is_file()]
     build = root / "build"
@@ -55,6 +55,7 @@ def main():
         text = re.sub(r'OT_BUILD="[0-9a-f]{12}"', f'OT_BUILD="{build}"', text)
         text = re.sub(r'language\.js\?v=[0-9a-f]{12}',
                       f'language.js?v={build}', text)
+        text = re.sub(r'profile\.js(\?v=[0-9a-f]{12})?"', f'profile.js?v={build}"', text)
         p.write_text(text, encoding="utf-8")
     vpath = root / "version.json"
     version = json.loads(vpath.read_text(encoding="utf-8"))

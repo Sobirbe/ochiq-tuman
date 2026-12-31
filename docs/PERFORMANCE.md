@@ -61,3 +61,17 @@ Lighthouse 12.8.2, default mobile emulation and simulated throttling, headless C
 Targets not met: LCP ≤ 2.5 s on all four pages; CLS ≤ 0.1 except comparison; performance ≥ 85 except comparison. The main cause of the profile figure is the single large page with inline data and script; splitting it is the next step. An automated accessibility score does not establish WCAG 2.2 AA conformance.
 
 Second run the same day, after the translation change (same lab setup): home 86 (LCP 3.3 s, CLS 0.127, blocking 140 ms), profile 57 (LCP 5.8 s, CLS 0.173, blocking 510–520 ms; was 690 ms immediately before), map 66 (LCP 5.9 s, CLS 0.181, blocking 200 ms). Profile and map LCP did not improve; their targets are still not met.
+
+## 2026-12-31 third pass: early headline figures
+
+Changes: headline figures are written into the page at deploy (`scripts/build_headline.py`) and drawn before the data files load; map boundaries load after the page; number formatters are cached; space is reserved for parts that arrive late.
+
+| Page | Lighthouse performance | LCP | CLS | Total blocking |
+|---|---|---|---|---|
+| Home | 86 → 94 | 3.3 → 2.5 s | 0.127 → 0 | 140 ms |
+| District profile | 57 → 71 | 5.8 → 4.2 s | 0.173 → 0.014 | 530 ms |
+| Map | 66 → 73 | 5.9 → 6.1 s | 0.181 → 0.021 | 210 ms |
+
+Same lab setup as above; accessibility 100 on the three pages (SEO not rerun). A second measure with applied throttling (412×823, 150 ms latency, 200 kB/s, CPU ×4) puts the profile headline figures at about 0.6 s (5.3 s before). The two methods differ widely, and neither is field data.
+
+Still not met: profile and map LCP ≤ 2.5 s and performance ≥ 85. Most of the remaining delay is script execution, mainly `language.js`.

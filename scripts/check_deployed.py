@@ -10,3 +10,6 @@ missing = sorted(n for n in names if not (site / "data" / n).exists())
 if missing:
     sys.exit("MISSING from staged site: " + ", ".join(missing))
 print(f"all {len(names)} catalogue files staged")
+
+if "const HEAD={};" in (Path(sys.argv[1]) / "index.html").read_text(encoding="utf-8"):
+    raise SystemExit("headline figures were not written into index.html (run build_headline.py)")
